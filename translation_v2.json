@@ -1,0 +1,22 @@
+{
+    "comment": "More information: https://jam4.sapjam.com/wiki/show/UFKzGv6i81yui7orPvmwtQ",
+    "collections": [
+        {
+            "collectionName": "CALMBuild-cdm-retrofit-ui",
+            "folders": [
+                {
+                    "startingFolderPath": "**/i18n/**",
+                    "sourceFilters": [
+                        "*.properties"
+                    ]
+                }
+            ]
+        }
+    ],
+    "defaultConfiguration": {
+        "targetFolderPath": ".",
+        "pseudoLocFolderPath": ".",
+        "oneQFolderPath": ".",
+        "targetFileNamingConvention": "[filename]_[langCode].[extension]"
+    }
+}

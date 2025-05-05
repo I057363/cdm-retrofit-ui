@@ -1,0 +1,28 @@
+{
+	"compilerOptions": {
+		"rootDir": "./webapp",
+        "types": ["@sapui5/types", "@types/qunit", "@types/sinon"],
+        "target": "ES2022",
+        "lib": ["ES2022", "DOM"],
+        "noEmit": true,
+        "skipLibCheck": true,
+        "module": "none",
+        "allowJs": true,
+        "allowSyntheticDefaultImports": true,
+        "checkJs": true,
+        "noFallthroughCasesInSwitch": true,
+        "noImplicitReturns": true,
+        "noUnusedLocals": true,
+        "noUnusedParameters": true,
+        "strict": false,
+        "strictNullChecks": false,
+        "noImplicitAny": false,
+        "strictBindCallApply": true,
+		"paths": {
+			"com/sap/calm/imp/cdm/transport/cockpit/ui/*": ["./webapp/*"],
+			"unit/*": ["./webapp/test/unit/*"],
+			"integration/*": ["./webapp/test/integration/*"]
+		}
+	},
+	"include": ["./webapp/**/*"]
+}

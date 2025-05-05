@@ -1,0 +1,19 @@
+eurekaName: imp-cdm-transport-cockpit-srv
+health:
+  endpoint: /actuator/health
+name: transportCockpitService
+prefix: ""
+routes:
+  - external:
+      requireAllScopes: false
+      scopes:
+        - $XSAPPNAME.imp-cdm-feature-display-ui
+    methods:
+      - HEAD
+      - GET
+      - PUT
+      - POST
+      - DELETE
+    query: "^/odata/v4/RetrofitService/.*$"
+type: UI
+version: v1

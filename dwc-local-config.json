@@ -1,0 +1,20 @@
+{
+    "toggles": [
+        {
+            "name": "imp_dummy_toggle",
+            "activated": true
+        }
+    ],
+    "scopes": [
+        {
+            "name": "imp-cdm-feature-display-ui",
+            "activated": true
+        }
+    ],
+    "proxy": [
+        {
+            "inboundRuleConfigPath": "./proxy/imp-cdm-transport-cockpit-service-ui.v1.yaml",
+            "host": "http://localhost:8080"
+        }
+    ]
+}

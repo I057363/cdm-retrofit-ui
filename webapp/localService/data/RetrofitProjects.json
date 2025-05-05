@@ -1,0 +1,20 @@
+[
+    {
+        "projectId": "81d586ca-10da-58f1-8155-ba3f087f2314",
+        "targetTenant": "O13.100",
+        "projectName": "CN Test project 1",
+        "openRetrofitCount": 10
+    },
+    {
+        "projectId": "81d586ca-10da-58f1-8155-ba3f087f2314",
+        "targetTenant": "I19.100",
+        "projectName": "CN Test project 1",
+        "openRetrofitCount": 5
+    },
+    {
+        "projectId": "34039b10-c97d-5c5e-b0c3-3a811a2dc3e7",
+        "targetTenant": "I19.100",
+        "projectName": "CN Test project 2",
+        "openRetrofitCount": 0
+    }
+]

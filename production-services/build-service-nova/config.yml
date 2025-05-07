@@ -1,0 +1,12 @@
+branches:
+  - Branch: main
+    type: GITHUB_REL
+
+attributes:
+  prepareDeployPackage: true
+  milestonestaging: true
+  releasestaging: true
+  finalAssembly_restrictedPromotion: false
+  finalAssembly_customerRelease: true
+  finalAssembly_internalRelease: false
+  cloudshipment: true

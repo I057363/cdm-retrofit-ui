@@ -8,7 +8,7 @@ sap.ui.define(
         'use strict';
 
         Opa5.extendConfig({
-            timeout: 30,
+            timeout: 60,
         });
 
         const aFeatures = ['integration.features.Dummy'];

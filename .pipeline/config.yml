@@ -1,0 +1,49 @@
+customDefaults:
+    ['https://raw.github.tools.sap/CALMBuild/pipeline-shared-config/gpp_tools/frontend-ui.yml']
+
+general:
+    customDefaultsCredentialsId: 'GitHub_Tools_access_token_of_technical_user_tughcalm-serviceuser'
+    verbose: false
+    sqcExecuteScan: true
+    productiveBranch: 'main'
+
+stages:
+    'Pull-Request Voting':
+        dockerImage: 'cloud-alm.common.repositories.cloud.sap/cap-backend-starter:node-20-java-17'
+
+    'Additional Unit Tests':
+        dockerImage: 'cloud-alm.common.repositories.cloud.sap/cap-backend-starter:node-20-java-17'
+        runScripts: ['ci-it-frontend']
+
+steps:
+    executeBuild:
+        xMakeBuildQuality: 'Release'
+
+    npmExecuteLint:
+        failOnError: true
+
+    checkmarxOneExecuteScan:
+        projectName: 'CALMBuild-cdm-retrofit-ui' #create the project in the Checkmarx Enterprise with an empty zip file, provide that name here.
+        filterPattern: '!**/node_modules/**, !**/.xmake/**, !**/scripts/**, !**/*_test.go, !s4hana_pipeline/**, !**webapp/localService/**, !**/.xmake/**, !**/test/**, !**webapp/index.html, !**webapp/index-sandbox.html, !**/vendor/**/*.go, !**/webapps/**, !**/public/**, **/*.html, **/*.xml, **/*.go, **/*.py, **/*.js, **/*.scala, **/*.ts'
+
+    sapDwCStageRelease:
+        appname: 'cdm-retrofit-ui'
+        filesToUpload: ['webapps/sap-calm-imp-cdm-retrofit-ui/*']
+        uploadMetadata:
+            - 'ownership={"slack-addressees":["@cdm-cn-team"]}'
+
+    uiDwcTestUpload:
+        wdioTestsInPR: 'features/CALM/Build/CDM/imp_cdm_transport_cockpit.feature'
+
+    githubCreateIssue:
+        repository: 'cdm-cn'
+
+    mailSendNotification:
+        notificationRecipients:
+            - eric.jiang@sap.com
+
+    sapCumulusUpload:
+        pipelineId: '8c9cb1d7-6767-4622-8a74-a05fe3f86b19'
+
+    whitesourceExecuteScan:
+        dockerImage: 'node:20'

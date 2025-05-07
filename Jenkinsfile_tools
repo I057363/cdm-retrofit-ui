@@ -1,0 +1,4 @@
+#!/usr/bin/env groovy
+
+@Library('calm-dwc-jenkins-library@gpp_tools') _
+uiPipeline()

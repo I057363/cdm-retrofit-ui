@@ -8,3 +8,8 @@ mta-*
 resources
 archive.zip
 .*_mta_build_tmp
+webapps/
+.nyc_output
+coverage
+report
+s4hana_pipeline

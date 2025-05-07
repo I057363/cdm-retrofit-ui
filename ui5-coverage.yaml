@@ -1,0 +1,65 @@
+# yaml-language-server: $schema=https://sap.github.io/ui5-tooling/schema/ui5.yaml.json
+
+specVersion: '3.0'
+metadata:
+    name: com.sap.calm.imp.cdm.retrofit.ui
+type: application
+server:
+    settings:
+        httpPort: 3000
+        httpsPort: 3000
+    customMiddleware:
+        - name: fiori-tools-proxy
+          afterMiddleware: serveResources
+          configuration:
+              ignoreCertError: false # If set to true, certificate errors will be ignored. E.g. self-signed certificates will be accepted
+              ui5:
+                  path:
+                      - /resources
+                      - /test-resources
+                  url: https://ui5.sap.com
+        - name: ui5-tooling-transpile-middleware
+          afterMiddleware: compression
+          configuration:
+              debug: true
+              babelConfig:
+                  sourceMaps: true
+                  ignore:
+                      - '**/*.d.ts'
+                  presets:
+                      - - '@babel/preset-env'
+                        - targets: defaults
+                      - - transform-ui5
+                      - '@babel/preset-typescript'
+                  plugins:
+                      - istanbul
+        - name: '@ui5/middleware-code-coverage'
+          afterMiddleware: compression
+          configuration:
+              instrument:
+                  produceSourceMap: true
+                  coverageGlobalScope: 'window.top'
+                  coverageGlobalScopeFunc: false
+              excludePatterns:
+                  - 'test/'
+                  - 'localService/'
+                  - 'resources/'
+                  - 'utils/'
+                  - 's4hana_pipeline/'
+                  - 'scripts/'
+                  - 'webapps/'
+                  - 'dwc-js/'
+        - name: sap-fe-mockserver
+          beforeMiddleware: csp
+          configuration:
+              mountPath: /
+              services:
+                  - urlPath: /ui/transportCockpitService/v1/odata/v4/RetrofitService
+                    metadataPath: ./webapp/localService/RetrofitService.xml
+                    mockdataPath: ./webapp/localService/data
+                    generateMockData: true
+              annotations: []
+builder:
+    customTasks:
+        - name: ui5-tooling-transpile-task
+          afterTask: replaceVersion

@@ -1,0 +1,10 @@
+karma*.js
+dist
+webapps
+target
+s4hana_pipeline
+node_modules
+**/localService
+report
+.nyc_output
+coverage

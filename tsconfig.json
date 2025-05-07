@@ -19,10 +19,13 @@
         "noImplicitAny": false,
         "strictBindCallApply": true,
 		"paths": {
-			"com/sap/calm/imp/cdm/transport/cockpit/ui/*": ["./webapp/*"],
+			"com/sap/calm/imp/cdm/retrofit/ui/*": ["./webapp/*"],
 			"unit/*": ["./webapp/test/unit/*"],
 			"integration/*": ["./webapp/test/integration/*"]
 		}
 	},
-	"include": ["./webapp/**/*"]
+	"include": ["./webapp/**/*"],
+    "exclude": [
+        "./webapp/test/locate-reuse-libs.js"
+    ]
 }

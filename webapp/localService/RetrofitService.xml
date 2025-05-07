@@ -46,7 +46,7 @@
           <Collection>
             <Record Type="UI.DataField">
               <PropertyValue Property="Value" Path="projectName"/>
-              <PropertyValue Property="Label" String="{i18n>UI.project}"/>
+              <PropertyValue Property="Label" String="(Maintenance/Source project) Title"/>
               <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/>
               <Annotation Term="HTML5.CssDefaults">
                 <Record Type="HTML5.CssDefaultsType">
@@ -56,12 +56,12 @@
             </Record>
             <Record Type="UI.DataField">
               <PropertyValue Property="Value" Path="targetTenant"/>
-              <PropertyValue Property="Label" String="{i18n>UI.targetTenant}"/>
+              <PropertyValue Property="Label" String="Target System"/>
               <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/>
             </Record>
             <Record Type="UI.DataField">
               <PropertyValue Property="Value" Path="openRetrofitCount"/>
-              <PropertyValue Property="Label" String="{i18n>UI.openRetrofitCount}"/>
+              <PropertyValue Property="Label" String="Open Retrofits"/>
               <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/>
             </Record>
           </Collection>

@@ -10,7 +10,7 @@
     "main": "webapp/index.html",
     "dependencies": {},
     "devDependencies": {
-        "@ui5/cli": "4.0.14",
+        "@ui5/cli": "4.0.15",
         "@ui5/linter": "^1.12.0",
         "@ui5/middleware-code-coverage": "^2.0.1",
         "@dwc/ui5-middleware-dwc": "4.8.0",

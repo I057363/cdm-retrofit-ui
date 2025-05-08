@@ -31,5 +31,5 @@ We use ui5 custom middleware `sap-fe-mockserver` to mock the backend OData servi
 
 To get the latest metadata file from your backend transport cockpit service:
 
-1. Under the root folder of backend project `cdm-transport-cockpit`, run `cds build --production --opts contentLocalizedEdmx=true`.
+1. Under the root folder of the backend project `cdm-transport-cockpit`, run `cds build --production --opts contentLocalizedEdmx=true`.
 2. Copy the generated metadata file `RetrofitService.xml` from `srv/src/main/resources/edmx` folder to override the same file under this UI project's `webapp/localService` folder.

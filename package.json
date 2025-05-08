@@ -51,7 +51,8 @@
         "copy-test-reports": "node scripts/CopyTestReports.js",
         "lint": "eslint webapp",
         "ts-typecheck": "tsc --noEmit",
-        "ui5-lint": "ui5lint --details"
+        "ui5-lint": "ui5lint --details",
+        "test": "echo 'No tests executed, use ci-it-frontend script in pipeline step 'Additional Unit Tests''"
     },
     "sapuxLayer": "CUSTOMER_BASE",
     "sapux": true

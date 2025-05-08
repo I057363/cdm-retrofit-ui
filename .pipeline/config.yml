@@ -43,7 +43,7 @@ steps:
             - eric.jiang@sap.com
 
     sapCumulusUpload:
-        pipelineId: '8c9cb1d7-6767-4622-8a74-a05fe3f86b19'
+        pipelineId: '14e26a57-d66b-4c92-8283-5aaccb5aab26'
 
     whitesourceExecuteScan:
         dockerImage: 'node:20'

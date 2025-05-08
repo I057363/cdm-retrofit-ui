@@ -49,7 +49,7 @@
         "serve-coverage": "ui5 serve --config ui5-coverage.yaml --accept-remote-connections true",
         "test-with-runner-ci": "rimraf coverage report && start-server-and-test serve-coverage http://127.0.0.1:3000 ui5-test-runner && npm run copy-test-reports",
         "copy-test-reports": "node scripts/CopyTestReports.js",
-        "lint": "eslint ./",
+        "lint": "eslint webapp",
         "ts-typecheck": "tsc --noEmit",
         "ui5-lint": "ui5lint --details"
     },

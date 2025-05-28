@@ -3,10 +3,10 @@ import Event from 'sap/ui/base/Event';
 import MultiComboBox from 'sap/m/MultiComboBox';
 import FilterOperator from 'sap/ui/model/FilterOperator';
 /**
- * @namespace com.sap.calm.imp.cdm.retrofit.ui.ext.controller.RetrofitProjectsListController
+ * @namespace com.sap.calm.imp.cdm.retrofit.ui.ext.controller.RetrofitProjectsList
  */
 
-export default class RetrofitProjectsListController extends ControllerExtension {
+export default class RetrofitProjectsList extends ControllerExtension {
     /**
      * Handles selection change for the Open Retrofits MultiComboBox filter.
      * @param oEvent The selectionChange event object.

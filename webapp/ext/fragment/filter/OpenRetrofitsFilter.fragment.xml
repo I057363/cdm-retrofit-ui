@@ -4,7 +4,7 @@
 >
     <MultiComboBox
         id="openRetrofitCountFilterMultiComboBox"
-        selectionChange=".extension.com.sap.calm.imp.cdm.retrofit.ui.ext.controller.RetrofitProjectsListController.onOpenRetrofitsFilterSelectionChanged"
+        selectionChange=".extension.com.sap.calm.imp.cdm.retrofit.ui.ext.controller.RetrofitProjectsList.onOpenRetrofitsFilterSelectionChanged"
         items="{
             path: 'openRetrofitCountFilterModel>/items'
         }"

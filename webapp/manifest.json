@@ -167,7 +167,7 @@
                 "sap.ui.controllerExtensions": {
                     "sap.fe.templates.ListReport.ListReportController": {
                         "controllerNames": [
-                            "com.sap.calm.imp.cdm.retrofit.ui.ext.controller.RetrofitProjectsListController"
+                            "com.sap.calm.imp.cdm.retrofit.ui.ext.controller.RetrofitProjectsList"
                         ]
                     }
                 }

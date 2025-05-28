@@ -7,6 +7,7 @@ import FilterOperator from 'sap/ui/model/FilterOperator';
  */
 
 export default class RetrofitProjectsList extends ControllerExtension {
+    static overrides = {};
     /**
      * Handles selection change for the Open Retrofits MultiComboBox filter.
      * @param oEvent The selectionChange event object.

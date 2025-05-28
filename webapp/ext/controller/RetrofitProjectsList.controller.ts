@@ -3,7 +3,7 @@ import Event from 'sap/ui/base/Event';
 import MultiComboBox from 'sap/m/MultiComboBox';
 import FilterOperator from 'sap/ui/model/FilterOperator';
 /**
- * @namespace com.sap.calm.imp.cdm.retrofit.ui.ext.controller.RetrofitProjectsList
+ * @namespace com.sap.calm.imp.cdm.retrofit.ui.ext.controller
  */
 
 export default class RetrofitProjectsList extends ControllerExtension {

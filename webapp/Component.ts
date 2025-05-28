@@ -1,4 +1,5 @@
 import BaseComponent from 'sap/fe/core/AppComponent';
+import JSONModel from 'sap/ui/model/json/JSONModel';
 
 /**
  * @namespace com.sap.calm.imp.cdm.retrofit.ui
@@ -13,7 +14,19 @@ export default class Component extends BaseComponent {
      * @public
      * @override
      */
-    //public init() : void {
-    //    super.init();
-    //}
+    public init(): void {
+        super.init();
+        this.prepareOpenRetrofitCountFilterModel();
+    }
+
+    private prepareOpenRetrofitCountFilterModel(): void {
+        const data = {
+            items: [
+                { key: 'Yes', desc: 'Yes_Desc' },
+                { key: 'No', desc: 'No_Desc' },
+            ],
+        };
+        const oModel = new JSONModel(data);
+        this.setModel(oModel, 'openRetrofitCountFilterModel');
+    }
 }

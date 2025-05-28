@@ -18,6 +18,16 @@ export default class RetrofitProjectsList extends ControllerExtension {
         const oSource = oEvent.getSource() as MultiComboBox;
         const aSelectedKeys = oSource.getSelectedKeys();
         const api = this.base.getExtensionAPI();
-        api.setFilterValues('openRetrofitCount', FilterOperator.BT, 0);
+        if (aSelectedKeys.length === 2 || aSelectedKeys.length === 0) {
+            //should show all projects
+            api.setFilterValues('openRetrofitCount', FilterOperator.All, []);
+        } else if (aSelectedKeys.length === 1) {
+            const value = aSelectedKeys[0].toLocaleLowerCase();
+            if (value === 'no') {
+                api.setFilterValues('openRetrofitCount', FilterOperator.EQ, [0]);
+            } else if (value === 'yes') {
+                api.setFilterValues('openRetrofitCount', FilterOperator.GT, [0]);
+            }
+        }
     }
 }

@@ -2,6 +2,7 @@ import BaseComponent from 'sap/fe/core/AppComponent';
 import JSONModel from 'sap/ui/model/json/JSONModel';
 import UnifiedResourceBundle from './model/UnifiedResourceBundle';
 import Constants from './constant/Constants';
+import ModelName from './constant/ModelName';
 
 /**
  * @namespace com.sap.calm.imp.cdm.retrofit.ui
@@ -33,6 +34,6 @@ export default class Component extends BaseComponent {
             selectedKeys: [Constants.YES_OPTION],
         };
         const oModel = new JSONModel(data);
-        this.setModel(oModel, 'openRetrofitCountFilterModel');
+        this.setModel(oModel, ModelName.OPEN_RETROFIT_COUNT_FILTER_MODEL);
     }
 }

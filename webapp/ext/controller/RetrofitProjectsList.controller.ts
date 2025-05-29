@@ -15,8 +15,6 @@ export default class RetrofitProjectsList extends ControllerExtension {
      * @param oEvent The selectionChange event object.
      */
     public onOpenRetrofitsFilterSelectionChanged(oEvent: Event): void {
-        //log the event for debugging purposes
-        console.log('Open Retrofits filter selection changed 111');
         const oSource = oEvent.getSource() as MultiComboBox;
         const aSelectedKeys = oSource.getSelectedKeys();
         const api = this.base.getExtensionAPI();

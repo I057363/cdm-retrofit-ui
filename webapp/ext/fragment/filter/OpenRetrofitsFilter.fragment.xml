@@ -8,7 +8,6 @@
         items="{
             path: 'openRetrofitCountFilterModel>/items'
         }"
-        placeholder="{i18n>openRetrofitsFilter}"
     >
         <core:Item
             key="{openRetrofitCountFilterModel>key}"

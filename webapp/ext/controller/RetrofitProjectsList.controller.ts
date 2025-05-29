@@ -2,6 +2,8 @@ import ControllerExtension from 'sap/ui/core/mvc/ControllerExtension';
 import Event from 'sap/ui/base/Event';
 import MultiComboBox from 'sap/m/MultiComboBox';
 import FilterOperator from 'sap/ui/model/FilterOperator';
+import Constants from '../../constant/Constants';
+
 /**
  * @namespace com.sap.calm.imp.cdm.retrofit.ui.ext.controller
  */
@@ -22,10 +24,10 @@ export default class RetrofitProjectsList extends ControllerExtension {
             //should show all projects
             api.setFilterValues('openRetrofitCount', FilterOperator.All, []);
         } else if (aSelectedKeys.length === 1) {
-            const value = aSelectedKeys[0].toLocaleLowerCase();
-            if (value === 'no') {
+            const value = aSelectedKeys[0];
+            if (value === Constants.NO_OPTION) {
                 api.setFilterValues('openRetrofitCount', FilterOperator.EQ, [0]);
-            } else if (value === 'yes') {
+            } else if (value === Constants.YES_OPTION) {
                 api.setFilterValues('openRetrofitCount', FilterOperator.GT, [0]);
             }
         }

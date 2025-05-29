@@ -1,5 +1,7 @@
 import BaseComponent from 'sap/fe/core/AppComponent';
 import JSONModel from 'sap/ui/model/json/JSONModel';
+import UnifiedResourceBundle from './model/UnifiedResourceBundle';
+import Constants from './constant/Constants';
 
 /**
  * @namespace com.sap.calm.imp.cdm.retrofit.ui
@@ -9,6 +11,8 @@ export default class Component extends BaseComponent {
         manifest: 'json',
     };
 
+    public oBundle: UnifiedResourceBundle;
+
     /**
      * The component is initialized by UI5 automatically during the startup of the app and calls the init method once.
      * @public
@@ -16,14 +20,15 @@ export default class Component extends BaseComponent {
      */
     public init(): void {
         super.init();
+        this.oBundle = new UnifiedResourceBundle(this);
         this.prepareOpenRetrofitCountFilterModel();
     }
 
     private prepareOpenRetrofitCountFilterModel(): void {
         const data = {
             items: [
-                { key: 'Yes', desc: 'Yes_Desc' },
-                { key: 'No', desc: 'No_Desc' },
+                { key: Constants.YES_OPTION, desc: this.oBundle.getText('yesOption') },
+                { key: Constants.NO_OPTION, desc: this.oBundle.getText('noOption') },
             ],
         };
         const oModel = new JSONModel(data);

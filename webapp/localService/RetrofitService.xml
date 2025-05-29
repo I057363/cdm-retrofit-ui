@@ -24,7 +24,6 @@
       </Annotation>
       <EntityContainer Name="EntityContainer">
         <EntitySet Name="RetrofitProjects" EntityType="RetrofitService.RetrofitProjects"/>
-        <EntitySet Name="TargetTenants" EntityType="RetrofitService.TargetTenants"/>
       </EntityContainer>
       <EntityType Name="RetrofitProjects">
         <Key>
@@ -36,29 +35,12 @@
         <Property Name="projectName" Type="Edm.String"/>
         <Property Name="openRetrofitCount" Type="Edm.Int32"/>
       </EntityType>
-      <EntityType Name="TargetTenants">
-        <Key>
-          <PropertyRef Name="targetTenant"/>
-        </Key>
-        <Property Name="targetTenant" Type="Edm.String" Nullable="false"/>
-      </EntityType>
       <Annotations Target="RetrofitService.RetrofitProjects">
         <Annotation Term="UI.SelectionFields">
           <Collection>
-            <PropertyPath>openRetrofitCount</PropertyPath>
             <PropertyPath>targetTenant</PropertyPath>
+            <PropertyPath>openRetrofitCount</PropertyPath>
           </Collection>
-        </Annotation>
-        <Annotation Term="UI.HeaderInfo">
-          <Record Type="UI.HeaderInfoType">
-            <PropertyValue Property="TypeName" String="{i18n>UI.TableHeaderName}"/>
-            <PropertyValue Property="TypeNamePlural" String="{i18n>UI.TableHeaderName.TypeNamePlural}"/>
-            <PropertyValue Property="Title">
-              <Record Type="UI.DataField">
-                <PropertyValue Property="Value" Path="projectName"/>
-              </Record>
-            </PropertyValue>
-          </Record>
         </Annotation>
         <Annotation Term="UI.LineItem">
           <Collection>
@@ -74,10 +56,12 @@
             </Record>
             <Record Type="UI.DataField">
               <PropertyValue Property="Value" Path="targetTenant"/>
+              <PropertyValue Property="Label" String="{i18n>UI.targetTenant}"/>
               <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/>
             </Record>
             <Record Type="UI.DataField">
               <PropertyValue Property="Value" Path="openRetrofitCount"/>
+              <PropertyValue Property="Label" String="{i18n>UI.openRetrofitCount}"/>
               <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/>
             </Record>
           </Collection>
@@ -108,11 +92,7 @@
         <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
       </Annotations>
       <Annotations Target="RetrofitService.RetrofitProjects/openRetrofitCount">
-        <Annotation Term="Common.Label" String="{i18n>UI.openRetrofitCount}"/>
         <Annotation Term="Core.Computed" Bool="true"/>
-      </Annotations>
-      <Annotations Target="RetrofitService.TargetTenants">
-        <Annotation Term="Core.Description" String="Aspect to capture changes by user and name&#xA;&#xA;See https://cap.cloud.sap/docs/cds/common#aspect-managed"/>
       </Annotations>
     </Schema>
   </edmx:DataServices>

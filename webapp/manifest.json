@@ -125,7 +125,6 @@
                                 "@com.sap.vocabularies.UI.v1.SelectionFields": {
                                     "filterFields": {
                                         "openRetrofitCount": {
-                                            "label": "{i18n>openRetrofitsFilter}",
                                             "property": "openRetrofitCount",
                                             "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.filter.OpenRetrofitsFilter",
                                             "availability": "Default",

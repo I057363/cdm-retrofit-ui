@@ -29,28 +29,14 @@ export default class RetrofitProjectsList extends ControllerExtension {
             // @ts-expect-error Fiori Elements runtime injects base
             const api = this.base.getExtensionAPI();
             if (api) {
-                if (selectedProjectKeys.length === 2 || selectedProjectKeys.length === 0) {
-                    api.setFilterValues(
-                        Constants.OPEN_RETROFIT_COUNT_FILTER,
-                        FilterOperator.All,
-                        []
-                    );
-                } else if (selectedProjectKeys.length === 1) {
-                    const value = selectedProjectKeys[0];
-                    if (value === Constants.NO_OPTION) {
-                        api.setFilterValues(
-                            Constants.OPEN_RETROFIT_COUNT_FILTER,
-                            FilterOperator.EQ,
-                            [0]
-                        );
-                    } else if (value === Constants.YES_OPTION) {
-                        api.setFilterValues(
-                            Constants.OPEN_RETROFIT_COUNT_FILTER,
-                            FilterOperator.GT,
-                            [0]
-                        );
-                    }
+                let operator = FilterOperator.GE;
+                if (selectedProjectKeys.length === 1) {
+                    operator =
+                        selectedProjectKeys[0] === Constants.YES_OPTION
+                            ? FilterOperator.GT
+                            : FilterOperator.EQ;
                 }
+                api.setFilterValues(Constants.OPEN_RETROFIT_COUNT_FILTER, operator, 0);
             }
         }
     }

@@ -124,10 +124,7 @@
                             "controlConfiguration": {
                                 "@com.sap.vocabularies.UI.v1.SelectionFields": {
                                     "filterFields": {
-                                        "toExternalReferences::name": {
-                                            "availability": "Adaptation"
-                                        },
-                                        "elementTypeFilter": {
+                                        "openRetrofitCount": {
                                             "label": "{i18n>openRetrofitsFilter}",
                                             "property": "openRetrofitCount",
                                             "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.filter.OpenRetrofitsFilter",

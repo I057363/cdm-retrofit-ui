@@ -30,6 +30,7 @@ export default class Component extends BaseComponent {
                 { key: Constants.YES_OPTION, desc: this.oBundle.getText('yesOption') },
                 { key: Constants.NO_OPTION, desc: this.oBundle.getText('noOption') },
             ],
+            selectedKeys: [Constants.YES_OPTION],
         };
         const oModel = new JSONModel(data);
         this.setModel(oModel, 'openRetrofitCountFilterModel');

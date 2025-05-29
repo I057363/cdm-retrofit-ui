@@ -130,7 +130,7 @@
                                             "availability": "Default",
                                             "required": false,
                                             "position": {
-                                                "placement": "After",
+                                                "placement": "Before",
                                                 "anchor": "targetTenant"
                                             }
                                         }

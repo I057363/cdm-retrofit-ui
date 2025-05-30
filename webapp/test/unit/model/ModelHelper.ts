@@ -20,7 +20,7 @@ QUnit.module('ModelHelper Unit Tests', {
 
 QUnit.test('getOpenRetrofitCountFilterData returns correct structure', function (assert) {
     const mockBundle = new MockBundle() as any;
-    const data = ModelHelper.getOpenRetrofitCountFilterData(mockBundle);
+    const data = ModelHelper.getOpenRetrofitCountFilterData(mockBundle) as any;
     assert.ok(Array.isArray(data.items), 'items is array');
     assert.equal(data.items.length, 2, 'items has 2 entries');
     assert.deepEqual(data.selectedKeys, [Constants.YES_OPTION], 'selectedKeys default to YES');

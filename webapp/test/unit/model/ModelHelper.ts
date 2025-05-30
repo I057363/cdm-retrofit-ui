@@ -2,6 +2,7 @@ import ModelHelper from 'com/sap/calm/imp/cdm/retrofit/ui/model/ModelHelper';
 import Constants from 'com/sap/calm/imp/cdm/retrofit/ui/constant/Constants';
 import FilterOperator from 'sap/ui/model/FilterOperator';
 import UnifiedResourceBundle from '../../../model/UnifiedResourceBundle';
+import JSONModel from 'sap/ui/model/json/JSONModel';
 
 QUnit.module('ModelHelper Unit Tests', {
     before: () => {},
@@ -10,7 +11,7 @@ QUnit.module('ModelHelper Unit Tests', {
     afterEach: () => {},
 });
 
-QUnit.test('getOpenRetrofitCountFilterData returns correct structure', function (assert) {
+QUnit.test('getOpenRetrofitCountFilterData returns correct JSONModel structure', function (assert) {
     const mockBundle = {
         getText(key: string) {
             if (key === 'yesOption') return 'Yes';
@@ -19,7 +20,10 @@ QUnit.test('getOpenRetrofitCountFilterData returns correct structure', function 
         },
     } as UnifiedResourceBundle;
 
-    const data = ModelHelper.getOpenRetrofitCountFilterData(mockBundle) as any;
+    const oModel = ModelHelper.getOpenRetrofitCountFilterData(mockBundle);
+    assert.ok(oModel instanceof JSONModel, 'Returned object is a JSONModel');
+
+    const data = oModel.getData();
     assert.ok(Array.isArray(data.items), 'items is array');
     assert.equal(data.items.length, 2, 'items has 2 entries');
     assert.deepEqual(data.selectedKeys, [Constants.YES_OPTION], 'selectedKeys default to YES');

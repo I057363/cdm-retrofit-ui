@@ -1,5 +1,4 @@
 import BaseComponent from 'sap/fe/core/AppComponent';
-import JSONModel from 'sap/ui/model/json/JSONModel';
 import UnifiedResourceBundle from './model/UnifiedResourceBundle';
 import ModelName from './constant/ModelName';
 import ModelHelper from './model/ModelHelper';
@@ -26,8 +25,7 @@ export default class Component extends BaseComponent {
     }
 
     private prepareOpenRetrofitCountFilterModel(): void {
-        const data = ModelHelper.getOpenRetrofitCountFilterData(this.oBundle);
-        const oModel = new JSONModel(data);
+        const oModel = ModelHelper.getOpenRetrofitCountFilterData(this.oBundle);
         this.setModel(oModel, ModelName.OPEN_RETROFIT_COUNT_FILTER_MODEL);
     }
 }

@@ -1,19 +1,21 @@
 import Constants from '../constant/Constants';
 import FilterOperator from 'sap/ui/model/FilterOperator';
 import UnifiedResourceBundle from './UnifiedResourceBundle';
+import JSONModel from 'sap/ui/model/json/JSONModel';
 
 /**
  *@namespace com.sap.calm.imp.cdm.retrofit.ui.model
  */
 export default class ModelHelper {
-    public static getOpenRetrofitCountFilterData(oBundle: UnifiedResourceBundle): object {
-        return {
+    public static getOpenRetrofitCountFilterData(oBundle: UnifiedResourceBundle): JSONModel {
+        const data = {
             items: [
                 { key: Constants.YES_OPTION, desc: oBundle.getText('yesOption') },
                 { key: Constants.NO_OPTION, desc: oBundle.getText('noOption') },
             ],
             selectedKeys: [Constants.YES_OPTION],
         };
+        return new JSONModel(data);
     }
 
     public static getOpenRetrofitFilter(selectedProjectKeys: string[]): {

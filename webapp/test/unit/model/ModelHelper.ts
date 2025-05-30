@@ -1,15 +1,7 @@
 import ModelHelper from 'com/sap/calm/imp/cdm/retrofit/ui/model/ModelHelper';
 import Constants from 'com/sap/calm/imp/cdm/retrofit/ui/constant/Constants';
 import FilterOperator from 'sap/ui/model/FilterOperator';
-
-// Mock UnifiedResourceBundle for getOpenRetrofitCountFilterData
-class MockBundle {
-    getText(key: string) {
-        if (key === 'yesOption') return 'Yes';
-        if (key === 'noOption') return 'No';
-        return key;
-    }
-}
+import UnifiedResourceBundle from '../../../model/UnifiedResourceBundle';
 
 QUnit.module('ModelHelper Unit Tests', {
     before: () => {},
@@ -19,8 +11,15 @@ QUnit.module('ModelHelper Unit Tests', {
 });
 
 QUnit.test('getOpenRetrofitCountFilterData returns correct structure', function (assert) {
-    const mockBundle = new MockBundle() as any;
-    const data = ModelHelper.getOpenRetrofitCountFilterData(mockBundle) as any;
+    const MockBundle = {
+        getText(key: string) {
+            if (key === 'yesOption') return 'Yes';
+            if (key === 'noOption') return 'No';
+            return key;
+        },
+    } as UnifiedResourceBundle;
+
+    const data = ModelHelper.getOpenRetrofitCountFilterData(MockBundle) as any;
     assert.ok(Array.isArray(data.items), 'items is array');
     assert.equal(data.items.length, 2, 'items has 2 entries');
     assert.deepEqual(data.selectedKeys, [Constants.YES_OPTION], 'selectedKeys default to YES');

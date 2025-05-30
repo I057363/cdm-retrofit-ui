@@ -11,7 +11,7 @@ QUnit.module('ModelHelper Unit Tests', {
 });
 
 QUnit.test('getOpenRetrofitCountFilterData returns correct structure', function (assert) {
-    const MockBundle = {
+    const mockBundle = {
         getText(key: string) {
             if (key === 'yesOption') return 'Yes';
             if (key === 'noOption') return 'No';
@@ -19,7 +19,7 @@ QUnit.test('getOpenRetrofitCountFilterData returns correct structure', function 
         },
     } as UnifiedResourceBundle;
 
-    const data = ModelHelper.getOpenRetrofitCountFilterData(MockBundle) as any;
+    const data = ModelHelper.getOpenRetrofitCountFilterData(mockBundle) as any;
     assert.ok(Array.isArray(data.items), 'items is array');
     assert.equal(data.items.length, 2, 'items has 2 entries');
     assert.deepEqual(data.selectedKeys, [Constants.YES_OPTION], 'selectedKeys default to YES');

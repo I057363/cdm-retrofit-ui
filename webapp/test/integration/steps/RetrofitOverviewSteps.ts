@@ -9,7 +9,7 @@ export default class RetrofitOverviewSteps {
             onRetrofitOverviewPage.iStartMyApp();
         });
 
-        steps.register(/^I should see a dummy retrofit project list$/, function () {
+        steps.register(/^I should see a retrofit project list$/, function () {
             onRetrofitOverviewPage.iShouldSeeDummyRetrofitProjectList();
         });
     }

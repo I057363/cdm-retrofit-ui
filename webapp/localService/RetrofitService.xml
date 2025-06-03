@@ -46,7 +46,7 @@
           <Collection>
             <Record Type="UI.DataField">
               <PropertyValue Property="Value" Path="projectName"/>
-              <PropertyValue Property="Label" String="(Maintenance/Source project) Title"/>
+              <PropertyValue Property="Label" String="{i18n>UI.project}"/>
               <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/>
               <Annotation Term="HTML5.CssDefaults">
                 <Record Type="HTML5.CssDefaultsType">
@@ -56,12 +56,12 @@
             </Record>
             <Record Type="UI.DataField">
               <PropertyValue Property="Value" Path="targetTenant"/>
-              <PropertyValue Property="Label" String="Target System"/>
+              <PropertyValue Property="Label" String="{i18n>UI.targetTenant}"/>
               <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/>
             </Record>
             <Record Type="UI.DataField">
               <PropertyValue Property="Value" Path="openRetrofitCount"/>
-              <PropertyValue Property="Label" String="Open Retrofits"/>
+              <PropertyValue Property="Label" String="{i18n>UI.openRetrofitCount}"/>
               <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/>
             </Record>
           </Collection>
@@ -75,6 +75,7 @@
             </PropertyValue>
           </Record>
         </Annotation>
+        <Annotation Term="Core.Description" String="Aspect to capture changes by user and name&#xA;&#xA;See https://cap.cloud.sap/docs/cds/common#aspect-managed"/>
       </Annotations>
       <Annotations Target="RetrofitService.EntityContainer/RetrofitProjects">
         <Annotation Term="UI.PresentationVariant">

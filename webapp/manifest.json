@@ -122,6 +122,20 @@
                                 }
                             },
                             "controlConfiguration": {
+                                "@com.sap.vocabularies.UI.v1.SelectionFields": {
+                                    "filterFields": {
+                                        "openRetrofitCount": {
+                                            "property": "openRetrofitCount",
+                                            "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.filter.OpenRetrofitsFilter",
+                                            "availability": "Default",
+                                            "required": false,
+                                            "position": {
+                                                "placement": "Before",
+                                                "anchor": "targetTenant"
+                                            }
+                                        }
+                                    }
+                                },
                                 "@com.sap.vocabularies.UI.v1.LineItem": {
                                     "tableSettings": {
                                         "type": "ResponsiveTable"
@@ -140,6 +154,15 @@
                             "editableHeaderContent": false,
                             "contextPath": "/RetrofitProjects"
                         }
+                    }
+                }
+            }
+        },
+        "extends": {
+            "extensions": {
+                "sap.ui.controllerExtensions": {
+                    "sap.fe.templates.ListReport.ListReportController": {
+                        "controllerName": "com.sap.calm.imp.cdm.retrofit.ui.ext.controller.RetrofitProjectsList"
                     }
                 }
             }

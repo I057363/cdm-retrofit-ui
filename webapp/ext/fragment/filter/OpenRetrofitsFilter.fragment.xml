@@ -1,0 +1,18 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+>
+    <MultiComboBox
+        id="openRetrofitCountFilterMultiComboBox"
+        selectionChange=".extension.com.sap.calm.imp.cdm.retrofit.ui.ext.controller.RetrofitProjectsList.onOpenRetrofitsFilterSelectionChanged"
+        items="{
+            path: 'openRetrofitCountFilterModel>/items'
+        }"
+        selectedKeys="{openRetrofitCountFilterModel>/selectedKeys}"
+    >
+        <core:Item
+            key="{openRetrofitCountFilterModel>key}"
+            text="{openRetrofitCountFilterModel>desc}"
+        />
+    </MultiComboBox>
+</core:FragmentDefinition>

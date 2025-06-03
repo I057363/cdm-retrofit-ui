@@ -2,7 +2,6 @@ import Opa5 from 'sap/ui/test/Opa5';
 import OpaBuilder from 'sap/ui/test/OpaBuilder';
 import Table from 'sap/m/Table';
 
-// This is a dummy page object, delete it when we have production code
 export default class DummyPage extends Opa5 {
     iStartMyApp(): void {
         this.iStartMyUIComponent({

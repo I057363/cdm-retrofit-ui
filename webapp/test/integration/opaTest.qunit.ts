@@ -11,7 +11,7 @@ sap.ui.define(
             timeout: 60,
         });
 
-        const aFeatures = ['integration.features.Dummy'];
+        const aFeatures = ['integration.features.RetrofitOverview'];
         aFeatures.forEach(f => {
             opa5TestHarness.test({
                 featurePath: 'com/sap/calm/imp/cdm/retrofit/ui/test/' + f,

@@ -4,12 +4,7 @@ import FilterOperator from 'sap/ui/model/FilterOperator';
 import UnifiedResourceBundle from '../../../model/UnifiedResourceBundle';
 import JSONModel from 'sap/ui/model/json/JSONModel';
 
-QUnit.module('ModelHelper Unit Tests', {
-    before: () => {},
-    beforeEach: () => {},
-
-    afterEach: () => {},
-});
+QUnit.module('ModelHelper Unit Tests');
 
 QUnit.test('getOpenRetrofitCountFilterData returns correct JSONModel structure', function (assert) {
     const mockBundle = {

@@ -1,7 +1,6 @@
 import Opa5 from 'sap/ui/test/Opa5';
 import OpaBuilder from 'sap/ui/test/OpaBuilder';
 import Table from 'sap/m/Table';
-
 export default class RetrofitOverviewPage extends Opa5 {
     iStartMyApp(): void {
         this.iStartMyUIComponent({

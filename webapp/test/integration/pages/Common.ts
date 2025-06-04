@@ -1,0 +1,19 @@
+import OpaBuilder from 'sap/ui/test/OpaBuilder';
+import MultiComboBox from 'sap/m/MultiComboBox';
+import Opa5 from 'sap/ui/test/Opa5';
+
+export default class Common extends Opa5 {
+    selectMultiComboBoxItems(selectId: string, selectedKeys: string[]) {
+        OpaBuilder.create()
+            .hasType('sap.m.MultiComboBox')
+            .hasId(new RegExp(selectId))
+            .do(function (oMultiComboBox) {
+                const combo = oMultiComboBox as MultiComboBox;
+                combo.setSelectedKeys(selectedKeys);
+                combo.fireSelectionChange({});
+            })
+            .success('set selected keys for MultiComboBox with id: ' + selectId)
+            .error("can't find MultiComboBox with id: " + selectId)
+            .execute();
+    }
+}

@@ -11,5 +11,11 @@ export default class RetrofitOverviewSteps {
         steps.register(/^I should see a retrofit project list$/, function () {
             onRetrofitOverviewPage.iShouldSeeDummyRetrofitProjectList();
         });
+        steps.register(
+            /^I should see Retrofit overview page with the table contents$/,
+            function (tableContents) {
+                onRetrofitOverviewPage.iShouldSeeTableWithNLines(tableContents);
+            }
+        );
     }
 }

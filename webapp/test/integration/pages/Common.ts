@@ -3,8 +3,8 @@ import MultiComboBox from 'sap/m/MultiComboBox';
 import Opa5 from 'sap/ui/test/Opa5';
 
 export default class Common extends Opa5 {
-    selectMultiComboBoxItems(selectId: string, selectedKeys: string[]) {
-        OpaBuilder.create()
+    selectMultiComboBoxItems(selectId: string, selectedKeys: string[]): this {
+        OpaBuilder.create(this)
             .hasType('sap.m.MultiComboBox')
             .hasId(new RegExp(selectId))
             .do(function (oMultiComboBox) {

@@ -15,6 +15,7 @@ export default class RetrofitOverviewSteps {
             /^I should see Retrofit overview page with the table contents$/,
             function (tableContents) {
                 onRetrofitOverviewPage.iShouldSeeTableWithNLines(tableContents);
+                onRetrofitOverviewPage.iShouldSeeTableContentMatches(tableContents);
             }
         );
     }

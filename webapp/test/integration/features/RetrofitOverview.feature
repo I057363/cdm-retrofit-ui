@@ -11,3 +11,4 @@ Feature: RetrofitOverview feature
             | projectId                            | targetTenant | projectName       | openRetrofitCount |
             | 81d586ca-10da-58f1-8155-ba3f087f2314 | O13.100      | CN Test project 1 | 10                |
             | 81d586ca-10da-58f1-8155-ba3f087f2314 | I19.100      | CN Test project 1 | 5                 |
+            | 34039b10-c97d-5c5e-b0c3-3a811a2dc3e7 | I19.100      | CN Test project 2 | 0                 |

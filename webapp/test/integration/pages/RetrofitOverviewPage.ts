@@ -2,6 +2,7 @@ import Opa5 from 'sap/ui/test/Opa5';
 import OpaBuilder from 'sap/ui/test/OpaBuilder';
 import typeTable from 'sap/m/Table';
 import dataTableUtils from 'sap/ui/test/gherkin/dataTableUtils';
+
 interface TableFields {
     projectId: string;
     targetTenant: string;
@@ -53,6 +54,16 @@ export default class RetrofitOverviewPage extends Opa5 {
             })
             .success('Table content matches expected data')
             .error('Table content does not match expected data')
+            .execute();
+    }
+
+    iSearchItems(value: string) {
+        OpaBuilder.create(this)
+            .hasType('sap.m.SearchField')
+            .hasId(
+                /com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsList--fe::FilterBar::RetrofitProjects::BasicSearchField-inner$/
+            )
+            .doEnterText(value)
             .execute();
     }
 }

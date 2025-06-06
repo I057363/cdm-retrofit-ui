@@ -18,5 +18,9 @@ export default class RetrofitOverviewSteps {
                 onRetrofitOverviewPage.iShouldSeeTableContentMatches(tableContents);
             }
         );
+
+        steps.register(/^I search for '(.*)'$/, function (value: string) {
+            onRetrofitOverviewPage.iSearchItems(value);
+        });
     }
 }

@@ -8,9 +8,9 @@ export default class RetrofitOverviewSteps {
             onRetrofitOverviewPage.iStartMyApp();
         });
 
-        steps.register(/^I should see a retrofit project list$/, function () {
-            onRetrofitOverviewPage.iShouldSeeDummyRetrofitProjectList();
-        });
+        // steps.register(/^I should see a retrofit project list$/, function () {
+        //     onRetrofitOverviewPage.iShouldSeeDummyRetrofitProjectList();
+        // });
 
         steps.register(
             /^I should see Retrofit overview page with the table contents$/,

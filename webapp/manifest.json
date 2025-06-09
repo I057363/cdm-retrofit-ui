@@ -152,7 +152,18 @@
                     "options": {
                         "settings": {
                             "editableHeaderContent": false,
-                            "contextPath": "/RetrofitProjects"
+                            "contextPath": "/RetrofitProjects",
+                            "controlConfiguration": {
+                                "toDefaultTransports/@com.sap.vocabularies.UI.v1.LineItem#RetrofitDefaultTransports": {
+                                    "columns": {
+                                        "defaultTransportStatus": {
+                                            "property": "defaultTransportStatus",
+                                            "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.StatusColumn"
+                                        }
+                                    }
+                                    
+                                }
+                            }
                         }
                     }
                 }

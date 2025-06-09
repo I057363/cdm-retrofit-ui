@@ -1,0 +1,13 @@
+<core:FragmentDefinition
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m"
+>
+    <ObjectStatus
+        inverted="true"
+        id="status"
+        text="{defaultTransportStatus}"
+        class="sapMObjectStatusLongText"
+        stateAnnouncementText=""
+        state="Error"
+    />
+</core:FragmentDefinition>

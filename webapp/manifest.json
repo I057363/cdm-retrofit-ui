@@ -27,9 +27,7 @@
                 "uri": "/ui/transportCockpitService/v1/odata/v4/RetrofitService/",
                 "type": "OData",
                 "settings": {
-                    "annotations": [
-                        "annotation"
-                    ],
+                    "annotations": ["annotation"],
                     "localUri": "localService/RetrofitService.xml",
                     "odataVersion": "4.0"
                 }
@@ -160,8 +158,38 @@
                                             "property": "defaultTransportStatus",
                                             "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.StatusColumn"
                                         }
+                                    },
+                                    "actions": {
+                                        "MenuActions": {
+                                            "text": "{i18n>create}",
+                                            "visible": "true",
+                                            "menu": ["createFeature", "createTransport"]
+                                        },
+                                        "createFeature": {
+                                            "press": ".extension.com.sap.calm.imp.cdm.retrofit.ui.ext.controller.RetrofitProjectsObjectPage.createFeature",
+                                            "visible": "true",
+                                            "text": "{i18n>createFeature}"
+                                        },
+                                        "createTransport": {
+                                            "press": ".extension.com.sap.calm.imp.cdm.retrofit.ui.ext.controller.RetrofitProjectsObjectPage.createTransport",
+                                            "visible": "true",
+                                            "text": "{i18n>createTransport}"
+                                        }
                                     }
-                                    
+                                }
+                            },
+                            "content": {
+                                "header": {
+                                    "anchorBarVisible": true,
+                                    "visible": true,
+                                    "actions": {
+                                        "Edit": {
+                                            "press": "onEditHeader",
+                                            "text": "Edit",
+                                            "visible": true,
+                                            "enabled": false
+                                        }
+                                    }
                                 }
                             }
                         }

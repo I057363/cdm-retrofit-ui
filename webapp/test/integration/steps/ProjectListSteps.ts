@@ -1,6 +1,13 @@
 import StepDefinitions from 'sap/ui/test/gherkin/StepDefinitions';
+import dataTableUtils from 'sap/ui/test/gherkin/dataTableUtils';
 
 // This is a dummy step, delete it when we have production code
+interface TableFields {
+    projectId: string;
+    targetTenant: string;
+    projectName: string;
+    openRetrofitCount: number;
+}
 export default class ProjectListSteps {
     public static register(steps: StepDefinitions) {
         steps.register(/^I open the application$/, (Given, When, Then) => {
@@ -12,9 +19,25 @@ export default class ProjectListSteps {
             function (Given, When, Then) {
                 // Call custom APIs
                 Then.onProjectListPage.iShouldSeeDummyRetrofitProjectList();
-                // Call FE test APIs
-                // When.onProjectListPage.onFilterBar().iChangeFilterField('targetTenant', 'I19.100');
-                Then.onProjectListPage.onTable().iCheckRows(3);
+            }
+        );
+        steps.register(
+            /^I select the retrofit project list for filter '(.*)' with below items$/,
+            function (filterId: string, selectedItems: string[], Given, When, Then) {
+                selectedItems.forEach(item => {
+                    When.onProjectListPage.onFilterBar().iChangeFilterField(filterId, item, false);
+                });
+            }
+        );
+
+        steps.register(
+            /^I should see a project list page with the table contents$/,
+            function (tableContents, Given, When, Then) {
+                const expectedRows = dataTableUtils.toTable(tableContents) as TableFields[];
+                Then.onProjectListPage.onTable().iCheckRows(expectedRows.length);
+                expectedRows.forEach(item => {
+                    Then.onProjectListPage.onTable().iCheckRows(item);
+                });
             }
         );
     }

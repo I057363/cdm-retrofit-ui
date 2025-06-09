@@ -54,8 +54,8 @@
         </Annotation>
         <Annotation Term="UI.HeaderInfo">
           <Record Type="UI.HeaderInfoType">
-            <PropertyValue Property="TypeName" String="{i18n>UI.TableHeaderName}"/>
-            <PropertyValue Property="TypeNamePlural" String="{i18n>UI.TableHeaderName.TypeNamePlural}"/>
+            <PropertyValue Property="TypeName" String="Project"/>
+            <PropertyValue Property="TypeNamePlural" String="Projects"/>
             <PropertyValue Property="Title">
               <Record Type="UI.DataField">
                 <PropertyValue Property="Value" Path="projectName"/>
@@ -93,7 +93,6 @@
             </PropertyValue>
           </Record>
         </Annotation>
-        <Annotation Term="Core.Description" String="Aspect to capture changes by user and name&#xA;&#xA;See https://cap.cloud.sap/docs/cds/common#aspect-managed"/>
       </Annotations>
       <Annotations Target="RetrofitService.EntityContainer/RetrofitProjects">
         <Annotation Term="UI.PresentationVariant">
@@ -149,17 +148,14 @@
             </PropertyValue>
           </Record>
         </Annotation>
-        <Annotation Term="Common.Label" String="{i18n>UI.targetTenant}"/>
+        <Annotation Term="Common.Label" String="Target System"/>
       </Annotations>
       <Annotations Target="RetrofitService.RetrofitProjects/projectName">
-        <Annotation Term="Common.Label" String="{i18n>UI.project}"/>
+        <Annotation Term="Common.Label" String="Title"/>
       </Annotations>
       <Annotations Target="RetrofitService.RetrofitProjects/openRetrofitCount">
-        <Annotation Term="Common.Label" String="{i18n>UI.openRetrofitCount}"/>
+        <Annotation Term="Common.Label" String="Open Retrofits"/>
         <Annotation Term="Core.Computed" Bool="true"/>
-      </Annotations>
-      <Annotations Target="RetrofitService.TargetTenants">
-        <Annotation Term="Core.Description" String="Aspect to capture changes by user and name&#xA;&#xA;See https://cap.cloud.sap/docs/cds/common#aspect-managed"/>
       </Annotations>
     </Schema>
   </edmx:DataServices>

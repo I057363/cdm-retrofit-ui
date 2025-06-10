@@ -54,6 +54,7 @@ export default class ProjectListSteps {
 
         steps.register(
             /^I could check below columns from button adapt filter$/,
+            // @ts-expect-error: ignore
             function (selectedItems: string[], Given, When, Then) {
                 selectedItems.forEach(item => {
                     When.onProjectListPage.onFilterBar().iOpenFilterAdaptation();

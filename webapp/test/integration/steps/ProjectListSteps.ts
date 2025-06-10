@@ -1,7 +1,6 @@
 import StepDefinitions from 'sap/ui/test/gherkin/StepDefinitions';
 import dataTableUtils from 'sap/ui/test/gherkin/dataTableUtils';
 
-// This is a dummy step, delete it when we have production code
 interface TableFields {
     projectId: string;
     targetTenant: string;

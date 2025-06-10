@@ -9,15 +9,13 @@ interface TableFields {
 }
 export default class ProjectListSteps {
     public static register(steps: StepDefinitions) {
-        // @ts-expect-error: ignore
-        steps.register(/^I open the application$/, (Given, When, Then) => {
+        steps.register(/^I open the application$/, Given => {
             Given.iStartMyApp();
         });
 
         steps.register(
             /^I select the retrofit project list for filter '(.*)' with below items$/,
-            // @ts-expect-error: ignore
-            function (filterId: string, selectedItems: string[], Given, When, Then) {
+            function (filterId: string, selectedItems: string[], _Given, When, Then) {
                 let needClearFilter = true;
                 selectedItems.forEach(item => {
                     When.onProjectListPage
@@ -34,8 +32,7 @@ export default class ProjectListSteps {
 
         steps.register(
             /^I should see the project list page with the table contents$/,
-            // @ts-expect-error: ignore
-            function (tableContents, Given, When, Then) {
+            function (tableContents, _Given, _When, Then) {
                 const expectedRows = dataTableUtils.toTable(tableContents) as TableFields[];
                 Then.onProjectListPage.onTable().iCheckRows(expectedRows.length);
                 expectedRows.forEach(item => {
@@ -46,16 +43,14 @@ export default class ProjectListSteps {
 
         steps.register(
             /^I search '(.*)' in the project list page$/,
-            // @ts-expect-error: ignore
-            function (filterId: string, Given, When, Then) {
+            function (filterId: string, _Given, When) {
                 When.onProjectListPage.onFilterBar().iChangeSearchField(filterId);
             }
         );
 
         steps.register(
             /^I could check below columns from button adapt filter$/,
-            // @ts-expect-error: ignore
-            function (selectedItems: string[], Given, When, Then) {
+            function (selectedItems: string[], _Given, When, Then) {
                 selectedItems.forEach(item => {
                     When.onProjectListPage.onFilterBar().iOpenFilterAdaptation();
                     Then.onProjectListPage

@@ -9,20 +9,20 @@ interface TableFields {
 }
 export default class ProjectListSteps {
     public static register(steps: StepDefinitions) {
-        steps.register(/^I open the application$/, (Given, When, Then) => {
+        steps.register(/^I open the application$/, (Given, _When, _Then) => {
             Given.iStartMyApp();
         });
 
         steps.register(
             /^I should see a dummy retrofit project list$/,
-            function (Given, When, Then) {
+            function (_Given, _When, Then) {
                 // Call custom APIs
                 Then.onProjectListPage.iShouldSeeDummyRetrofitProjectList();
             }
         );
         steps.register(
             /^I select the retrofit project list for filter '(.*)' with below items$/,
-            function (filterId: string, selectedItems: string[], Given, When, Then) {
+            function (filterId: string, selectedItems: string[], _Given, When, Then) {
                 let needClearFilter = true;
                 selectedItems.forEach(item => {
                     When.onProjectListPage
@@ -39,7 +39,7 @@ export default class ProjectListSteps {
 
         steps.register(
             /^I should see a project list page with the table contents$/,
-            function (tableContents, Given, When, Then) {
+            function (tableContents, _Given, _When, Then) {
                 const expectedRows = dataTableUtils.toTable(tableContents) as TableFields[];
                 Then.onProjectListPage.onTable().iCheckRows(expectedRows.length);
                 expectedRows.forEach(item => {
@@ -49,7 +49,7 @@ export default class ProjectListSteps {
         );
         steps.register(
             /^I search '(.*)' in the project list page$/,
-            function (filterId: string, Given, When, Then) {
+            function (filterId: string, _Given, When, _Then) {
                 When.onProjectListPage.onFilterBar().iChangeSearchField(filterId);
             }
         );

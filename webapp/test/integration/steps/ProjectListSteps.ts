@@ -13,6 +13,7 @@ export default class ProjectListSteps {
         steps.register(/^I open the application$/, (Given, When, Then) => {
             Given.iStartMyApp();
         });
+
         steps.register(
             /^I should see the dummy retrofit project list$/,
             // @ts-expect-error-  we need to keep given ,when and then
@@ -51,6 +52,7 @@ export default class ProjectListSteps {
                 });
             }
         );
+
         steps.register(
             /^I search '(.*)' in the project list page$/,
             // @ts-expect-error-  we need to keep given ,when and then
@@ -58,6 +60,7 @@ export default class ProjectListSteps {
                 When.onProjectListPage.onFilterBar().iChangeSearchField(filterId);
             }
         );
+
         steps.register(
             /^I could check below columns from button adapt filter$/,
             function (selectedItems: string[], Given, When, Then) {

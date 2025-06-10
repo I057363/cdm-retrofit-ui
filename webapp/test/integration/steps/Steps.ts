@@ -1,5 +1,4 @@
 import StepDefinitions from 'sap/ui/test/gherkin/StepDefinitions';
-import RetrofitOverviewSteps from './RetrofitOverviewSteps';
 import CommonSteps from './CommonSteps';
 import ProjectListSteps from './ProjectListSteps';
 
@@ -8,7 +7,6 @@ import ProjectListSteps from './ProjectListSteps';
  */
 export default class Steps extends StepDefinitions {
     public init() {
-        RetrofitOverviewSteps.register(this);
         CommonSteps.register(this);
         ProjectListSteps.register(this);
     }

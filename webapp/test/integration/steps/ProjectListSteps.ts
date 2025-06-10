@@ -44,7 +44,6 @@ export default class ProjectListSteps {
             /^I should see the project list page with the table contents$/,
             // @ts-expect-error-  we need to keep given ,when and then
             function (tableContents, Given, When, Then) {
-                When.onProjectListPage.onTable().iOpenColumnAdaptation();
                 const expectedRows = dataTableUtils.toTable(tableContents) as TableFields[];
                 Then.onProjectListPage.onTable().iCheckRows(expectedRows.length);
                 expectedRows.forEach(item => {

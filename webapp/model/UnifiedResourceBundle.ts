@@ -7,10 +7,15 @@ import ResourceModel from 'sap/ui/model/resource/ResourceModel';
  */
 export default class UnifiedResourceBundle {
     private oBundle: ResourceBundle;
+    private oLibBundle: ResourceBundle;
 
     constructor(oComponent: Component) {
         this.oBundle = (
             oComponent.getModel('i18n') as ResourceModel
+        ).getResourceBundle() as ResourceBundle;
+
+        this.oLibBundle = (
+            oComponent.getModel('i18nlib') as ResourceModel
         ).getResourceBundle() as ResourceBundle;
     }
 
@@ -18,6 +23,9 @@ export default class UnifiedResourceBundle {
      * Get text: try local bundle first, then library bundle
      */
     getText(sTextKey: string, aValues: string[] = undefined): string {
-        return this.oBundle.getText(sTextKey, aValues, true);
+        return (
+            this.oBundle.getText(sTextKey, aValues, true) ||
+            this.oLibBundle.getText(sTextKey, aValues)
+        );
     }
 }

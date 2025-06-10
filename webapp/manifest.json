@@ -27,7 +27,9 @@
                 "uri": "/ui/transportCockpitService/v1/odata/v4/RetrofitService/",
                 "type": "OData",
                 "settings": {
-                    "annotations": ["annotation"],
+                    "annotations": [
+                        "annotation"
+                    ],
                     "localUri": "localService/RetrofitService.xml",
                     "odataVersion": "4.0"
                 }
@@ -69,6 +71,12 @@
                 "type": "sap.ui.model.resource.ResourceModel",
                 "settings": {
                     "bundleName": "com.sap.calm.imp.cdm.retrofit.ui.i18n.i18n"
+                }
+            },
+            "i18nlib": {
+                "type": "sap.ui.model.resource.ResourceModel",
+                "settings": {
+                    "bundleName": "com.sap.calm.imp.cdm.retrofit.ui.i18n.shared-i18n.shared-i18n"
                 }
             },
             "": {
@@ -156,7 +164,7 @@
                                     "columns": {
                                         "defaultTransportStatus": {
                                             "property": "defaultTransportStatus",
-                                            "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.StatusColumn"
+                                            "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.TrStatusColumn"
                                         }
                                     },
                                     "actions": {

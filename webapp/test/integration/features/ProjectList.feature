@@ -40,3 +40,14 @@ Feature: Project List feature
             | targetTenant | projectName       | openRetrofitCount |
             | I19.100      | CN Test project 1 | 5                 |
             | I19.200      | CN Test project 2 | 100               |
+    Scenario: Display project list page - search
+        Given I open the application
+        Then I search '100' in the project list page
+        Then I should see a project list page with the table contents
+            | projectName       | targetTenant | openRetrofitCount |
+            | CN Test project 1 | O13.100      | 10                |
+            | CN Test project 1 | I19.100      | 5                 |
+        Then I search 'project 2' in the project list page
+        Then I should see a project list page with the table contents
+            | projectName       | targetTenant | openRetrofitCount |
+            | CN Test project 2 | I19.200      | 100               |

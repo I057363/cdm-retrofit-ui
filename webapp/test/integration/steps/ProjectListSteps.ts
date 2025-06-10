@@ -48,5 +48,11 @@ export default class ProjectListSteps {
                 });
             }
         );
+        steps.register(
+            /^I search '(.*)' in the project list page$/,
+            function (filterId: string, Given, When, Then) {
+                When.onProjectListPage.onFilterBar().iChangeSearchField(filterId);
+            }
+        );
     }
 }

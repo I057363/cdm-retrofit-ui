@@ -14,7 +14,7 @@ export default class ProjectListSteps {
             Given.iStartMyApp();
         });
         steps.register(
-            /^I should see a dummy retrofit project list$/,
+            /^I should see the dummy retrofit project list$/,
             // @ts-expect-error-  we need to keep given ,when and then
             function (Given, When, Then) {
                 // Call custom APIs
@@ -31,7 +31,7 @@ export default class ProjectListSteps {
                     When.onProjectListPage
                         .onFilterBar()
                         .iChangeFilterField(filterId, item, needClearFilter);
-                    //if change filter is not followed by a iCheckFilterField, it won't work for muli-select items
+                    //if change filter is not followed by the iCheckFilterField, it won't work for muli-select items
                     Then.onProjectListPage.onFilterBar().iCheckFilterField(filterId, item);
                     if (needClearFilter) {
                         needClearFilter = false;
@@ -41,9 +41,10 @@ export default class ProjectListSteps {
         );
 
         steps.register(
-            /^I should see a project list page with the table contents$/,
+            /^I should see the project list page with the table contents$/,
             // @ts-expect-error-  we need to keep given ,when and then
             function (tableContents, Given, When, Then) {
+                When.onProjectListPage.onTable().iOpenColumnAdaptation();
                 const expectedRows = dataTableUtils.toTable(tableContents) as TableFields[];
                 Then.onProjectListPage.onTable().iCheckRows(expectedRows.length);
                 expectedRows.forEach(item => {

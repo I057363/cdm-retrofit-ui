@@ -9,21 +9,22 @@ interface TableFields {
 }
 export default class ProjectListSteps {
     public static register(steps: StepDefinitions) {
-        // @ts-expect-error
+        // @ts-expect-error-  we need to keep given ,when and then
         steps.register(/^I open the application$/, (Given, When, Then) => {
             Given.iStartMyApp();
         });
-        // @ts-expect-error
         steps.register(
             /^I should see a dummy retrofit project list$/,
+            // @ts-expect-error-  we need to keep given ,when and then
             function (Given, When, Then) {
                 // Call custom APIs
                 Then.onProjectListPage.iShouldSeeDummyRetrofitProjectList();
             }
         );
-        // @ts-expect-error
+
         steps.register(
             /^I select the retrofit project list for filter '(.*)' with below items$/,
+            // @ts-expect-error-  we need to keep given ,when and then
             function (filterId: string, selectedItems: string[], Given, When, Then) {
                 let needClearFilter = true;
                 selectedItems.forEach(item => {
@@ -38,9 +39,10 @@ export default class ProjectListSteps {
                 });
             }
         );
-        // @ts-expect-error
+
         steps.register(
             /^I should see a project list page with the table contents$/,
+            // @ts-expect-error-  we need to keep given ,when and then
             function (tableContents, Given, When, Then) {
                 const expectedRows = dataTableUtils.toTable(tableContents) as TableFields[];
                 Then.onProjectListPage.onTable().iCheckRows(expectedRows.length);
@@ -49,9 +51,9 @@ export default class ProjectListSteps {
                 });
             }
         );
-        // @ts-expect-error
         steps.register(
             /^I search '(.*)' in the project list page$/,
+            // @ts-expect-error-  we need to keep given ,when and then
             function (filterId: string, Given, When, Then) {
                 When.onProjectListPage.onFilterBar().iChangeSearchField(filterId);
             }

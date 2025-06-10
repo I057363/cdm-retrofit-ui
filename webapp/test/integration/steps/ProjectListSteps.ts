@@ -43,11 +43,25 @@ export default class ProjectListSteps {
                 });
             }
         );
+
         steps.register(
             /^I search '(.*)' in the project list page$/,
             // @ts-expect-error: ignore
             function (filterId: string, Given, When, Then) {
                 When.onProjectListPage.onFilterBar().iChangeSearchField(filterId);
+            }
+        );
+
+        steps.register(
+            /^I could check below columns from button adapt filter$/,
+            function (selectedItems: string[], Given, When, Then) {
+                selectedItems.forEach(item => {
+                    When.onProjectListPage.onFilterBar().iOpenFilterAdaptation();
+                    Then.onProjectListPage
+                        .onFilterBar()
+                        .iCheckAdaptationFilterField(item, { selected: true });
+                    When.onProjectListPage.onFilterBar().iConfirmFilterAdaptation();
+                });
             }
         );
     }

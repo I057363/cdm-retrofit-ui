@@ -51,3 +51,10 @@ Feature: Retrofit Project List feature
         Then I should see the project list page with the table contents
             | projectName       | targetTenant | openRetrofitCount |
             | CN Test project 2 | I19.200      | 100               |
+
+    Scenario: Check adapt filter in project list page
+        Given I open the application
+        Then I could check below columns from button adapt filter
+            | Open Retrofits |
+            | Target System  |
+

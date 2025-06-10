@@ -24,10 +24,16 @@ export default class ProjectListSteps {
         steps.register(
             /^I select the retrofit project list for filter '(.*)' with below items$/,
             function (filterId: string, selectedItems: string[], Given, When, Then) {
+                let needClearFilter = true;
                 selectedItems.forEach(item => {
-                    When.onProjectListPage.onFilterBar().iChangeFilterField(filterId, item, false);
+                    When.onProjectListPage
+                        .onFilterBar()
+                        .iChangeFilterField(filterId, item, needClearFilter);
                     //if change filter is not followed by a iCheckFilterField, it won't work for muli-select items
                     Then.onProjectListPage.onFilterBar().iCheckFilterField(filterId, item);
+                    if (needClearFilter) {
+                        needClearFilter = false;
+                    }
                 });
             }
         );

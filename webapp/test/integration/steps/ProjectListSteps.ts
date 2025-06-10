@@ -26,6 +26,8 @@ export default class ProjectListSteps {
             function (filterId: string, selectedItems: string[], Given, When, Then) {
                 selectedItems.forEach(item => {
                     When.onProjectListPage.onFilterBar().iChangeFilterField(filterId, item, false);
+                    //if change filter is not followed by a iCheckFilterField, it won't work for muli-select items
+                    Then.onProjectListPage.onFilterBar().iCheckFilterField(filterId, item);
                 });
             }
         );

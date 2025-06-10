@@ -1,7 +1,7 @@
 import FeatureStatus from '../enum/FeatureStatus';
 import TransportRequestStatus from '../enum/TransportRequestStatus';
 import { ValueState } from 'sap/ui/core/library';
-import BaseController from '../controller/BaseController';
+import UnifiedResourceBundle from '../../model/UnifiedResourceBundle';
 
 const FEATURE_STATUS_ID_2_TXT_KEY: Map<string, string> = new Map([
     [FeatureStatus.CREATED, 'IMP-CDM-IN-SPECIFICATION'],
@@ -34,10 +34,12 @@ const TRANSPORT_INVERTED_STATUS_STATE_MAPPING = new Map([
 ]);
 
 export default {
-    formatTransportStateText(this: BaseController, status: TransportRequestStatus): string {
+    oBundle: new UnifiedResourceBundle(),
+
+    formatTransportStateText(status: TransportRequestStatus): string {
         const statusI18n = TRANSPORT_STATUS_I18N_MAPPING.get(status);
         if (statusI18n) {
-            return this.getUnifiedResourceBundle().getText(statusI18n);
+            return this.oBundle.getText(statusI18n);
         }
         return '';
     },
@@ -47,13 +49,11 @@ export default {
         return valueState ?? ValueState.Information;
     },
 
-    formatFeatureStatusText: function (this: BaseController, featureStatusId: string): string {
+    formatFeatureStatusText: function (featureStatusId: string): string {
         if (!FEATURE_STATUS_ID_2_TXT_KEY.has(featureStatusId)) {
             return '';
         }
-        return this.getUnifiedResourceBundle().getText(
-            FEATURE_STATUS_ID_2_TXT_KEY.get(featureStatusId)
-        );
+        return this.oBundle.getText(FEATURE_STATUS_ID_2_TXT_KEY.get(featureStatusId));
     },
 
     formatFeatureStatusState: function (featureStatusId: string): string {

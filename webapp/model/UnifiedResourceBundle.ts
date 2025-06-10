@@ -1,5 +1,4 @@
 import ResourceBundle from 'sap/base/i18n/ResourceBundle';
-import Component from 'sap/ui/core/Component';
 import ResourceModel from 'sap/ui/model/resource/ResourceModel';
 
 /**
@@ -9,16 +8,15 @@ export default class UnifiedResourceBundle {
     private oBundle: ResourceBundle;
     private oLibBundle: ResourceBundle;
 
-    constructor(oComponent: Component) {
-        this.oBundle = (
-            oComponent.getModel('i18n') as ResourceModel
-        ).getResourceBundle() as ResourceBundle;
+    constructor() {
+        this.oBundle = new ResourceModel({
+            bundleName: 'com.sap.calm.imp.cdm.retrofit.ui.i18n.i18n',
+        }).getResourceBundle() as ResourceBundle;
 
-        this.oLibBundle = (
-            oComponent.getModel('i18nlib') as ResourceModel
-        ).getResourceBundle() as ResourceBundle;
+        this.oLibBundle = new ResourceModel({
+            bundleName: 'com.sap.calm.imp.cdm.retrofit.ui.i18n.shared-i18n.shared-i18n',
+        }).getResourceBundle() as ResourceBundle;
     }
-
     /**
      * Get text: try local bundle first, then library bundle
      */

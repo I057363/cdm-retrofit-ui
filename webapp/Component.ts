@@ -28,16 +28,12 @@ export default class Component extends BaseComponent {
             },
         });
         super.init();
-        this.oBundle = new UnifiedResourceBundle(this);
+        this.oBundle = new UnifiedResourceBundle();
         this.prepareOpenRetrofitCountFilterModel();
     }
 
     private prepareOpenRetrofitCountFilterModel(): void {
         const oModel = ModelHelper.getOpenRetrofitCountFilterData(this.oBundle);
         this.setModel(oModel, ModelName.OPEN_RETROFIT_COUNT_FILTER_MODEL);
-    }
-
-    public getUnifiedResourceBundle(): UnifiedResourceBundle {
-        return this.oBundle;
     }
 }

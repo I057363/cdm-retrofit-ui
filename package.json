@@ -56,7 +56,7 @@
         "ts-typecheck": "tsc --noEmit",
         "ui5-lint": "ui5lint --details",
         "test": "echo 'No tests executed, use ci-it-frontend script in pipeline step 'Additional Unit Tests''",
-        "copy-translations": "npx copyfiles --up 3 \"node_modules/x-shared-ui-translations-lib/i18n/**/*\" \"webapp/i18n/shared-i18n\""
+        "copy-translations": "npx copyfiles --up 3 \"node_modules/x-shared-ui-translations-lib/i18n/**/!(*CALM_entitytypes*).properties\" \"webapp/i18n/shared-i18n\""
     },
     "ui5": {
         "dependencies": [

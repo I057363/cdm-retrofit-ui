@@ -163,6 +163,11 @@
                                 "toDefaultTransports/@com.sap.vocabularies.UI.v1.LineItem#RetrofitDefaultTransports": {
                                     "columns": {
                                         "defaultTransportStatus": {
+                                            "header": "{i18n>defaultTransportStatusColumn}",
+                                            "position": {
+                                                "anchor": "transportType",
+                                                "placement": "After"
+                                            },
                                             "property": "defaultTransportStatus",
                                             "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.TrStatusColumn"
                                         }

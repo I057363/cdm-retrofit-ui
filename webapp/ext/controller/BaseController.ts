@@ -1,12 +1,12 @@
 import Controller from 'sap/ui/core/mvc/Controller';
 import UIComponent from 'sap/ui/core/UIComponent';
-import AppComponent from '../../Component';
+// import AppComponent from '../../Component';
 // import Model from 'sap/ui/model/Model';
 import ResourceModel from 'sap/ui/model/resource/ResourceModel';
 import ResourceBundle from 'sap/base/i18n/ResourceBundle';
 import Router from 'sap/ui/core/routing/Router';
 // import History from 'sap/ui/core/routing/History';
-import UnifiedResourceBundle from '../../model/UnifiedResourceBundle';
+// import UnifiedResourceBundle from '../../model/UnifiedResourceBundle';
 // import ModelName from '../../constant/ModelName';
 // import ModelHelper from '../../model/ModelHelper';
 // import JSONModel from 'sap/ui/model/json/JSONModel';
@@ -23,13 +23,13 @@ export default abstract class BaseController extends Controller {
      * Convenience method for accessing the component of the controller's view.
      * @returns The component of the controller's view
      */
-    public getOwnerComponent(): AppComponent {
-        return super.getOwnerComponent() as AppComponent;
-    }
+    // public getOwnerComponent(): AppComponent {
+    //     return super.getOwnerComponent() as AppComponent;
+    // }
 
-    public getUnifiedResourceBundle(): UnifiedResourceBundle {
-        return this.getOwnerComponent().getUnifiedResourceBundle();
-    }
+    // public getUnifiedResourceBundle(): UnifiedResourceBundle {
+    //     return this.getOwnerComponent().getUnifiedResourceBundle();
+    // }
 
     /**
      * Convenience method to get the components' router instance.

@@ -26,4 +26,27 @@ export default class Common extends Opa5 {
             .execute();
         return this;
     }
+    checkMultiComboBoxSelectedKeys(selectId: string, expectedKeys: string[]): this {
+        OpaBuilder.create(this)
+            .hasType('sap.m.MultiComboBox')
+            .hasId(new RegExp(selectId))
+            .do(function (oMultiComboBox) {
+                const combo = oMultiComboBox as MultiComboBox;
+                const selectedKeys = combo.getSelectedKeys();
+                if (
+                    JSON.stringify(selectedKeys.sort()) !==
+                    JSON.stringify((expectedKeys || []).sort())
+                ) {
+                    throw new Error(
+                        `MultiComboBox selected keys mismatch. Expected: ${JSON.stringify(
+                            expectedKeys
+                        )}, Actual: ${JSON.stringify(selectedKeys)}`
+                    );
+                }
+            })
+            .success('checked selected keys for MultiComboBox with id: ' + selectId)
+            .error("can't find MultiComboBox with id: " + selectId)
+            .execute();
+        return this;
+    }
 }

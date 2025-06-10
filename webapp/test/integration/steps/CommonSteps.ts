@@ -11,5 +11,20 @@ export default class CommonSteps {
                 common.selectMultiComboBoxItems(filterId, headers);
             }
         );
+        steps.register(/^I clear the filter '(.*)'$/, function (filterId: string) {
+            const headers: string[] = [];
+            common.selectMultiComboBoxItems(filterId, headers);
+        });
+        steps.register(
+            /^I should see the filter '(.*)' with below items$/,
+            function (filterId: string, selectedItems: string[]) {
+                const headers: string[] = selectedItems;
+                common.checkMultiComboBoxSelectedKeys(filterId, headers);
+            }
+        );
+
+        steps.register(/^I should see the filter with empty value$/, function (filterId: string) {
+            common.checkMultiComboBoxSelectedKeys(filterId, []);
+        });
     }
 }

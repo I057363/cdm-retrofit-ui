@@ -1,4 +1,4 @@
-Feature: Project List feature
+Feature: Retrofit Project List feature
     Scenario: Check Open Retrofits filter in project list page
         Given I open the application
         Then I should see the filter 'openRetrofitCountFilterMultiComboBox' with below items

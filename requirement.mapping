@@ -1,6 +1,6 @@
 [
     {
-        "source_reference": "Feature: RetrofitOverview feature",
+        "source_reference": "Feature: Retrofit Project List feature",
         "jira_keys": ["CALMBUILDPRODUCTBACKLOG-83094"]
     }
 ]

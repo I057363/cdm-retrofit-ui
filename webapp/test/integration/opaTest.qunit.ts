@@ -3,15 +3,22 @@ sap.ui.define(
         'sap/ui/test/Opa5',
         'sap/ui/test/gherkin/opa5TestHarness',
         'com/sap/calm/imp/cdm/retrofit/ui/test/integration/steps/Steps',
+        'com/sap/calm/imp/cdm/retrofit/ui/test/integration/pages/Common',
+        'com/sap/calm/imp/cdm/retrofit/ui/test/integration/pages/ProjectListPage',
     ],
-    function (Opa5, opa5TestHarness, Steps) {
+    function (Opa5, opa5TestHarness, Steps, Common, ProjectListPage) {
         'use strict';
 
         Opa5.extendConfig({
             timeout: 60,
+            arrangements: new Common(),
         });
 
-        const aFeatures = ['integration.features.Dummy'];
+        Opa5.createPageObjects({
+            onProjectListPage: ProjectListPage,
+        });
+
+        const aFeatures = ['integration.features.ProjectList'];
         aFeatures.forEach(f => {
             opa5TestHarness.test({
                 featurePath: 'com/sap/calm/imp/cdm/retrofit/ui/test/' + f,

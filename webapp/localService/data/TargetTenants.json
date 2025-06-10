@@ -1,0 +1,14 @@
+[
+    {
+        "targetTenant": "O13.100"
+    },
+    {
+        "targetTenant": "I19.100"
+    },
+    {
+        "targetTenant": "O12.100"
+    },
+     {
+        "targetTenant": "I19.200"
+    }
+]

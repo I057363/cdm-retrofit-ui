@@ -162,10 +162,28 @@
                             "controlConfiguration": {
                                 "toDefaultTransports/@com.sap.vocabularies.UI.v1.LineItem#RetrofitDefaultTransports": {
                                     "columns": {
+                                        "defaultTargetFeatureTitle": {
+                                            "header": "{i18n>defaultFeatureTitleColumn}",
+                                            "position": {
+                                                "anchor": "DataField::targetTenant",
+                                                "placement": "After"
+                                            },
+                                            "property": "defaultTargetFeatureTitle",
+                                            "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.FeatureTitleColumn"
+                                        },
+                                        "defaultTargetFeatureStatus": {
+                                            "header": "{i18n>defaultFeatureStatusColumn}",
+                                            "position": {
+                                                "anchor": "DataField::transportId",
+                                                "placement": "Before"
+                                            },
+                                            "property": "defaultTargetFeatureStatus",
+                                            "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.FeatureStatusColumn"
+                                        },
                                         "defaultTransportStatus": {
                                             "header": "{i18n>defaultTransportStatusColumn}",
                                             "position": {
-                                                "anchor": "transportType",
+                                                "anchor": "DataField::transportType",
                                                 "placement": "After"
                                             },
                                             "property": "defaultTransportStatus",
@@ -188,6 +206,11 @@
                                             "visible": "true",
                                             "text": "{i18n>createTransport}"
                                         }
+                                    }
+                                },
+                                "@com.sap.vocabularies.UI.v1.LineItem": {
+                                    "tableSettings": {
+                                        "type": "ResponsiveTable"
                                     }
                                 }
                             },

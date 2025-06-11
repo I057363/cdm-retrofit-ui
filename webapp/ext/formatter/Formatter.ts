@@ -63,6 +63,14 @@ export default {
         return FEATURE_STATUS_ID_2_STATE.get(featureStatusId);
     },
 
+    formatFeatureTitle: function (featureTitle: string, featureDisplayId: string): string {
+        if (featureTitle) {
+            return this.oBundle.getText('featureTitle', [featureTitle, featureDisplayId]);
+        } else {
+            return '';
+        }
+    },
+
     formatDummyMainPageTitle: function (): string {
         return 'Retrofit Cockpit';
     },

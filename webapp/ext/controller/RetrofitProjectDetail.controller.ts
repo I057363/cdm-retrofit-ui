@@ -27,4 +27,9 @@ export default class RetrofitProjectDetail extends ControllerExtension {
         const params = { featureId: featureId };
         CommonUtil.onInternalAppLinkPress(SemanticObjects.FEATURE, params);
     }
+
+    public onTransportLinkPress(transportId): void {
+        // TODO: Implement the transport link press logic
+        alert(transportId);
+    }
 }

@@ -219,6 +219,20 @@
                                         }
                                     }
                                 },
+                                "toRetrofitHeadData/@com.sap.vocabularies.UI.v1.LineItem#RetrofitHeadData": {
+                                    "columns": {
+                                        "sourceTransportId": {
+                                            "header": "{i18n>items.sourceTransport}",
+                                            "property": "sourceTransportId",
+                                            "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.ItemsSourceTransportColumn"
+                                        },
+                                        "sourceTransportFeatureTitle": {
+                                            "header": "{i18n>items.sourceFeature}",
+                                            "property": "sourceTransportFeatureTitle",
+                                            "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.ItemsFeatureTitleColumn"
+                                        }
+                                    }
+                                },
                                 "@com.sap.vocabularies.UI.v1.LineItem": {
                                     "tableSettings": {
                                         "type": "ResponsiveTable"

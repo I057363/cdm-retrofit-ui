@@ -7,6 +7,6 @@
         wrapping="true"
         id="featureTitle"
         text="{parts:[{path: 'defaultTargetFeatureTitle'}, {path: 'defaultTargetFeatureUniversalId'}], formatter: 'formatter.formatFeatureTitle'}"
-        press=".extension.com.sap.calm.imp.cdm.retrofit.ui.ext.controller.RetrofitProjectDetail.onFeatureLinkPress(${defaultTargetFeatureId})"
+        press=".extension.com.sap.calm.imp.cdm.retrofit.ui.ext.controller.RetrofitProjectDetail.onFeatureLinkPress(${defaultTargetFeatureUniversalId})"
     />
 </core:FragmentDefinition>

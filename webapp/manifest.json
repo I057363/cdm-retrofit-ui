@@ -160,6 +160,13 @@
                             "editableHeaderContent": false,
                             "contextPath": "/RetrofitProjects",
                             "controlConfiguration": {
+                                "@com.sap.vocabularies.UI.v1.FieldGroup#HeaderInformation": {
+                                    "fields": {
+                                        "sourceProjectName": {
+                                            "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.ProjectDetailHeader"
+                                        }
+                                    }
+                                },
                                 "toDefaultTransports/@com.sap.vocabularies.UI.v1.LineItem#RetrofitDefaultTransports": {
                                     "columns": {
                                         "defaultTargetFeatureTitle": {
@@ -188,6 +195,10 @@
                                             },
                                             "property": "defaultTransportStatus",
                                             "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.TrStatusColumn"
+                                        },
+                                        "defaultTargetFeatureId": {
+                                            "visible": false,
+                                            "property": "defaultTargetFeatureId"
                                         }
                                     },
                                     "actions": {
@@ -238,6 +249,9 @@
                 "sap.ui.controllerExtensions": {
                     "sap.fe.templates.ListReport.ListReportController": {
                         "controllerName": "com.sap.calm.imp.cdm.retrofit.ui.ext.controller.RetrofitProjectsList"
+                    },
+                    "sap.fe.templates.ObjectPage.ObjectPageController": {
+                        "controllerName": "com.sap.calm.imp.cdm.retrofit.ui.ext.controller.RetrofitProjectDetail"
                     }
                 }
             }

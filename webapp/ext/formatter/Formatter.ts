@@ -2,6 +2,8 @@ import FeatureStatus from '../enum/FeatureStatus';
 import TransportRequestStatus from '../enum/TransportRequestStatus';
 import { ValueState } from 'sap/ui/core/library';
 import UnifiedResourceBundle from '../../model/UnifiedResourceBundle';
+import RetrofitCategory from '../enum/RetrofitCategory';
+import RetrofitStatus from '../enum/RetrofitStatus';
 
 const FEATURE_STATUS_ID_2_TXT_KEY: Map<string, string> = new Map([
     [FeatureStatus.CREATED, 'IMP-CDM-IN-SPECIFICATION'],
@@ -32,6 +34,16 @@ const TRANSPORT_INVERTED_STATUS_STATE_MAPPING = new Map([
     [TransportRequestStatus.MODIFIABLE, ValueState.Information],
     [TransportRequestStatus.RELEASED, ValueState.Success],
 ]);
+
+const RETROFIT_CATEGORY_TEXT_MAPPING = new Map([
+    [RetrofitCategory.MANUAL, 'retrofit.category.manual'],
+]);
+
+const RETROFIT_CATEGORY_STATE_MAPPING = new Map([[RetrofitCategory.MANUAL, ValueState.Error]]);
+
+const RETROFIT_STSTUS_MAPPING = new Map([[RetrofitStatus.OPEN, 'retrofit.status.open']]);
+
+const RETROFIT__STSTUS_STATE_MAPPING = new Map([[RetrofitStatus.OPEN, ValueState.None]]);
 
 export default {
     oBundle: new UnifiedResourceBundle(),
@@ -69,6 +81,32 @@ export default {
         } else {
             return '';
         }
+    },
+
+    formatRetrofitCategoryText(status: RetrofitCategory): string {
+        const categoryText = RETROFIT_CATEGORY_TEXT_MAPPING.get(status);
+        if (categoryText) {
+            return this.oBundle.getText(categoryText);
+        }
+        return '';
+    },
+
+    formatRetrofitCategoryState(status: RetrofitCategory): ValueState {
+        const valueState = RETROFIT_CATEGORY_STATE_MAPPING.get(status);
+        return valueState ?? ValueState.Information;
+    },
+
+    formatRetrofitStatusText(status: RetrofitStatus): string {
+        const statusI18n = RETROFIT_STSTUS_MAPPING.get(status);
+        if (statusI18n) {
+            return this.oBundle.getText(statusI18n);
+        }
+        return '';
+    },
+
+    formatRetrofitStatusState(status: RetrofitStatus): ValueState {
+        const valueState = RETROFIT__STSTUS_STATE_MAPPING.get(status);
+        return valueState ?? ValueState.Information;
     },
 
     formatDummyMainPageTitle: function (): string {

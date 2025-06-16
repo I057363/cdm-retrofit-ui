@@ -5,7 +5,7 @@
     <Link
         core:require="{formatter: 'com/sap/calm/imp/cdm/retrofit/ui/ext/formatter/Formatter'}"
         wrapping="true"
-        id="itemsFeatureTitle"
+        id="itemsSourceFeatureTitle"
         text="{parts:[{path: 'sourceTransportFeatureTitle'}, {path: 'sourceTransportFeatureUniversalId'}], formatter: 'formatter.formatFeatureTitle'}"
         press=".extension.com.sap.calm.imp.cdm.retrofit.ui.ext.controller.RetrofitProjectDetail.onFeatureLinkPress(${sourceTransportFeatureId})"
     />

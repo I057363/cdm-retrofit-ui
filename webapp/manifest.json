@@ -33,6 +33,13 @@
                     "localUri": "localService/RetrofitService.xml",
                     "odataVersion": "4.0"
                 }
+            },
+            "featureServiceUI": {
+                "uri": "/ui/featuresServiceUI/v1/odata/v4/FeatureServiceUI/",
+                "type": "OData",
+                "settings": {
+                    "odataVersion": "4.0"
+                }
             }
         }
     },
@@ -91,6 +98,18 @@
             "@i18n": {
                 "type": "sap.ui.model.resource.ResourceModel",
                 "uri": "i18n/i18n.properties"
+            },
+            "featureServiceUI": {
+                "dataSource": "featureServiceUI",
+                "preload": true,
+                "type": "sap.ui.model.odata.v4.ODataModel",
+                "settings": {
+                    "autoExpandSelect": true,
+                    "operationMode": "Server",
+                    "groupId": "$direct",
+                    "updateGroupId": "detailsGroup",
+                    "earlyRequests": true
+                }
             }
         },
         "resources": {
@@ -224,12 +243,79 @@
                                         "sourceTransportId": {
                                             "header": "{i18n>items.sourceTransport}",
                                             "property": "sourceTransportId",
-                                            "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.ItemsSourceTransportColumn"
+                                            "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.ItemsSourceTransportColumn",
+                                            "position": {
+                                                "anchor": "",
+                                                "placement": "After"
+                                            },
+                                            "visible": false,
+                                            "exclude": true
                                         },
                                         "sourceTransportFeatureTitle": {
                                             "header": "{i18n>items.sourceFeature}",
                                             "property": "sourceTransportFeatureTitle",
-                                            "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.ItemsFeatureTitleColumn"
+                                            "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.ItemsSourceFeatureTitleColumn",
+                                            "position": {
+                                                "anchor": "sourceTransportId",
+                                                "placement": "After"
+                                            },
+                                            "visible": false,
+                                            "exclude": true
+                                        },
+                                        "targetTransportId": {
+                                            "header": "{i18n>items.targetTransport}",
+                                            "property": "targetTransportId",
+                                            "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.ItemsTargetTransportColumn",
+                                            "position": {
+                                                "anchor": "sourceTransportFeatureTitle",
+                                                "placement": "After"
+                                            },
+                                            "visible": false,
+                                            "exclude": true
+                                        },
+                                        "targetTransportFeatureTitle": {
+                                            "header": "{i18n>items.targetFeature}",
+                                            "property": "targetTransportFeatureTitle",
+                                            "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.ItemsTargetFeatureTitleColumn",
+                                            "position": {
+                                                "anchor": "targetTransportId",
+                                                "placement": "After"
+                                            },
+                                            "visible": false,
+                                            "exclude": true
+                                        },
+                                        "category": {
+                                            "header": "{i18n>items.category}",
+                                            "property": "category",
+                                            "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.ItemsRetrofitCategoryColumn",
+                                            "position": {
+                                                "anchor": "targetTransportFeatureTitle",
+                                                "placement": "After"
+                                            },
+                                            "visible": false,
+                                            "exclude": true
+                                        },
+                                        "sequenceDependency": {
+                                            "header": "{i18n>items.sequenceDependency}",
+                                            "property": "sequenceDependency",
+                                            "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.ItemsSequenceDependenceColumn",
+                                            "position": {
+                                                "anchor": "category",
+                                                "placement": "After"
+                                            },
+                                            "visible": false,
+                                            "exclude": true
+                                        },
+                                        "status": {
+                                            "header": "{i18n>items.status}",
+                                            "property": "status",
+                                            "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.ItemsRetrofitStatusColumn",
+                                            "position": {
+                                                "anchor": "sequenceDependency",
+                                                "placement": "After"
+                                            },
+                                            "visible": false,
+                                            "exclude": true
                                         }
                                     }
                                 },

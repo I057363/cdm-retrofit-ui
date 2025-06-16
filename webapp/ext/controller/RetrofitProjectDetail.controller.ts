@@ -1,7 +1,7 @@
-import ControllerExtension from 'sap/ui/core/mvc/ControllerExtension';
 import CommonUtil from '../../util/CommonUtil';
 import SemanticObjects from '../../constant/SemanticObjects';
 import Context from 'sap/ui/model/odata/v4/Context';
+import ControllerExtension from 'sap/ui/core/mvc/ControllerExtension';
 import MessageType from 'sap/ui/core/message/MessageType';
 import Message from 'sap/ui/core/message/Message';
 
@@ -46,7 +46,6 @@ export default class RetrofitProjectDetail extends ControllerExtension {
     }
 
     public onTransportLinkPress(transportId): void {
-        // TODO: Implement the transport link press logic
-        alert(transportId);
+        CommonUtil.onTransportIdLinkPressed(this, transportId);
     }
 }

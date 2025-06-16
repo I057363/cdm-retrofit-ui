@@ -2,6 +2,8 @@ import ControllerExtension from 'sap/ui/core/mvc/ControllerExtension';
 import CommonUtil from '../../util/CommonUtil';
 import SemanticObjects from '../../constant/SemanticObjects';
 import Context from 'sap/ui/model/odata/v4/Context';
+import MessageType from 'sap/ui/core/message/MessageType';
+import Message from 'sap/ui/core/message/Message';
 
 /**
  * @namespace com.sap.calm.imp.cdm.retrofit.ui.ext.controller
@@ -14,6 +16,21 @@ export default class RetrofitProjectDetail extends ControllerExtension {
                 // Since the field 'targetProjectId' is not part of keys or visible field on object page, FE will not load it automatically when odata query is executed.
                 // However, we need it in navigation mapping (see CDS) so explicitly request it here.
                 oBindingContext.requestProperty(['targetProjectId']);
+                const oExtensionAPI = this.base.getExtensionAPI();
+                // const oTableAPI = oExtensionAPI.byId(
+                //     'fe::table::toDefaultTransports::LineItem::RetrofitDefaultTransports'
+                // );
+                const oWarningMessage = new Message({
+                    type: MessageType.Warning,
+                    message: oExtensionAPI
+                        .getModel('i18n')
+                        .getResourceBundle()
+                        .getText('defaultRetrofitTargetError'),
+                });
+
+                // this.message = oBookingTableAPI.addMessage(oWarningMessage);
+                oExtensionAPI.showMessages([oWarningMessage]);
+                // oTableAPI.showMessages(oWarningMessage);
             },
         },
     };

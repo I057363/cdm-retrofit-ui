@@ -7,6 +7,6 @@
         wrapping="true"
         id="itemsTargetTransport"
         text="{targetTransportId}"
-        press=".extension.com.sap.calm.imp.cdm.retrofit.ui.ext.controller.RetrofitProjectDetail.onTransportLinkPress(${targetTransportFeatureId})"
+        press=".extension.com.sap.calm.imp.cdm.retrofit.ui.ext.controller.RetrofitProjectDetail.onTransportLinkPress(${targetTransportId})"
     />
 </core:FragmentDefinition>

@@ -36,7 +36,7 @@ export default class RetrofitProjectDetail extends ControllerExtension {
     };
 
     public onProjectLinkPress(projectID): void {
-        const params = { route: 'project-display', guid: projectID };
+        const params = { guid: projectID };
         CommonUtil.onInternalAppLinkPress(SemanticObjects.PROJECT, params);
     }
 

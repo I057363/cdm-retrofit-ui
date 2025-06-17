@@ -242,25 +242,21 @@
                                     "columns": {
                                         "sourceTransportId": {
                                             "header": "{i18n>items.sourceTransport}",
-                                            "property": "sourceTransportId",
+                                            "property": ["sourceTransportId", "sourceTransportType"],
                                             "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.ItemsSourceTransportColumn",
                                             "position": {
                                                 "anchor": "",
                                                 "placement": "After"
-                                            },
-                                            "visible": false,
-                                            "exclude": true
+                                            }
                                         },
                                         "sourceTransportFeatureTitle": {
                                             "header": "{i18n>items.sourceFeature}",
-                                            "property": "sourceTransportFeatureTitle",
+                                            "property": ["sourceTransportFeatureId", "sourceTransportFeatureTitle", "sourceTransportFeatureUniversalId"],
                                             "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.ItemsSourceFeatureTitleColumn",
                                             "position": {
                                                 "anchor": "sourceTransportId",
                                                 "placement": "After"
-                                            },
-                                            "visible": false,
-                                            "exclude": true
+                                            }
                                         },
                                         "targetTransportId": {
                                             "header": "{i18n>items.targetTransport}",
@@ -269,20 +265,16 @@
                                             "position": {
                                                 "anchor": "sourceTransportFeatureTitle",
                                                 "placement": "After"
-                                            },
-                                            "visible": false,
-                                            "exclude": true
+                                            }
                                         },
                                         "targetTransportFeatureTitle": {
                                             "header": "{i18n>items.targetFeature}",
-                                            "property": "targetTransportFeatureTitle",
+                                            "property": ["targetTransportFeatureTitle", "targetTransportFeatureId", "targetTransportFeatureUniversalId"],
                                             "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.ItemsTargetFeatureTitleColumn",
                                             "position": {
                                                 "anchor": "targetTransportId",
                                                 "placement": "After"
-                                            },
-                                            "visible": false,
-                                            "exclude": true
+                                            }
                                         },
                                         "category": {
                                             "header": "{i18n>items.category}",
@@ -291,9 +283,7 @@
                                             "position": {
                                                 "anchor": "targetTransportFeatureTitle",
                                                 "placement": "After"
-                                            },
-                                            "visible": false,
-                                            "exclude": true
+                                            }
                                         },
                                         "sequenceDependency": {
                                             "header": "{i18n>items.sequenceDependency}",
@@ -302,9 +292,7 @@
                                             "position": {
                                                 "anchor": "category",
                                                 "placement": "After"
-                                            },
-                                            "visible": false,
-                                            "exclude": true
+                                            }
                                         },
                                         "status": {
                                             "header": "{i18n>items.status}",
@@ -313,9 +301,7 @@
                                             "position": {
                                                 "anchor": "sequenceDependency",
                                                 "placement": "After"
-                                            },
-                                            "visible": false,
-                                            "exclude": true
+                                            }
                                         }
                                     }
                                 },

@@ -186,58 +186,6 @@
                                         }
                                     }
                                 },
-                                "toDefaultTransports/@com.sap.vocabularies.UI.v1.LineItem#RetrofitDefaultTransports": {
-                                    "columns": {
-                                        "defaultTargetFeatureTitle": {
-                                            "header": "{i18n>defaultFeatureTitleColumn}",
-                                            "position": {
-                                                "anchor": "DataField::targetTenant",
-                                                "placement": "After"
-                                            },
-                                            "property": "defaultTargetFeatureTitle",
-                                            "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.FeatureTitleColumn"
-                                        },
-                                        "defaultTargetFeatureStatus": {
-                                            "header": "{i18n>defaultFeatureStatusColumn}",
-                                            "position": {
-                                                "anchor": "DataField::transportId",
-                                                "placement": "Before"
-                                            },
-                                            "property": "defaultTargetFeatureStatus",
-                                            "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.FeatureStatusColumn"
-                                        },
-                                        "defaultTransportStatus": {
-                                            "header": "{i18n>defaultTransportStatusColumn}",
-                                            "position": {
-                                                "anchor": "DataField::transportType",
-                                                "placement": "After"
-                                            },
-                                            "property": "defaultTransportStatus",
-                                            "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.TrStatusColumn"
-                                        },
-                                        "defaultTargetFeatureId": {
-                                            "visible": false,
-                                            "property": "defaultTargetFeatureId"
-                                        }
-                                    },
-                                    "actions": {
-                                        "MenuActions": {
-                                            "text": "{i18n>create}",
-                                            "visible": "true",
-                                            "menu": ["createFeature", "createTransport"]
-                                        },
-                                        "createFeature": {
-                                            "press": ".extension.com.sap.calm.imp.cdm.retrofit.ui.ext.controller.RetrofitProjectsObjectPage.createFeature",
-                                            "visible": "true",
-                                            "text": "{i18n>createFeature}"
-                                        },
-                                        "createTransport": {
-                                            "press": ".extension.com.sap.calm.imp.cdm.retrofit.ui.ext.controller.RetrofitProjectsObjectPage.createTransport",
-                                            "visible": "true",
-                                            "text": "{i18n>createTransport}"
-                                        }
-                                    }
-                                },
                                 "toRetrofitHeadData/@com.sap.vocabularies.UI.v1.LineItem#RetrofitHeadData": {
                                     "columns": {
                                         "sourceTransportId": {

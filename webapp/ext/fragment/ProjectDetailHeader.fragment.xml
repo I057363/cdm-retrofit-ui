@@ -25,8 +25,8 @@
                 core:require="{formatter: 'com/sap/calm/imp/cdm/retrofit/ui/ext/formatter/Formatter'}"
                 wrapping="true"
                 id="sourceProjectName"
-                text="{sourceProjectName}"
-                press=".extension.com.sap.calm.imp.cdm.retrofit.ui.ext.controller.RetrofitProjectDetail.onProjectLinkPress(${sourceProjectId})"
+                text="{projectName}"
+                press=".extension.com.sap.calm.imp.cdm.retrofit.ui.ext.controller.RetrofitProjectDetail.onProjectLinkPress(${projectId})"
             />
         </HBox>
         <HBox
@@ -54,7 +54,7 @@
                 wrapping="true"
                 id="targetProjectName"
                 text="{targetProjectName}"
-                press=".extension.com.sap.calm.imp.cdm.retrofit.ui.ext.controller.RetrofitProjectDetail.onProjectLinkPress(${targetProjectId})"
+                press=".extension.com.sap.calm.imp.cdm.retrofit.ui.ext.controller.RetrofitProjectDetail.onProjectLinkPress(${retrofitTargetProjectId})"
             />
         </HBox>
         <HBox

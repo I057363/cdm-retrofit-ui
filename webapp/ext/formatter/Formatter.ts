@@ -108,8 +108,4 @@ export default {
         const valueState = RETROFIT__STSTUS_STATE_MAPPING.get(status);
         return valueState ?? ValueState.Information;
     },
-
-    formatDummyMainPageTitle: function (): string {
-        return 'Retrofit Cockpit';
-    },
 };

@@ -41,9 +41,9 @@ const RETROFIT_CATEGORY_TEXT_MAPPING = new Map([
 
 const RETROFIT_CATEGORY_STATE_MAPPING = new Map([[RetrofitCategory.MANUAL, ValueState.Error]]);
 
-const RETROFIT_STSTUS_MAPPING = new Map([[RetrofitStatus.OPEN, 'retrofit.status.open']]);
+const RETROFIT_STATUS_MAPPING = new Map([[RetrofitStatus.OPEN, 'retrofit.status.open']]);
 
-const RETROFIT__STSTUS_STATE_MAPPING = new Map([[RetrofitStatus.OPEN, ValueState.None]]);
+const RETROFIT__STATUS_STATE_MAPPING = new Map([[RetrofitStatus.OPEN, ValueState.None]]);
 
 export default {
     oBundle: new UnifiedResourceBundle(),
@@ -69,10 +69,7 @@ export default {
     },
 
     formatFeatureStatusState: function (featureStatusId: string): string {
-        if (!FEATURE_STATUS_ID_2_STATE.has(featureStatusId)) {
-            return ValueState.None;
-        }
-        return FEATURE_STATUS_ID_2_STATE.get(featureStatusId);
+        return FEATURE_STATUS_ID_2_STATE.get(featureStatusId) || ValueState.None;
     },
 
     formatFeatureTitle: function (featureTitle: string, featureDisplayId: string): string {
@@ -97,7 +94,7 @@ export default {
     },
 
     formatRetrofitStatusText(status: RetrofitStatus): string {
-        const statusI18n = RETROFIT_STSTUS_MAPPING.get(status);
+        const statusI18n = RETROFIT_STATUS_MAPPING.get(status);
         if (statusI18n) {
             return this.oBundle.getText(statusI18n);
         }
@@ -105,7 +102,7 @@ export default {
     },
 
     formatRetrofitStatusState(status: RetrofitStatus): ValueState {
-        const valueState = RETROFIT__STSTUS_STATE_MAPPING.get(status);
+        const valueState = RETROFIT__STATUS_STATE_MAPPING.get(status);
         return valueState ?? ValueState.Information;
     },
 };

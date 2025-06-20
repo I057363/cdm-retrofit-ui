@@ -24,41 +24,26 @@ export default class CommonUtil {
         });
     }
 
-    public static onTransportIdLinkPressed(
+    public static async onTransportIdLinkPressed(
         controller: ControllerExtension,
         transportId: string
-    ): void {
+    ): Promise<void> {
         const navigationContext = controller
             .getView()
             .getModel(ModelName.FEATURE_SERVICE_UI_MODEL)
             ?.bindContext('/getCTSTransportNavigationUrl(...)') as ODataContextBinding;
-
-        navigationContext
-            .setParameter('transportId', transportId)
-            .invoke()
-            .then(
-                () => {
-                    // open new tab with return value {url: urlToOpen}
-                    const url = (
-                        navigationContext?.getBoundContext()?.getObject() as { url: string }
-                    )?.url;
-                    if (url) {
-                        URLHelper.redirect(url, true);
-                    } else {
-                        Messaging.showMessageBox(
-                            'ErrorTitle',
-                            'transportIdLinkErrorMessage',
-                            this.oBundle
-                        );
-                    }
-                },
-                () => {
-                    Messaging.showMessageBox(
-                        'ErrorTitle',
-                        'transportIdLinkErrorMessage',
-                        this.oBundle
-                    );
-                }
-            );
+        try {
+            navigationContext.setParameter('transportId', transportId);
+            await navigationContext.invoke();
+            // open new tab with return value {url: urlToOpen}
+            const url = (navigationContext?.getBoundContext()?.getObject() as { url: string })?.url;
+            if (url) {
+                URLHelper.redirect(url, true);
+            } else {
+                Messaging.showMessageBox('ErrorTitle', 'transportIdLinkErrorMessage', this.oBundle);
+            }
+        } catch {
+            Messaging.showMessageBox('ErrorTitle', 'transportIdLinkErrorMessage', this.oBundle);
+        }
     }
 }

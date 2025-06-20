@@ -1,5 +1,5 @@
 import CommonUtil from '../../util/CommonUtil';
-import SemanticObjects from '../../constant/SemanticObjects';
+import SemanticObjects from '../enum/SemanticObjects';
 import Context from 'sap/ui/model/odata/v4/Context';
 import ControllerExtension from 'sap/ui/core/mvc/ControllerExtension';
 

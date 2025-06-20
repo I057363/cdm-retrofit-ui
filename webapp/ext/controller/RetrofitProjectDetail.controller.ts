@@ -14,21 +14,6 @@ export default class RetrofitProjectDetail extends ControllerExtension {
                 // Since the field 'retrofitTargetProjectId' is not part of keys or visible field on object page, FE will not load it automatically when odata query is executed.
                 // However, we need it in navigation mapping (see CDS) so explicitly request it here.
                 oBindingContext.requestProperty(['retrofitTargetProjectId']);
-                // const oExtensionAPI = this.base.getExtensionAPI();
-                // const oTableAPI = oExtensionAPI.byId(
-                //     'fe::table::toDefaultTransports::LineItem::RetrofitDefaultTransports'
-                // );
-                // const oWarningMessage = new Message({
-                //     type: MessageType.Warning,
-                //     message: oExtensionAPI
-                //         .getModel('i18n')
-                //         .getResourceBundle()
-                //         .getText('defaultRetrofitTargetError'),
-                // });
-
-                // this.message = oBookingTableAPI.addMessage(oWarningMessage);
-                // oExtensionAPI.showMessages([oWarningMessage]);
-                // oTableAPI.showMessages(oWarningMessage);
             },
         },
     };

@@ -14,10 +14,8 @@ export default class CommonUtil {
     static oBundle: UnifiedResourceBundle;
 
     public static async onInternalAppLinkPress(semanticObject, params): Promise<void> {
-        const oNavigationService = (await UshellContainer.getServiceAsync(
-            'Navigation'
-        )) as Navigation;
-        oNavigationService.navigate({
+        const oNavigationService = await UshellContainer.getServiceAsync('Navigation');
+        (oNavigationService as Navigation).navigate({
             target: {
                 semanticObject: semanticObject,
                 action: 'display',

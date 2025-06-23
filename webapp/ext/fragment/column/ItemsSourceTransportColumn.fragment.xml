@@ -1,0 +1,15 @@
+<core:FragmentDefinition
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m"
+>
+    <VBox id="itemsSourceTransportVBox">
+        <ObjectIdentifier
+            core:require="{ formatter: 'com/sap/calm/imp/cdm/retrofit/ui/ext/formatter/Formatter' }"
+            id="itemsSourceTransport"
+            title="{sourceTransportId}"
+            text="{sourceTransportType}"
+            titleActive="true"
+            titlePress=".extension.com.sap.calm.imp.cdm.retrofit.ui.ext.controller.RetrofitProjectDetail.onTransportLinkPress(${sourceTransportId})"
+        />
+    </VBox>
+</core:FragmentDefinition>

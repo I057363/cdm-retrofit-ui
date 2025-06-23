@@ -1,46 +1,48 @@
-specVersion: "3.0"
+specVersion: '3.0'
 metadata:
-  name: com.sap.calm.imp.cdm.retrofit.ui
-  allowSapInternal: true
+    name: com.sap.calm.imp.cdm.retrofit.ui
+    allowSapInternal: true
 type: application
 server:
-  settings:
-    httpPort: 3000
-    httpsPort: 3000
-  customMiddleware:
-    - name: ui5-tooling-modules-middleware
-      afterMiddleware: compression
-    - name: ui5-tooling-transpile-middleware
-      afterMiddleware: compression
-    - name: ui5-middleware-dwc
-      beforeMiddleware: compression
-      configuration:
-        skipAuth: false
-        remoteUrl: "https://jupiter-calm.cfapps.eu10.hana.ondemand.com"
-        tenant: "calm-dev-eu10-004-relcallstablefeatures-1stabledata"
-        useLocalProxy: true
-        launchpadAsDefault: true
-        updateLocalConfigOnChange: false
-    - name: fiori-tools-appreload
-      afterMiddleware: compression
-      configuration:
-        port: 35729
-        path: webapp
-        delay: 300
-    - name: fiori-tools-proxy
-      afterMiddleware: serveResources
-      configuration:
-        ignoreCertError: false # If set to true, certificate errors will be ignored. E.g. self-signed certificates will be accepted
-        ui5:
-          path:
-            - /resources
-            - /test-resources
-          url: https://ui5.sap.com
-        backend:
-          - path: /odata
-            url: http://localhost:8080
-    - name: fiori-tools-preview
-      afterMiddleware: fiori-tools-appreload
-      configuration:
-        component: com.sap.calm.imp.cdm.retrofit.ui
-        ui5Theme: sap_horizon
+    settings:
+        httpPort: 3000
+        httpsPort: 3000
+    customMiddleware:
+        - name: ui5-tooling-modules-middleware
+          afterMiddleware: compression
+        - name: ui5-tooling-transpile-middleware
+          afterMiddleware: compression
+        - name: ui5-middleware-dwc
+          beforeMiddleware: compression
+          configuration:
+              skipAuth: false
+              remoteUrl: 'https://jupiter-calm.cfapps.eu10.hana.ondemand.com'
+              tenant: 'calm-dev-eu10-004-relcallstablefeatures-1stabledata'
+              useLocalProxy: true
+              launchpadAsDefault: true
+              updateLocalConfigOnChange: false
+        - name: ui5-fall-through-proxy-dwc
+          beforeMiddleware: nonReadRequests
+        - name: fiori-tools-appreload
+          afterMiddleware: compression
+          configuration:
+              port: 35729
+              path: webapp
+              delay: 300
+        - name: fiori-tools-proxy
+          afterMiddleware: serveResources
+          configuration:
+              ignoreCertError: false # If set to true, certificate errors will be ignored. E.g. self-signed certificates will be accepted
+              ui5:
+                  path:
+                      - /resources
+                      - /test-resources
+                  url: https://ui5.sap.com
+              backend:
+                  - path: /odata
+                    url: http://localhost:8080
+        - name: fiori-tools-preview
+          afterMiddleware: fiori-tools-appreload
+          configuration:
+              component: com.sap.calm.imp.cdm.retrofit.ui
+              ui5Theme: sap_horizon

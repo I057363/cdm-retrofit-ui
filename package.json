@@ -7,6 +7,9 @@
         "openui5",
         "sapui5"
     ],
+    "engines": {
+        "node": "^20.19.0"
+    },
     "main": "webapp/index.html",
     "dependencies": {
         "x-shared-ui-lib": "1.0.0-20250606222120"
@@ -35,6 +38,7 @@
         "start-server-and-test": "^2.0.8",
         "@babel/eslint-parser": "^7.25.1",
         "babel-plugin-istanbul": "^7.0.0",
+        "copyfiles": "^2.4.1",
         "x-shared-ui-translations-lib": "1.0.0-20250312101242"
     },
     "scripts": {

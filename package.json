@@ -7,9 +7,6 @@
         "openui5",
         "sapui5"
     ],
-    "engines": {
-        "node": "^20.19.0"
-    },
     "main": "webapp/index.html",
     "dependencies": {
         "x-shared-ui-lib": "1.0.0-20250606222120"

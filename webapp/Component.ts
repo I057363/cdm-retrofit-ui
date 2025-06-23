@@ -19,8 +19,16 @@ export default class Component extends BaseComponent {
      * @override
      */
     public init(): void {
+        // call the base component's init function
+        sap.ui.loader.config({
+            paths: {
+                'com/sap/calm/x/shared/ui': sap.ui.require.toUrl(
+                    'com/sap/calm/imp/cdm/retrofit/ui/resources/com/sap/calm/x/shared/ui/'
+                ),
+            },
+        });
         super.init();
-        this.oBundle = new UnifiedResourceBundle(this);
+        this.oBundle = new UnifiedResourceBundle();
         this.prepareOpenRetrofitCountFilterModel();
     }
 

@@ -8,7 +8,9 @@
         "sapui5"
     ],
     "main": "webapp/index.html",
-    "dependencies": {},
+    "dependencies": {
+        "x-shared-ui-lib": "1.0.0-20250606222120"
+    },
     "devDependencies": {
         "@ui5/cli": "4.0.14",
         "@ui5/linter": "^1.12.0",
@@ -32,10 +34,11 @@
         "rimraf": "6.0.1",
         "start-server-and-test": "^2.0.8",
         "@babel/eslint-parser": "^7.25.1",
-        "babel-plugin-istanbul": "^7.0.0"
+        "babel-plugin-istanbul": "^7.0.0",
+        "x-shared-ui-translations-lib": "1.0.0-20250312101242"
     },
     "scripts": {
-        "postinstall": "npm run build",
+        "postinstall": "npm run copy-translations && npm run build",
         "prebuild": "npm run ts-typecheck && npm run ui5-lint",
         "build": "ui5 build --config=ui5.yaml --clean-dest --dest webapps/sap-calm-imp-cdm-retrofit-ui",
         "prestart": "npm run ts-typecheck",
@@ -52,7 +55,13 @@
         "lint": "eslint webapp",
         "ts-typecheck": "tsc --noEmit",
         "ui5-lint": "ui5lint --details",
-        "test": "echo 'No tests executed, use ci-it-frontend script in pipeline step 'Additional Unit Tests''"
+        "test": "echo 'No tests executed, use ci-it-frontend script in pipeline step 'Additional Unit Tests''",
+        "copy-translations": "npx copyfiles --up 3 \"node_modules/x-shared-ui-translations-lib/i18n/**/!(*CALM_entitytypes*).properties\" \"webapp/i18n/shared-i18n\""
+    },
+    "ui5": {
+        "dependencies": [
+            "x-shared-ui-lib"
+        ]
     },
     "sapuxLayer": "CUSTOMER_BASE",
     "sapux": true

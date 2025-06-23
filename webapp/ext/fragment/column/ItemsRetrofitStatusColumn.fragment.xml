@@ -1,0 +1,13 @@
+<core:FragmentDefinition
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m"
+>
+    <ObjectStatus
+        core:require="{formatter: 'com/sap/calm/imp/cdm/retrofit/ui/ext/formatter/Formatter'}"
+        inverted="true"
+        id="itemsRetrofitStatus"
+        class="sapMObjectStatusLongText"
+        text="{path: 'status', formatter: 'formatter.formatRetrofitStatusText'}"
+        state="{path:'status', formatter: 'formatter.formatRetrofitStatusState'}"
+    />
+</core:FragmentDefinition>

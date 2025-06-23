@@ -1,0 +1,13 @@
+<core:FragmentDefinition
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m"
+>
+    <ObjectStatus
+        core:require="{formatter: 'com/sap/calm/imp/cdm/retrofit/ui/ext/formatter/Formatter'}"
+        inverted="true"
+        id="featureStatus"
+        class="sapMObjectStatusLongText"
+        text="{path: 'defaultTargetFeatureStatus', formatter: 'formatter.formatFeatureStatusText'}"
+        state="{path:'defaultTargetFeatureStatus', formatter: 'formatter.formatFeatureStatusState'}"
+    />
+</core:FragmentDefinition>

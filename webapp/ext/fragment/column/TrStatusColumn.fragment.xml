@@ -1,0 +1,13 @@
+<core:FragmentDefinition
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m"
+>
+    <ObjectStatus
+        core:require="{formatter: 'com/sap/calm/imp/cdm/retrofit/ui/ext/formatter/Formatter'}"
+        inverted="true"
+        id="transportStatus"
+        class="sapMObjectStatusLongText"
+        text="{path: 'defaultTransportStatus', formatter: 'formatter.formatTransportStateText'}"
+        state="{path:'defaultTransportStatus', formatter: 'formatter.formatTransportValueState'}"
+    />
+</core:FragmentDefinition>

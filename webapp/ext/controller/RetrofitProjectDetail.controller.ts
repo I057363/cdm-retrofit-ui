@@ -14,6 +14,7 @@ export default class RetrofitProjectDetail extends ControllerExtension {
                 // Since the field 'retrofitTargetProjectId' is not part of keys or visible field on object page, FE will not load it automatically when odata query is executed.
                 // However, we need it in navigation mapping (see CDS) so explicitly request it here.
                 oBindingContext.requestProperty(['retrofitTargetProjectId']);
+                oBindingContext.requestProperty(['defaultTargetFeatureId']);
             },
         },
     };

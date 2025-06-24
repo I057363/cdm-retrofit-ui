@@ -21,7 +21,7 @@ const FEATURE_STATUS_ID_2_STATE: Map<string, ValueState> = new Map([
     [FeatureStatus.IN_TESTING, ValueState.Information],
     [FeatureStatus.SUCCESSFULLY_TESTED, ValueState.Information],
     [FeatureStatus.APPROVED_FOR_DEPLOYMENT, ValueState.Information],
-    [FeatureStatus.CONFIRMED, ValueState.Success],
+    [FeatureStatus.CONFIRMED, ValueState.Error],
     [FeatureStatus.NOT_PLANNED, ValueState.Information],
 ]);
 
@@ -32,7 +32,7 @@ const TRANSPORT_STATUS_I18N_MAPPING = new Map([
 
 const TRANSPORT_INVERTED_STATUS_STATE_MAPPING = new Map([
     [TransportRequestStatus.MODIFIABLE, ValueState.Information],
-    [TransportRequestStatus.RELEASED, ValueState.Success],
+    [TransportRequestStatus.RELEASED, ValueState.Error],
 ]);
 
 const RETROFIT_CATEGORY_TEXT_MAPPING = new Map([

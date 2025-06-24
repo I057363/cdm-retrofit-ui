@@ -70,8 +70,8 @@
                 />
             </layoutData>
             <Label
-                id="systemLabel"
-                text="{i18n>systemLabel}"
+                id="targetSystemLabel"
+                text="{i18n>targetSystemLabel}"
                 showColon="true"
                 labelFor="system"
                 class="sapUiTinyMarginEnd"

@@ -179,9 +179,47 @@
                             "editableHeaderContent": false,
                             "contextPath": "/RetrofitProjects",
                             "controlConfiguration": {
+                                "@com.sap.vocabularies.UI.v1.FieldGroup#DefaultFeatureGroup": {
+                                    "fields": {
+                                        "defaultTargetFeatureTitle": {
+                                            "label": "{i18n>defaultRetrofitTarget.Feature}",
+                                            "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.field.FieldFeatureTitle",
+                                            "property": ["defaultTargetFeatureTitle", "defaultTargetFeatureId"]
+                                        },
+                                        "defaultTargetFeatureStatus": {
+                                            "label": "{i18n>defaultRetrofitTarget.FeatureStatus}",
+                                            "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.field.FieldFeatureStatus",
+                                            "property": "defaultTargetFeatureStatus"
+                                        }
+                                    }
+                                },
+                                "@com.sap.vocabularies.UI.v1.FieldGroup#DefaultTransportsGroup": {
+                                    "fields": {
+                                        "defaultWorkbenchTransportId": {
+                                            "label": "{i18n>defaultRetrofitTarget.WorkbenchTransport}",
+                                            "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.field.FieldWorkbenchTransport",
+                                            "property": "defaultWorkbenchTransportId"
+                                        },
+                                        "defaultWorkbenchTransportStatus": {
+                                            "label": "{i18n>defaultRetrofitTarget.WorkbenchTransportStatus}",
+                                            "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.field.FieldWorkbenchTransportStatus",
+                                            "property": "defaultWorkbenchTransportStatus"
+                                        },
+                                        "defaultCustomizingTransportId": {
+                                            "label": "{i18n>defaultRetrofitTarget.CustomizingTransport}",
+                                            "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.field.FieldCustomizingTransport",
+                                            "property": "defaultCustomizingTransportId"
+                                        },
+                                        "defaultCustomizingTransportStatus": {
+                                            "label": "{i18n>defaultRetrofitTarget.CustomizingTransportStatus}",
+                                            "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.field.FieldCustomizingTransportStatus",
+                                            "property": "defaultCustomizingTransportStatus"
+                                        }
+                                    }
+                                },
                                 "@com.sap.vocabularies.UI.v1.FieldGroup#HeaderInformation": {
                                     "fields": {
-                                        "projectName": {
+                                        "projectDescription": {
                                             "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.ProjectDetailHeader"
                                         }
                                     }
@@ -261,14 +299,33 @@
                             },
                             "content": {
                                 "header": {
-                                    "anchorBarVisible": true,
-                                    "visible": true,
-                                    "actions": {
-                                        "Edit": {
-                                            "press": "onEditHeader",
-                                            "text": "Edit",
-                                            "visible": true,
-                                            "enabled": false
+                                    "anchorBarVisible": false,
+                                    "visible": true
+                                },
+                                "body": {
+                                    "sections": {
+                                        "defaultRetrofitTargets": {
+                                            "actions": {
+                                                "CreateDefaultTargetMenu": {
+                                                    "text": "{i18n>defaultRetrofitTarget.Create}",
+                                                    "visible": true,
+                                                    "enabled": true,
+                                                    "menuActions": {
+                                                        "CreateDefaultTargetFeature": {
+                                                            "text": "{i18n>defaultRetrofitTarget.CreateFeature}",
+                                                            "enabled": true,
+                                                            "visible": true,
+                                                            "press": "onCreateDefaultTargetFeature"
+                                                        },
+                                                        "CreateDefaultTargetTransport": {
+                                                            "text": "{i18n>defaultRetrofitTarget.CreateTransport}",
+                                                            "enabled": true,
+                                                            "visible": true,
+                                                            "press": "onCreateDefaultTargetTransport"
+                                                        }
+                                                    }
+                                                }
+                                            }
                                         }
                                     }
                                 }

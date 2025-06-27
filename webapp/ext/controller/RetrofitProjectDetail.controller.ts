@@ -16,6 +16,7 @@ export default class RetrofitProjectDetail extends ControllerExtension {
                 oBindingContext.requestProperty([
                     'retrofitTargetProjectId',
                     'defaultTargetFeatureId',
+                    'defaultTargetFeatureTitle',
                 ]);
             },
         },

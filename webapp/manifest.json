@@ -27,9 +27,7 @@
                 "uri": "/ui/transportCockpitService/v1/odata/v4/RetrofitService/",
                 "type": "OData",
                 "settings": {
-                    "annotations": [
-                        "annotation"
-                    ],
+                    "annotations": ["annotation"],
                     "localUri": "localService/RetrofitService.xml",
                     "odataVersion": "4.0"
                 }
@@ -184,7 +182,10 @@
                                         "defaultTargetFeatureTitle": {
                                             "label": "{i18n>defaultRetrofitTarget.Feature}",
                                             "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.field.FieldFeatureTitle",
-                                            "property": ["defaultTargetFeatureTitle", "defaultTargetFeatureId"]
+                                            "property": [
+                                                "defaultTargetFeatureTitle",
+                                                "defaultTargetFeatureId"
+                                            ]
                                         },
                                         "defaultTargetFeatureStatus": {
                                             "label": "{i18n>defaultRetrofitTarget.FeatureStatus}",
@@ -228,7 +229,10 @@
                                     "columns": {
                                         "sourceTransportId": {
                                             "header": "{i18n>items.sourceTransport}",
-                                            "property": ["sourceTransportId", "sourceTransportType"],
+                                            "property": [
+                                                "sourceTransportId",
+                                                "sourceTransportType"
+                                            ],
                                             "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.ItemsSourceTransportColumn",
                                             "position": {
                                                 "anchor": "",
@@ -237,7 +241,11 @@
                                         },
                                         "sourceTransportFeatureTitle": {
                                             "header": "{i18n>items.sourceFeature}",
-                                            "property": ["sourceTransportFeatureId", "sourceTransportFeatureTitle", "sourceTransportFeatureUniversalId"],
+                                            "property": [
+                                                "sourceTransportFeatureId",
+                                                "sourceTransportFeatureTitle",
+                                                "sourceTransportFeatureUniversalId"
+                                            ],
                                             "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.ItemsSourceFeatureTitleColumn",
                                             "position": {
                                                 "anchor": "sourceTransportId",
@@ -255,7 +263,11 @@
                                         },
                                         "targetTransportFeatureTitle": {
                                             "header": "{i18n>items.targetFeature}",
-                                            "property": ["targetTransportFeatureTitle", "targetTransportFeatureId", "targetTransportFeatureUniversalId"],
+                                            "property": [
+                                                "targetTransportFeatureTitle",
+                                                "targetTransportFeatureId",
+                                                "targetTransportFeatureUniversalId"
+                                            ],
                                             "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.ItemsTargetFeatureTitleColumn",
                                             "position": {
                                                 "anchor": "targetTransportId",
@@ -302,33 +314,7 @@
                                     "anchorBarVisible": false,
                                     "visible": true
                                 },
-                                "body": {
-                                    "sections": {
-                                        "defaultRetrofitTargets": {
-                                            "actions": {
-                                                "CreateDefaultTargetMenu": {
-                                                    "text": "{i18n>defaultRetrofitTarget.Create}",
-                                                    "visible": true,
-                                                    "enabled": true,
-                                                    "menuActions": {
-                                                        "CreateDefaultTargetFeature": {
-                                                            "text": "{i18n>defaultRetrofitTarget.CreateFeature}",
-                                                            "enabled": true,
-                                                            "visible": true,
-                                                            "press": "onCreateDefaultTargetFeature"
-                                                        },
-                                                        "CreateDefaultTargetTransport": {
-                                                            "text": "{i18n>defaultRetrofitTarget.CreateTransport}",
-                                                            "enabled": true,
-                                                            "visible": true,
-                                                            "press": "onCreateDefaultTargetTransport"
-                                                        }
-                                                    }
-                                                }
-                                            }
-                                        }
-                                    }
-                                }
+                                "body": {}
                             }
                         }
                     }

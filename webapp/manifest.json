@@ -195,6 +195,27 @@
                                     }
                                 },
                                 "@com.sap.vocabularies.UI.v1.FieldGroup#DefaultTransportsGroup": {
+                                    "actions": {
+                                        "MenuActions": {
+                                            "text": "{i18n>defaultRetrofitTarget.Create}",
+                                            "visible": true,
+                                            "enabled": true,
+                                            "menu": [
+                                                "DataFieldForAction::RetrofitService.createDefaultTargetFeature::RetrofitService.RetrofitProjects",
+                                                "DataFieldForAction::RetrofitService.createDefaultTargetTransports::RetrofitService.RetrofitProjects"
+                                            ]
+                                        },
+                                        "DataFieldForAction::RetrofitService.createDefaultTargetFeature::RetrofitService.RetrofitProjects": {
+                                            "text": "{i18n>defaultRetrofitTarget.CreateFeature}",
+                                            "enabled": true,
+                                            "visible": true
+                                        },
+                                        "DataFieldForAction::RetrofitService.createDefaultTargetTransports::RetrofitService.RetrofitProjects": {
+                                            "text": "{i18n>defaultRetrofitTarget.CreateTransport}",
+                                            "enabled": true,
+                                            "visible": true
+                                        }
+                                    },
                                     "fields": {
                                         "defaultWorkbenchTransportId": {
                                             "label": "{i18n>defaultRetrofitTarget.WorkbenchTransport}",
@@ -332,6 +353,7 @@
                     }
                 }
             }
+            
         }
     },
     "sap.fiori": {

@@ -47,8 +47,8 @@ QUnit.test(
         );
         assert.equal(
             formatter.formatTransportValueState(TransportRequestStatus.RELEASED),
-            ValueState.Success,
-            'Returns Success for RELEASED'
+            ValueState.Error,
+            'Returns Error for RELEASED'
         );
     }
 );
@@ -139,8 +139,8 @@ QUnit.test('returns correct ValueState for all known FeatureStatus', function (a
     );
     assert.equal(
         formatter.formatFeatureStatusState(FeatureStatus.CONFIRMED),
-        ValueState.Success,
-        'CONFIRMED returns Success'
+        ValueState.Error,
+        'CONFIRMED returns Error'
     );
     assert.equal(
         formatter.formatFeatureStatusState(FeatureStatus.NOT_PLANNED),

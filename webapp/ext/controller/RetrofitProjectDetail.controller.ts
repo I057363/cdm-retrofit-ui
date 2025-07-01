@@ -4,6 +4,7 @@ import Context from 'sap/ui/model/odata/v4/Context';
 import ControllerExtension from 'sap/ui/core/mvc/ControllerExtension';
 import Message from 'sap/ui/core/message/Message';
 import MessageType from 'sap/ui/core/message/MessageType';
+import ModelHelper from '../../model/ModelHelper';
 
 /**
  * @namespace com.sap.calm.imp.cdm.retrofit.ui.ext.controller
@@ -20,16 +21,26 @@ export default class RetrofitProjectDetail extends ControllerExtension {
                     'defaultTargetFeatureId',
                     'defaultTargetFeatureTitle',
                 ]);
-                const oExtensionAPI = this.base.getExtensionAPI();
 
-                const oErrorMessage = new Message({
-                    type: MessageType.Error,
-                    message: oExtensionAPI
-                        .getModel('i18n')
-                        .getResourceBundle()
-                        .getText('defaultRetrofitTargetError'),
-                });
-                oExtensionAPI.showMessages([oErrorMessage]);
+                const oDataModel = await oBindingContext.requestObject(oBindingContext.getPath());
+
+                if (
+                    !ModelHelper.ifDefaultTargetStatusOK(
+                        oDataModel.defaultTargetFeatureStatus,
+                        oDataModel.defaultWorkbenchTransportStatus,
+                        oDataModel.defaultCustomizingTransportStatus
+                    )
+                ) {
+                    const oExtensionAPI = this.base.getExtensionAPI();
+                    const oErrorMessage = new Message({
+                        type: MessageType.Error,
+                        message: oExtensionAPI
+                            .getModel('i18n')
+                            .getResourceBundle()
+                            .getText('defaultRetrofitTargetError'),
+                    });
+                    oExtensionAPI.showMessages([oErrorMessage]);
+                }
             },
         },
     };

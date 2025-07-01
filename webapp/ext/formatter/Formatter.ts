@@ -41,9 +41,27 @@ const RETROFIT_CATEGORY_TEXT_MAPPING = new Map([
 
 const RETROFIT_CATEGORY_STATE_MAPPING = new Map([[RetrofitCategory.MANUAL, ValueState.Error]]);
 
-const RETROFIT_STATUS_MAPPING = new Map([[RetrofitStatus.OPEN, 'retrofit.status.open']]);
+const RETROFIT_STATUS_MAPPING = new Map([
+    [RetrofitStatus.WAIT_FOR_CATEGORIZATION, 'retrofit.status.waitForCategorization'],
+    [RetrofitStatus.OPEN, 'retrofit.status.open'],
+    [RetrofitStatus.CATEGORIZATION_ERROR, 'retrofit.status.categorizationError'],
+    [RetrofitStatus.RETROFIT_STATED, 'retrofit.status.retrofitStated'],
+    [RetrofitStatus.RETROFIT_ERROR, 'retrofit.status.retrofitError'],
+    [RetrofitStatus.RETROFITTED, 'retrofit.status.retrofitted'],
+    [RetrofitStatus.MANUALLY_RETROFITTED, 'retrofit.status.manuallyRetrofitted'],
+    [RetrofitStatus.PARTIALLY_RETROFITTED, 'retrofit.status.partiallyRetrofitted'],
+]);
 
-const RETROFIT__STATUS_STATE_MAPPING = new Map([[RetrofitStatus.OPEN, ValueState.None]]);
+const RETROFIT__STATUS_STATE_MAPPING = new Map([
+    [RetrofitStatus.OPEN, ValueState.None],
+    [RetrofitStatus.WAIT_FOR_CATEGORIZATION, ValueState.None],
+    [RetrofitStatus.CATEGORIZATION_ERROR, ValueState.None],
+    [RetrofitStatus.RETROFIT_STATED, ValueState.None],
+    [RetrofitStatus.RETROFIT_ERROR, ValueState.Error],
+    [RetrofitStatus.RETROFITTED, ValueState.Success],
+    [RetrofitStatus.MANUALLY_RETROFITTED, ValueState.None],
+    [RetrofitStatus.PARTIALLY_RETROFITTED, ValueState.None],
+]);
 
 export default {
     oBundle: new UnifiedResourceBundle(),

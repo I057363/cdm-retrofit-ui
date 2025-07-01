@@ -247,6 +247,12 @@
                                     }
                                 },
                                 "toRetrofitHeadData/@com.sap.vocabularies.UI.v1.LineItem#RetrofitHeadData": {
+                                    "tableSettings": {
+                                        "type": "ResponsiveTable",
+                                        "disableCopyToClipboard": true,
+                                        "enableExport": false,
+                                        "enablePaste": false
+                                    },
                                     "columns": {
                                         "sourceTransportId": {
                                             "header": "{i18n>items.sourceTransport}",
@@ -322,11 +328,6 @@
                                                 "placement": "After"
                                             }
                                         }
-                                    }
-                                },
-                                "@com.sap.vocabularies.UI.v1.LineItem": {
-                                    "tableSettings": {
-                                        "type": "ResponsiveTable"
                                     }
                                 }
                             },

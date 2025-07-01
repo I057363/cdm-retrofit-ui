@@ -256,7 +256,7 @@
                                     "columns": {
                                         "sourceTransportId": {
                                             "header": "{i18n>items.sourceTransport}",
-                                            "property": [
+                                            "properties": [
                                                 "sourceTransportId",
                                                 "sourceTransportType"
                                             ],
@@ -264,11 +264,13 @@
                                             "position": {
                                                 "anchor": "",
                                                 "placement": "After"
+                                            },
+                                            "exportSettings": {
                                             }
                                         },
                                         "sourceTransportFeatureTitle": {
                                             "header": "{i18n>items.sourceFeature}",
-                                            "property": [
+                                            "properties": [
                                                 "sourceTransportFeatureId",
                                                 "sourceTransportFeatureTitle",
                                                 "sourceTransportFeatureUniversalId"
@@ -277,20 +279,25 @@
                                             "position": {
                                                 "anchor": "sourceTransportId",
                                                 "placement": "After"
+                                            },
+                                            "exportSettings": {
+                                                "template": "{1}"
                                             }
                                         },
                                         "targetTransportId": {
                                             "header": "{i18n>items.targetTransport}",
-                                            "property": "targetTransportId",
+                                            "properties": ["targetTransportId"],
                                             "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.ItemsTargetTransportColumn",
                                             "position": {
                                                 "anchor": "sourceTransportFeatureTitle",
                                                 "placement": "After"
+                                            },
+                                            "exportSettings": {
                                             }
                                         },
                                         "targetTransportFeatureTitle": {
                                             "header": "{i18n>items.targetFeature}",
-                                            "property": [
+                                            "properties": [
                                                 "targetTransportFeatureTitle",
                                                 "targetTransportFeatureId",
                                                 "targetTransportFeatureUniversalId"
@@ -299,33 +306,42 @@
                                             "position": {
                                                 "anchor": "targetTransportId",
                                                 "placement": "After"
+                                            },
+                                            "exportSettings": {
+                                                "template": "{0}"
                                             }
                                         },
                                         "category": {
                                             "header": "{i18n>items.category}",
-                                            "property": "category",
+                                            "properties": ["category"],
                                             "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.ItemsRetrofitCategoryColumn",
                                             "position": {
                                                 "anchor": "targetTransportFeatureTitle",
                                                 "placement": "After"
+                                            },
+                                            "exportSettings": {
                                             }
                                         },
                                         "sequenceDependency": {
                                             "header": "{i18n>items.sequenceDependency}",
-                                            "property": "sequenceDependency",
+                                            "properties": ["sequenceDependency"],
                                             "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.ItemsSequenceDependenceColumn",
                                             "position": {
                                                 "anchor": "category",
                                                 "placement": "After"
+                                            },
+                                            "exportSettings": {
                                             }
                                         },
                                         "status": {
                                             "header": "{i18n>items.status}",
-                                            "property": "status",
+                                            "properties": ["status"],
                                             "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.ItemsRetrofitStatusColumn",
                                             "position": {
                                                 "anchor": "sequenceDependency",
                                                 "placement": "After"
+                                            },
+                                            "exportSettings": {
                                             }
                                         }
                                     }

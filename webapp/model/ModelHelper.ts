@@ -34,7 +34,7 @@ export default class ModelHelper {
         return { operator, value: 0 };
     }
 
-    public static ifDefaultTargetStatusOK(
+    public static isDefaultTargetStatusNotOk(
         defaultFeatureStatus: string,
         defaultWorkbenchTrStatus: string,
         defaultCustomizingTrStatus: string
@@ -44,6 +44,6 @@ export default class ModelHelper {
         const isCustomizingReleased =
             TransportRequestStatus.RELEASED === defaultCustomizingTrStatus;
 
-        return !(isFeatureConfirmed || isWorkbenchReleased || isCustomizingReleased);
+        return isFeatureConfirmed || isWorkbenchReleased || isCustomizingReleased;
     }
 }

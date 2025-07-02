@@ -25,7 +25,7 @@ export default class RetrofitProjectDetail extends ControllerExtension {
                 const oDataModel = await oBindingContext.requestObject(oBindingContext.getPath());
 
                 if (
-                    !ModelHelper.ifDefaultTargetStatusOK(
+                    ModelHelper.isDefaultTargetStatusNotOk(
                         oDataModel.defaultTargetFeatureStatus,
                         oDataModel.defaultWorkbenchTransportStatus,
                         oDataModel.defaultCustomizingTransportStatus

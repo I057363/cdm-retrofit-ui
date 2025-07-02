@@ -5,9 +5,9 @@
     <ObjectStatus
         core:require="{formatter: 'com/sap/calm/imp/cdm/retrofit/ui/ext/formatter/Formatter'}"
         inverted="true"
-        id="transportStatus"
+        id="defaultCustomizingTransportStatus"
         class="sapMObjectStatusLongText"
-        text="{path: 'defaultTransportStatus', formatter: 'formatter.formatTransportStateText'}"
-        state="{path:'defaultTransportStatus', formatter: 'formatter.formatTransportValueState'}"
+        text="{path: 'defaultCustomizingTransportStatus', formatter: 'formatter.formatTransportStateText'}"
+        state="{path:'defaultCustomizingTransportStatus', formatter: 'formatter.formatTransportValueState'}"
     />
 </core:FragmentDefinition>

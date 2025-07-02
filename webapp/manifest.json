@@ -251,7 +251,13 @@
                                         "type": "ResponsiveTable",
                                         "disableCopyToClipboard": true,
                                         "enableExport": false,
-                                        "enablePaste": false
+                                        "enablePaste": false,
+                                        "personalization": {
+                                            "column": true,
+                                            "sort": false,
+                                            "group": false,
+                                            "filter": false
+                                        }
                                     },
                                     "columns": {
                                         "sourceTransportId": {

@@ -1,6 +1,6 @@
 enum RetrofitStatus {
     OPEN = 'Open',
-    WAIT_FOR_CATEGORIZATION = 'WaitforCategorization',
+    WAIT_FOR_CATEGORIZATION = 'WaitForCategorization',
     CATEGORIZATION_ERROR = 'CategorizationError',
     RETROFIT_STARTED = 'RetrofitStarted',
     RETROFIT_ERROR = 'RetrofitError',

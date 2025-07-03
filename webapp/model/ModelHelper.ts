@@ -2,6 +2,8 @@ import Constants from '../constant/Constants';
 import FilterOperator from 'sap/ui/model/FilterOperator';
 import UnifiedResourceBundle from './UnifiedResourceBundle';
 import JSONModel from 'sap/ui/model/json/JSONModel';
+import FeatureStatus from '../ext/enum/FeatureStatus';
+import TransportRequestStatus from '../ext/enum/TransportRequestStatus';
 
 /**
  *@namespace com.sap.calm.imp.cdm.retrofit.ui.model
@@ -30,5 +32,18 @@ export default class ModelHelper {
                     : FilterOperator.EQ;
         }
         return { operator, value: 0 };
+    }
+
+    public static isDefaultTargetStatusNotOk(
+        defaultFeatureStatus: string,
+        defaultWorkbenchTrStatus: string,
+        defaultCustomizingTrStatus: string
+    ): boolean {
+        const isFeatureConfirmed = FeatureStatus.CONFIRMED === defaultFeatureStatus;
+        const isWorkbenchReleased = TransportRequestStatus.RELEASED === defaultWorkbenchTrStatus;
+        const isCustomizingReleased =
+            TransportRequestStatus.RELEASED === defaultCustomizingTrStatus;
+
+        return isFeatureConfirmed || isWorkbenchReleased || isCustomizingReleased;
     }
 }

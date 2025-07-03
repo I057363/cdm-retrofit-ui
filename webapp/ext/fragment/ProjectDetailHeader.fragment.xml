@@ -13,6 +13,12 @@
             renderType="Bare"
             wrap="Wrap"
         >
+            <layoutData>
+                <FlexItemData
+                    id="sourceProjectFlexItemData"
+                    minHeight="1.5rem"
+                />
+            </layoutData>
             <Label
                 id="sourceProjectLabel"
                 text="{i18n>sourceProjectLabel}"
@@ -70,8 +76,8 @@
                 />
             </layoutData>
             <Label
-                id="systemLabel"
-                text="{i18n>systemLabel}"
+                id="targetSystemLabel"
+                text="{i18n>targetSystemLabel}"
                 showColon="true"
                 labelFor="system"
                 class="sapUiTinyMarginEnd"

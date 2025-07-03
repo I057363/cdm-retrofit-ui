@@ -1,0 +1,28 @@
+<core:FragmentDefinition
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m"
+    xmlns:control="sap.fe.macros.controls"
+    xmlns:field="sap.fe.macros.field"
+    xmlns:macros="sap.fe.macros"
+>
+    <control:FieldWrapper
+        id="fieldWrapperCustomizingTransportId"
+        editMode="{= %{ui>/isEditable} ? 'Editable' : 'Display'}"
+    >
+        <control:contentDisplay>
+            <Link
+                core:require="{formatter: 'com/sap/calm/imp/cdm/retrofit/ui/ext/formatter/Formatter'}"
+                wrapping="true"
+                id="defaultCustomizingTransport"
+                text="{defaultCustomizingTransportId}"
+                press=".extension.com.sap.calm.imp.cdm.retrofit.ui.ext.controller.RetrofitProjectDetail.onTransportLinkPress(${defaultCustomizingTransportId})"
+            />
+        </control:contentDisplay>
+        <control:contentEdit>
+            <macros:Field
+                metaPath="defaultCustomizingTransportId"
+                id="transportIdCustomizingSelect"
+            />
+        </control:contentEdit>
+    </control:FieldWrapper>
+</core:FragmentDefinition>

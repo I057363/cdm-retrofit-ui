@@ -1,0 +1,29 @@
+<core:FragmentDefinition
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m"
+    xmlns:control="sap.fe.macros.controls"
+    xmlns:field="sap.fe.macros.field"
+    xmlns:macros="sap.fe.macros"
+>
+    <control:FieldWrapper
+        id="fieldWrapperWorkbenchTransportId"
+        editMode="{= %{ui>/isEditable} ? 'Editable' : 'Display'}"
+    >
+        <control:contentDisplay>
+            <Link
+                core:require="{formatter: 'com/sap/calm/imp/cdm/retrofit/ui/ext/formatter/Formatter'}"
+                wrapping="true"
+                id="defaultWorkbenchTransport"
+                text="{defaultWorkbenchTransportId}"
+                press=".extension.com.sap.calm.imp.cdm.retrofit.ui.ext.controller.RetrofitProjectDetail.onTransportLinkPress(${defaultWorkbenchTransportId})"
+            />
+        </control:contentDisplay>
+
+        <control:contentEdit>
+            <macros:Field
+                metaPath="defaultWorkbenchTransportId"
+                id="workbenchTransportIdSelect"
+            />
+        </control:contentEdit>
+    </control:FieldWrapper>
+</core:FragmentDefinition>

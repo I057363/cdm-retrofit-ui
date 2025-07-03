@@ -6,7 +6,7 @@
         core:require="{formatter: 'com/sap/calm/imp/cdm/retrofit/ui/ext/formatter/Formatter'}"
         wrapping="true"
         id="itemsTargetFeatureTitle"
-        text="{parts:[{path: 'targetTransportFeatureTitle'}, {path: 'targetTransportFeatureUniversalId'}], formatter: 'formatter.formatFeatureTitle'}"
+        text="{targetTransportFeatureTitle}"
         press=".extension.com.sap.calm.imp.cdm.retrofit.ui.ext.controller.RetrofitProjectDetail.onFeatureLinkPress(${targetTransportFeatureId})"
     />
 </core:FragmentDefinition>

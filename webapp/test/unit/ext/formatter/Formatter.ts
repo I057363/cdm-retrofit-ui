@@ -47,8 +47,8 @@ QUnit.test(
         );
         assert.equal(
             formatter.formatTransportValueState(TransportRequestStatus.RELEASED),
-            ValueState.Success,
-            'Returns Success for RELEASED'
+            ValueState.Error,
+            'Returns Error for RELEASED'
         );
     }
 );
@@ -139,8 +139,8 @@ QUnit.test('returns correct ValueState for all known FeatureStatus', function (a
     );
     assert.equal(
         formatter.formatFeatureStatusState(FeatureStatus.CONFIRMED),
-        ValueState.Success,
-        'CONFIRMED returns Success'
+        ValueState.Error,
+        'CONFIRMED returns Error'
     );
     assert.equal(
         formatter.formatFeatureStatusState(FeatureStatus.NOT_PLANNED),
@@ -196,12 +196,53 @@ QUnit.test('formatRetrofitCategoryState returns correct ValueState', function (a
     );
 });
 
-QUnit.test('formatRetrofitStatusText returns i18n key for known status', function (assert) {
-    assert.equal(
-        formatter.formatRetrofitStatusText(RetrofitStatus.OPEN),
-        'Open',
-        'Returns correct i18n key for OPEN'
-    );
+QUnit.test(
+    'formatRetrofitStatusText returns correct text for all known statuses',
+    function (assert) {
+        assert.equal(
+            formatter.formatRetrofitStatusText(RetrofitStatus.WAIT_FOR_CATEGORIZATION),
+            'Waiting for Categorization',
+            'Returns correct text for WAIT_FOR_CATEGORIZATION'
+        );
+        assert.equal(
+            formatter.formatRetrofitStatusText(RetrofitStatus.OPEN),
+            'Open',
+            'Returns correct text for OPEN'
+        );
+        assert.equal(
+            formatter.formatRetrofitStatusText(RetrofitStatus.CATEGORIZATION_ERROR),
+            'Categorization Error',
+            'Returns correct text for CATEGORIZATION_ERROR'
+        );
+        assert.equal(
+            formatter.formatRetrofitStatusText(RetrofitStatus.RETROFIT_STARTED),
+            'Retrofit Started',
+            'Returns correct text for RETROFIT_STATED'
+        );
+        assert.equal(
+            formatter.formatRetrofitStatusText(RetrofitStatus.RETROFIT_ERROR),
+            'Retrofit Error',
+            'Returns correct text for RETROFIT_ERROR'
+        );
+        assert.equal(
+            formatter.formatRetrofitStatusText(RetrofitStatus.RETROFITTED),
+            'Retrofitted',
+            'Returns correct text for RETROFITTED'
+        );
+        assert.equal(
+            formatter.formatRetrofitStatusText(RetrofitStatus.MANUALLY_RETROFITTED),
+            'Manually Retrofitted',
+            'Returns correct text for MANUALLY_RETROFITTED'
+        );
+        assert.equal(
+            formatter.formatRetrofitStatusText(RetrofitStatus.PARTIALLY_RETROFITTED),
+            'Partially Retrofitted',
+            'Returns correct text for PARTIALLY_RETROFITTED'
+        );
+    }
+);
+
+QUnit.test('formatRetrofitStatusText returns empty string for unknown status', function (assert) {
     assert.equal(
         formatter.formatRetrofitStatusText('UNKNOWN_STATUS' as RetrofitStatus),
         '',
@@ -209,12 +250,53 @@ QUnit.test('formatRetrofitStatusText returns i18n key for known status', functio
     );
 });
 
-QUnit.test('formatRetrofitStatusState returns correct ValueState', function (assert) {
-    assert.equal(
-        formatter.formatRetrofitStatusState(RetrofitStatus.OPEN),
-        ValueState.None,
-        'Returns None for OPEN'
-    );
+QUnit.test(
+    'formatRetrofitStatusState returns correct ValueState for all known statuses',
+    function (assert) {
+        assert.equal(
+            formatter.formatRetrofitStatusState(RetrofitStatus.OPEN),
+            ValueState.None,
+            'Returns None for OPEN'
+        );
+        assert.equal(
+            formatter.formatRetrofitStatusState(RetrofitStatus.WAIT_FOR_CATEGORIZATION),
+            ValueState.None,
+            'Returns None for WAIT_FOR_CATEGORIZATION'
+        );
+        assert.equal(
+            formatter.formatRetrofitStatusState(RetrofitStatus.CATEGORIZATION_ERROR),
+            ValueState.None,
+            'Returns None for CATEGORIZATION_ERROR'
+        );
+        assert.equal(
+            formatter.formatRetrofitStatusState(RetrofitStatus.RETROFIT_STARTED),
+            ValueState.None,
+            'Returns None for RETROFIT_STATED'
+        );
+        assert.equal(
+            formatter.formatRetrofitStatusState(RetrofitStatus.RETROFIT_ERROR),
+            ValueState.Error,
+            'Returns Error for RETROFIT_ERROR'
+        );
+        assert.equal(
+            formatter.formatRetrofitStatusState(RetrofitStatus.RETROFITTED),
+            ValueState.Success,
+            'Returns Success for RETROFITTED'
+        );
+        assert.equal(
+            formatter.formatRetrofitStatusState(RetrofitStatus.MANUALLY_RETROFITTED),
+            ValueState.None,
+            'Returns None for MANUALLY_RETROFITTED'
+        );
+        assert.equal(
+            formatter.formatRetrofitStatusState(RetrofitStatus.PARTIALLY_RETROFITTED),
+            ValueState.None,
+            'Returns None for PARTIALLY_RETROFITTED'
+        );
+    }
+);
+
+QUnit.test('formatRetrofitStatusState returns Information for unknown status', function (assert) {
     assert.equal(
         formatter.formatRetrofitStatusState('UNKNOWN_STATUS' as RetrofitStatus),
         ValueState.Information,

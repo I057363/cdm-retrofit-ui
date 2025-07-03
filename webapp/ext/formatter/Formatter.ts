@@ -21,7 +21,7 @@ const FEATURE_STATUS_ID_2_STATE: Map<string, ValueState> = new Map([
     [FeatureStatus.IN_TESTING, ValueState.Information],
     [FeatureStatus.SUCCESSFULLY_TESTED, ValueState.Information],
     [FeatureStatus.APPROVED_FOR_DEPLOYMENT, ValueState.Information],
-    [FeatureStatus.CONFIRMED, ValueState.Success],
+    [FeatureStatus.CONFIRMED, ValueState.Error],
     [FeatureStatus.NOT_PLANNED, ValueState.Information],
 ]);
 
@@ -32,7 +32,7 @@ const TRANSPORT_STATUS_I18N_MAPPING = new Map([
 
 const TRANSPORT_INVERTED_STATUS_STATE_MAPPING = new Map([
     [TransportRequestStatus.MODIFIABLE, ValueState.Information],
-    [TransportRequestStatus.RELEASED, ValueState.Success],
+    [TransportRequestStatus.RELEASED, ValueState.Error],
 ]);
 
 const RETROFIT_CATEGORY_TEXT_MAPPING = new Map([
@@ -41,9 +41,27 @@ const RETROFIT_CATEGORY_TEXT_MAPPING = new Map([
 
 const RETROFIT_CATEGORY_STATE_MAPPING = new Map([[RetrofitCategory.MANUAL, ValueState.Error]]);
 
-const RETROFIT_STATUS_MAPPING = new Map([[RetrofitStatus.OPEN, 'retrofit.status.open']]);
+const RETROFIT_STATUS_MAPPING = new Map([
+    [RetrofitStatus.WAIT_FOR_CATEGORIZATION, 'retrofit.status.waitForCategorization'],
+    [RetrofitStatus.OPEN, 'retrofit.status.open'],
+    [RetrofitStatus.CATEGORIZATION_ERROR, 'retrofit.status.categorizationError'],
+    [RetrofitStatus.RETROFIT_STARTED, 'retrofit.status.retrofitStarted'],
+    [RetrofitStatus.RETROFIT_ERROR, 'retrofit.status.retrofitError'],
+    [RetrofitStatus.RETROFITTED, 'retrofit.status.retrofitted'],
+    [RetrofitStatus.MANUALLY_RETROFITTED, 'retrofit.status.manuallyRetrofitted'],
+    [RetrofitStatus.PARTIALLY_RETROFITTED, 'retrofit.status.partiallyRetrofitted'],
+]);
 
-const RETROFIT__STATUS_STATE_MAPPING = new Map([[RetrofitStatus.OPEN, ValueState.None]]);
+const RETROFIT__STATUS_STATE_MAPPING = new Map([
+    [RetrofitStatus.OPEN, ValueState.None],
+    [RetrofitStatus.WAIT_FOR_CATEGORIZATION, ValueState.None],
+    [RetrofitStatus.CATEGORIZATION_ERROR, ValueState.None],
+    [RetrofitStatus.RETROFIT_STARTED, ValueState.None],
+    [RetrofitStatus.RETROFIT_ERROR, ValueState.Error],
+    [RetrofitStatus.RETROFITTED, ValueState.Success],
+    [RetrofitStatus.MANUALLY_RETROFITTED, ValueState.None],
+    [RetrofitStatus.PARTIALLY_RETROFITTED, ValueState.None],
+]);
 
 export default {
     oBundle: new UnifiedResourceBundle(),

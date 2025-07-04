@@ -1,4 +1,6 @@
 Feature: Retrofit Project List feature
+
+    @CALMBUILDPRODUCTBACKLOG-83094
     Scenario: Check Open Retrofits filter in project list page
         Given I open the application
         Then I should see the filter 'openRetrofitCountFilterMultiComboBox' with below items
@@ -30,6 +32,7 @@ Feature: Retrofit Project List feature
             | CN Test project 2 | I19.100      | 0                 |
             | CN Test project 2 | I19.200      | 100               |
 
+    @CALMBUILDPRODUCTBACKLOG-83094
     Scenario: Check Target System filter in project list page
         Given I open the application
         Then I select the retrofit project list for filter 'Target System' with below items
@@ -40,6 +43,7 @@ Feature: Retrofit Project List feature
             | I19.100      | CN Test project 1 | 5                 |
             | I19.200      | CN Test project 2 | 100               |
 
+    @CALMBUILDPRODUCTBACKLOG-83094
     Scenario: Check search in project list page
         Given I open the application
         Then I search '100' in the project list page
@@ -52,6 +56,7 @@ Feature: Retrofit Project List feature
             | projectName       | targetTenant | openRetrofitCount |
             | CN Test project 2 | I19.200      | 100               |
 
+    @CALMBUILDPRODUCTBACKLOG-83094
     Scenario: Check adapt filter in project list page
         Given I open the application
         Then I could check below columns from button adapt filter

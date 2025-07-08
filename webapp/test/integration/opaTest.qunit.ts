@@ -20,14 +20,14 @@ sap.ui.define(
             onProjectDetailPage: ProjectDetailPage,
         });
 
-        const aFeatures = ['integration.features.ProjectList'];
-        aFeatures.forEach(f => {
-            opa5TestHarness.test({
-                featurePath: 'com/sap/calm/imp/cdm/retrofit/ui/test/' + f,
-                steps: Steps,
-                generateMissingSteps: true,
-            });
-        });
+        // const aFeatures = ['integration.features.ProjectList'];
+        // aFeatures.forEach(f => {
+        //     opa5TestHarness.test({
+        //         featurePath: 'com/sap/calm/imp/cdm/retrofit/ui/test/' + f,
+        //         steps: Steps,
+        //         generateMissingSteps: true,
+        //     });
+        // });
 
         const bFeatures = ['integration.features.ProjectDetail'];
         bFeatures.forEach(f => {

@@ -1,63 +1,95 @@
 import StepDefinitions from 'sap/ui/test/gherkin/StepDefinitions';
 import dataTableUtils from 'sap/ui/test/gherkin/dataTableUtils';
 
-interface TableFields {
-    projectId: string;
+interface HeaderFields {
+    pageTitle: string;
+    sourceProjectName: string;
+    targetProjectName: string;
     targetTenant: string;
-    projectName: string;
-    openRetrofitCount: number;
 }
+
+interface FormFields {
+    targetFeatureTitle: string;
+    workbenchTransport: string;
+    customizingTransport: string;
+    targetFeatureStatusText: string;
+    targetFeatureStatusState: string;
+    workbenchTransportStatusText: string;
+    workbenchTransportStatusState: string;
+    customizingTransportStatusText: string;
+    customizingTransportStatusState: string;
+}
+
 export default class ProjectDetailSteps {
     public static register(steps: StepDefinitions) {
-        steps.register(/^I open the application$/, Given => {
-            Given.iStartMyApp();
+        steps.register(/^I should see the project detail page$/, (Given, When, Then) => {
+            Then.onProjectDetailPage.iSeeThisPage();
         });
 
         steps.register(
-            /^I select the retrofit project list for filter '(.*)' with below items$/,
-            function (filterId: string, selectedItems: string[], _Given, When, Then) {
-                let needClearFilter = true;
-                selectedItems.forEach(item => {
-                    When.onProjectDetailPage
-                        .onFilterBar()
-                        .iChangeFilterField(filterId, item, needClearFilter);
-                    //if change filter is not followed by the iCheckFilterField, it won't work for muli-select items
-                    Then.onProjectDetailPage.onFilterBar().iCheckFilterField(filterId, item);
-                    if (needClearFilter) {
-                        needClearFilter = false;
-                    }
-                });
+            /^I should see the project detail page with header data$/,
+            function (tableContents, Given, When, Then) {
+                const expectedRows = dataTableUtils.toTable(tableContents) as HeaderFields[];
+                if (expectedRows.length === 0) {
+                    throw new Error('No header data provided in tableContents.');
+                }
+
+                Then.onProjectDetailPage.onHeader().iCheckTitle(expectedRows[0].pageTitle);
+
+                Then.onProjectDetailPage.iCheckLinkById(
+                    'projectDescription--sourceProjectName',
+                    expectedRows[0].sourceProjectName
+                );
+
+                Then.onProjectDetailPage.iCheckLinkById(
+                    'projectDescription--targetProjectName',
+                    expectedRows[0].targetProjectName
+                );
+                Then.onProjectDetailPage.iCheckTextById(
+                    'projectDescription--system',
+                    expectedRows[0].targetTenant
+                );
             }
         );
 
         steps.register(
-            /^I should see the project list page with the table contents$/,
-            function (tableContents, _Given, _When, Then) {
-                const expectedRows = dataTableUtils.toTable(tableContents) as TableFields[];
-                Then.onProjectDetailPage.onTable().iCheckRows(expectedRows.length);
-                expectedRows.forEach(item => {
-                    Then.onProjectDetailPage.onTable().iCheckRows(item);
-                });
-            }
-        );
+            /^I should see the Default Retrofit Targets Section with data$/,
+            function (tableContents, Given, When, Then) {
+                const expectedRows = dataTableUtils.toTable(tableContents) as FormFields[];
+                if (expectedRows.length === 0) {
+                    throw new Error('No form data provided in tableContents.');
+                }
 
-        steps.register(
-            /^I search '(.*)' in the project list page$/,
-            function (filterId: string, _Given, When) {
-                When.onProjectDetailPage.onFilterBar().iChangeSearchField(filterId);
-            }
-        );
+                Then.onProjectDetailPage.iCheckLinkById(
+                    'defaultRetrofitFeature::defaultTargetFeatureTitle--defaultTargetFeatureTitle',
+                    expectedRows[0].targetFeatureTitle
+                );
+                Then.onProjectDetailPage.iCheckLinkById(
+                    'defaultRetrofitTransports::defaultWorkbenchTransportId--defaultWorkbenchTransport',
+                    expectedRows[0].workbenchTransport
+                );
+                Then.onProjectDetailPage.iCheckLinkById(
+                    'defaultRetrofitTransports::defaultCustomizingTransportId--defaultCustomizingTransport',
+                    expectedRows[0].customizingTransport
+                );
 
-        steps.register(
-            /^I could check below columns from button adapt filter$/,
-            function (selectedItems: string[], _Given, When, Then) {
-                selectedItems.forEach(item => {
-                    When.onProjectDetailPage.onFilterBar().iOpenFilterAdaptation();
-                    Then.onProjectDetailPage
-                        .onFilterBar()
-                        .iCheckAdaptationFilterField(item, { selected: true });
-                    When.onProjectDetailPage.onFilterBar().iConfirmFilterAdaptation();
-                });
+                Then.onProjectDetailPage.iCheckObjectStatusById(
+                    'defaultRetrofitFeature::defaultTargetFeatureStatus--defaultTargetFeatureStatus',
+                    expectedRows[0].targetFeatureStatusText,
+                    expectedRows[0].targetFeatureStatusState
+                );
+
+                Then.onProjectDetailPage.iCheckObjectStatusById(
+                    'defaultRetrofitTransports::defaultWorkbenchTransportStatus--defaultWorkbenchTransportStatus',
+                    expectedRows[0].workbenchTransportStatusText,
+                    expectedRows[0].workbenchTransportStatusState
+                );
+
+                Then.onProjectDetailPage.iCheckObjectStatusById(
+                    'defaultRetrofitTransports::defaultCustomizingTransportStatus--defaultCustomizingTransportStatus',
+                    expectedRows[0].customizingTransportStatusText,
+                    expectedRows[0].customizingTransportStatusState
+                );
             }
         );
     }

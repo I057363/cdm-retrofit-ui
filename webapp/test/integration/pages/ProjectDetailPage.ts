@@ -1,8 +1,52 @@
 import ObjectPage from 'sap/fe/test/ObjectPage';
+import Opa5 from 'sap/ui/test/Opa5';
 
 const customPageDefinitions = {
     actions: {},
-    assertions: {},
+    assertions: {
+        iCheckLinkById: function (sId: string, sValue: string) {
+            return this.waitFor({
+                controlType: 'sap.m.Link',
+                id: new RegExp(sId),
+                success: function (oElements: any[]) {
+                    const oElement = oElements[0];
+                    Opa5.assert.equal(oElement.getText(), sValue, 'Checking Link: ' + sId);
+                },
+                errorMessage: 'Checking Link: ' + sId + ' -- Assertion Failed',
+            });
+        },
+        iCheckTextById: function (sId: string, sValue: string) {
+            return this.waitFor({
+                controlType: 'sap.m.Text',
+                id: new RegExp(sId),
+                success: function (oElements: any[]) {
+                    const oElement = oElements[0];
+                    Opa5.assert.equal(oElement.getText(), sValue, 'Checking Text: ' + sId);
+                },
+                errorMessage: 'Checking Text: ' + sId + ' -- Assertion Failed',
+            });
+        },
+        iCheckObjectStatusById: function (sId: string, sValue: string, sState: string) {
+            return this.waitFor({
+                controlType: 'sap.m.ObjectStatus',
+                id: new RegExp(sId),
+                success: function (oElements: any[]) {
+                    const oElement = oElements[0];
+                    Opa5.assert.equal(
+                        oElement.getText(),
+                        sValue,
+                        'Checking ObjectStatus text: ' + sId
+                    );
+                    Opa5.assert.equal(
+                        oElement.getState(),
+                        sState,
+                        'Checking ObjectStatus state: ' + sId
+                    );
+                },
+                errorMessage: 'Checking ObjectStatus: ' + sId + ' -- Assertion Failed',
+            });
+        },
+    },
 };
 
 const onProjectDetailPage = new ObjectPage(

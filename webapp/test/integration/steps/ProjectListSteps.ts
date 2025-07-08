@@ -9,8 +9,10 @@ interface TableFields {
 }
 export default class ProjectListSteps {
     public static register(steps: StepDefinitions) {
-        steps.register(/^I open the application$/, Given => {
+        steps.register(/^I open the application$/, (Given, When, Then) => {
             Given.iStartMyApp();
+
+            Then.onProjectListPage.iSeeThisPage();
         });
 
         steps.register(
@@ -58,6 +60,24 @@ export default class ProjectListSteps {
                         .iCheckAdaptationFilterField(item, { selected: true });
                     When.onProjectListPage.onFilterBar().iConfirmFilterAdaptation();
                 });
+            }
+        );
+
+        steps.register(
+            /^I click the line '(.*)' from list table in the project list page$/,
+            function (lineNumber: string, Given) {
+                const parsedLineNumber = Number(lineNumber);
+                if (
+                    isNaN(parsedLineNumber) ||
+                    !Number.isInteger(parsedLineNumber) ||
+                    parsedLineNumber <= 0
+                ) {
+                    throw new Error(
+                        `Invalid line number: "${lineNumber}". Please provide a positive integer greater than 0.`
+                    );
+                }
+
+                Given.onProjectListPage.onTable().iPressRow(parsedLineNumber - 1);
             }
         );
     }

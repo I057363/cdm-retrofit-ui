@@ -20,6 +20,16 @@ interface FormFields {
     customizingTransportStatusState: string;
 }
 
+interface TableFields {
+    sourceTransportId: string;
+    sourceTransportFeatureTitle: string;
+    targetTransportId: string;
+    targetTransportFeatureTitle: string;
+    category: string;
+    sequenceDependency: string;
+    status: string;
+}
+
 export default class ProjectDetailSteps {
     public static register(steps: StepDefinitions) {
         steps.register(/^I should see the project detail page$/, (Given, When, Then) => {
@@ -90,6 +100,17 @@ export default class ProjectDetailSteps {
                     expectedRows[0].customizingTransportStatusText,
                     expectedRows[0].customizingTransportStatusState
                 );
+            }
+        );
+
+        steps.register(
+            /^I should see the Items table with data$/,
+            function (tableContents, _Given, _When, Then) {
+                const expectedRows = dataTableUtils.toTable(tableContents) as TableFields[];
+                Then.onProjectDetailPage.onTable('Items').iCheckRows(expectedRows.length);
+                expectedRows.forEach(item => {
+                    Then.onProjectDetailPage.onTable('Items').iCheckRows(item);
+                });
             }
         );
     }

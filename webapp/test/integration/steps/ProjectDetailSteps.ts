@@ -109,7 +109,17 @@ export default class ProjectDetailSteps {
                 const expectedRows = dataTableUtils.toTable(tableContents) as TableFields[];
                 Then.onProjectDetailPage.onTable('Items').iCheckRows(expectedRows.length);
                 expectedRows.forEach(item => {
-                    Then.onProjectDetailPage.onTable('Items').iCheckRows(item);
+                    const beCheckingRow = {
+                        sourceTransportId: item.sourceTransportId,
+                        sourceTransportFeatureTitle: item.sourceTransportFeatureTitle,
+                        targetTransportId: item.targetTransportId,
+                        targetTransportFeatureTitle: item.targetTransportFeatureTitle,
+                        category: item.category,
+                        sequenceDependency: item.sequenceDependency,
+                        status: item.status,
+                    };
+
+                    Then.onProjectDetailPage.onTable('Items').iCheckRows(beCheckingRow);
                 });
             }
         );

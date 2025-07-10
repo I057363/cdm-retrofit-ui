@@ -110,17 +110,22 @@ export default class ProjectDetailSteps {
                 Then.onProjectDetailPage.onTable('Items').iCheckRows(expectedRows.length);
                 expectedRows.forEach(item => {
                     const beCheckingRow = {
-                        sourceTransportId: item.sourceTransportId,
-                        sourceTransportFeatureTitle: item.sourceTransportFeatureTitle,
-                        targetTransportId: item.targetTransportId,
-                        targetTransportFeatureTitle: item.targetTransportFeatureTitle,
-                        category: item.category,
-                        sequenceDependency: item.sequenceDependency,
-                        status: item.status,
+                        ['Source Transport / Type']: item.sourceTransportId,
+                        ['Source Feature']: item.sourceTransportFeatureTitle,
+                        ['Target Request']: item.targetTransportId,
+                        ['Target Feature']: item.targetTransportFeatureTitle,
+                        ['Category']: item.category,
+                        ['Sequence Dependency']: item.sequenceDependency,
+                        ['Status']: item.status,
                     };
 
                     Then.onProjectDetailPage.onTable('Items').iCheckRows(beCheckingRow);
                 });
+                Then.onProjectDetailPage.onTable('Items').iCheckCells(0, {
+                    ['Source Feature']: { controlType: 'sap.m.Link' },
+                    ['Target Feature']: { controlType: 'sap.m.Link' },
+                });
+                // .and.iCheckCells(0, { ['Target Request']: { controlType: 'sap.m.Link' } });
             }
         );
     }

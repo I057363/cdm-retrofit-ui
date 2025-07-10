@@ -52,8 +52,11 @@ Feature: Retrofit Project Detail feature
             | Category                |
             | Sequence Dependency     |
             | Status                  |
-        Then I click the setting button in the Items table
-        Then I should see the column setting dialog with columns
+        Then I add the columns
+            | Source Description |
+            | Source System      |
+            | Target Description |
+        Then I should see the Items table with columns
             | Source Transport / Type |
             | Source Feature          |
             | Target Request          |
@@ -61,6 +64,10 @@ Feature: Retrofit Project Detail feature
             | Category                |
             | Sequence Dependency     |
             | Status                  |
-            | Source Transport ID     |
-            | Target Transport ID     |
-        When I select the column 'Source Transport ID' and 'Target Transport ID' in the column setting dialog
+            | Source Description      |
+            | Source System           |
+            | Target Description      |
+        Then I remove the columns
+            | Source Description |
+            | Source System      |
+            | Target Description |

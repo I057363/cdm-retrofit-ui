@@ -156,9 +156,36 @@ export default class ProjectDetailSteps {
             }
         );
 
-        // steps.register(
-        //     /^I click the setting button in the Items table$/,
-        //     function (_Given, _When, Then) {}
-        // );
+        steps.register(/^I add the columns$/, function (columns, _Given, When, Then) {
+            const hiddenColumns: string[] = columns;
+            When.onProjectDetailPage
+                .onTable({ property: 'toRetrofitHeadData', qualifier: 'RetrofitHeadData' })
+                .iOpenColumnAdaptation();
+
+            hiddenColumns.forEach(column => {
+                When.onProjectDetailPage
+                    .onTable({ property: 'toRetrofitHeadData', qualifier: 'RetrofitHeadData' })
+                    .iAddAdaptationColumn(column);
+            });
+            Then.onProjectDetailPage
+                .onTable({ property: 'toRetrofitHeadData', qualifier: 'RetrofitHeadData' })
+                .iConfirmColumnAdaptation();
+        });
+
+        steps.register(/^I remove the columns$/, function (columns, _Given, When, Then) {
+            const removeColumns: string[] = columns;
+            When.onProjectDetailPage
+                .onTable({ property: 'toRetrofitHeadData', qualifier: 'RetrofitHeadData' })
+                .iOpenColumnAdaptation();
+
+            removeColumns.forEach(column => {
+                When.onProjectDetailPage
+                    .onTable({ property: 'toRetrofitHeadData', qualifier: 'RetrofitHeadData' })
+                    .iRemoveAdaptationColumn(column);
+            });
+            Then.onProjectDetailPage
+                .onTable({ property: 'toRetrofitHeadData', qualifier: 'RetrofitHeadData' })
+                .iConfirmColumnAdaptation();
+        });
     }
 }

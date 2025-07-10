@@ -21,7 +21,7 @@ sap.ui.define(
         });
 
         const aFeatures = [
-            //'integration.features.ProjectList',
+            // 'integration.features.ProjectList',
             'integration.features.ProjectDetail',
         ];
         aFeatures.forEach(f => {

@@ -15,6 +15,10 @@ export default class ProjectListSteps {
             Then.onProjectListPage.iSeeThisPage();
         });
 
+        steps.register(/^I teardown the application$/, (Given, When, Then) => {
+            Given.iTearDownMyApp();
+        });
+
         steps.register(
             /^I select the retrofit project list for filter '(.*)' with below items$/,
             function (filterId: string, selectedItems: string[], _Given, When, Then) {

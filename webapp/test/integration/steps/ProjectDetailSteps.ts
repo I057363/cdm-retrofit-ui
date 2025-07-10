@@ -132,5 +132,12 @@ export default class ProjectDetailSteps {
                 });
             }
         );
+
+        steps.register(
+            /^I should see the message strip with error message$/,
+            function (tableContents, Given, When, Then) {
+                const message = (dataTableUtils.toObject(tableContents) as string[])[0];
+            }
+        );
     }
 }

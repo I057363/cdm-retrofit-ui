@@ -14,7 +14,6 @@ export default class ProjectListSteps {
 
             Then.onProjectListPage.iSeeThisPage();
         });
-
         steps.register(/^I teardown the application$/, (Given, When, Then) => {
             Given.iTearDownMyApp();
         });

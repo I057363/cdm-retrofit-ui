@@ -32,13 +32,13 @@ interface TableFields {
 
 export default class ProjectDetailSteps {
     public static register(steps: StepDefinitions) {
-        steps.register(/^I should see the project detail page$/, (Given, When, Then) => {
+        steps.register(/^I should see the project detail page$/, (_Given, _When, Then) => {
             Then.onProjectDetailPage.iSeeThisPage();
         });
 
         steps.register(
             /^I should see the project detail page with header data$/,
-            function (tableContents, Given, When, Then) {
+            function (tableContents, _Given, _When, Then) {
                 const expectedRows = dataTableUtils.toTable(tableContents) as HeaderFields[];
                 if (expectedRows.length === 0) {
                     throw new Error('No header data provided in tableContents.');
@@ -64,7 +64,7 @@ export default class ProjectDetailSteps {
 
         steps.register(
             /^I should see the Default Retrofit Targets Section with data$/,
-            function (tableContents, Given, When, Then) {
+            function (tableContents, _Given, _When, Then) {
                 const expectedRows = dataTableUtils.toTable(tableContents) as FormFields[];
                 if (expectedRows.length === 0) {
                     throw new Error('No form data provided in tableContents.');
@@ -134,10 +134,31 @@ export default class ProjectDetailSteps {
         );
 
         steps.register(
-            /^I should see the message strip with error message$/,
-            function (tableContents, Given, When, Then) {
-                const message = (dataTableUtils.toObject(tableContents) as string[])[0];
+            /^I should see the message strip with error message '(.*)'$/,
+            function (message: string, _Given, _When, Then) {
+                Then.onProjectDetailPage.iCheckMessageStrip(message);
             }
         );
+
+        steps.register(
+            /^I should see the Items table with columns$/,
+            function (tableColumns, _Given, _When, Then) {
+                const columnNames: string[] = tableColumns;
+                Then.onProjectDetailPage.onTable('Items').iCheckColumns(columnNames.length, {
+                    0: { header: columnNames[0] },
+                    1: { header: columnNames[1] },
+                    2: { header: columnNames[2] },
+                    3: { header: columnNames[3] },
+                    4: { header: columnNames[4] },
+                    5: { header: columnNames[5] },
+                    6: { header: columnNames[6] },
+                });
+            }
+        );
+
+        // steps.register(
+        //     /^I click the setting button in the Items table$/,
+        //     function (_Given, _When, Then) {}
+        // );
     }
 }

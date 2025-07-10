@@ -46,6 +46,20 @@ const customPageDefinitions = {
                 errorMessage: 'Checking ObjectStatus: ' + sId + ' -- Assertion Failed',
             });
         },
+        iCheckMessageStrip: function (sMessage: string) {
+            return this.waitFor({
+                controlType: 'sap.m.MessageStrip',
+                success: function (oElements: any[]) {
+                    const oElement = oElements[0];
+                    Opa5.assert.equal(
+                        oElement.getText(),
+                        sMessage,
+                        'Checking MessageStrip text: ' + sMessage
+                    );
+                },
+                errorMessage: 'Checking MessageStrip -- Assertion Failed',
+            });
+        },
     },
 };
 

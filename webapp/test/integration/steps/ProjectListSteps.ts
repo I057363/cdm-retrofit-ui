@@ -9,13 +9,10 @@ interface TableFields {
 }
 export default class ProjectListSteps {
     public static register(steps: StepDefinitions) {
-        steps.register(/^I open the application$/, (Given, When, Then) => {
+        steps.register(/^I open the application$/, (Given, _When, Then) => {
             Given.iStartMyApp();
 
             Then.onProjectListPage.iSeeThisPage();
-        });
-        steps.register(/^I teardown the application$/, (Given, When, Then) => {
-            Given.iTearDownMyApp();
         });
 
         steps.register(

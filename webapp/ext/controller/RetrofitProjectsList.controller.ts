@@ -10,13 +10,26 @@ import ModelHelper from '../../model/ModelHelper';
  */
 
 export default class RetrofitProjectsList extends ControllerExtension {
+    private static isFirstLoad = true;
     static overrides = {
-        onInit(this: RetrofitProjectsList) {
-            // @ts-expect-error Fiori Elements runtime injects base
-            const api = this.base.getExtensionAPI();
-            if (api) {
-                api.setFilterValues(Constants.OPEN_RETROFIT_COUNT_FILTER, FilterOperator.GT, [0]);
-            }
+        onAfterRendering: function () {
+            RetrofitProjectsList.isFirstLoad = true;
+        },
+
+        routing: {
+            onAfterBinding: function () {
+                if (RetrofitProjectsList.isFirstLoad) {
+                    const api = this.base.getExtensionAPI();
+                    if (api) {
+                        api.setFilterValues(
+                            Constants.OPEN_RETROFIT_COUNT_FILTER,
+                            FilterOperator.GT,
+                            [0]
+                        );
+                    }
+                    RetrofitProjectsList.isFirstLoad = false;
+                }
+            },
         },
     };
     /**

@@ -122,10 +122,13 @@ export default class ProjectDetailSteps {
                     Then.onProjectDetailPage.onTable('Items').iCheckRows(beCheckingRow);
                 });
                 Then.onProjectDetailPage.onTable('Items').iCheckCells(0, {
+                    ['Source Transport / Type']: { controlType: 'sap.m.VBox' },
                     ['Source Feature']: { controlType: 'sap.m.Link' },
+                    ['Target Request']: { controlType: 'sap.fe.macros.controls.FieldWrapper' },
                     ['Target Feature']: { controlType: 'sap.m.Link' },
+                    ['Category']: { controlType: 'sap.m.ObjectStatus' },
+                    ['Status']: { controlType: 'sap.m.ObjectStatus' },
                 });
-                // .and.iCheckCells(0, { ['Target Request']: { controlType: 'sap.m.Link' } });
             }
         );
     }

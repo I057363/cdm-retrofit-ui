@@ -1,6 +1,7 @@
 Feature: Retrofit Project Detail feature
 
-    Scenario: Logon application and enter Project List page
+    @CALMBUILDPRODUCTBACKLOG-87724
+    Scenario: Navigate from Project List then normal check
         Given I open the application
         Then I should see the project list page with the table contents
             | projectName       | targetTenant | openRetrofitCount |
@@ -21,6 +22,7 @@ Feature: Retrofit Project Detail feature
             | SRC0000002        | source tr feature test title 2 | TAR000002         | target tr feature test title 2 | Manual   |                    | Waiting for Categorization |
             | SRC0000003        | source tr feature test title 3 | TAR000003         | target tr feature test title 3 | Manual   |                    | Waiting for Categorization |
 
+    @CALMBUILDPRODUCTBACKLOG-87724
     Scenario: Check the error message when default target feature is deployed or transport is released
         Given I open the application
         Then I should see the project list page with the table contents
@@ -35,6 +37,7 @@ Feature: Retrofit Project Detail feature
             | CN Test Default Target Feature 1 | TEST000003         | TEST000004           | In Implementation       | Information              | Released                     | Error                         | Modifiable                     | Information                     |
         Then I should see the message strip with error message 'You cannot use released transports or deployed features for retrofits.'
 
+    @CALMBUILDPRODUCTBACKLOG-87724
     Scenario: Check the columns hidden by default and display the hidden columns after clicking the column setting
         Given I open the application
         Then I should see the project list page with the table contents

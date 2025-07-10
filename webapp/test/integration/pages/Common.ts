@@ -12,6 +12,9 @@ export default class Common extends Opa5 {
             },
         });
     }
+    iTeardownMyApp(): void {
+        this.iTeardownMyUIComponent();
+    }
     selectMultiComboBoxItems(selectId: string, selectedKeys: string[]): this {
         OpaBuilder.create(this)
             .hasType('sap.m.MultiComboBox')

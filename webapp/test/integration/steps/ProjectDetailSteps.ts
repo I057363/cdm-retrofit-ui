@@ -108,7 +108,7 @@ export default class ProjectDetailSteps {
             function (tableContents, _Given, _When, Then) {
                 const expectedRows = dataTableUtils.toTable(tableContents) as TableFields[];
                 Then.onProjectDetailPage.onTable('Items').iCheckRows(expectedRows.length);
-                expectedRows.forEach(item => {
+                expectedRows.forEach((item, index) => {
                     const beCheckingRow = {
                         ['Source Transport / Type']: item.sourceTransportId,
                         ['Source Feature']: item.sourceTransportFeatureTitle,
@@ -120,14 +120,15 @@ export default class ProjectDetailSteps {
                     };
 
                     Then.onProjectDetailPage.onTable('Items').iCheckRows(beCheckingRow);
-                });
-                Then.onProjectDetailPage.onTable('Items').iCheckCells(0, {
-                    ['Source Transport / Type']: { controlType: 'sap.m.VBox' },
-                    ['Source Feature']: { controlType: 'sap.m.Link' },
-                    ['Target Request']: { controlType: 'sap.fe.macros.controls.FieldWrapper' },
-                    ['Target Feature']: { controlType: 'sap.m.Link' },
-                    ['Category']: { controlType: 'sap.m.ObjectStatus' },
-                    ['Status']: { controlType: 'sap.m.ObjectStatus' },
+
+                    Then.onProjectDetailPage.onTable('Items').iCheckCells(index, {
+                        ['Source Transport / Type']: { controlType: 'sap.m.VBox' },
+                        ['Source Feature']: { controlType: 'sap.m.Link' },
+                        ['Target Request']: { controlType: 'sap.fe.macros.controls.FieldWrapper' },
+                        ['Target Feature']: { controlType: 'sap.m.Link' },
+                        ['Category']: { controlType: 'sap.m.ObjectStatus' },
+                        ['Status']: { controlType: 'sap.m.ObjectStatus' },
+                    });
                 });
             }
         );

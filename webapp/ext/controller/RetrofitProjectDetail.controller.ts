@@ -58,4 +58,21 @@ export default class RetrofitProjectDetail extends ControllerExtension {
     public onTransportLinkPress(transportId): void {
         CommonUtil.onTransportIdLinkPressed(this, transportId);
     }
+
+    public openCreateFeatureDialog(): void {
+        alert('This feature is not implemented yet.'); // Placeholder for actual implementation
+        // if (!this._createDefaultFeatureDialog) {
+        //     Fragment.load({
+        //         id: 'idCreateDefaultFeatureDialogFragment',
+        //         name: 'com.sap.calm.imp.ext.fragment.CreateFeatureDialog',
+        //         controller: this.getView()?.getController(), // Ensure this is coherent with TypeScript
+        //     }).then((oDialog: sap.m.Dialog) => {
+        //         this.getView()?.addDependent(oDialog);
+        //         this._createDefaultFeatureDialog = oDialog;
+        //         this._createDefaultFeatureDialog.open();
+        //     });
+        // } else {
+        //     this._createDefaultFeatureDialog.open();
+        // }
+    }
 }

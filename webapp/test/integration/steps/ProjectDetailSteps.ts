@@ -187,5 +187,14 @@ export default class ProjectDetailSteps {
                 .onTable({ property: 'toRetrofitHeadData', qualifier: 'RetrofitHeadData' })
                 .iConfirmColumnAdaptation();
         });
+
+        steps.register(
+            /^I search '(.*)' in the Items table$/,
+            function (searchField: string, _Given, _When, Then) {
+                Then.onProjectDetailPage
+                    .onTable({ property: 'toRetrofitHeadData', qualifier: 'RetrofitHeadData' })
+                    .iChangeSearchField(searchField);
+            }
+        );
     }
 }

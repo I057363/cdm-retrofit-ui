@@ -74,3 +74,18 @@ Feature: Retrofit Project Detail feature
             | Source Description |
             | Source System      |
             | Target Description |
+
+    Scenario: Check search in items table
+        Given I open the application
+        Then I should see the project list page with the table contents
+            | projectName       | targetTenant | openRetrofitCount |
+            | CN Test project 1 | O13.100      | 10                |
+            | CN Test project 1 | I19.100      | 5                 |
+            | CN Test project 2 | I19.200      | 100               |
+        Given I click the line '1' from list table in the project list page
+        Then I should see the project detail page
+        Then I search 'Workbench' in the Items table
+        Then I should see the Items table with data
+            | sourceTransportId | sourceTransportFeatureTitle    | targetTransportId | targetTransportFeatureTitle    | category | sequenceDependency | status                     |
+            | SRC0000001        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Manual   |                    | Waiting for Categorization |
+            | SRC0000003        | source tr feature test title 3 | TAR000003         | target tr feature test title 3 | Manual   |                    | Waiting for Categorization |

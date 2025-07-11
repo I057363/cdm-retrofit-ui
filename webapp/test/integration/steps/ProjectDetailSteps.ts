@@ -134,6 +134,13 @@ export default class ProjectDetailSteps {
         );
 
         steps.register(
+            /^I should see the Items table with no data$/,
+            function (_Given, _When, Then) {
+                Then.onProjectDetailPage.onTable('Items').iCheckRows(0);
+            }
+        );
+
+        steps.register(
             /^I should see the message strip with error message '(.*)'$/,
             function (message: string, _Given, _When, Then) {
                 Then.onProjectDetailPage.iCheckMessageStrip(message);

@@ -134,9 +134,10 @@ export default class ProjectDetailSteps {
         );
 
         steps.register(
-            /^I should see the Items table with no data$/,
-            function (_Given, _When, Then) {
-                Then.onProjectDetailPage.onTable('Items').iCheckRows(0);
+            /^I should see the Items table with '(.*)' lines$/,
+            function (lineNumber: string, _Given, _When, Then) {
+                const parsedLineNumber = Number(lineNumber);
+                Then.onProjectDetailPage.onTable('Items').iCheckRows(parsedLineNumber);
             }
         );
 
@@ -203,6 +204,15 @@ export default class ProjectDetailSteps {
                 Given.onProjectDetailPage
                     .onTable({ property: 'toRetrofitHeadData', qualifier: 'RetrofitHeadData' })
                     .iChangeSearchField(searchField);
+            }
+        );
+
+        steps.register(
+            /^I click the More button in the Items table$/,
+            function (_Given, _When, Then) {
+                Then.onProjectDetailPage.iClickMoreButtonInTable(
+                    'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::table::toRetrofitHeadData::LineItem::RetrofitHeadData-innerTable-trigger'
+                );
             }
         );
     }

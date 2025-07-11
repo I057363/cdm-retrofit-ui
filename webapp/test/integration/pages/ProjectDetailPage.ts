@@ -1,5 +1,6 @@
 import ObjectPage from 'sap/fe/test/ObjectPage';
 import Opa5 from 'sap/ui/test/Opa5';
+import Button from 'sap/m/Button';
 
 const customPageDefinitions = {
     actions: {},
@@ -58,6 +59,20 @@ const customPageDefinitions = {
                     );
                 },
                 errorMessage: 'Checking MessageStrip -- Assertion Failed',
+            });
+        },
+        iClickMoreButtonInTable: function (sButtonId: string) {
+            return this.waitFor({
+                controlType: 'sap.m.Button',
+                id: new RegExp(sButtonId),
+                success: function (oElements: Button[]) {
+                    if (oElements) {
+                        oElements[0].firePress();
+                    } else {
+                        Opa5.assert.ok(false, 'No More button found in the table header');
+                    }
+                },
+                errorMessage: 'Checking More button in table -- Assertion Failed',
             });
         },
     },

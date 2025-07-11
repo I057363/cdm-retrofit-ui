@@ -144,15 +144,17 @@ export default class ProjectDetailSteps {
             /^I should see the Items table with columns$/,
             function (tableColumns, _Given, _When, Then) {
                 const columnNames: string[] = tableColumns;
-                Then.onProjectDetailPage.onTable('Items').iCheckColumns(columnNames.length, {
-                    0: { header: columnNames[0] },
-                    1: { header: columnNames[1] },
-                    2: { header: columnNames[2] },
-                    3: { header: columnNames[3] },
-                    4: { header: columnNames[4] },
-                    5: { header: columnNames[5] },
-                    6: { header: columnNames[6] },
-                });
+                Then.onProjectDetailPage
+                    .onTable({ property: 'toRetrofitHeadData', qualifier: 'RetrofitHeadData' })
+                    .iCheckColumns(columnNames.length, {
+                        0: { header: columnNames[0] },
+                        1: { header: columnNames[1] },
+                        2: { header: columnNames[2] },
+                        3: { header: columnNames[3] },
+                        4: { header: columnNames[4] },
+                        5: { header: columnNames[5] },
+                        6: { header: columnNames[6] },
+                    });
             }
         );
 
@@ -190,7 +192,7 @@ export default class ProjectDetailSteps {
 
         steps.register(
             /^I search '(.*)' in the Items table$/,
-            function (searchField: string, Given, _When, Then) {
+            function (searchField: string, Given, _When, _Then) {
                 Given.onProjectDetailPage
                     .onTable({ property: 'toRetrofitHeadData', qualifier: 'RetrofitHeadData' })
                     .iChangeSearchField(searchField);

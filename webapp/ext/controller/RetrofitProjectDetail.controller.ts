@@ -79,20 +79,19 @@ export default class RetrofitProjectDetail extends ControllerExtension {
         this._createFeatureDialog.close();
     }
 
-    public openCreateFeatureDialog(): void {
+    public async openCreateFeatureDialog(): Promise<void> {
+        // @ts-expect-error Fiori Elements runtime injects base
+        const view = this.base.getView();
         if (!this._createFeatureDialog) {
-            Fragment.load({
+            const oDialog = await Fragment.load({
                 id: 'createFeatureDialogFragment',
                 name: 'com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.CreateFeatureDialog',
-                // @ts-expect-error Fiori Elements runtime injects base
-                controller: this.base.getView().getController(),
-            }).then((oDialog: Control | Control[]) => {
-                // @ts-expect-error Fiori Elements runtime injects base
-                this.base.getView().addDependent(oDialog);
-                const dialog = Array.isArray(oDialog) ? oDialog[0] : oDialog;
-                this._createFeatureDialog = dialog as Dialog;
-                this._createFeatureDialog.open();
+                controller: view.getController(),
             });
+            const dialog = Array.isArray(oDialog) ? oDialog[0] : oDialog;
+            this._createFeatureDialog = dialog as Dialog;
+            view.addDependent(this._createFeatureDialog);
+            this._createFeatureDialog.open();
         } else {
             this._createFeatureDialog.open();
         }

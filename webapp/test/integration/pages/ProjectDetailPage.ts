@@ -75,6 +75,23 @@ const customPageDefinitions = {
                 errorMessage: 'Checking More button in table -- Assertion Failed',
             });
         },
+        iCheckObjectIdentifierInTable: function (sourceTransportId: string) {
+            return this.waitFor({
+                controlType: 'sap.m.ObjectIdentifier',
+                bindingPath: {
+                    path: "/RetrofitProjects(projectId=81d586ca-10da-58f1-8155-ba3f087f2314,targetTenant='O13.100',IsActiveEntity=true)/toRetrofitHeadData(sourceTransportId='SRC0000001',IsActiveEntity=true)",
+                },
+                success: function (oElements: any[]) {
+                    const oElement = oElements[0];
+                    Opa5.assert.equal(
+                        oElement.getTitleActive(),
+                        true,
+                        'Checking ObjectIdentifier title is clickable'
+                    );
+                },
+                errorMessage: 'Checking ObjectIdentifier title is not clickable',
+            });
+        },
     },
 };
 

@@ -215,5 +215,12 @@ export default class ProjectDetailSteps {
                 );
             }
         );
+
+        steps.register(
+            /^I should see the Source Transport is clickable$/,
+            function (_Given, _When, Then) {
+                Then.onProjectDetailPage.iCheckObjectIdentifierInTable('SRC0000001');
+            }
+        );
     }
 }

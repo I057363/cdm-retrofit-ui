@@ -1,6 +1,37 @@
 import ObjectPage from 'sap/fe/test/ObjectPage';
 import Opa5 from 'sap/ui/test/Opa5';
-import Button from 'sap/m/Button';
+
+function checkControlInTable({
+    controlType,
+    sourceTransportId,
+    propertyPath,
+    expectedValue,
+    valueGetter,
+    assertionMessage,
+}) {
+    return this.waitFor({
+        controlType,
+        success: function (oElements: any[]) {
+            const regex = new RegExp(
+                `^\\/RetrofitProjects\\(projectId=[^,]+,targetTenant='[^']+',IsActiveEntity=true\\)\\/toRetrofitHeadData\\(sourceTransportId='${sourceTransportId}',IsActiveEntity=true\\)$`
+            );
+            const found = oElements.find(oElement => {
+                const ctx = oElement.getBindingContext();
+                let matches = ctx && regex.test(ctx.getPath());
+                if (matches && propertyPath && oElement.getBindingPath) {
+                    matches = oElement.getBindingPath('text') === propertyPath;
+                }
+                return matches;
+            });
+            Opa5.assert.ok(
+                found && (!expectedValue || valueGetter(found) === expectedValue),
+                assertionMessage ||
+                    `Checking ${controlType} in row with sourceTransportId='${sourceTransportId}'`
+            );
+        },
+        errorMessage: `${controlType} is not clickable or not found`,
+    });
+}
 
 const customPageDefinitions = {
     actions: {},
@@ -63,33 +94,28 @@ const customPageDefinitions = {
         },
         iClickMoreButtonInTable: function (sButtonId: string) {
             return this.waitFor({
-                controlType: 'sap.m.Button',
-                id: new RegExp(sButtonId),
-                success: function (oElements: Button[]) {
-                    if (oElements) {
-                        oElements[0].firePress();
-                    } else {
-                        Opa5.assert.ok(false, 'No More button found in the table header');
-                    }
-                },
+                id: sButtonId,
+                actions: new sap.ui.test.actions.Press(),
                 errorMessage: 'Checking More button in table -- Assertion Failed',
             });
         },
         iCheckObjectIdentifierInTable: function (sourceTransportId: string) {
-            return this.waitFor({
+            return checkControlInTable.call(this, {
                 controlType: 'sap.m.ObjectIdentifier',
-                bindingPath: {
-                    path: "/RetrofitProjects(projectId=81d586ca-10da-58f1-8155-ba3f087f2314,targetTenant='O13.100',IsActiveEntity=true)/toRetrofitHeadData(sourceTransportId='SRC0000001',IsActiveEntity=true)",
-                },
-                success: function (oElements: any[]) {
-                    const oElement = oElements[0];
-                    Opa5.assert.equal(
-                        oElement.getTitleActive(),
-                        true,
-                        'Checking ObjectIdentifier title is clickable'
-                    );
-                },
-                errorMessage: 'Checking ObjectIdentifier title is not clickable',
+                sourceTransportId,
+                valueGetter: oElement => oElement.getTitleActive(),
+                expectedValue: true,
+                assertionMessage: `Checking ObjectIdentifier with sourceTransportId='${sourceTransportId}' is clickable`,
+            });
+        },
+        iCheckWrappedLinkInTable: function (sourceTransportId: string, targetTransportId: string) {
+            return checkControlInTable.call(this, {
+                controlType: 'sap.m.Link',
+                sourceTransportId,
+                propertyPath: 'targetTransportId',
+                valueGetter: oElement => oElement.getText(),
+                expectedValue: targetTransportId,
+                assertionMessage: `Checking Link in row with sourceTransportId='${sourceTransportId}' has text '${targetTransportId}'`,
             });
         },
     },

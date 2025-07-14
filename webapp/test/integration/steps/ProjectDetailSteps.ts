@@ -129,6 +129,12 @@ export default class ProjectDetailSteps {
                         ['Category']: { controlType: 'sap.m.ObjectStatus' },
                         ['Status']: { controlType: 'sap.m.ObjectStatus' },
                     });
+
+                    Then.onProjectDetailPage.iCheckObjectIdentifierInTable(item.sourceTransportId);
+                    Then.onProjectDetailPage.iCheckWrappedLinkInTable(
+                        item.sourceTransportId,
+                        item.targetTransportId
+                    );
                 });
             }
         );

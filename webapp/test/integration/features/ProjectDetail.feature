@@ -131,14 +131,3 @@ Feature: Retrofit Project Detail feature
             | SRC0000021        | source tr feature test title 3 | TAR000003         | target tr feature test title 3 | Manual   |                    | Waiting for Categorization |
             | SRC0000022        | source tr feature test title 3 | TAR000003         | target tr feature test title 3 | Manual   |                    | Waiting for Categorization |
             | SRC0000023        | source tr feature test title 3 | TAR000003         | target tr feature test title 3 | Manual   |                    | Waiting for Categorization |
-
-# Scenario: Check element type in Items table
-#     Given I open the application
-#     Then I should see the project list page with the table contents
-#         | projectName       | targetTenant | openRetrofitCount |
-#         | CN Test project 1 | O13.100      | 10                |
-#         | CN Test project 1 | I19.100      | 5                 |
-#         | CN Test project 2 | I19.200      | 100               |
-#     Given I click the line '1' from list table in the project list page
-#     Then I should see the project detail page
-#     Then I should see the Source Transport is clickable

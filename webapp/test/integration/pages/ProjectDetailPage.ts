@@ -12,7 +12,7 @@ function checkControlInTable({
 }) {
     return this.waitFor({
         controlType,
-        success: function (oElements: any[]) {
+        success: function (oElements) {
             const regex = new RegExp(
                 `^\\/RetrofitProjects\\(projectId=[^,]+,targetTenant='[^']+',IsActiveEntity=true\\)\\/toRetrofitHeadData\\(sourceTransportId='${sourceTransportId}',IsActiveEntity=true\\)$`
             );
@@ -41,7 +41,7 @@ const customPageDefinitions = {
             return this.waitFor({
                 controlType: 'sap.m.Link',
                 id: new RegExp(sId),
-                success: function (oElements: any[]) {
+                success: function (oElements) {
                     const oElement = oElements[0];
                     Opa5.assert.equal(oElement.getText(), sValue, 'Checking Link: ' + sId);
                 },
@@ -52,7 +52,7 @@ const customPageDefinitions = {
             return this.waitFor({
                 controlType: 'sap.m.Text',
                 id: new RegExp(sId),
-                success: function (oElements: any[]) {
+                success: function (oElements) {
                     const oElement = oElements[0];
                     Opa5.assert.equal(oElement.getText(), sValue, 'Checking Text: ' + sId);
                 },
@@ -63,7 +63,7 @@ const customPageDefinitions = {
             return this.waitFor({
                 controlType: 'sap.m.ObjectStatus',
                 id: new RegExp(sId),
-                success: function (oElements: any[]) {
+                success: function (oElements) {
                     const oElement = oElements[0];
                     Opa5.assert.equal(
                         oElement.getText(),
@@ -82,7 +82,7 @@ const customPageDefinitions = {
         iCheckMessageStrip: function (sMessage: string) {
             return this.waitFor({
                 controlType: 'sap.m.MessageStrip',
-                success: function (oElements: any[]) {
+                success: function (oElements) {
                     const oElement = oElements[0];
                     Opa5.assert.equal(
                         oElement.getText(),
@@ -105,7 +105,7 @@ const customPageDefinitions = {
                 controlType: 'sap.m.ObjectIdentifier',
                 sourceTransportId,
                 propertyPath: undefined, // The propertyPath is 'sourceTransportId', however, to meet the code logic we use undefined here
-                valueGetter: (oElement: any) => oElement.getTitleActive(),
+                valueGetter: oElement => oElement.getTitleActive(),
                 expectedValue: true,
                 assertionMessage: `Checking ObjectIdentifier with sourceTransportId='${sourceTransportId}' is clickable`,
             });
@@ -115,7 +115,7 @@ const customPageDefinitions = {
                 controlType: 'sap.m.Link',
                 sourceTransportId,
                 propertyPath: 'targetTransportId',
-                valueGetter: (oElement: any) => oElement.getText(),
+                valueGetter: oElement => oElement.getText(),
                 expectedValue: targetTransportId,
                 assertionMessage: `Checking Link in row with sourceTransportId='${sourceTransportId}' has text '${targetTransportId}'`,
             });
@@ -128,7 +128,7 @@ const customPageDefinitions = {
                 controlType: 'sap.m.ObjectStatus',
                 sourceTransportId,
                 propertyPath: 'category',
-                valueGetter: (oElement: any) => oElement.getState(),
+                valueGetter: oElement => oElement.getState(),
                 expectedValue: expectedCategoryState,
                 assertionMessage: `Checking ObjectStatus in row with sourceTransportId='${sourceTransportId}' has state '${expectedCategoryState}'`,
             });
@@ -141,7 +141,7 @@ const customPageDefinitions = {
                 controlType: 'sap.m.ObjectStatus',
                 sourceTransportId,
                 propertyPath: 'status',
-                valueGetter: (oElement: any) => oElement.getState(),
+                valueGetter: oElement => oElement.getState(),
                 expectedValue: expectedStatusState,
                 assertionMessage: `Checking ObjectStatus in row with sourceTransportId='${sourceTransportId}' has state '${expectedStatusState}'`,
             });
@@ -155,7 +155,7 @@ const customPageDefinitions = {
                     modelName: '$p13nPopupLocalization',
                 },
                 searchOpenDialogs: true,
-                success: function (oElements: any[]) {
+                success: function (oElements) {
                     const oButton = oElements[0];
                     if (oButton.getEnabled()) {
                         new Press().executeOn(oButton);

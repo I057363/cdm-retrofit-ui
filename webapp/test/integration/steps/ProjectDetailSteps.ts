@@ -28,6 +28,8 @@ interface TableFields {
     category: string;
     sequenceDependency: string;
     status: string;
+    categoryState?: string; // Optional for backward compatibility
+    statusState?: string; // Optional for backward compatibility
 }
 
 export default class ProjectDetailSteps {
@@ -135,6 +137,14 @@ export default class ProjectDetailSteps {
                         item.sourceTransportId,
                         item.targetTransportId
                     );
+                    Then.onProjectDetailPage.iCheckCategoryStateInTable(
+                        item.sourceTransportId,
+                        item.categoryState
+                    );
+                    Then.onProjectDetailPage.iCheckStatusStateInTable(
+                        item.sourceTransportId,
+                        item.statusState
+                    );
                 });
             }
         );
@@ -199,6 +209,17 @@ export default class ProjectDetailSteps {
                     .onTable({ property: 'toRetrofitHeadData', qualifier: 'RetrofitHeadData' })
                     .iRemoveAdaptationColumn(column);
             });
+
+            Then.onProjectDetailPage
+                .onTable({ property: 'toRetrofitHeadData', qualifier: 'RetrofitHeadData' })
+                .iConfirmColumnAdaptation();
+        });
+
+        steps.register(/^I reset columns settings$/, function (_Given, When, Then) {
+            When.onProjectDetailPage
+                .onTable({ property: 'toRetrofitHeadData', qualifier: 'RetrofitHeadData' })
+                .iOpenColumnAdaptation();
+            Then.onProjectDetailPage.iResetColumns();
             Then.onProjectDetailPage
                 .onTable({ property: 'toRetrofitHeadData', qualifier: 'RetrofitHeadData' })
                 .iConfirmColumnAdaptation();
@@ -219,13 +240,6 @@ export default class ProjectDetailSteps {
                 Then.onProjectDetailPage.iClickMoreButtonInTable(
                     'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::table::toRetrofitHeadData::LineItem::RetrofitHeadData-innerTable-trigger'
                 );
-            }
-        );
-
-        steps.register(
-            /^I should see the Source Transport is clickable$/,
-            function (_Given, _When, Then) {
-                Then.onProjectDetailPage.iCheckObjectIdentifierInTable('SRC0000001');
             }
         );
     }

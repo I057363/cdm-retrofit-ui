@@ -120,6 +120,66 @@ const customPageDefinitions = {
                 assertionMessage: `Checking Link in row with sourceTransportId='${sourceTransportId}' has text '${targetTransportId}'`,
             });
         },
+        iCheckCategoryStateInTable: function (
+            sourceTransportId: string,
+            expectedCategoryState: string
+        ) {
+            return checkControlInTable.call(this, {
+                controlType: 'sap.m.ObjectStatus',
+                sourceTransportId,
+                propertyPath: 'category',
+                valueGetter: (oElement: any) => oElement.getState(),
+                expectedValue: expectedCategoryState,
+                assertionMessage: `Checking ObjectStatus in row with sourceTransportId='${sourceTransportId}' has state '${expectedCategoryState}'`,
+            });
+        },
+        iCheckStatusStateInTable: function (
+            sourceTransportId: string,
+            expectedStatusState: string
+        ) {
+            return checkControlInTable.call(this, {
+                controlType: 'sap.m.ObjectStatus',
+                sourceTransportId,
+                propertyPath: 'status',
+                valueGetter: (oElement: any) => oElement.getState(),
+                expectedValue: expectedStatusState,
+                assertionMessage: `Checking ObjectStatus in row with sourceTransportId='${sourceTransportId}' has state '${expectedStatusState}'`,
+            });
+        },
+        iResetColumns: function () {
+            return this.waitFor({
+                controlType: 'sap.m.Button',
+                bindingPath: {
+                    path: '',
+                    propertyPath: '/resetText',
+                    modelName: '$p13nPopupLocalization',
+                },
+                searchOpenDialogs: true,
+                success: function (oElements: any[]) {
+                    const oButton = oElements[0];
+                    if (oButton.getEnabled()) {
+                        new Press().executeOn(oButton);
+
+                        this.waitFor({
+                            controlType: 'sap.m.Button',
+                            properties: {
+                                text: 'OK',
+                            },
+                            searchOpenDialogs: true,
+                            ancestor: {
+                                controlType: 'sap.m.Dialog',
+                                properties: {
+                                    icon: 'sap-icon://alert',
+                                },
+                                searchOpenDialogs: true,
+                            },
+                            actions: new Press(),
+                        });
+                    }
+                },
+                errorMessage: 'Reset Columns button not found or not clickable',
+            });
+        },
     },
 };
 

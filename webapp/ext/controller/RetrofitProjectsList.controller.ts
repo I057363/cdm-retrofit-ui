@@ -11,11 +11,10 @@ import ModelHelper from '../../model/ModelHelper';
 
 export default class RetrofitProjectsList extends ControllerExtension {
     static overrides = {
-        onInit(this: RetrofitProjectsList) {
-            // @ts-expect-error Fiori Elements runtime injects base
+        onAfterRendering: function () {
             const api = this.base.getExtensionAPI();
             if (api) {
-                api.setFilterValues(Constants.OPEN_RETROFIT_COUNT_FILTER, FilterOperator.GT, [0]);
+                api.setFilterValues(Constants.OPEN_RETROFIT_COUNT_FILTER, FilterOperator.GT, 0);
             }
         },
     };

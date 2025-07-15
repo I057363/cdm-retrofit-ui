@@ -14,7 +14,7 @@
                 core:require="{formatter: 'com/sap/calm/imp/cdm/retrofit/ui/ext/formatter/Formatter'}"
                 wrapping="true"
                 id="defaultWorkbenchTransport"
-                text="{defaultWorkbenchTransportId}"
+                text="{path: 'defaultWorkbenchTransportId', formatter: 'formatter.formatTransportId'}"
                 press=".extension.com.sap.calm.imp.cdm.retrofit.ui.ext.controller.RetrofitProjectDetail.onTransportLinkPress(${defaultWorkbenchTransportId})"
             />
         </control:contentDisplay>

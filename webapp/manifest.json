@@ -208,6 +208,7 @@
                                             ]
                                         },
                                         "DataFieldForAction::RetrofitService.createDefaultTargetFeature::RetrofitService.RetrofitProjects": {
+                                            "press": ".extension.com.sap.calm.imp.cdm.retrofit.ui.ext.controller.RetrofitProjectDetail.openCreateFeatureDialog",
                                             "text": "{i18n>defaultRetrofitTarget.CreateFeature}",
                                             "enabled": true,
                                             "visible": true

@@ -1,5 +1,6 @@
 import ObjectPage from 'sap/fe/test/ObjectPage';
 import Opa5 from 'sap/ui/test/Opa5';
+import Press from 'sap/ui/test/actions/Press';
 
 function checkControlInTable({
     controlType,
@@ -95,7 +96,7 @@ const customPageDefinitions = {
         iClickMoreButtonInTable: function (sButtonId: string) {
             return this.waitFor({
                 id: sButtonId,
-                actions: new sap.ui.test.actions.Press(),
+                actions: new Press(),
                 errorMessage: 'Checking More button in table -- Assertion Failed',
             });
         },
@@ -103,7 +104,8 @@ const customPageDefinitions = {
             return checkControlInTable.call(this, {
                 controlType: 'sap.m.ObjectIdentifier',
                 sourceTransportId,
-                valueGetter: oElement => oElement.getTitleActive(),
+                propertyPath: undefined, // The propertyPath is 'sourceTransportId', however, to meet the code logic we use undefined here
+                valueGetter: (oElement: any) => oElement.getTitleActive(),
                 expectedValue: true,
                 assertionMessage: `Checking ObjectIdentifier with sourceTransportId='${sourceTransportId}' is clickable`,
             });
@@ -113,7 +115,7 @@ const customPageDefinitions = {
                 controlType: 'sap.m.Link',
                 sourceTransportId,
                 propertyPath: 'targetTransportId',
-                valueGetter: oElement => oElement.getText(),
+                valueGetter: (oElement: any) => oElement.getText(),
                 expectedValue: targetTransportId,
                 assertionMessage: `Checking Link in row with sourceTransportId='${sourceTransportId}' has text '${targetTransportId}'`,
             });

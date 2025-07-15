@@ -27,7 +27,9 @@
                 "uri": "/ui/transportCockpitService/v1/odata/v4/RetrofitService/",
                 "type": "OData",
                 "settings": {
-                    "annotations": ["annotation"],
+                    "annotations": [
+                        "annotation"
+                    ],
                     "localUri": "localService/RetrofitService.xml",
                     "odataVersion": "4.0"
                 }
@@ -292,7 +294,9 @@
                                         },
                                         "targetTransportId": {
                                             "header": "{i18n>items.targetTransport}",
-                                            "properties": ["targetTransportId"],
+                                            "properties": [
+                                                "targetTransportId"
+                                            ],
                                             "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.ItemsTargetTransportColumn",
                                             "position": {
                                                 "anchor": "sourceTransportFeatureTitle",
@@ -318,7 +322,9 @@
                                         },
                                         "category": {
                                             "header": "{i18n>items.category}",
-                                            "properties": ["category"],
+                                            "properties": [
+                                                "category"
+                                            ],
                                             "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.ItemsRetrofitCategoryColumn",
                                             "position": {
                                                 "anchor": "targetTransportFeatureTitle",
@@ -328,7 +334,9 @@
                                         },
                                         "sequenceDependency": {
                                             "header": "{i18n>items.sequenceDependency}",
-                                            "properties": ["sequenceDependency"],
+                                            "properties": [
+                                                "sequenceDependency"
+                                            ],
                                             "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.ItemsSequenceDependenceColumn",
                                             "position": {
                                                 "anchor": "category",
@@ -338,7 +346,9 @@
                                         },
                                         "status": {
                                             "header": "{i18n>items.status}",
-                                            "properties": ["status"],
+                                            "properties": [
+                                                "status"
+                                            ],
                                             "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.ItemsRetrofitStatusColumn",
                                             "position": {
                                                 "anchor": "sequenceDependency",
@@ -377,5 +387,12 @@
     "sap.fiori": {
         "registrationIds": [],
         "archeType": "transactional"
+    },
+    "sap.fe": {
+        "app": {
+            "hideDraft": {
+                "enabled": true
+            }
+        }
     }
 }

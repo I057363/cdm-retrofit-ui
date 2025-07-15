@@ -16,7 +16,7 @@ Feature: Retrofit Project Detail feature
             | Retrofit per Project | CN Test project 1 | CN Test Target project 1 | O13.100      |
         Then I should see the Default Retrofit Targets Section with data
             | targetFeatureTitle               | workbenchTransport | customizingTransport | targetFeatureStatusText | targetFeatureStatusState | workbenchTransportStatusText | workbenchTransportStatusState | customizingTransportStatusText | customizingTransportStatusState |
-            | CN Test Default Target Feature 1 | TEST000001         | TEST000002           | In Implementation       | Information              | Modifiable                   | Information                   | Modifiable                     | Information                     |
+            | CN Test Default Target Feature 1 | TEST000001         | TEST00000A           | In Implementation       | Information              | Modifiable                   | Information                   | Modifiable                     | Information                     |
         Then I should see the Items table with data
             | sourceTransportId | sourceTransportFeatureTitle    | targetTransportId | targetTransportFeatureTitle    | category | sequenceDependency | status                     | categoryState | statusState |
             | SRC0000001        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Manual   |                    | Waiting for Categorization | Error         | None        |

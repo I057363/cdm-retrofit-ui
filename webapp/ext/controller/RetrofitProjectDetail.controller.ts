@@ -72,6 +72,7 @@ export default class RetrofitProjectDetail extends ControllerExtension {
             .editFlow.invokeAction('RetrofitService.createDefaultTargetFeature', {
                 contexts: oBindingContext,
             });
+        this._createFeatureDialog.close();
     }
 
     public async onCreateFeatureCancelBtnPress(): Promise<void> {

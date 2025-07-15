@@ -227,7 +227,7 @@ export default class ProjectDetailSteps {
 
         steps.register(
             /^I search '(.*)' in the Items table$/,
-            function (searchField: string, Given, _When, _Then) {
+            function (searchField: string, Given) {
                 Given.onProjectDetailPage
                     .onTable({ property: 'toRetrofitHeadData', qualifier: 'RetrofitHeadData' })
                     .iChangeSearchField(searchField);

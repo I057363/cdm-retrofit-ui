@@ -1,0 +1,253 @@
+import StepDefinitions from 'sap/ui/test/gherkin/StepDefinitions';
+import dataTableUtils from 'sap/ui/test/gherkin/dataTableUtils';
+
+interface HeaderFields {
+    pageTitle: string;
+    sourceProjectName: string;
+    targetProjectName: string;
+    targetTenant: string;
+}
+
+interface FormFields {
+    targetFeatureTitle: string;
+    workbenchTransport: string;
+    customizingTransport: string;
+    targetFeatureStatusText: string;
+    targetFeatureStatusState: string;
+    workbenchTransportStatusText: string;
+    workbenchTransportStatusState: string;
+    customizingTransportStatusText: string;
+    customizingTransportStatusState: string;
+}
+
+interface TableFields {
+    sourceTransportId: string;
+    sourceTransportIdType?: string;
+    sourceTransportFeatureTitle: string;
+    targetTransportId: string;
+    targetTransportIdType?: string;
+    targetTransportFeatureTitle: string;
+    category: string;
+    sequenceDependency: string;
+    status: string;
+    categoryState?: string; // Optional for backward compatibility
+    statusState?: string; // Optional for backward compatibility
+}
+
+export default class ProjectDetailSteps {
+    public static register(steps: StepDefinitions) {
+        steps.register(/^I should see the project detail page$/, (_Given, _When, Then) => {
+            Then.onProjectDetailPage.iSeeThisPage();
+        });
+
+        steps.register(
+            /^I should see the project detail page with header data$/,
+            function (tableContents, _Given, _When, Then) {
+                const expectedRows = dataTableUtils.toTable(tableContents) as HeaderFields[];
+                if (expectedRows.length === 0) {
+                    throw new Error('No header data provided in tableContents.');
+                }
+
+                Then.onProjectDetailPage.onHeader().iCheckTitle(expectedRows[0].pageTitle);
+
+                Then.onProjectDetailPage.iCheckLinkById(
+                    'projectDescription--sourceProjectName',
+                    expectedRows[0].sourceProjectName
+                );
+
+                Then.onProjectDetailPage.iCheckLinkById(
+                    'projectDescription--targetProjectName',
+                    expectedRows[0].targetProjectName
+                );
+                Then.onProjectDetailPage.iCheckTextById(
+                    'projectDescription--system',
+                    expectedRows[0].targetTenant
+                );
+            }
+        );
+
+        steps.register(
+            /^I should see the Default Retrofit Targets Section with data$/,
+            function (tableContents, _Given, _When, Then) {
+                const expectedRows = dataTableUtils.toTable(tableContents) as FormFields[];
+                if (expectedRows.length === 0) {
+                    throw new Error('No form data provided in tableContents.');
+                }
+
+                Then.onProjectDetailPage.iCheckLinkById(
+                    'defaultRetrofitFeature::defaultTargetFeatureTitle--defaultTargetFeatureTitle',
+                    expectedRows[0].targetFeatureTitle
+                );
+                Then.onProjectDetailPage.iCheckLinkById(
+                    'defaultRetrofitTransports::defaultWorkbenchTransportId--defaultWorkbenchTransport',
+                    expectedRows[0].workbenchTransport
+                );
+                Then.onProjectDetailPage.iCheckLinkById(
+                    'defaultRetrofitTransports::defaultCustomizingTransportId--defaultCustomizingTransport',
+                    expectedRows[0].customizingTransport
+                );
+
+                Then.onProjectDetailPage.iCheckObjectStatusById(
+                    'defaultRetrofitFeature::defaultTargetFeatureStatus--defaultTargetFeatureStatus',
+                    expectedRows[0].targetFeatureStatusText,
+                    expectedRows[0].targetFeatureStatusState
+                );
+
+                Then.onProjectDetailPage.iCheckObjectStatusById(
+                    'defaultRetrofitTransports::defaultWorkbenchTransportStatus--defaultWorkbenchTransportStatus',
+                    expectedRows[0].workbenchTransportStatusText,
+                    expectedRows[0].workbenchTransportStatusState
+                );
+
+                Then.onProjectDetailPage.iCheckObjectStatusById(
+                    'defaultRetrofitTransports::defaultCustomizingTransportStatus--defaultCustomizingTransportStatus',
+                    expectedRows[0].customizingTransportStatusText,
+                    expectedRows[0].customizingTransportStatusState
+                );
+            }
+        );
+
+        steps.register(
+            /^I should see the Items table with data$/,
+            function (tableContents, _Given, _When, Then) {
+                const expectedRows = dataTableUtils.toTable(tableContents) as TableFields[];
+                Then.onProjectDetailPage.onTable('Items').iCheckRows(expectedRows.length);
+                expectedRows.forEach(item => {
+                    const beCheckingRow = {
+                        ['Source Transport / Type']: item.sourceTransportId,
+                        ['Source Feature']: item.sourceTransportFeatureTitle,
+                        ['Target Request']: item.targetTransportId,
+                        ['Target Feature']: item.targetTransportFeatureTitle,
+                        ['Category']: item.category,
+                        ['Sequence Dependency']: item.sequenceDependency,
+                        ['Status']: item.status,
+                    };
+
+                    Then.onProjectDetailPage.onTable('Items').iCheckRows(beCheckingRow);
+                });
+            }
+        );
+
+        steps.register(
+            /^I should see the Items table contents with Type$/,
+            function (tableContentsType, _Given, _When, Then) {
+                const expectedRowsType = dataTableUtils.toTable(tableContentsType) as TableFields[];
+                expectedRowsType.forEach((item, index) => {
+                    Then.onProjectDetailPage.onTable('Items').iCheckCells(index, {
+                        ['Source Transport / Type']: { controlType: item.sourceTransportIdType },
+                        ['Source Feature']: { controlType: item.sourceTransportFeatureTitle },
+                        ['Target Request']: { controlType: item.targetTransportIdType },
+                        ['Target Feature']: { controlType: item.targetTransportFeatureTitle },
+                        ['Category']: { controlType: item.category },
+                        ['Status']: { controlType: item.status },
+                    });
+
+                    Then.onProjectDetailPage.iCheckObjectIdentifierInTable(item.sourceTransportId);
+                    Then.onProjectDetailPage.iCheckWrappedLinkInTable(
+                        item.sourceTransportId,
+                        item.targetTransportId
+                    );
+                    Then.onProjectDetailPage.iCheckCategoryStateInTable(
+                        item.sourceTransportId,
+                        item.categoryState
+                    );
+                    Then.onProjectDetailPage.iCheckStatusStateInTable(
+                        item.sourceTransportId,
+                        item.statusState
+                    );
+                });
+            }
+        );
+
+        steps.register(
+            /^I should see the Items table with '(.*)' lines$/,
+            function (lineNumber: string, _Given, _When, Then) {
+                const parsedLineNumber = Number(lineNumber);
+                Then.onProjectDetailPage.onTable('Items').iCheckRows(parsedLineNumber);
+            }
+        );
+
+        steps.register(
+            /^I should see the message strip with error message '(.*)'$/,
+            function (message: string, _Given, _When, Then) {
+                Then.onProjectDetailPage.iCheckMessageStrip(message);
+            }
+        );
+
+        steps.register(
+            /^I should see the Items table with columns$/,
+            function (tableColumns, _Given, _When, Then) {
+                const columnNames: string[] = tableColumns;
+                Then.onProjectDetailPage
+                    .onTable({ property: 'toRetrofitHeadData', qualifier: 'RetrofitHeadData' })
+                    .iCheckColumns(columnNames.length, {
+                        0: { header: columnNames[0] },
+                        1: { header: columnNames[1] },
+                        2: { header: columnNames[2] },
+                        3: { header: columnNames[3] },
+                        4: { header: columnNames[4] },
+                        5: { header: columnNames[5] },
+                        6: { header: columnNames[6] },
+                    });
+            }
+        );
+
+        steps.register(/^I add the columns$/, function (columns, _Given, When, Then) {
+            const hiddenColumns: string[] = columns;
+            When.onProjectDetailPage
+                .onTable({ property: 'toRetrofitHeadData', qualifier: 'RetrofitHeadData' })
+                .iOpenColumnAdaptation();
+
+            hiddenColumns.forEach(column => {
+                When.onProjectDetailPage
+                    .onTable({ property: 'toRetrofitHeadData', qualifier: 'RetrofitHeadData' })
+                    .iAddAdaptationColumn(column);
+            });
+            Then.onProjectDetailPage
+                .onTable({ property: 'toRetrofitHeadData', qualifier: 'RetrofitHeadData' })
+                .iConfirmColumnAdaptation();
+        });
+
+        steps.register(/^I remove the columns$/, function (columns, _Given, When, Then) {
+            const removeColumns: string[] = columns;
+            When.onProjectDetailPage
+                .onTable({ property: 'toRetrofitHeadData', qualifier: 'RetrofitHeadData' })
+                .iOpenColumnAdaptation();
+
+            removeColumns.forEach(column => {
+                When.onProjectDetailPage
+                    .onTable({ property: 'toRetrofitHeadData', qualifier: 'RetrofitHeadData' })
+                    .iRemoveAdaptationColumn(column);
+            });
+
+            Then.onProjectDetailPage
+                .onTable({ property: 'toRetrofitHeadData', qualifier: 'RetrofitHeadData' })
+                .iConfirmColumnAdaptation();
+        });
+
+        steps.register(/^I reset columns settings$/, function (_Given, When, Then) {
+            When.onProjectDetailPage
+                .onTable({ property: 'toRetrofitHeadData', qualifier: 'RetrofitHeadData' })
+                .iOpenColumnAdaptation();
+            When.onProjectDetailPage.iResetColumns();
+            Then.onProjectDetailPage
+                .onTable({ property: 'toRetrofitHeadData', qualifier: 'RetrofitHeadData' })
+                .iConfirmColumnAdaptation();
+        });
+
+        steps.register(
+            /^I search '(.*)' in the Items table$/,
+            function (searchField: string, Given) {
+                Given.onProjectDetailPage
+                    .onTable({ property: 'toRetrofitHeadData', qualifier: 'RetrofitHeadData' })
+                    .iChangeSearchField(searchField);
+            }
+        );
+
+        steps.register(/^I click the More button in the Items table$/, function (_Given, When) {
+            When.onProjectDetailPage.iClickMoreButtonInTable(
+                'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::table::toRetrofitHeadData::LineItem::RetrofitHeadData-innerTable-trigger'
+            );
+        });
+    }
+}

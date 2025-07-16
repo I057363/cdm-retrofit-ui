@@ -200,7 +200,7 @@
                                     "actions": {
                                         "MenuActions": {
                                             "text": "{i18n>defaultRetrofitTarget.Create}",
-                                            "visible": true,
+                                            "visible": "{= !${ui>/isEditable} }",
                                             "enabled": true,
                                             "menu": [
                                                 "DataFieldForAction::RetrofitService.createDefaultTargetFeature::RetrofitService.RetrofitProjects",

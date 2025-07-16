@@ -27,7 +27,9 @@
                 "uri": "/ui/transportCockpitService/v1/odata/v4/RetrofitService/",
                 "type": "OData",
                 "settings": {
-                    "annotations": ["annotation"],
+                    "annotations": [
+                        "annotation"
+                    ],
                     "localUri": "localService/RetrofitService.xml",
                     "odataVersion": "4.0"
                 }
@@ -198,7 +200,7 @@
                                     "actions": {
                                         "MenuActions": {
                                             "text": "{i18n>defaultRetrofitTarget.Create}",
-                                            "visible": true,
+                                            "visible": "{= !${ui>/isEditable} }",
                                             "enabled": true,
                                             "menu": [
                                                 "DataFieldForAction::RetrofitService.createDefaultTargetFeature::RetrofitService.RetrofitProjects",
@@ -206,6 +208,7 @@
                                             ]
                                         },
                                         "DataFieldForAction::RetrofitService.createDefaultTargetFeature::RetrofitService.RetrofitProjects": {
+                                            "press": ".extension.com.sap.calm.imp.cdm.retrofit.ui.ext.controller.RetrofitProjectDetail.openCreateFeatureDialog",
                                             "text": "{i18n>defaultRetrofitTarget.CreateFeature}",
                                             "enabled": true,
                                             "visible": true
@@ -271,8 +274,7 @@
                                                 "anchor": "",
                                                 "placement": "After"
                                             },
-                                            "exportSettings": {
-                                            }
+                                            "exportSettings": {}
                                         },
                                         "sourceTransportFeatureTitle": {
                                             "header": "{i18n>items.sourceFeature}",
@@ -292,14 +294,15 @@
                                         },
                                         "targetTransportId": {
                                             "header": "{i18n>items.targetTransport}",
-                                            "properties": ["targetTransportId"],
+                                            "properties": [
+                                                "targetTransportId"
+                                            ],
                                             "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.ItemsTargetTransportColumn",
                                             "position": {
                                                 "anchor": "sourceTransportFeatureTitle",
                                                 "placement": "After"
                                             },
-                                            "exportSettings": {
-                                            }
+                                            "exportSettings": {}
                                         },
                                         "targetTransportFeatureTitle": {
                                             "header": "{i18n>items.targetFeature}",
@@ -319,36 +322,39 @@
                                         },
                                         "category": {
                                             "header": "{i18n>items.category}",
-                                            "properties": ["category"],
+                                            "properties": [
+                                                "category"
+                                            ],
                                             "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.ItemsRetrofitCategoryColumn",
                                             "position": {
                                                 "anchor": "targetTransportFeatureTitle",
                                                 "placement": "After"
                                             },
-                                            "exportSettings": {
-                                            }
+                                            "exportSettings": {}
                                         },
                                         "sequenceDependency": {
                                             "header": "{i18n>items.sequenceDependency}",
-                                            "properties": ["sequenceDependency"],
+                                            "properties": [
+                                                "sequenceDependency"
+                                            ],
                                             "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.ItemsSequenceDependenceColumn",
                                             "position": {
                                                 "anchor": "category",
                                                 "placement": "After"
                                             },
-                                            "exportSettings": {
-                                            }
+                                            "exportSettings": {}
                                         },
                                         "status": {
                                             "header": "{i18n>items.status}",
-                                            "properties": ["status"],
+                                            "properties": [
+                                                "status"
+                                            ],
                                             "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.ItemsRetrofitStatusColumn",
                                             "position": {
                                                 "anchor": "sequenceDependency",
                                                 "placement": "After"
                                             },
-                                            "exportSettings": {
-                                            }
+                                            "exportSettings": {}
                                         }
                                     }
                                 }
@@ -376,11 +382,17 @@
                     }
                 }
             }
-            
         }
     },
     "sap.fiori": {
         "registrationIds": [],
         "archeType": "transactional"
+    },
+    "sap.fe": {
+        "app": {
+            "hideDraft": {
+                "enabled": true
+            }
+        }
     }
 }

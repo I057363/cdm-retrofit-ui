@@ -22,8 +22,10 @@ interface FormFields {
 
 interface TableFields {
     sourceTransportId: string;
+    sourceTransportIdType?: string;
     sourceTransportFeatureTitle: string;
     targetTransportId: string;
+    targetTransportIdType?: string;
     targetTransportFeatureTitle: string;
     category: string;
     sequenceDependency: string;
@@ -110,7 +112,7 @@ export default class ProjectDetailSteps {
             function (tableContents, _Given, _When, Then) {
                 const expectedRows = dataTableUtils.toTable(tableContents) as TableFields[];
                 Then.onProjectDetailPage.onTable('Items').iCheckRows(expectedRows.length);
-                expectedRows.forEach((item, index) => {
+                expectedRows.forEach(item => {
                     const beCheckingRow = {
                         ['Source Transport / Type']: item.sourceTransportId,
                         ['Source Feature']: item.sourceTransportFeatureTitle,
@@ -122,14 +124,22 @@ export default class ProjectDetailSteps {
                     };
 
                     Then.onProjectDetailPage.onTable('Items').iCheckRows(beCheckingRow);
+                });
+            }
+        );
 
+        steps.register(
+            /^I should see the Items table contents with Type$/,
+            function (tableContentsType, _Given, _When, Then) {
+                const expectedRowsType = dataTableUtils.toTable(tableContentsType) as TableFields[];
+                expectedRowsType.forEach((item, index) => {
                     Then.onProjectDetailPage.onTable('Items').iCheckCells(index, {
-                        ['Source Transport / Type']: { controlType: 'sap.m.VBox' },
-                        ['Source Feature']: { controlType: 'sap.m.Link' },
-                        ['Target Request']: { controlType: 'sap.fe.macros.controls.FieldWrapper' },
-                        ['Target Feature']: { controlType: 'sap.m.Link' },
-                        ['Category']: { controlType: 'sap.m.ObjectStatus' },
-                        ['Status']: { controlType: 'sap.m.ObjectStatus' },
+                        ['Source Transport / Type']: { controlType: item.sourceTransportIdType },
+                        ['Source Feature']: { controlType: item.sourceTransportFeatureTitle },
+                        ['Target Request']: { controlType: item.targetTransportIdType },
+                        ['Target Feature']: { controlType: item.targetTransportFeatureTitle },
+                        ['Category']: { controlType: item.category },
+                        ['Status']: { controlType: item.status },
                     });
 
                     Then.onProjectDetailPage.iCheckObjectIdentifierInTable(item.sourceTransportId);

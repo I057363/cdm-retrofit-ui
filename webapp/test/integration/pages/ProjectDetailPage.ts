@@ -35,7 +35,49 @@ function checkControlInTable({
 }
 
 const customPageDefinitions = {
-    actions: {},
+    actions: {
+        iClickMoreButtonInTable: function (sButtonId: string) {
+            return this.waitFor({
+                id: sButtonId,
+                actions: new Press(),
+                errorMessage: 'Checking More button in table -- Assertion Failed',
+            });
+        },
+        iResetColumns: function () {
+            return this.waitFor({
+                controlType: 'sap.m.Button',
+                bindingPath: {
+                    path: '',
+                    propertyPath: '/resetText',
+                    modelName: '$p13nPopupLocalization',
+                },
+                searchOpenDialogs: true,
+                success: function (oElements) {
+                    const oButton = oElements[0];
+                    if (oButton.getEnabled()) {
+                        new Press().executeOn(oButton);
+
+                        this.waitFor({
+                            controlType: 'sap.m.Button',
+                            properties: {
+                                text: 'OK',
+                            },
+                            searchOpenDialogs: true,
+                            ancestor: {
+                                controlType: 'sap.m.Dialog',
+                                properties: {
+                                    icon: 'sap-icon://alert',
+                                },
+                                searchOpenDialogs: true,
+                            },
+                            actions: new Press(),
+                        });
+                    }
+                },
+                errorMessage: 'Reset Columns button not found or not clickable',
+            });
+        },
+    },
     assertions: {
         iCheckLinkById: function (sId: string, sValue: string) {
             return this.waitFor({
@@ -93,13 +135,6 @@ const customPageDefinitions = {
                 errorMessage: 'Checking MessageStrip -- Assertion Failed',
             });
         },
-        iClickMoreButtonInTable: function (sButtonId: string) {
-            return this.waitFor({
-                id: sButtonId,
-                actions: new Press(),
-                errorMessage: 'Checking More button in table -- Assertion Failed',
-            });
-        },
         iCheckObjectIdentifierInTable: function (sourceTransportId: string) {
             return checkControlInTable.call(this, {
                 controlType: 'sap.m.ObjectIdentifier',
@@ -144,40 +179,6 @@ const customPageDefinitions = {
                 valueGetter: oElement => oElement.getState(),
                 expectedValue: expectedStatusState,
                 assertionMessage: `Checking ObjectStatus in row with sourceTransportId='${sourceTransportId}' has state '${expectedStatusState}'`,
-            });
-        },
-        iResetColumns: function () {
-            return this.waitFor({
-                controlType: 'sap.m.Button',
-                bindingPath: {
-                    path: '',
-                    propertyPath: '/resetText',
-                    modelName: '$p13nPopupLocalization',
-                },
-                searchOpenDialogs: true,
-                success: function (oElements) {
-                    const oButton = oElements[0];
-                    if (oButton.getEnabled()) {
-                        new Press().executeOn(oButton);
-
-                        this.waitFor({
-                            controlType: 'sap.m.Button',
-                            properties: {
-                                text: 'OK',
-                            },
-                            searchOpenDialogs: true,
-                            ancestor: {
-                                controlType: 'sap.m.Dialog',
-                                properties: {
-                                    icon: 'sap-icon://alert',
-                                },
-                                searchOpenDialogs: true,
-                            },
-                            actions: new Press(),
-                        });
-                    }
-                },
-                errorMessage: 'Reset Columns button not found or not clickable',
             });
         },
     },

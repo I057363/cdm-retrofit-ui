@@ -229,7 +229,7 @@ export default class ProjectDetailSteps {
             When.onProjectDetailPage
                 .onTable({ property: 'toRetrofitHeadData', qualifier: 'RetrofitHeadData' })
                 .iOpenColumnAdaptation();
-            Then.onProjectDetailPage.iResetColumns();
+            When.onProjectDetailPage.iResetColumns();
             Then.onProjectDetailPage
                 .onTable({ property: 'toRetrofitHeadData', qualifier: 'RetrofitHeadData' })
                 .iConfirmColumnAdaptation();
@@ -244,13 +244,10 @@ export default class ProjectDetailSteps {
             }
         );
 
-        steps.register(
-            /^I click the More button in the Items table$/,
-            function (_Given, _When, Then) {
-                Then.onProjectDetailPage.iClickMoreButtonInTable(
-                    'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::table::toRetrofitHeadData::LineItem::RetrofitHeadData-innerTable-trigger'
-                );
-            }
-        );
+        steps.register(/^I click the More button in the Items table$/, function (_Given, When) {
+            When.onProjectDetailPage.iClickMoreButtonInTable(
+                'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::table::toRetrofitHeadData::LineItem::RetrofitHeadData-innerTable-trigger'
+            );
+        });
     }
 }

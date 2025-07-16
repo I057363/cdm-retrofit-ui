@@ -9,7 +9,7 @@ Feature: Retrofit Project Detail feature
             | CN Test project 1 | O13.100      | 10                |
             | CN Test project 1 | I19.100      | 5                 |
             | CN Test project 2 | I19.200      | 100               |
-        Given I click the line '1' from list table in the project list page
+        When I click the line '1' from list table in the project list page
         Then I should see the project detail page
         Then I should see the project detail page with header data
             | pageTitle            | sourceProjectName | targetProjectName        | targetTenant |
@@ -38,7 +38,7 @@ Feature: Retrofit Project Detail feature
             | CN Test project 1 | O13.100      | 10                |
             | CN Test project 1 | I19.100      | 5                 |
             | CN Test project 2 | I19.200      | 100               |
-        Given I click the line '2' from list table in the project list page
+        When I click the line '2' from list table in the project list page
         Then I should see the project detail page
         Then I should see the Default Retrofit Targets Section with data
             | targetFeatureTitle               | workbenchTransport | customizingTransport | targetFeatureStatusText | targetFeatureStatusState | workbenchTransportStatusText | workbenchTransportStatusState | customizingTransportStatusText | customizingTransportStatusState |
@@ -54,9 +54,9 @@ Feature: Retrofit Project Detail feature
             | CN Test project 1 | O13.100      | 10                |
             | CN Test project 1 | I19.100      | 5                 |
             | CN Test project 2 | I19.200      | 100               |
-        Given I click the line '1' from list table in the project list page
+        When I click the line '1' from list table in the project list page
         Then I should see the project detail page
-        Then I reset columns settings
+        When I reset columns settings
         Then I should see the Items table with columns
             | Source Transport / Type |
             | Source Feature          |
@@ -65,7 +65,7 @@ Feature: Retrofit Project Detail feature
             | Category                |
             | Sequence Dependency     |
             | Status                  |
-        Then I add the columns
+        When I add the columns
             | Source Description |
             | Source System      |
             | Target Description |
@@ -94,19 +94,19 @@ Feature: Retrofit Project Detail feature
             | CN Test project 1 | O13.100      | 10                |
             | CN Test project 1 | I19.100      | 5                 |
             | CN Test project 2 | I19.200      | 100               |
-        Given I click the line '1' from list table in the project list page
+        When I click the line '1' from list table in the project list page
         Then I should see the project detail page
-        Then I search 'Workbench' in the Items table
+        When I search 'Workbench' in the Items table
         Then I should see the Items table with data
             | sourceTransportId | sourceTransportFeatureTitle    | targetTransportId | targetTransportFeatureTitle    | category | sequenceDependency | status                     |
             | SRC0000001        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Manual   |                    | Waiting for Categorization |
             | SRC0000003        | source tr feature test title 3 | TAR000003         | target tr feature test title 3 | Manual   |                    | Waiting for Categorization |
 
-        Then I search 'TAR000002' in the Items table
+        When I search 'TAR000002' in the Items table
         Then I should see the Items table with data
             | sourceTransportId | sourceTransportFeatureTitle    | targetTransportId | targetTransportFeatureTitle    | category | sequenceDependency | status                     |
             | SRC0000002        | source tr feature test title 2 | TAR000002         | target tr feature test title 2 | Manual   |                    | Waiting for Categorization |
-        Then I search 'TAR000004' in the Items table
+        When I search 'TAR000004' in the Items table
         Then I should see the Items table with '0' lines
 
     @CALMBUILDPRODUCTBACKLOG-87724
@@ -118,10 +118,10 @@ Feature: Retrofit Project Detail feature
             | CN Test project 1 | O13.100      | 10                |
             | CN Test project 1 | I19.100      | 5                 |
             | CN Test project 2 | I19.200      | 100               |
-        Given I click the line '3' from list table in the project list page
+        When I click the line '3' from list table in the project list page
         Then I should see the project detail page
         Then I should see the Items table with '20' lines
-        Then I click the More button in the Items table
+        When I click the More button in the Items table
         Then I should see the Items table with data
             | sourceTransportId | sourceTransportFeatureTitle    | targetTransportId | targetTransportFeatureTitle    | category | sequenceDependency | status                     |
             | SRC0000004        | source tr feature test title 3 | TAR000003         | target tr feature test title 3 | Manual   |                    | Waiting for Categorization |

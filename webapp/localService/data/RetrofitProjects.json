@@ -3,25 +3,60 @@
         "projectId": "81d586ca-10da-58f1-8155-ba3f087f2314",
         "targetTenant": "O13.100",
         "projectName": "CN Test project 1",
-        "openRetrofitCount": 10
+        "openRetrofitCount": 10,
+        "retrofitTargetProjectId": "34039b10-c97d-5c5e-b0c3-3a8144556677",
+        "targetProjectName": "CN Test Target project 1",
+        "defaultTargetFeatureId": "34039b10-c97d-5c5e-b0c3-333333333333",
+        "defaultTargetFeatureTitle": "CN Test Default Target Feature 1",
+        "defaultTargetFeatureStatus": "IN_REALIZATION",
+        "defaultWorkbenchTransportId": "TEST000001",
+        "defaultWorkbenchTransportStatus": "Modifiable",
+        "defaultCustomizingTransportId": "TEST00000A",
+        "defaultCustomizingTransportStatus": "Modifiable"
     },
     {
         "projectId": "81d586ca-10da-58f1-8155-ba3f087f2314",
         "targetTenant": "I19.100",
         "projectName": "CN Test project 1",
-        "openRetrofitCount": 5
+        "openRetrofitCount": 5,
+        "retrofitTargetProjectId": "34039b10-c97d-5c5e-b0c3-3a8144556677",
+        "targetProjectName": "CN Test Target project 1",
+        "defaultTargetFeatureId": "34039b10-c97d-5c5e-b0c3-333333333333",
+        "defaultTargetFeatureTitle": "CN Test Default Target Feature 1",
+        "defaultTargetFeatureStatus": "IN_REALIZATION",
+        "defaultWorkbenchTransportId": "TEST000003",
+        "defaultWorkbenchTransportStatus": "Released",
+        "defaultCustomizingTransportId": "TEST000004",
+        "defaultCustomizingTransportStatus": "Modifiable"
     },
     {
         "projectId": "34039b10-c97d-5c5e-b0c3-3a811a2dc3e7",
         "targetTenant": "I19.100",
         "projectName": "CN Test project 2",
-        "openRetrofitCount": 0
+        "openRetrofitCount": 0,
+        "retrofitTargetProjectId": "34039b10-c97d-5c5e-b0c3-3a8144556688",
+        "targetProjectName": "CN Test Target project 2",
+        "defaultTargetFeatureId": "34039b10-c97d-5c5e-b0c3-333333333334",
+        "defaultTargetFeatureTitle": "CN Test Default Target Feature 2",
+        "defaultTargetFeatureStatus": "CONFIRMED",
+        "defaultWorkbenchTransportId": "TEST000005",
+        "defaultWorkbenchTransportStatus": "Modifiable",
+        "defaultCustomizingTransportId": "TEST000006",
+        "defaultCustomizingTransportStatus": "Modifiable"
     },
     {
         "projectId": "34039b10-c97d-5c5e-b0c3-3a811a2dc3e7",
         "targetTenant": "I19.200",
         "projectName": "CN Test project 2",
         "openRetrofitCount": 100,
-        "defaultWorkbenchTransportId": "123e4567-e89b-12d3-a456-426614174000"
+        "retrofitTargetProjectId": "34039b10-c97d-5c5e-b0c3-3a8144556688",
+        "targetProjectName": "CN Test Target project 2",
+        "defaultTargetFeatureId": "34039b10-c97d-5c5e-b0c3-333333333334",
+        "defaultTargetFeatureTitle": "CN Test Default Target Feature 2",
+        "defaultTargetFeatureStatus": "CONFIRMED",
+        "defaultWorkbenchTransportId": "TEST000007",
+        "defaultWorkbenchTransportStatus": "Released",
+        "defaultCustomizingTransportId": "TEST000008",
+        "defaultCustomizingTransportStatus": "Modifiable"
     }
 ]

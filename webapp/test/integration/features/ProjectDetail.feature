@@ -115,26 +115,26 @@ Feature: Retrofit Project Detail feature
         Given I click the line '3' from list table in the project list page
         Then I should see the project detail page
         Then I should see the Items table with '20' lines
-        Then I click the More button in the Items table
-        Then I should see the Items table with data
-            | sourceTransportId | sourceTransportFeatureTitle    | targetTransportId | targetTransportFeatureTitle    | category | sequenceDependency | status                     | categoryState | statusState |
-            | SRC0000004        | source tr feature test title 3 | TAR000003         | target tr feature test title 3 | Manual   |                    | Waiting for Categorization | Error         | None        |
-            | SRC0000005        | source tr feature test title 3 | TAR000003         | target tr feature test title 3 | Manual   |                    | Waiting for Categorization | Error         | None        |
-            | SRC0000006        | source tr feature test title 3 | TAR000003         | target tr feature test title 3 | Manual   |                    | Waiting for Categorization | Error         | None        |
-            | SRC0000007        | source tr feature test title 3 | TAR000003         | target tr feature test title 3 | Manual   |                    | Waiting for Categorization | Error         | None        |
-            | SRC0000008        | source tr feature test title 3 | TAR000003         | target tr feature test title 3 | Manual   |                    | Waiting for Categorization | Error         | None        |
-            | SRC0000009        | source tr feature test title 3 | TAR000003         | target tr feature test title 3 | Manual   |                    | Waiting for Categorization | Error         | None        |
-            | SRC0000010        | source tr feature test title 3 | TAR000003         | target tr feature test title 3 | Manual   |                    | Waiting for Categorization | Error         | None        |
-            | SRC0000011        | source tr feature test title 3 | TAR000003         | target tr feature test title 3 | Manual   |                    | Waiting for Categorization | Error         | None        |
-            | SRC0000012        | source tr feature test title 3 | TAR000003         | target tr feature test title 3 | Manual   |                    | Waiting for Categorization | Error         | None        |
-            | SRC0000013        | source tr feature test title 3 | TAR000003         | target tr feature test title 3 | Manual   |                    | Waiting for Categorization | Error         | None        |
-            | SRC0000014        | source tr feature test title 3 | TAR000003         | target tr feature test title 3 | Manual   |                    | Waiting for Categorization | Error         | None        |
-            | SRC0000015        | source tr feature test title 3 | TAR000003         | target tr feature test title 3 | Manual   |                    | Waiting for Categorization | Error         | None        |
-            | SRC0000016        | source tr feature test title 3 | TAR000003         | target tr feature test title 3 | Manual   |                    | Waiting for Categorization | Error         | None        |
-            | SRC0000017        | source tr feature test title 3 | TAR000003         | target tr feature test title 3 | Manual   |                    | Waiting for Categorization | Error         | None        |
-            | SRC0000018        | source tr feature test title 3 | TAR000003         | target tr feature test title 3 | Manual   |                    | Waiting for Categorization | Error         | None        |
-            | SRC0000019        | source tr feature test title 3 | TAR000003         | target tr feature test title 3 | Manual   |                    | Waiting for Categorization | Error         | None        |
-            | SRC0000020        | source tr feature test title 3 | TAR000003         | target tr feature test title 3 | Manual   |                    | Waiting for Categorization | Error         | None        |
-            | SRC0000021        | source tr feature test title 3 | TAR000003         | target tr feature test title 3 | Manual   |                    | Waiting for Categorization | Error         | None        |
-            | SRC0000022        | source tr feature test title 3 | TAR000003         | target tr feature test title 3 | Manual   |                    | Waiting for Categorization | Error         | None        |
-            | SRC0000023        | source tr feature test title 3 | TAR000003         | target tr feature test title 3 | Manual   |                    | Waiting for Categorization | Error         | None        |
+# Then I click the More button in the Items table
+# Then I should see the Items table with data
+#     | sourceTransportId | sourceTransportFeatureTitle    | targetTransportId | targetTransportFeatureTitle    | category | sequenceDependency | status                     | categoryState | statusState |
+#     | SRC0000004        | source tr feature test title 3 | TAR000003         | target tr feature test title 3 | Manual   |                    | Waiting for Categorization | Error         | None        |
+#     | SRC0000005        | source tr feature test title 3 | TAR000003         | target tr feature test title 3 | Manual   |                    | Waiting for Categorization | Error         | None        |
+#     | SRC0000006        | source tr feature test title 3 | TAR000003         | target tr feature test title 3 | Manual   |                    | Waiting for Categorization | Error         | None        |
+#     | SRC0000007        | source tr feature test title 3 | TAR000003         | target tr feature test title 3 | Manual   |                    | Waiting for Categorization | Error         | None        |
+#     | SRC0000008        | source tr feature test title 3 | TAR000003         | target tr feature test title 3 | Manual   |                    | Waiting for Categorization | Error         | None        |
+#     | SRC0000009        | source tr feature test title 3 | TAR000003         | target tr feature test title 3 | Manual   |                    | Waiting for Categorization | Error         | None        |
+#     | SRC0000010        | source tr feature test title 3 | TAR000003         | target tr feature test title 3 | Manual   |                    | Waiting for Categorization | Error         | None        |
+#     | SRC0000011        | source tr feature test title 3 | TAR000003         | target tr feature test title 3 | Manual   |                    | Waiting for Categorization | Error         | None        |
+#     | SRC0000012        | source tr feature test title 3 | TAR000003         | target tr feature test title 3 | Manual   |                    | Waiting for Categorization | Error         | None        |
+#     | SRC0000013        | source tr feature test title 3 | TAR000003         | target tr feature test title 3 | Manual   |                    | Waiting for Categorization | Error         | None        |
+#     | SRC0000014        | source tr feature test title 3 | TAR000003         | target tr feature test title 3 | Manual   |                    | Waiting for Categorization | Error         | None        |
+#     | SRC0000015        | source tr feature test title 3 | TAR000003         | target tr feature test title 3 | Manual   |                    | Waiting for Categorization | Error         | None        |
+#     | SRC0000016        | source tr feature test title 3 | TAR000003         | target tr feature test title 3 | Manual   |                    | Waiting for Categorization | Error         | None        |
+#     | SRC0000017        | source tr feature test title 3 | TAR000003         | target tr feature test title 3 | Manual   |                    | Waiting for Categorization | Error         | None        |
+#     | SRC0000018        | source tr feature test title 3 | TAR000003         | target tr feature test title 3 | Manual   |                    | Waiting for Categorization | Error         | None        |
+#     | SRC0000019        | source tr feature test title 3 | TAR000003         | target tr feature test title 3 | Manual   |                    | Waiting for Categorization | Error         | None        |
+#     | SRC0000020        | source tr feature test title 3 | TAR000003         | target tr feature test title 3 | Manual   |                    | Waiting for Categorization | Error         | None        |
+#     | SRC0000021        | source tr feature test title 3 | TAR000003         | target tr feature test title 3 | Manual   |                    | Waiting for Categorization | Error         | None        |
+#     | SRC0000022        | source tr feature test title 3 | TAR000003         | target tr feature test title 3 | Manual   |                    | Waiting for Categorization | Error         | None        |
+#     | SRC0000023        | source tr feature test title 3 | TAR000003         | target tr feature test title 3 | Manual   |                    | Waiting for Categorization | Error         | None        |

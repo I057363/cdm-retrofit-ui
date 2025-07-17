@@ -171,6 +171,12 @@
         <Property Name="status" Type="Edm.String"/>
         <Property Name="errorCode" Type="Edm.String"/>
       </ComplexType>
+      <Action Name="createDefaultTargetFeature" IsBound="true">
+        <Parameter Name="in" Type="RetrofitService.RetrofitProjects"/>
+      </Action>
+      <Action Name="createDefaultTargetTransports" IsBound="true">
+        <Parameter Name="in" Type="RetrofitService.RetrofitProjects"/>
+      </Action>
       <Action Name="draftPrepare" IsBound="true" EntitySetPath="in">
         <Parameter Name="in" Type="RetrofitService.RetrofitProjects"/>
         <Parameter Name="SideEffectsQualifier" Type="Edm.String"/>
@@ -205,6 +211,62 @@
         <Parameter Name="autoRetrofitResult" Type="Collection(RetrofitService.AutoRetrofitResult)" Nullable="true"/>
       </Action>
       <Annotations Target="RetrofitService.RetrofitProjects">
+        <Annotation Term="UI.HeaderFacets">
+          <Collection>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="ID" String="ProjectDetails"/>
+              <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#HeaderInformation"/>
+            </Record>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.FieldGroup" Qualifier="HeaderInformation">
+          <Record Type="UI.FieldGroupType">
+            <PropertyValue Property="Data">
+              <Collection/>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.Facets">
+          <Collection>
+            <Record Type="UI.CollectionFacet">
+              <PropertyValue Property="Label" String="Default Retrofit Targets"/>
+              <PropertyValue Property="ID" String="defaultRetrofitTargets"/>
+              <PropertyValue Property="Facets">
+                <Collection>
+                  <Record Type="UI.ReferenceFacet">
+                    <PropertyValue Property="Label" String="Feature"/>
+                    <PropertyValue Property="ID" String="defaultRetrofitFeature"/>
+                    <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#DefaultFeatureGroup"/>
+                  </Record>
+                  <Record Type="UI.ReferenceFacet">
+                    <PropertyValue Property="Label" String="Transport"/>
+                    <PropertyValue Property="ID" String="defaultRetrofitTransports"/>
+                    <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#DefaultTransportsGroup"/>
+                  </Record>
+                </Collection>
+              </PropertyValue>
+            </Record>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="Label" String="Items"/>
+              <PropertyValue Property="ID" String="items"/>
+              <PropertyValue Property="Target" AnnotationPath="toRetrofitHeadData/@UI.PresentationVariant"/>
+            </Record>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.FieldGroup" Qualifier="DefaultFeatureGroup">
+          <Record Type="UI.FieldGroupType">
+            <PropertyValue Property="Data">
+              <Collection/>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.FieldGroup" Qualifier="DefaultTransportsGroup">
+          <Record Type="UI.FieldGroupType">
+            <PropertyValue Property="Data">
+              <Collection/>
+            </PropertyValue>
+          </Record>
+        </Annotation>
         <Annotation Term="UI.SelectionFields">
           <Collection>
             <PropertyPath>openRetrofitCount</PropertyPath>
@@ -264,73 +326,8 @@
             </PropertyValue>
           </Record>
         </Annotation>
-        <Annotation Term="UI.HeaderFacets">
-          <Collection>
-            <Record Type="UI.ReferenceFacet">
-              <PropertyValue Property="ID" String="ProjectDetails"/>
-              <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#HeaderInformation"/>
-            </Record>
-          </Collection>
-        </Annotation>
-        <Annotation Term="UI.FieldGroup" Qualifier="HeaderInformation">
-          <Record Type="UI.FieldGroupType">
-            <PropertyValue Property="Data">
-              <Collection/>
-            </PropertyValue>
-          </Record>
-        </Annotation>
-        <Annotation Term="UI.Facets">
-          <Collection>
-            <Record Type="UI.CollectionFacet">
-              <PropertyValue Property="Label" String="Default Retrofit Targets"/>
-              <PropertyValue Property="ID" String="defaultRetrofitTargets"/>
-              <PropertyValue Property="Facets">
-                <Collection>
-                  <Record Type="UI.ReferenceFacet">
-                    <PropertyValue Property="Label" String="Feature"/>
-                    <PropertyValue Property="ID" String="defaultRetrofitFeature"/>
-                    <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#DefaultFeatureGroup"/>
-                  </Record>
-                  <Record Type="UI.ReferenceFacet">
-                    <PropertyValue Property="Label" String="Transport"/>
-                    <PropertyValue Property="ID" String="defaultRetrofitTransports"/>
-                    <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#DefaultTransportsGroup"/>
-                  </Record>
-                </Collection>
-              </PropertyValue>
-            </Record>
-            <Record Type="UI.ReferenceFacet">
-              <PropertyValue Property="Label" String="Items"/>
-              <PropertyValue Property="ID" String="items"/>
-              <PropertyValue Property="Target" AnnotationPath="toRetrofitHeadData/@UI.PresentationVariant"/>
-            </Record>
-          </Collection>
-        </Annotation>
-        <Annotation Term="UI.FieldGroup" Qualifier="DefaultFeatureGroup">
-          <Record Type="UI.FieldGroupType">
-            <PropertyValue Property="Data">
-              <Collection/>
-            </PropertyValue>
-          </Record>
-        </Annotation>
-        <Annotation Term="UI.FieldGroup" Qualifier="DefaultTransportsGroup">
-          <Record Type="UI.FieldGroupType">
-            <PropertyValue Property="Data">
-              <Collection/>
-            </PropertyValue>
-          </Record>
-        </Annotation>
       </Annotations>
       <Annotations Target="RetrofitService.EntityContainer/RetrofitProjects">
-        <Annotation Term="UI.PresentationVariant">
-          <Record Type="UI.PresentationVariantType">
-            <PropertyValue Property="Visualizations">
-              <Collection>
-                <AnnotationPath>@UI.LineItem</AnnotationPath>
-              </Collection>
-            </PropertyValue>
-          </Record>
-        </Annotation>
         <Annotation Term="Capabilities.FilterRestrictions">
           <Record Type="Capabilities.FilterRestrictionsType">
             <PropertyValue Property="NonFilterableProperties">
@@ -356,6 +353,15 @@
         <Annotation Term="Capabilities.DeleteRestrictions">
           <Record Type="Capabilities.DeleteRestrictionsType">
             <PropertyValue Property="Deletable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.PresentationVariant">
+          <Record Type="UI.PresentationVariantType">
+            <PropertyValue Property="Visualizations">
+              <Collection>
+                <AnnotationPath>@UI.LineItem</AnnotationPath>
+              </Collection>
+            </PropertyValue>
           </Record>
         </Annotation>
         <Annotation Term="Common.DraftRoot">

@@ -7,7 +7,7 @@
         inverted="true"
         id="defaultWorkbenchTransportStatus"
         class="sapMObjectStatusLongText"
-        text="{parts: [{path: 'defaultWorkbenchTransportStatus'},{path:'defaultWorkbenchTransportId'},{path:'isDefaultWorkbenchTransportCreationSuccessful', targetType: 'any'} ], formatter: 'formatter.formatTransportStateText'}"
-        state="{parts: [{path: 'defaultWorkbenchTransportStatus'},{path:'defaultWorkbenchTransportId'},{path:'isDefaultWorkbenchTransportCreationSuccessful', targetType: 'any'} ], formatter: 'formatter.formatTransportValueState'}"
+        text="{parts: [{path: 'defaultWorkbenchTransportStatus'},{path:'defaultWorkbenchTransportId'},{path:'isDefaultWorkbenchTransportCreationSuccessful', targetType: 'any'}, {path:'targetTenant'} ], formatter: 'formatter.formatTransportStateText'}"
+        state="{parts: [{path: 'defaultWorkbenchTransportStatus'},{path:'isDefaultWorkbenchTransportCreationSuccessful', targetType: 'any'} ], formatter: 'formatter.formatTransportValueState'}"
     />
 </core:FragmentDefinition>

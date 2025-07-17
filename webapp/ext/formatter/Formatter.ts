@@ -28,11 +28,14 @@ const FEATURE_STATUS_ID_2_STATE: Map<string, ValueState> = new Map([
 const TRANSPORT_STATUS_I18N_MAPPING = new Map([
     [TransportRequestStatus.MODIFIABLE, 'IMP-CDM-TRANSPORT-MODIFIABLE'],
     [TransportRequestStatus.RELEASED, 'IMP-CDM-TRANSPORT-RELEASED'],
+    [TransportRequestStatus.CREATION_PENDING, 'IMP-CDM-TRANSPORT-CREATIONPENDING'],
+    [TransportRequestStatus.CREATION_FAILED, 'IMP-CDM-TRANSPORT-CREATIONFAILED'],
 ]);
 
 const TRANSPORT_INVERTED_STATUS_STATE_MAPPING = new Map([
     [TransportRequestStatus.MODIFIABLE, ValueState.Information],
     [TransportRequestStatus.RELEASED, ValueState.Error],
+    [TransportRequestStatus.CREATION_FAILED, ValueState.Error],
 ]);
 
 const RETROFIT_CATEGORY_TEXT_MAPPING = new Map([
@@ -82,19 +85,28 @@ export default {
     formatTransportStateText(
         status: TransportRequestStatus,
         transportId: string,
-        isSuccessful: boolean
+        isSuccessful: boolean,
+        targetTenant: string
     ): string {
         const statusI18n = TRANSPORT_STATUS_I18N_MAPPING.get(status);
         if (isSuccessful === false) {
-            return 'Creation Failed';
+            return this.oBundle.getText(
+                TRANSPORT_STATUS_I18N_MAPPING.get(TransportRequestStatus.CREATION_FAILED),
+                targetTenant.replace('.', '~')
+            );
         } else if (isSuccessful === true && isUUID(transportId)) {
-            return 'Creation Scheduled';
+            return this.oBundle.getText(
+                TRANSPORT_STATUS_I18N_MAPPING.get(TransportRequestStatus.CREATION_PENDING)
+            );
         } else if (statusI18n) {
             return this.oBundle.getText(statusI18n);
         } else return '';
     },
 
-    formatTransportValueState(status: TransportRequestStatus): ValueState {
+    formatTransportValueState(status: TransportRequestStatus, isSuccessful: boolean): ValueState {
+        if (isSuccessful === false) {
+            return ValueState.Error;
+        }
         const valueState = TRANSPORT_INVERTED_STATUS_STATE_MAPPING.get(status);
         return valueState ?? ValueState.Information;
     },

@@ -21,11 +21,11 @@ export default class ModelHelper {
     }
 
     public static getOpenRetrofitFilter(selectedProjectKeys: string[]): {
-        operator: string;
+        operator: FilterOperator;
         value: number;
     } {
         let operator = FilterOperator.GE;
-        if (selectedProjectKeys.length === 1) {
+        if (selectedProjectKeys && selectedProjectKeys.length === 1) {
             operator =
                 selectedProjectKeys[0] === Constants.YES_OPTION
                     ? FilterOperator.GT

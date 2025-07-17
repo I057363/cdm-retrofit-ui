@@ -4,11 +4,10 @@
 >
     <MultiComboBox
         id="openRetrofitCountFilterMultiComboBox"
-        selectionChange=".extension.com.sap.calm.imp.cdm.retrofit.ui.ext.controller.RetrofitProjectsList.onOpenRetrofitsFilterSelectionChanged"
         items="{
             path: 'openRetrofitCountFilterModel>/items'
         }"
-        selectedKeys="{openRetrofitCountFilterModel>/selectedKeys}"
+        selectedKeys="{path: 'filterValues>', type: 'sap.fe.macros.filter.type.MultiValue', formatOptions: { operator: 'com.sap.calm.imp.cdm.retrofit.ui.ext.formatter.OpenRetrofitsFilterFormatter.formatFilter' }}"
     >
         <core:Item
             key="{openRetrofitCountFilterModel>key}"

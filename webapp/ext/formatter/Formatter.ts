@@ -63,25 +63,35 @@ const RETROFIT__STATUS_STATE_MAPPING = new Map([
     [RetrofitStatus.PARTIALLY_RETROFITTED, ValueState.None],
 ]);
 
+const isUUID = function (transportId: string): boolean {
+    const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+    return uuidRegex.test(transportId);
+};
+
 export default {
     oBundle: new UnifiedResourceBundle(),
 
     formatTransportId(transportId: string): string {
         //if transportId is uuid, return empty
-        const uuidRegex =
-            /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
-        if (uuidRegex.test(transportId)) {
+        if (isUUID(transportId)) {
             return '';
         }
         return transportId;
     },
 
-    formatTransportStateText(status: TransportRequestStatus): string {
+    formatTransportStateText(
+        status: TransportRequestStatus,
+        transportId: string,
+        isSuccessful: boolean
+    ): string {
         const statusI18n = TRANSPORT_STATUS_I18N_MAPPING.get(status);
-        if (statusI18n) {
+        if (isSuccessful === false) {
+            return 'Creation Failed';
+        } else if (isSuccessful === true && isUUID(transportId)) {
+            return 'Creation Scheduled';
+        } else if (statusI18n) {
             return this.oBundle.getText(statusI18n);
-        }
-        return '';
+        } else return '';
     },
 
     formatTransportValueState(status: TransportRequestStatus): ValueState {

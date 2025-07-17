@@ -23,6 +23,7 @@
             <macros:Field
                 metaPath="defaultWorkbenchTransportId"
                 id="workbenchTransportIdSelect"
+                text="{path: 'defaultWorkbenchTransportId', formatter: 'formatter.formatTransportId'}"
             />
         </control:contentEdit>
     </control:FieldWrapper>

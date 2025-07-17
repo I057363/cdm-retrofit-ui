@@ -7,7 +7,7 @@
         inverted="true"
         id="defaultCustomizingTransportStatus"
         class="sapMObjectStatusLongText"
-        text="{path: 'defaultCustomizingTransportStatus', formatter: 'formatter.formatTransportStateText'}"
-        state="{path:'defaultCustomizingTransportStatus', formatter: 'formatter.formatTransportValueState'}"
+        text="{parts: [{path: 'defaultCustomizingTransportStatus'},{path:'defaultCustomizingTransportId'},{path:'isDefaultCustomizingTransportCreationSuccessful', targetType: 'any'} ], formatter: 'formatter.formatTransportStateText'}"
+        state="{parts: [{path: 'defaultCustomizingTransportStatus'},{path:'defaultCustomizingTransportId'},{path:'isDefaultCustomizingTransportCreationSuccessful', targetType: 'any'} ], formatter: 'formatter.formatTransportValueState'}"
     />
 </core:FragmentDefinition>

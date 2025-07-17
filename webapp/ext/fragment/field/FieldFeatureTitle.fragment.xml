@@ -11,7 +11,6 @@
     >
         <control:contentDisplay>
             <Link
-                core:require="{formatter: 'com/sap/calm/imp/cdm/retrofit/ui/ext/formatter/Formatter'}"
                 wrapping="true"
                 id="defaultTargetFeatureTitle"
                 text="{defaultTargetFeatureTitle}"
@@ -19,10 +18,18 @@
             />
         </control:contentDisplay>
         <control:contentEdit>
-            <macros:Field
-                metaPath="defaultTargetFeatureTitle"
-                id="targetFeatureVH"
-            />
+            <HBox id="featureTitleEditBox">
+                <Input
+                    id="featureIdInput"
+                    value="{defaultTargetFeatureId}"
+                    width="10rem"
+                />
+                <Text
+                    id="featureTitleText"
+                    text="{defaultTargetFeatureTitle}"
+                    class="sapUiTinyMarginBegin"
+                />
+            </HBox>
         </control:contentEdit>
     </control:FieldWrapper>
 </core:FragmentDefinition>

@@ -1,0 +1,197 @@
+import ObjectPage from 'sap/fe/test/ObjectPage';
+import Opa5 from 'sap/ui/test/Opa5';
+import Press from 'sap/ui/test/actions/Press';
+
+function checkControlInTable({
+    controlType,
+    sourceTransportId,
+    propertyPath,
+    expectedValue,
+    valueGetter,
+    assertionMessage,
+}) {
+    return this.waitFor({
+        controlType,
+        success: function (oElements) {
+            const regex = new RegExp(
+                `^\\/RetrofitProjects\\(projectId=[^,]+,targetTenant='[^']+',IsActiveEntity=true\\)\\/toRetrofitHeadData\\(sourceTransportId='${sourceTransportId}',IsActiveEntity=true\\)$`
+            );
+            const found = oElements.find(oElement => {
+                const ctx = oElement.getBindingContext();
+                let matches = ctx && regex.test(ctx.getPath());
+                if (matches && propertyPath && oElement.getBindingPath) {
+                    matches = oElement.getBindingPath('text') === propertyPath;
+                }
+                return matches;
+            });
+            Opa5.assert.ok(
+                found && (!expectedValue || valueGetter(found) === expectedValue),
+                assertionMessage ||
+                    `Checking ${controlType} in row with sourceTransportId='${sourceTransportId}'`
+            );
+        },
+        errorMessage: `${controlType} is not clickable or not found`,
+    });
+}
+
+const customPageDefinitions = {
+    actions: {
+        iClickMoreButtonInTable: function (sButtonId: string) {
+            return this.waitFor({
+                id: sButtonId,
+                actions: new Press(),
+                errorMessage: 'Checking More button in table -- Assertion Failed',
+            });
+        },
+        iResetColumns: function () {
+            return this.waitFor({
+                controlType: 'sap.m.Button',
+                bindingPath: {
+                    path: '',
+                    propertyPath: '/resetText',
+                    modelName: '$p13nPopupLocalization',
+                },
+                searchOpenDialogs: true,
+                success: function (oElements) {
+                    const oButton = oElements[0];
+                    if (oButton.getEnabled()) {
+                        new Press().executeOn(oButton);
+
+                        this.waitFor({
+                            controlType: 'sap.m.Button',
+                            properties: {
+                                text: 'OK',
+                            },
+                            searchOpenDialogs: true,
+                            ancestor: {
+                                controlType: 'sap.m.Dialog',
+                                properties: {
+                                    icon: 'sap-icon://alert',
+                                },
+                                searchOpenDialogs: true,
+                            },
+                            actions: new Press(),
+                        });
+                    }
+                },
+                errorMessage: 'Reset Columns button not found or not clickable',
+            });
+        },
+    },
+    assertions: {
+        iCheckLinkById: function (sId: string, sValue: string) {
+            return this.waitFor({
+                controlType: 'sap.m.Link',
+                id: new RegExp(sId),
+                success: function (oElements) {
+                    const oElement = oElements[0];
+                    Opa5.assert.equal(oElement.getText(), sValue, 'Checking Link: ' + sId);
+                },
+                errorMessage: 'Checking Link: ' + sId + ' -- Assertion Failed',
+            });
+        },
+        iCheckTextById: function (sId: string, sValue: string) {
+            return this.waitFor({
+                controlType: 'sap.m.Text',
+                id: new RegExp(sId),
+                success: function (oElements) {
+                    const oElement = oElements[0];
+                    Opa5.assert.equal(oElement.getText(), sValue, 'Checking Text: ' + sId);
+                },
+                errorMessage: 'Checking Text: ' + sId + ' -- Assertion Failed',
+            });
+        },
+        iCheckObjectStatusById: function (sId: string, sValue: string, sState: string) {
+            return this.waitFor({
+                controlType: 'sap.m.ObjectStatus',
+                id: new RegExp(sId),
+                success: function (oElements) {
+                    const oElement = oElements[0];
+                    Opa5.assert.equal(
+                        oElement.getText(),
+                        sValue,
+                        'Checking ObjectStatus text: ' + sId
+                    );
+                    Opa5.assert.equal(
+                        oElement.getState(),
+                        sState,
+                        'Checking ObjectStatus state: ' + sId
+                    );
+                },
+                errorMessage: 'Checking ObjectStatus: ' + sId + ' -- Assertion Failed',
+            });
+        },
+        iCheckMessageStrip: function (sMessage: string) {
+            return this.waitFor({
+                controlType: 'sap.m.MessageStrip',
+                success: function (oElements) {
+                    const oElement = oElements[0];
+                    Opa5.assert.equal(
+                        oElement.getText(),
+                        sMessage,
+                        'Checking MessageStrip text: ' + sMessage
+                    );
+                },
+                errorMessage: 'Checking MessageStrip -- Assertion Failed',
+            });
+        },
+        iCheckObjectIdentifierInTable: function (sourceTransportId: string) {
+            return checkControlInTable.call(this, {
+                controlType: 'sap.m.ObjectIdentifier',
+                sourceTransportId,
+                propertyPath: undefined, // The propertyPath is 'sourceTransportId', however, to meet the code logic we use undefined here
+                valueGetter: oElement => oElement.getTitleActive(),
+                expectedValue: true,
+                assertionMessage: `Checking ObjectIdentifier with sourceTransportId='${sourceTransportId}' is clickable`,
+            });
+        },
+        iCheckWrappedLinkInTable: function (sourceTransportId: string, targetTransportId: string) {
+            return checkControlInTable.call(this, {
+                controlType: 'sap.m.Link',
+                sourceTransportId,
+                propertyPath: 'targetTransportId',
+                valueGetter: oElement => oElement.getText(),
+                expectedValue: targetTransportId,
+                assertionMessage: `Checking Link in row with sourceTransportId='${sourceTransportId}' has text '${targetTransportId}'`,
+            });
+        },
+        iCheckCategoryStateInTable: function (
+            sourceTransportId: string,
+            expectedCategoryState: string
+        ) {
+            return checkControlInTable.call(this, {
+                controlType: 'sap.m.ObjectStatus',
+                sourceTransportId,
+                propertyPath: 'category',
+                valueGetter: oElement => oElement.getState(),
+                expectedValue: expectedCategoryState,
+                assertionMessage: `Checking ObjectStatus in row with sourceTransportId='${sourceTransportId}' has state '${expectedCategoryState}'`,
+            });
+        },
+        iCheckStatusStateInTable: function (
+            sourceTransportId: string,
+            expectedStatusState: string
+        ) {
+            return checkControlInTable.call(this, {
+                controlType: 'sap.m.ObjectStatus',
+                sourceTransportId,
+                propertyPath: 'status',
+                valueGetter: oElement => oElement.getState(),
+                expectedValue: expectedStatusState,
+                assertionMessage: `Checking ObjectStatus in row with sourceTransportId='${sourceTransportId}' has state '${expectedStatusState}'`,
+            });
+        },
+    },
+};
+
+const onProjectDetailPage = new ObjectPage(
+    // @ts-expect-error: ignore the type error, this is a valid usage in the context of Fiori Elements
+    {
+        appId: 'com.sap.calm.imp.cdm.retrofit.ui',
+        componentId: 'RetrofitProjectsObjectPage',
+        entitySet: 'RetrofitProjects',
+    },
+    customPageDefinitions
+);
+
+export default onProjectDetailPage;

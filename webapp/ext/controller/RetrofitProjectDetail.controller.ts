@@ -5,12 +5,16 @@ import ControllerExtension from 'sap/ui/core/mvc/ControllerExtension';
 import Message from 'sap/ui/core/message/Message';
 import MessageType from 'sap/ui/core/message/MessageType';
 import ModelHelper from '../../model/ModelHelper';
+import Fragment from 'sap/ui/core/Fragment';
+import Dialog from 'sap/m/Dialog';
 
 /**
  * @namespace com.sap.calm.imp.cdm.retrofit.ui.ext.controller
  */
 
 export default class RetrofitProjectDetail extends ControllerExtension {
+    private _createFeatureDialog?: Dialog;
+
     static overrides = {
         routing: {
             async onAfterBinding(oBindingContext: Context): Promise<void> {
@@ -57,5 +61,39 @@ export default class RetrofitProjectDetail extends ControllerExtension {
 
     public onTransportLinkPress(transportId): void {
         CommonUtil.onTransportIdLinkPressed(this, transportId);
+    }
+
+    public async onCreateFeatureOKBtnPress(): Promise<void> {
+        // @ts-expect-error Fiori Elements runtime injects base
+        const base = this.base;
+        const oBindingContext = base.getView().getBindingContext();
+        await base
+            .getExtensionAPI()
+            .editFlow.invokeAction('RetrofitService.createDefaultTargetFeature', {
+                contexts: oBindingContext,
+            });
+        this._createFeatureDialog.close();
+    }
+
+    public async onCreateFeatureCancelBtnPress(): Promise<void> {
+        this._createFeatureDialog.close();
+    }
+
+    public async openCreateFeatureDialog(): Promise<void> {
+        // @ts-expect-error Fiori Elements runtime injects base
+        const view = this.base.getView();
+        if (!this._createFeatureDialog) {
+            const oDialog = await Fragment.load({
+                id: 'createFeatureDialogFragment',
+                name: 'com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.CreateFeatureDialog',
+                controller: view.getController(),
+            });
+            const dialog = Array.isArray(oDialog) ? oDialog[0] : oDialog;
+            this._createFeatureDialog = dialog as Dialog;
+            view.addDependent(this._createFeatureDialog);
+            this._createFeatureDialog.open();
+        } else {
+            this._createFeatureDialog.open();
+        }
     }
 }

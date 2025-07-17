@@ -66,6 +66,16 @@ const RETROFIT__STATUS_STATE_MAPPING = new Map([
 export default {
     oBundle: new UnifiedResourceBundle(),
 
+    formatTransportId(transportId: string): string {
+        //if transportId is uuid, return empty
+        const uuidRegex =
+            /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+        if (uuidRegex.test(transportId)) {
+            return '';
+        }
+        return transportId;
+    },
+
     formatTransportStateText(status: TransportRequestStatus): string {
         const statusI18n = TRANSPORT_STATUS_I18N_MAPPING.get(status);
         if (statusI18n) {

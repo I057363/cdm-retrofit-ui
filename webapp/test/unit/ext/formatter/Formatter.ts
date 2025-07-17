@@ -9,6 +9,19 @@ QUnit.module('Formatter Unit Test', {
     before: () => {},
 });
 
+QUnit.test('formatTransportId returns empty string for UUID', function (assert) {
+    assert.equal(
+        formatter.formatTransportId('123e4567-e89b-12d3-a456-426614174000'),
+        '',
+        'Returns empty string for UUID'
+    );
+    assert.equal(
+        formatter.formatTransportId('O11K12345'),
+        'O11K12345',
+        'Returns original ID for non-UUID'
+    );
+});
+
 QUnit.test('formatTransportStateText returns i18n text for known status', function (assert) {
     const originalText = formatter.oBundle.getText;
     formatter.oBundle.getText = function (key: string) {

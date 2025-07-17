@@ -36,13 +36,6 @@ function checkControlInTable({
 
 const customPageDefinitions = {
     actions: {
-        iClickMoreButtonInTable: function (sButtonId: string) {
-            return this.waitFor({
-                id: sButtonId,
-                actions: new Press(),
-                errorMessage: 'Checking More button in table -- Assertion Failed',
-            });
-        },
         iResetColumns: function () {
             return this.waitFor({
                 controlType: 'sap.m.Button',

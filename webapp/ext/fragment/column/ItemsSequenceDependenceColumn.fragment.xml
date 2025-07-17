@@ -3,7 +3,6 @@
     xmlns="sap.m"
 >
     <Text
-        core:require="{formatter: 'com/sap/calm/imp/cdm/retrofit/ui/ext/formatter/Formatter'}"
         wrapping="true"
         id="itemsSequenceDependence"
         text="{sequenceDependency}"

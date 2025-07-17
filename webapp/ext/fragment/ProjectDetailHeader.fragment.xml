@@ -28,7 +28,6 @@
                 wrapping="true"
             />
             <Link
-                core:require="{formatter: 'com/sap/calm/imp/cdm/retrofit/ui/ext/formatter/Formatter'}"
                 wrapping="true"
                 id="sourceProjectName"
                 text="{projectName}"
@@ -56,7 +55,6 @@
                 wrapping="true"
             />
             <Link
-                core:require="{formatter: 'com/sap/calm/imp/cdm/retrofit/ui/ext/formatter/Formatter'}"
                 wrapping="true"
                 id="targetProjectName"
                 text="{targetProjectName}"
@@ -84,7 +82,6 @@
                 wrapping="true"
             />
             <Text
-                core:require="{formatter: 'com/sap/calm/imp/cdm/retrofit/ui/ext/formatter/Formatter'}"
                 wrapping="true"
                 id="system"
                 text="{targetTenant}"

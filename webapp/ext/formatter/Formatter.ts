@@ -99,7 +99,7 @@ export default {
             );
         }
         const statusI18n = TRANSPORT_STATUS_I18N_MAPPING.get(status);
-        return statusI18n ? this.oBundle.getText(statusI18n!) : '';
+        return statusI18n ? this.oBundle.getText(statusI18n) : '';
     },
 
     formatTransportValueState(status: TransportRequestStatus, tempTransportId: string): ValueState {

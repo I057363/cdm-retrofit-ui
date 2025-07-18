@@ -13,7 +13,7 @@
             <Link
                 wrapping="true"
                 id="defaultCustomizingTransport"
-                text="{path: 'defaultCustomizingTransportId', formatter: 'formatter.formatTransportId'}"
+                text="{defaultCustomizingTransportId}"
                 press=".extension.com.sap.calm.imp.cdm.retrofit.ui.ext.controller.RetrofitProjectDetail.onTransportLinkPress(${defaultCustomizingTransportId})"
             />
         </control:contentDisplay>

@@ -14,7 +14,7 @@
                 core:require="{formatter: 'com/sap/calm/imp/cdm/retrofit/ui/ext/formatter/Formatter'}"
                 wrapping="true"
                 id="defaultWorkbenchTransport"
-                text="{path: 'defaultWorkbenchTransportId', formatter: 'formatter.formatTransportId'}"
+                text="{defaultWorkbenchTransportId}"
                 press=".extension.com.sap.calm.imp.cdm.retrofit.ui.ext.controller.RetrofitProjectDetail.onTransportLinkPress(${defaultWorkbenchTransportId})"
             />
         </control:contentDisplay>
@@ -23,7 +23,6 @@
             <macros:Field
                 metaPath="defaultWorkbenchTransportId"
                 id="workbenchTransportIdSelect"
-                text="{path: 'defaultWorkbenchTransportId', formatter: 'formatter.formatTransportId'}"
             />
         </control:contentEdit>
     </control:FieldWrapper>

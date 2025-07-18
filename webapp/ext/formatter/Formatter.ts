@@ -85,26 +85,25 @@ export default {
     formatTransportStateText(
         status: TransportRequestStatus,
         transportId: string,
-        isSuccessful: boolean,
+        tempTransportId: string,
         targetTenant: string
     ): string {
-        const statusI18n = TRANSPORT_STATUS_I18N_MAPPING.get(status);
-        if (isSuccessful === false) {
+        if (tempTransportId === TransportRequestStatus.CREATION_FAILED) {
             return this.oBundle.getText(
                 TRANSPORT_STATUS_I18N_MAPPING.get(TransportRequestStatus.CREATION_FAILED),
                 targetTenant.replace('.', '~')
             );
-        } else if (isSuccessful === true && isUUID(transportId)) {
+        } else if (!transportId && isUUID(tempTransportId)) {
             return this.oBundle.getText(
                 TRANSPORT_STATUS_I18N_MAPPING.get(TransportRequestStatus.CREATION_PENDING)
             );
-        } else if (statusI18n) {
-            return this.oBundle.getText(statusI18n);
-        } else return '';
+        }
+        const statusI18n = TRANSPORT_STATUS_I18N_MAPPING.get(status);
+        return statusI18n ? this.oBundle.getText(TRANSPORT_STATUS_I18N_MAPPING.get(status)!) : '';
     },
 
-    formatTransportValueState(status: TransportRequestStatus, isSuccessful: boolean): ValueState {
-        if (isSuccessful === false) {
+    formatTransportValueState(status: TransportRequestStatus, tempTransportId: string): ValueState {
+        if (tempTransportId === TransportRequestStatus.CREATION_FAILED) {
             return ValueState.Error;
         }
         const valueState = TRANSPORT_INVERTED_STATUS_STATE_MAPPING.get(status);

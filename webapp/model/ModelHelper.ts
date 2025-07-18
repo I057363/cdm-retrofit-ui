@@ -15,7 +15,6 @@ export default class ModelHelper {
                 { key: Constants.YES_OPTION, desc: oBundle.getText('yesOption') },
                 { key: Constants.NO_OPTION, desc: oBundle.getText('noOption') },
             ],
-            selectedKeys: [Constants.YES_OPTION],
         };
         return new JSONModel(data);
     }

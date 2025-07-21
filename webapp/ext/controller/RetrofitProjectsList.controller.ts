@@ -10,7 +10,12 @@ import ControlIds from '../../constant/ControlIds';
 export default class RetrofitProjectsList extends ControllerExtension {
     static overrides = {
         onAfterRendering: function () {
-            this.setDefaultFilterValues();
+            // This is to make sure the resource of 'OpenRetrofitsFilterFormatter' must be loaded successfully first before setting default values.
+            // Otherwise, the operator of formatOptions defined in 'OpenRetrofitsFilter.fragment.xml' might be undefined due to delays in loading
+            sap.ui.require(
+                ['com/sap/calm/imp/cdm/retrofit/ui/ext/formatter/OpenRetrofitsFilterFormatter'],
+                () => this.setDefaultFilterValues(),
+            );
         },
     };
 

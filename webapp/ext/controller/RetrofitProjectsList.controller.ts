@@ -14,6 +14,8 @@ export default class RetrofitProjectsList extends ControllerExtension {
         },
     };
 
+    // @ts-expect-error: The error TS6133 ("'setDefaultFilterValues' is declared but its value is never read") occurs
+    // because TypeScript does not recognize that the method is being used via the static overrides object, which is a UI5 pattern and not standard TypeScript usage.
     private setDefaultFilterValues(): void {
         const oFilterControl = this.getView().byId(ControlIds.OPEN_RETROFIT_COUNT_FILTER_ID);
         if (oFilterControl instanceof MultiComboBox) {

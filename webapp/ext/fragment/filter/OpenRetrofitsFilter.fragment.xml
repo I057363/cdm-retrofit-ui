@@ -1,13 +1,14 @@
 <core:FragmentDefinition
     xmlns="sap.m"
-    xmlns:core="sap.ui.core"
->
+    xmlns:core="sap.ui.core">
+
     <MultiComboBox
         id="openRetrofitCountFilterMultiComboBox"
         items="{
             path: 'openRetrofitCountFilterModel>/items'
         }"
-        selectedKeys="{path: 'filterValues>', type: 'sap.fe.macros.filter.type.MultiValue', formatOptions: { operator: 'com.sap.calm.imp.cdm.retrofit.ui.ext.formatter.OpenRetrofitsFilterFormatter.formatFilter' }}"
+        core:require="{ MultiValue: 'sap/fe/macros/filter/type/MultiValue' }"
+        selectedKeys="{path: 'filterValues>', type: 'MultiValue', formatOptions: { operator: 'com.sap.calm.imp.cdm.retrofit.ui.ext.formatter.OpenRetrofitsFilterFormatter.formatFilter' }}"
     >
         <core:Item
             key="{openRetrofitCountFilterModel>key}"

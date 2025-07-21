@@ -29,12 +29,20 @@ QUnit.test('formatTransportStateText returns i18n text for known status', functi
     };
 
     assert.equal(
-        formatter.formatTransportStateText(TransportRequestStatus.MODIFIABLE),
+        formatter.formatTransportStateText(
+            TransportRequestStatus.MODIFIABLE,
+            'TR123',
+            'TARGET_TENANT'
+        ),
         'IMP-CDM-TRANSPORT-MODIFIABLE',
         'Returns correct i18n key for MODIFIABLE'
     );
     assert.equal(
-        formatter.formatTransportStateText(TransportRequestStatus.RELEASED),
+        formatter.formatTransportStateText(
+            TransportRequestStatus.RELEASED,
+            'TR123',
+            'TARGET_TENANT'
+        ),
         'IMP-CDM-TRANSPORT-RELEASED',
         'Returns correct i18n key for RELEASED'
     );
@@ -44,31 +52,77 @@ QUnit.test('formatTransportStateText returns i18n text for known status', functi
 
 QUnit.test('formatTransportStateText returns empty string for unknown status', function (assert) {
     assert.equal(
-        formatter.formatTransportStateText('UNKNOWN_STATUS' as TransportRequestStatus),
+        formatter.formatTransportStateText(
+            'UNKNOWN_STATUS' as TransportRequestStatus,
+            'TR123',
+            'TARGET_TENANT'
+        ),
         '',
         'Returns empty string for unknown status'
     );
 });
 
 QUnit.test(
+    'formatTransportStateText returns failed message for creation failed',
+    function (assert) {
+        const originalText = formatter.oBundle.getText;
+        formatter.oBundle.getText = function (key: string) {
+            return key;
+        };
+
+        assert.equal(
+            formatter.formatTransportStateText(
+                null,
+                TransportRequestStatus.CREATION_FAILED,
+                'MW5.100'
+            ),
+            'IMP-CDM-TRANSPORT-CREATIONFAILED',
+            'Returns correct i18n key for CREATION_FAILED'
+        );
+
+        formatter.oBundle.getText = originalText;
+    }
+);
+
+QUnit.test('formatTransportStateText returns schedules status for temp TR ID', function (assert) {
+    const originalText = formatter.oBundle.getText;
+    formatter.oBundle.getText = function (key: string) {
+        return key;
+    };
+
+    assert.equal(
+        formatter.formatTransportStateText(null, '80c4f687-10d7-4273-9644-f2bf1ebcf93b', 'MW5.100'),
+        'IMP-CDM-TRANSPORT-CREATIONPENDING',
+        'Returns correct i18n key for schedules status'
+    );
+
+    formatter.oBundle.getText = originalText;
+});
+
+QUnit.test(
     'formatTransportValueState returns correct ValueState for known status',
     function (assert) {
         assert.equal(
-            formatter.formatTransportValueState(TransportRequestStatus.MODIFIABLE),
+            formatter.formatTransportValueState(TransportRequestStatus.MODIFIABLE, null),
             ValueState.Information,
             'Returns Information for MODIFIABLE'
         );
         assert.equal(
-            formatter.formatTransportValueState(TransportRequestStatus.RELEASED),
+            formatter.formatTransportValueState(TransportRequestStatus.RELEASED, null),
             ValueState.Error,
             'Returns Error for RELEASED'
+        );
+        assert.equal(
+            formatter.formatTransportValueState(TransportRequestStatus.CREATION_FAILED, null),
+            ValueState.Error,
+            'Returns Error for CREATION_FAILED'
         );
     }
 );
 
 QUnit.test('formatTransportValueState returns Information for unknown status', function (assert) {
     assert.equal(
-        formatter.formatTransportValueState('UNKNOWN_STATUS' as TransportRequestStatus),
+        formatter.formatTransportValueState('UNKNOWN_STATUS' as TransportRequestStatus, null),
         ValueState.Information,
         'Returns Information for unknown status'
     );

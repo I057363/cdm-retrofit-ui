@@ -28,11 +28,7 @@ export default class RetrofitProjectDetail extends ControllerExtension {
 
                 const oDataModel = await oBindingContext.requestObject(oBindingContext.getPath());
                 const oExtensionAPI = this.base.getExtensionAPI();
-                const sErrorText = oExtensionAPI
-                    .getModel('i18n')
-                    .getResourceBundle()
-                    .getText('defaultRetrofitTargetError');
-                oExtensionAPI.showMessages([]);
+                oExtensionAPI.hideMessage();
                 if (
                     ModelHelper.isDefaultTargetStatusNotOk(
                         oDataModel.defaultTargetFeatureStatus,
@@ -43,7 +39,10 @@ export default class RetrofitProjectDetail extends ControllerExtension {
                     // Show new error message as popup
                     const oErrorMessage = new Message({
                         type: MessageType.Error,
-                        message: sErrorText,
+                        message: oExtensionAPI
+                            .getModel('i18n')
+                            .getResourceBundle()
+                            .getText('defaultRetrofitTargetError'),
                     });
                     oExtensionAPI.showMessages([oErrorMessage]);
                 }

@@ -24,6 +24,10 @@ export default class RetrofitProjectDetail extends ControllerExtension {
                     'retrofitTargetProjectId',
                     'defaultTargetFeatureId',
                     'defaultTargetFeatureTitle',
+                    'defaultWorkbenchTempTransportId',
+                    'defaultWorkbenchCreationErrorMessage',
+                    'defaultCustomizingTempTransportId',
+                    'defaultCustomizingCreationErrorMessage',
                 ]);
 
                 const oDataModel = await oBindingContext.requestObject(oBindingContext.getPath());

@@ -7,7 +7,7 @@
         inverted="true"
         id="defaultCustomizingTransportStatus"
         class="sapMObjectStatusLongText"
-        text="{parts: [{path: 'defaultCustomizingTransportStatus', targetType:'any'},{path:'defaultCustomizingTransportId', targetType:'any'},{path:'defaultCustomizingTempTransportId', targetType:'any'}, {path:'targetTenant'}  ], formatter: 'formatter.formatTransportStateText'}"
+        text="{parts: [{path: 'defaultCustomizingTransportStatus', targetType:'any'}, {path:'defaultCustomizingTempTransportId', targetType:'any'}, {path:'targetTenant'}  ], formatter: 'formatter.formatTransportStateText'}"
         state="{parts: [{path: 'defaultCustomizingTransportStatus', targetType:'any'},{path:'defaultCustomizingTempTransportId', targetType:'any'} ], formatter: 'formatter.formatTransportValueState'}"
     />
 </core:FragmentDefinition>

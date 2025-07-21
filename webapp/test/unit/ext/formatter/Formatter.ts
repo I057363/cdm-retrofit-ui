@@ -32,7 +32,6 @@ QUnit.test('formatTransportStateText returns i18n text for known status', functi
         formatter.formatTransportStateText(
             TransportRequestStatus.MODIFIABLE,
             'TR123',
-            null,
             'TARGET_TENANT'
         ),
         'IMP-CDM-TRANSPORT-MODIFIABLE',
@@ -42,7 +41,6 @@ QUnit.test('formatTransportStateText returns i18n text for known status', functi
         formatter.formatTransportStateText(
             TransportRequestStatus.RELEASED,
             'TR123',
-            null,
             'TARGET_TENANT'
         ),
         'IMP-CDM-TRANSPORT-RELEASED',
@@ -57,7 +55,6 @@ QUnit.test('formatTransportStateText returns empty string for unknown status', f
         formatter.formatTransportStateText(
             'UNKNOWN_STATUS' as TransportRequestStatus,
             'TR123',
-            null,
             'TARGET_TENANT'
         ),
         '',
@@ -75,7 +72,6 @@ QUnit.test(
 
         assert.equal(
             formatter.formatTransportStateText(
-                null,
                 null,
                 TransportRequestStatus.CREATION_FAILED,
                 'MW5.100'
@@ -95,12 +91,7 @@ QUnit.test('formatTransportStateText returns schedules status for temp TR ID', f
     };
 
     assert.equal(
-        formatter.formatTransportStateText(
-            null,
-            null,
-            '80c4f687-10d7-4273-9644-f2bf1ebcf93b',
-            'MW5.100'
-        ),
+        formatter.formatTransportStateText(null, '80c4f687-10d7-4273-9644-f2bf1ebcf93b', 'MW5.100'),
         'IMP-CDM-TRANSPORT-CREATIONPENDING',
         'Returns correct i18n key for schedules status'
     );

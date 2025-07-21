@@ -4,6 +4,7 @@ import { ValueState } from 'sap/ui/core/library';
 import UnifiedResourceBundle from '../../model/UnifiedResourceBundle';
 import RetrofitCategory from '../enum/RetrofitCategory';
 import RetrofitStatus from '../enum/RetrofitStatus';
+import CommonUtil from '../../util/CommonUtil';
 
 const FEATURE_STATUS_ID_2_TXT_KEY: Map<string, string> = new Map([
     [FeatureStatus.CREATED, 'IMP-CDM-IN-SPECIFICATION'],
@@ -66,17 +67,12 @@ const RETROFIT__STATUS_STATE_MAPPING = new Map([
     [RetrofitStatus.PARTIALLY_RETROFITTED, ValueState.None],
 ]);
 
-const isUUID = function (transportId: string): boolean {
-    const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
-    return uuidRegex.test(transportId);
-};
-
 export default {
     oBundle: new UnifiedResourceBundle(),
 
     formatTransportId(transportId: string): string {
         //if transportId is uuid, return empty
-        if (isUUID(transportId)) {
+        if (CommonUtil.isUUID(transportId)) {
             return '';
         }
         return transportId;
@@ -84,22 +80,26 @@ export default {
 
     formatTransportStateText(
         status: TransportRequestStatus,
-        transportId: string,
         tempTransportId: string,
         targetTenant: string
     ): string {
+        if (status) {
+            const statusI18n = TRANSPORT_STATUS_I18N_MAPPING.get(status);
+            return statusI18n ? this.oBundle.getText(statusI18n) : '';
+        }
+
         if (tempTransportId === TransportRequestStatus.CREATION_FAILED) {
             return this.oBundle.getText(
                 TRANSPORT_STATUS_I18N_MAPPING.get(TransportRequestStatus.CREATION_FAILED),
                 targetTenant.replace('.', '~')
             );
-        } else if (!transportId && isUUID(tempTransportId)) {
+        }
+        if (CommonUtil.isUUID(tempTransportId)) {
             return this.oBundle.getText(
                 TRANSPORT_STATUS_I18N_MAPPING.get(TransportRequestStatus.CREATION_PENDING)
             );
         }
-        const statusI18n = TRANSPORT_STATUS_I18N_MAPPING.get(status);
-        return statusI18n ? this.oBundle.getText(statusI18n) : '';
+        return '';
     },
 
     formatTransportValueState(status: TransportRequestStatus, tempTransportId: string): ValueState {

@@ -217,6 +217,27 @@ const customPageDefinitions = {
                 errorMessage: 'Popup with title: ' + sTitle + ' not found',
             });
         },
+        iCheckPopupBtn: function () {
+            return this.waitFor({
+                controlType: 'sap.m.Button',
+                properties: {
+                    text: 'OK',
+                },
+                searchOpenDialogs: true,
+                ancestor: {
+                    controlType: 'sap.m.Dialog',
+                    properties: {
+                        icon: 'sap-icon://alert',
+                    },
+                    searchOpenDialogs: true,
+                },
+                success: function (oElements) {
+                    const oButton = oElements[0];
+                    Opa5.assert.ok(oButton.getEnabled(), 'OK button is enabled');
+                },
+                errorMessage: 'OK button not found or not enabled',
+            });
+        },
     },
 };
 

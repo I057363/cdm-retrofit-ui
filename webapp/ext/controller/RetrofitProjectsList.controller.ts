@@ -1,9 +1,7 @@
 import ControllerExtension from 'sap/ui/core/mvc/ControllerExtension';
-import Event from 'sap/ui/base/Event';
 import MultiComboBox from 'sap/m/MultiComboBox';
-import FilterOperator from 'sap/ui/model/FilterOperator';
 import Constants from '../../constant/Constants';
-import ModelHelper from '../../model/ModelHelper';
+import ControlIds from '../../constant/ControlIds';
 
 /**
  * @namespace com.sap.calm.imp.cdm.retrofit.ui.ext.controller
@@ -12,25 +10,24 @@ import ModelHelper from '../../model/ModelHelper';
 export default class RetrofitProjectsList extends ControllerExtension {
     static overrides = {
         onAfterRendering: function () {
-            const api = this.base.getExtensionAPI();
-            if (api) {
-                api.setFilterValues(Constants.OPEN_RETROFIT_COUNT_FILTER, FilterOperator.GT, 0);
-            }
+            // This is to make sure the resource of 'OpenRetrofitsFilterFormatter' must be loaded successfully first before setting default values.
+            // Otherwise, the operator of formatOptions defined in 'OpenRetrofitsFilter.fragment.xml' might be undefined due to delays in loading
+            sap.ui.require(
+                ['com/sap/calm/imp/cdm/retrofit/ui/ext/formatter/OpenRetrofitsFilterFormatter'],
+                () => this.setDefaultFilterValues(),
+            );
         },
     };
-    /**
-     * Handles selection change for the Open Retrofits MultiComboBox filter.
-     * @param oEvent The selectionChange event object.
-     */
-    public onOpenRetrofitsFilterSelectionChanged(oEvent: Event): void {
-        const sourceControl = oEvent.getSource();
-        if (sourceControl instanceof MultiComboBox) {
-            const selectedProjectKeys = sourceControl.getSelectedKeys();
-            // @ts-expect-error Fiori Elements runtime injects base
-            const api = this.base.getExtensionAPI();
-            if (api) {
-                const { operator, value } = ModelHelper.getOpenRetrofitFilter(selectedProjectKeys);
-                api.setFilterValues(Constants.OPEN_RETROFIT_COUNT_FILTER, operator, value);
+
+    // @ts-expect-error: The error TS6133 ("'setDefaultFilterValues' is declared but its value is never read") occurs
+    // because TypeScript does not recognize that the method is being used via the static overrides object, which is a UI5 pattern and not standard TypeScript usage.
+    private setDefaultFilterValues(): void {
+        const oFilterControl = this.getView().byId(ControlIds.OPEN_RETROFIT_COUNT_FILTER_ID);
+        if (oFilterControl instanceof MultiComboBox) {
+            const aSelectedKeys = oFilterControl.getSelectedKeys();
+            if (aSelectedKeys.length === 0) {
+                // This means no value stored in variant or app state, so give default value 'yes'
+                oFilterControl.setSelectedKeys([Constants.YES_OPTION]);
             }
         }
     }

@@ -81,3 +81,13 @@ QUnit.test(
         assert.ok(messageBox.calledOnce, 'Messaging.messageBox was called Once');
     }
 );
+
+QUnit.test('isUUID should return boolean to valid UUID', function (assert) {
+    const validUUID = '123e4567-e89b-12d3-a456-426614174000';
+    const result = CommonUtil.isUUID(validUUID);
+    assert.ok(result, 'isUUID should return true for valid UUID');
+
+    const invalidUUID = 'invalid-uuid';
+    const resultInvalid = CommonUtil.isUUID(invalidUUID);
+    assert.notOk(resultInvalid, 'isUUID should return false for invalid UUID');
+});

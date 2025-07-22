@@ -4,7 +4,6 @@
 >
     <VBox id="itemsSourceTransportVBox">
         <ObjectIdentifier
-            core:require="{ formatter: 'com/sap/calm/imp/cdm/retrofit/ui/ext/formatter/Formatter' }"
             id="itemsSourceTransport"
             title="{sourceTransportId}"
             text="{sourceTransportType}"

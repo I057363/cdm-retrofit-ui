@@ -243,11 +243,5 @@ export default class ProjectDetailSteps {
                     .iChangeSearchField(searchField);
             }
         );
-
-        steps.register(/^I click the More button in the Items table$/, function (_Given, When) {
-            When.onProjectDetailPage.iClickMoreButtonInTable(
-                'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::table::toRetrofitHeadData::LineItem::RetrofitHeadData-innerTable-trigger'
-            );
-        });
     }
 }

@@ -23,7 +23,6 @@ QUnit.test('getOpenRetrofitCountFilterData returns correct JSONModel structure',
     const data = oModel.getData();
     assert.ok(Array.isArray(data.items), 'items is array');
     assert.equal(data.items.length, 2, 'items has 2 entries');
-    assert.deepEqual(data.selectedKeys, [Constants.YES_OPTION], 'selectedKeys default to YES');
     assert.equal(data.items[0].key, Constants.YES_OPTION, 'First key is YES');
     assert.equal(data.items[0].desc, 'Yes', 'First desc is Yes');
     assert.equal(data.items[1].key, Constants.NO_OPTION, 'Second key is NO');

@@ -70,6 +70,22 @@ const customPageDefinitions = {
                 errorMessage: 'Reset Columns button not found or not clickable',
             });
         },
+        iClickCreateButton: function () {
+            return this.waitFor({
+                controlType: 'sap.m.Button',
+                id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::CustomAction::MenuActions-internalBtn',
+                actions: new Press(),
+                errorMessage: 'Create Feature button not found or not clickable',
+            });
+        },
+        iClickFeatureButton: function () {
+            return this.waitFor({
+                controlType: 'sap.ui.unified.MenuItem',
+                id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::CustomAction::DataFieldForAction::RetrofitService.createDefaultTargetFeature::RetrofitService.RetrofitProjects-unifiedmenu',
+                actions: new Press(),
+                errorMessage: 'Feature button not found or not clickable',
+            });
+        },
     },
     assertions: {
         iCheckLinkById: function (sId: string, sValue: string) {
@@ -172,6 +188,33 @@ const customPageDefinitions = {
                 valueGetter: oElement => oElement.getState(),
                 expectedValue: expectedStatusState,
                 assertionMessage: `Checking ObjectStatus in row with sourceTransportId='${sourceTransportId}' has state '${expectedStatusState}'`,
+            });
+        },
+        iSeeCreateButtonList: function () {
+            return this.waitFor({
+                controlType: 'sap.ui.unified.MenuItem',
+                id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::CustomAction::DataFieldForAction::RetrofitService.createDefaultTargetFeature::RetrofitService.RetrofitProjects-unifiedmenu',
+                success: function (oElement) {
+                    Opa5.assert.equal(
+                        oElement.getText(),
+                        'Feature',
+                        'Create button list is visible'
+                    );
+                },
+            });
+        },
+        iCheckPopupInfo: function (sTitle: string) {
+            return this.waitFor({
+                controlType: 'sap.m.Dialog',
+                success: function (oElements) {
+                    const oElement = oElements[0];
+                    Opa5.assert.equal(
+                        oElement.getTitle(),
+                        sTitle,
+                        'Checking popup title: ' + sTitle
+                    );
+                },
+                errorMessage: 'Popup with title: ' + sTitle + ' not found',
             });
         },
     },

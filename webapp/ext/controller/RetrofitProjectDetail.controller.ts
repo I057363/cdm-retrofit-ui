@@ -101,4 +101,15 @@ export default class RetrofitProjectDetail extends ControllerExtension {
             this._createFeatureDialog.open();
         }
     }
+
+    public async onCreateTransportsPress(): Promise<void> {
+        // @ts-expect-error Fiori Elements runtime injects base
+        const base = this.base;
+        const oBindingContext = base.getView().getBindingContext();
+        await base
+            .getExtensionAPI()
+            .editFlow.invokeAction('RetrofitService.createDefaultTargetTransports', {
+                contexts: oBindingContext,
+            });
+    }
 }

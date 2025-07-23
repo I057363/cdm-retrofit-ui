@@ -28,7 +28,6 @@ Feature: Retrofit Project Detail feature
             | SRC0000002        | TAR000002         | sap.m.VBox            | sap.m.Link                  | sap.fe.macros.controls.FieldWrapper | sap.m.Link                  | sap.m.ObjectStatus |                    | sap.m.ObjectStatus | Error         | None        |
             | SRC0000003        | TAR000003         | sap.m.VBox            | sap.m.Link                  | sap.fe.macros.controls.FieldWrapper | sap.m.Link                  | sap.m.ObjectStatus |                    | sap.m.ObjectStatus | Error         | None        |
 
-
     @CALMBUILDPRODUCTBACKLOG-87724
     @CALMBUILDPRODUCTBACKLOG-83122
     Scenario: Check the error message when default target feature is deployed or transport is released

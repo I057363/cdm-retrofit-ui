@@ -15,17 +15,16 @@ export default class ModelHelper {
                 { key: Constants.YES_OPTION, desc: oBundle.getText('yesOption') },
                 { key: Constants.NO_OPTION, desc: oBundle.getText('noOption') },
             ],
-            selectedKeys: [Constants.YES_OPTION],
         };
         return new JSONModel(data);
     }
 
     public static getOpenRetrofitFilter(selectedProjectKeys: string[]): {
-        operator: string;
+        operator: FilterOperator;
         value: number;
     } {
         let operator = FilterOperator.GE;
-        if (selectedProjectKeys.length === 1) {
+        if (selectedProjectKeys && selectedProjectKeys.length === 1) {
             operator =
                 selectedProjectKeys[0] === Constants.YES_OPTION
                     ? FilterOperator.GT

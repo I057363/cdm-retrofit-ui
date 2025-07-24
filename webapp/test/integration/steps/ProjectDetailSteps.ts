@@ -243,5 +243,21 @@ export default class ProjectDetailSteps {
                     .iChangeSearchField(searchField);
             }
         );
+
+        steps.register(
+            /^I click create feature button to create default feature$/,
+            function (Given, _When, Then) {
+                Given.onProjectDetailPage.iClickCreateButton();
+                Then.onProjectDetailPage.iSeeCreateButtonList();
+                Given.onProjectDetailPage.iClickFeatureButton();
+            }
+        );
+
+        steps.register(
+            /^I should see the popup with title '(.*)'$/,
+            function (title: string, _Given, _When, Then) {
+                Then.onProjectDetailPage.iCheckPopupInfo(title);
+            }
+        );
     }
 }

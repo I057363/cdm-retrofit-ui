@@ -4,6 +4,7 @@ import { ValueState } from 'sap/ui/core/library';
 import UnifiedResourceBundle from '../../model/UnifiedResourceBundle';
 import RetrofitCategory from '../enum/RetrofitCategory';
 import RetrofitStatus from '../enum/RetrofitStatus';
+import CommonUtil from '../../util/CommonUtil';
 
 const FEATURE_STATUS_ID_2_TXT_KEY: Map<string, string> = new Map([
     [FeatureStatus.CREATED, 'IMP-CDM-IN-SPECIFICATION'],
@@ -28,11 +29,14 @@ const FEATURE_STATUS_ID_2_STATE: Map<string, ValueState> = new Map([
 const TRANSPORT_STATUS_I18N_MAPPING = new Map([
     [TransportRequestStatus.MODIFIABLE, 'IMP-CDM-TRANSPORT-MODIFIABLE'],
     [TransportRequestStatus.RELEASED, 'IMP-CDM-TRANSPORT-RELEASED'],
+    [TransportRequestStatus.CREATION_PENDING, 'IMP-CDM-TRANSPORT-CREATIONPENDING'],
+    [TransportRequestStatus.CREATION_FAILED, 'IMP-CDM-TRANSPORT-CREATIONFAILED'],
 ]);
 
 const TRANSPORT_INVERTED_STATUS_STATE_MAPPING = new Map([
     [TransportRequestStatus.MODIFIABLE, ValueState.Information],
     [TransportRequestStatus.RELEASED, ValueState.Error],
+    [TransportRequestStatus.CREATION_FAILED, ValueState.Error],
 ]);
 
 const RETROFIT_CATEGORY_TEXT_MAPPING = new Map([
@@ -72,23 +76,40 @@ export default {
 
     formatTransportId(transportId: string): string {
         //if transportId is uuid, return empty
-        const uuidRegex =
-            /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
-        if (uuidRegex.test(transportId)) {
+        if (CommonUtil.isUUID(transportId)) {
             return '';
         }
         return transportId;
     },
 
-    formatTransportStateText(status: TransportRequestStatus): string {
-        const statusI18n = TRANSPORT_STATUS_I18N_MAPPING.get(status);
-        if (statusI18n) {
-            return this.oBundle.getText(statusI18n);
+    formatTransportStateText(
+        status: TransportRequestStatus,
+        tempTransportId: string,
+        targetTenant: string
+    ): string {
+        if (status) {
+            const statusI18n = TRANSPORT_STATUS_I18N_MAPPING.get(status);
+            return statusI18n ? this.oBundle.getText(statusI18n) : '';
+        }
+
+        if (tempTransportId === TransportRequestStatus.CREATION_FAILED) {
+            return this.oBundle.getText(
+                TRANSPORT_STATUS_I18N_MAPPING.get(TransportRequestStatus.CREATION_FAILED),
+                targetTenant ? targetTenant.replace('.', '~') : ''
+            );
+        }
+        if (CommonUtil.isUUID(tempTransportId)) {
+            return this.oBundle.getText(
+                TRANSPORT_STATUS_I18N_MAPPING.get(TransportRequestStatus.CREATION_PENDING)
+            );
         }
         return '';
     },
 
-    formatTransportValueState(status: TransportRequestStatus): ValueState {
+    formatTransportValueState(status: TransportRequestStatus, tempTransportId: string): ValueState {
+        if (tempTransportId === TransportRequestStatus.CREATION_FAILED) {
+            return ValueState.Error;
+        }
         const valueState = TRANSPORT_INVERTED_STATUS_STATE_MAPPING.get(status);
         return valueState ?? ValueState.Information;
     },

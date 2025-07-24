@@ -62,7 +62,7 @@
     "sap.ui5": {
         "flexEnabled": true,
         "dependencies": {
-            "minUI5Version": "1.130.9",
+            "minUI5Version": "1.136.2",
             "libs": {
                 "sap.m": {},
                 "sap.ui.core": {},
@@ -227,6 +227,7 @@
                                             "visible": true
                                         },
                                         "DataFieldForAction::RetrofitService.createDefaultTargetTransports::RetrofitService.RetrofitProjects": {
+                                            "press": ".extension.com.sap.calm.imp.cdm.retrofit.ui.ext.controller.RetrofitProjectDetail.onCreateTransportsPress",
                                             "text": "{i18n>defaultRetrofitTarget.CreateTransport}",
                                             "enabled": true,
                                             "visible": true

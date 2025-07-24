@@ -24,10 +24,15 @@ export default class RetrofitProjectDetail extends ControllerExtension {
                     'retrofitTargetProjectId',
                     'defaultTargetFeatureId',
                     'defaultTargetFeatureTitle',
+                    'defaultWorkbenchTempTransportId',
+                    'defaultWorkbenchCreationErrorMessage',
+                    'defaultCustomizingTempTransportId',
+                    'defaultCustomizingCreationErrorMessage',
                 ]);
 
                 const oDataModel = await oBindingContext.requestObject(oBindingContext.getPath());
-
+                const oExtensionAPI = this.base.getExtensionAPI();
+                oExtensionAPI.hideMessage();
                 if (
                     ModelHelper.isDefaultTargetStatusNotOk(
                         oDataModel.defaultTargetFeatureStatus,
@@ -35,7 +40,7 @@ export default class RetrofitProjectDetail extends ControllerExtension {
                         oDataModel.defaultCustomizingTransportStatus
                     )
                 ) {
-                    const oExtensionAPI = this.base.getExtensionAPI();
+                    // Show new error message as popup
                     const oErrorMessage = new Message({
                         type: MessageType.Error,
                         message: oExtensionAPI
@@ -95,5 +100,16 @@ export default class RetrofitProjectDetail extends ControllerExtension {
         } else {
             this._createFeatureDialog.open();
         }
+    }
+
+    public async onCreateTransportsPress(): Promise<void> {
+        // @ts-expect-error Fiori Elements runtime injects base
+        const base = this.base;
+        const oBindingContext = base.getView().getBindingContext();
+        await base
+            .getExtensionAPI()
+            .editFlow.invokeAction('RetrofitService.createDefaultTargetTransports', {
+                contexts: oBindingContext,
+            });
     }
 }

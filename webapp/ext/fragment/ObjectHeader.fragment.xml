@@ -40,22 +40,22 @@
         </HBox>
         <HBox id="objectHeaderHBoxCategoryValue">
             <ObjectStatus
-                visible="{= %{category} === 'MIXED' || %{category} === 'MANUAL' }"
+                visible="{= %{category} === 'Mixed' || %{category} === 'Manual' }"
                 id="objectStatusCategoryManual"
                 core:require="{formatter: 'com/sap/calm/imp/cdm/retrofit/ui/ext/formatter/Formatter'}"
                 inverted="true"
                 class="sapMObjectStatusLongText sapUiTinyMarginEnd"
-                text="{parts:[{value: 'MANUAL'}], formatter: 'formatter.formatRetrofitCategoryText'}"
-                state="{parts:[{value: 'MANUAL'}], formatter: 'formatter.formatRetrofitCategoryState'}"
+                text="{parts:[{value: 'Manual'}], formatter: 'formatter.formatRetrofitCategoryText'}"
+                state="{parts:[{value: 'Manual'}], formatter: 'formatter.formatRetrofitCategoryState'}"
             />
             <ObjectStatus
-                visible="{= %{category} === 'MIXED' || %{category} === 'AUTOMATIC' }"
+                visible="{= %{category} === 'Mixed' || %{category} === 'Automatic' }"
                 id="objectStatusCategoryAutomatic"
                 core:require="{formatter: 'com/sap/calm/imp/cdm/retrofit/ui/ext/formatter/Formatter'}"
                 inverted="true"
                 class="sapMObjectStatusLongText"
-                text="{parts:[{value: 'AUTOMATIC'}], formatter: 'formatter.formatRetrofitCategoryText'}"
-                state="{parts:[{value: 'AUTOMATIC'}], formatter: 'formatter.formatRetrofitCategoryState'}"
+                text="{parts:[{value: 'Automatic'}], formatter: 'formatter.formatRetrofitCategoryText'}"
+                state="{parts:[{value: 'Automatic'}], formatter: 'formatter.formatRetrofitCategoryState'}"
             />
         </HBox>
     </VBox>

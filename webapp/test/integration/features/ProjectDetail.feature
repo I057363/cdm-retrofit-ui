@@ -150,7 +150,7 @@ Feature: Retrofit Project Detail feature
         Then I should see the popup with title 'Transport'
 
     @CALMBUILDPRODUCTBACKLOG-83425
-    Scenario: Check create transport not possible
+    Scenario: Check create transport not available
         Given I open the application
         And I select the filter 'openRetrofitCountFilterMultiComboBox' with below items
             | no |

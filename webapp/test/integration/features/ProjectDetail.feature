@@ -131,5 +131,18 @@ Feature: Retrofit Project Detail feature
             | CN Test project 2 | I19.200      | 100               |
         When I click the line '1' from list table in the project list page
         Then I should see the project detail page
-        When I click create feature button to create default feature
+        When I click create button 'Feature' to do default creation
         Then I should see the popup with title 'Feature'
+
+    @CALMBUILDPRODUCTBACKLOG-83425
+    Scenario: Check create transport
+        Given I open the application
+        Then I should see the project list page with the table contents
+            | projectName       | targetTenant | openRetrofitCount |
+            | CN Test project 1 | O13.100      | 10                |
+            | CN Test project 1 | I19.100      | 5                 |
+            | CN Test project 2 | I19.200      | 100               |
+        When I click the line '1' from list table in the project list page
+        Then I should see the project detail page
+        When I click create button 'Transport' to do default creation
+        Then I should see the popup with title 'Transport'

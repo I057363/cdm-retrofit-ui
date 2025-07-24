@@ -245,11 +245,11 @@ export default class ProjectDetailSteps {
         );
 
         steps.register(
-            /^I click create feature button to create default feature$/,
-            function (Given, _When, Then) {
+            /^I click create button '(.*)' to do default creation$/,
+            function (title: string, Given, _When, Then) {
                 Given.onProjectDetailPage.iClickCreateButton();
-                Then.onProjectDetailPage.iSeeCreateButtonList();
-                Given.onProjectDetailPage.iClickFeatureButton();
+                Then.onProjectDetailPage.iSeeCreateButtonList(title);
+                Given.onProjectDetailPage.iClickFeatureButton(title);
             }
         );
 

@@ -133,24 +133,16 @@ export default {
         }
     },
 
-    formatRetrofitCategoryText(status: RetrofitCategory, type?: string): string {
-        let key = status;
-        if (status === RetrofitCategory.MIXED && type) {
-            key = type as RetrofitCategory;
-        }
-        const categoryText = RETROFIT_CATEGORY_TEXT_MAPPING.get(key);
+    formatRetrofitCategoryText(category: string): string {
+        const categoryText = RETROFIT_CATEGORY_TEXT_MAPPING.get(category as RetrofitCategory);
         if (categoryText) {
             return this.oBundle.getText(categoryText);
         }
         return '';
     },
 
-    formatRetrofitCategoryState(status: RetrofitCategory, type?: string): ValueState {
-        let key = status;
-        if (status === RetrofitCategory.MIXED && type) {
-            key = type as RetrofitCategory;
-        }
-        const valueState = RETROFIT_CATEGORY_STATE_MAPPING.get(key);
+    formatRetrofitCategoryState(category: string): ValueState {
+        const valueState = RETROFIT_CATEGORY_STATE_MAPPING.get(category as RetrofitCategory);
         return valueState ?? ValueState.Information;
     },
 

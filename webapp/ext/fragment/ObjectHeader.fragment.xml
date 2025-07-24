@@ -45,8 +45,8 @@
                 core:require="{formatter: 'com/sap/calm/imp/cdm/retrofit/ui/ext/formatter/Formatter'}"
                 inverted="true"
                 class="sapMObjectStatusLongText sapUiTinyMarginEnd"
-                text="{parts:[{path: 'category'}, {value: 'MANUAL'}], formatter: 'formatter.formatRetrofitCategoryText'}"
-                state="{parts:[{path: 'category'}, {value: 'MANUAL'}], formatter: 'formatter.formatRetrofitCategoryState'}"
+                text="{parts:[{value: 'MANUAL'}], formatter: 'formatter.formatRetrofitCategoryText'}"
+                state="{parts:[{value: 'MANUAL'}], formatter: 'formatter.formatRetrofitCategoryState'}"
             />
             <ObjectStatus
                 visible="{= %{category} === 'MIXED' || %{category} === 'AUTOMATIC' }"
@@ -54,8 +54,8 @@
                 core:require="{formatter: 'com/sap/calm/imp/cdm/retrofit/ui/ext/formatter/Formatter'}"
                 inverted="true"
                 class="sapMObjectStatusLongText"
-                text="{parts:[{path: 'category'}, {value: 'AUTOMATIC'}], formatter: 'formatter.formatRetrofitCategoryText'}"
-                state="{parts:[{path: 'category'}, {value: 'AUTOMATIC'}], formatter: 'formatter.formatRetrofitCategoryState'}"
+                text="{parts:[{value: 'AUTOMATIC'}], formatter: 'formatter.formatRetrofitCategoryText'}"
+                state="{parts:[{value: 'AUTOMATIC'}], formatter: 'formatter.formatRetrofitCategoryState'}"
             />
         </HBox>
     </VBox>

@@ -131,7 +131,8 @@ Feature: Retrofit Project Detail feature
             | CN Test project 2 | I19.200      | 100               |
         When I click the line '1' from list table in the project list page
         Then I should see the project detail page
-        When I click create button 'Feature' to do default creation
+        When I click create button
+        And Select 'Feature' to do creation
         Then I should see the popup with title 'Feature'
 
     @CALMBUILDPRODUCTBACKLOG-83425
@@ -144,5 +145,17 @@ Feature: Retrofit Project Detail feature
             | CN Test project 2 | I19.200      | 100               |
         When I click the line '1' from list table in the project list page
         Then I should see the project detail page
-        When I click create button 'Transport' to do default creation
+        When I click create button
+        And Select 'Transport' to do creation
         Then I should see the popup with title 'Transport'
+
+    @CALMBUILDPRODUCTBACKLOG-83425
+    Scenario: Check create transport not possible
+        Given I open the application
+        And I select the filter 'openRetrofitCountFilterMultiComboBox' with below items
+            | no |
+        And I click the line '1' from list table in the project list page
+        Then I should see the project detail page
+        When I click create button
+        Then I should see transport is disabled
+

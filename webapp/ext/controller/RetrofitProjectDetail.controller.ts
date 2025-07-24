@@ -14,6 +14,7 @@ import Dialog from 'sap/m/Dialog';
 
 export default class RetrofitProjectDetail extends ControllerExtension {
     private _createFeatureDialog?: Dialog;
+    private _createTransportDialog?: Dialog;
 
     static overrides = {
         routing: {
@@ -102,7 +103,7 @@ export default class RetrofitProjectDetail extends ControllerExtension {
         }
     }
 
-    public async onCreateTransportsPress(): Promise<void> {
+    public async onCreateTransportOKBtnPress(): Promise<void> {
         // @ts-expect-error Fiori Elements runtime injects base
         const base = this.base;
         const oBindingContext = base.getView().getBindingContext();
@@ -111,5 +112,28 @@ export default class RetrofitProjectDetail extends ControllerExtension {
             .editFlow.invokeAction('RetrofitService.createDefaultTargetTransports', {
                 contexts: oBindingContext,
             });
+        this._createTransportDialog.close();
+    }
+
+    public async onCreateTransportCancelBtnPress(): Promise<void> {
+        this._createTransportDialog.close();
+    }
+
+    public async openCreateTransportDialog(): Promise<void> {
+        // @ts-expect-error Fiori Elements runtime injects base
+        const view = this.base.getView();
+        if (!this._createFeatureDialog) {
+            const oDialog = await Fragment.load({
+                id: 'createTransportDialogFragment',
+                name: 'com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.CreateTransportDialog',
+                controller: view.getController(),
+            });
+            const dialog = Array.isArray(oDialog) ? oDialog[0] : oDialog;
+            this._createTransportDialog = dialog as Dialog;
+            view.addDependent(this._createTransportDialog);
+            this._createTransportDialog.open();
+        } else {
+            this._createTransportDialog.open();
+        }
     }
 }

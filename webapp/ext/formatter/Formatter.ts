@@ -37,9 +37,13 @@ const TRANSPORT_INVERTED_STATUS_STATE_MAPPING = new Map([
 
 const RETROFIT_CATEGORY_TEXT_MAPPING = new Map([
     [RetrofitCategory.MANUAL, 'retrofit.category.manual'],
+    [RetrofitCategory.AUTOMATIC, 'retrofit.category.automatic'],
 ]);
 
-const RETROFIT_CATEGORY_STATE_MAPPING = new Map([[RetrofitCategory.MANUAL, ValueState.Error]]);
+const RETROFIT_CATEGORY_STATE_MAPPING = new Map([
+    [RetrofitCategory.MANUAL, ValueState.Error],
+    [RetrofitCategory.AUTOMATIC, ValueState.Success],
+]);
 
 const RETROFIT_STATUS_MAPPING = new Map([
     [RetrofitStatus.WAIT_FOR_CATEGORIZATION, 'retrofit.status.waitForCategorization'],
@@ -108,16 +112,24 @@ export default {
         }
     },
 
-    formatRetrofitCategoryText(status: RetrofitCategory): string {
-        const categoryText = RETROFIT_CATEGORY_TEXT_MAPPING.get(status);
+    formatRetrofitCategoryText(status: RetrofitCategory, type?: string): string {
+        let key = status;
+        if (status === RetrofitCategory.MIXED && type) {
+            key = type as RetrofitCategory;
+        }
+        const categoryText = RETROFIT_CATEGORY_TEXT_MAPPING.get(key);
         if (categoryText) {
             return this.oBundle.getText(categoryText);
         }
         return '';
     },
 
-    formatRetrofitCategoryState(status: RetrofitCategory): ValueState {
-        const valueState = RETROFIT_CATEGORY_STATE_MAPPING.get(status);
+    formatRetrofitCategoryState(status: RetrofitCategory, type?: string): ValueState {
+        let key = status;
+        if (status === RetrofitCategory.MIXED && type) {
+            key = type as RetrofitCategory;
+        }
+        const valueState = RETROFIT_CATEGORY_STATE_MAPPING.get(key);
         return valueState ?? ValueState.Information;
     },
 

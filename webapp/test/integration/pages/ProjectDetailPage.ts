@@ -78,7 +78,7 @@ const customPageDefinitions = {
                 errorMessage: 'Create Feature button not found or not clickable',
             });
         },
-        iClickFeatureButton: function (sTitle: string) {
+        iClickFeatureOrTransportButton: function (sTitle: string) {
             let idPattern: RegExp;
             if (sTitle === 'Feature') {
                 idPattern =
@@ -258,6 +258,16 @@ const customPageDefinitions = {
                     Opa5.assert.ok(oButton.getEnabled(), 'OK button is enabled');
                 },
                 errorMessage: 'OK button not found or not enabled',
+            });
+        },
+        iSeeTransportDisabled: function () {
+            return this.waitFor({
+                controlType: 'sap.ui.unified.MenuItem',
+                id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::CustomAction::DataFieldForAction::RetrofitService.createDefaultTargetTransports::RetrofitService.RetrofitProjects-unifiedmenu',
+                success: function (oElements) {
+                    Opa5.assert.ok(!oElements.getEnabled(), 'Transport button is disabled');
+                },
+                errorMessage: 'Transport button is not disabled as expected',
             });
         },
     },

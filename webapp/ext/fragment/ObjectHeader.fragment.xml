@@ -1,0 +1,82 @@
+<core:FragmentDefinition
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m"
+>
+    <VBox
+        id="objectHeaderVBoxStatus"
+        renderType="Bare"
+    >
+        <HBox id="objectHeaderHBoxStatusLabel">
+            <Label
+                id="objectHeaderLabelStatus"
+                text="{i18n>retrofitObjectHeader.status}"
+                labelFor="objectHeaderObjectStatusStatus"
+                wrapping="true"
+            />
+        </HBox>
+        <HBox id="objectHeaderHBoxStatusValue">
+            <ObjectStatus
+                id="objectHeaderObjectStatusStatus"
+                core:require="{formatter: 'com/sap/calm/imp/cdm/retrofit/ui/ext/formatter/Formatter'}"
+                inverted="true"
+                class="sapMObjectStatusLongText"
+                text="{path: 'status', formatter: 'formatter.formatRetrofitStatusText'}"
+                state="{path:'status', formatter: 'formatter.formatRetrofitStatusState'}"
+            />
+        </HBox>
+    </VBox>
+    <VBox
+        id="objectHeaderVBoxCategory"
+        class="sapUiMediumMarginBeginEnd"
+        renderType="Bare"
+    >
+        <HBox id="objectHeaderHBoxCategoryLabel">
+            <Label
+                id="objectHeaderLabelCategory"
+                text="{i18n>retrofitObjectHeader.category}"
+                labelFor="objectHeaderObjectStatusCategory"
+                wrapping="true"
+            />
+        </HBox>
+        <HBox id="objectHeaderHBoxCategoryValue">
+            <ObjectStatus
+                visible="{= %{category} === 'Mixed' || %{category} === 'Manual' }"
+                id="objectStatusCategoryManual"
+                core:require="{formatter: 'com/sap/calm/imp/cdm/retrofit/ui/ext/formatter/Formatter'}"
+                inverted="true"
+                class="sapMObjectStatusLongText sapUiTinyMarginEnd"
+                text="{parts:[{value: 'Manual'}], formatter: 'formatter.formatRetrofitCategoryText'}"
+                state="{parts:[{value: 'Manual'}], formatter: 'formatter.formatRetrofitCategoryState'}"
+            />
+            <ObjectStatus
+                visible="{= %{category} === 'Mixed' || %{category} === 'Auto' }"
+                id="objectStatusCategoryAutomatic"
+                core:require="{formatter: 'com/sap/calm/imp/cdm/retrofit/ui/ext/formatter/Formatter'}"
+                inverted="true"
+                class="sapMObjectStatusLongText"
+                text="{parts:[{value: 'Auto'}], formatter: 'formatter.formatRetrofitCategoryText'}"
+                state="{parts:[{value: 'Auto'}], formatter: 'formatter.formatRetrofitCategoryState'}"
+            />
+        </HBox>
+    </VBox>
+    <VBox
+        id="objectHeaderVBoxDescription"
+        renderType="Bare"
+    >
+        <HBox id="objectHeaderHBoxDescriptionLabel">
+            <Label
+                id="objectHeaderLabelDescription"
+                text="{i18n>retrofitObjectHeader.description}"
+                labelFor="objectHeaderObjectStatusDescription"
+                wrapping="true"
+            />
+        </HBox>
+        <HBox id="objectHeaderHBoxDescriptionValue">
+            <Text
+                id="objectHeaderObjectStatusDescription"
+                class="sapMObjectStatusLongText"
+                text="{sourceTransportDescription}"
+            />
+        </HBox>
+    </VBox>
+</core:FragmentDefinition>

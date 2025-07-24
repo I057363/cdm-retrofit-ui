@@ -1,0 +1,20 @@
+<core:FragmentDefinition id="createTransportDialogFragment" xmlns="sap.m" xmlns:core="sap.ui.core"
+    xmlns:u="sap.ui.unified"
+    xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+    core:require="{ formatMessage: 'sap/base/strings/formatMessage' }">
+    <Dialog id="idCreateTransportDialogFragment" title="{i18n>createTransport}" contentWidth="30rem"
+        class="sapUiContentPadding">
+        <content>
+            <Text id="createTransportText"
+                text="{i18n>createTransportConfirmText}" />
+        </content>
+        <beginButton>
+            <Button id="createTransportOKBtn" text="{i18n>dialogOk}" type="Emphasized"
+                press=".extension.com.sap.calm.imp.cdm.retrofit.ui.ext.controller.RetrofitProjectDetail.onCreateTransportOKBtnPress" />
+        </beginButton>
+        <endButton>
+            <Button id="createTransportCancelBtn" text="{i18n>dialogCancel}"
+                press=".extension.com.sap.calm.imp.cdm.retrofit.ui.ext.controller.RetrofitProjectDetail.onCreateTransportCancelBtnPress" />
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

@@ -20,7 +20,7 @@ export default class RetrofitProjectDetail extends ControllerExtension {
             async onAfterBinding(oBindingContext: Context): Promise<void> {
                 // Since the field 'retrofitTargetProjectId' is not part of keys or visible field on object page, FE will not load it automatically when odata query is executed.
                 // However, we need it in navigation mapping (see CDS) so explicitly request it here.
-                oBindingContext.requestProperty([
+                await oBindingContext.requestProperty([
                     'retrofitTargetProjectId',
                     'defaultTargetFeatureId',
                     'defaultTargetFeatureTitle',
@@ -100,5 +100,16 @@ export default class RetrofitProjectDetail extends ControllerExtension {
         } else {
             this._createFeatureDialog.open();
         }
+    }
+
+    public async onCreateTransportsPress(): Promise<void> {
+        // @ts-expect-error Fiori Elements runtime injects base
+        const base = this.base;
+        const oBindingContext = base.getView().getBindingContext();
+        await base
+            .getExtensionAPI()
+            .editFlow.invokeAction('RetrofitService.createDefaultTargetTransports', {
+                contexts: oBindingContext,
+            });
     }
 }

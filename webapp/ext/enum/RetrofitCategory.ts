@@ -1,4 +1,6 @@
 enum RetrofitCategory {
-    MANUAL = 'MANUAL',
+    MANUAL = 'Manual',
+    AUTOMATIC = 'Auto',
+    MIXED = 'Mixed',
 }
 export default RetrofitCategory;

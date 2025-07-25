@@ -244,6 +244,11 @@ QUnit.test('formatRetrofitCategoryText returns i18n key for known category', fun
         'Returns correct i18n key for MANUAL'
     );
     assert.equal(
+        formatter.formatRetrofitCategoryText(RetrofitCategory.AUTOMATIC),
+        'Automatic',
+        'Returns correct i18n key for AUTOMATIC'
+    );
+    assert.equal(
         formatter.formatRetrofitCategoryText('UNKNOWN_CATEGORY' as RetrofitCategory),
         '',
         'Returns empty string for unknown category'
@@ -255,6 +260,11 @@ QUnit.test('formatRetrofitCategoryState returns correct ValueState', function (a
         formatter.formatRetrofitCategoryState(RetrofitCategory.MANUAL),
         ValueState.Error,
         'Returns Error for MANUAL'
+    );
+    assert.equal(
+        formatter.formatRetrofitCategoryState(RetrofitCategory.AUTOMATIC),
+        ValueState.Success,
+        'Returns Success for AUTOMATIC'
     );
     assert.equal(
         formatter.formatRetrofitCategoryState('UNKNOWN_CATEGORY' as RetrofitCategory),

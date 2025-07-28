@@ -263,7 +263,7 @@ export default class ProjectDetailSteps {
             Given.onProjectDetailPage.iClickCreateButton();
         });
 
-        steps.register(/^I should see transport is disabled$/, function (Then) {
+        steps.register(/^I should see transport is disabled$/, function (_Given, _When, Then) {
             Then.onProjectDetailPage.iSeeTransportDisabled();
         });
     }

@@ -401,6 +401,81 @@
                                             "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.ObjectHeader"
                                         }
                                     }
+                                },
+                                "toRetrofitObjects/@com.sap.vocabularies.UI.v1.LineItem#RetrofitObjects": {
+                                    "tableSettings": {
+                                        "type": "ResponsiveTable",
+                                        "disableCopyToClipboard": true,
+                                        "enableExport": false,
+                                        "enablePaste": false,
+                                        "personalization": {
+                                            "column": true,
+                                            "sort": true,
+                                            "group": true,
+                                            "filter": true
+                                        },
+                                        "quickVariantSelection": {
+                                            "paths": [
+                                                {
+                                                    "key": "manual",
+                                                    "annotationPath": "com.sap.vocabularies.UI.v1.SelectionVariant#manual"
+                                                },
+                                                {
+                                                    "key": "auto",
+                                                    "annotationPath": "com.sap.vocabularies.UI.v1.SelectionVariant#automatic"
+                                                }
+                                            ],
+                                            "hideTableTitle": false,
+                                            "showCounts": true
+                                        }
+                                    },
+                                    "actions": {
+                                        "massEdit": {
+                                            
+                                            "press": ".extension.com.sap.calm.imp.lib.ui.ext.controller.LibraryList.onUploadButtonPressed",
+                                            "text": "{ui>/quickVariantSelectionKey}"
+                                        }
+                                    },
+                                    "columns": {
+                                        "objectName": {
+                                            "header": "{i18n>retrofitObjectTable.ObjectNameType}",
+                                            "properties": [
+                                                "objectName",
+                                                "objectType"
+                                            ],
+                                            "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.ObjectsObjectNameTypeColumn",
+                                            "position": {
+                                                "anchor": "DataField::programId",
+                                                "placement": "After"
+                                            },
+                                            "exportSettings": {}
+                                        },
+                                        "masterName": {
+                                            "header": "{i18n>retrofitObjectTable.MasterNameType}",
+                                            "properties": [
+                                                "masterName",
+                                                "masterType"
+                                            ],
+                                            "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.ObjectsMasterNameTypeColumn",
+                                            "position": {
+                                                "anchor": "DataField::viewName",
+                                                "placement": "Before"
+                                            },
+                                            "exportSettings": {}
+                                        },
+                                        "implementationStatus": {
+                                            "header": "{i18n>retrofitObjectTable.ImplementationStatus}",
+                                            "properties": [
+                                                "implementationStatus"
+                                            ],
+                                            "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.ObjectsImplementationStatusColumn",
+                                            "position": {
+                                                "anchor": "DataField::sequenceDependency",
+                                                "placement": "Before"
+                                            },
+                                            "exportSettings": {}
+                                        }
+                                    }
                                 }
                             }        
                         }

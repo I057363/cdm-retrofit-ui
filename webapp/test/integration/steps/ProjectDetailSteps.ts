@@ -245,11 +245,10 @@ export default class ProjectDetailSteps {
         );
 
         steps.register(
-            /^I click create feature button to create default feature$/,
-            function (Given, _When, Then) {
-                Given.onProjectDetailPage.iClickCreateButton();
-                Then.onProjectDetailPage.iSeeCreateButtonList();
-                Given.onProjectDetailPage.iClickFeatureButton();
+            /^Select '(.*)' to do creation$/,
+            function (title: string, Given, _When, Then) {
+                Then.onProjectDetailPage.iSeeCreateButtonList(title);
+                Given.onProjectDetailPage.iClickFeatureOrTransportButton(title);
             }
         );
 
@@ -259,5 +258,13 @@ export default class ProjectDetailSteps {
                 Then.onProjectDetailPage.iCheckPopupInfo(title);
             }
         );
+
+        steps.register(/^I click create button$/, function (Given) {
+            Given.onProjectDetailPage.iClickCreateButton();
+        });
+
+        steps.register(/^I should see transport is disabled$/, function (_Given, _When, Then) {
+            Then.onProjectDetailPage.iSeeTransportDisabled();
+        });
     }
 }

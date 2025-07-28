@@ -122,7 +122,7 @@ export default class RetrofitProjectDetail extends ControllerExtension {
     public async openCreateTransportDialog(): Promise<void> {
         // @ts-expect-error Fiori Elements runtime injects base
         const view = this.base.getView();
-        if (!this._createFeatureDialog) {
+        if (!this._createTransportDialog) {
             const oDialog = await Fragment.load({
                 id: 'createTransportDialogFragment',
                 name: 'com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.CreateTransportDialog',

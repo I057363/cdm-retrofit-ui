@@ -115,6 +115,7 @@ export default {
         if (tempTransportId === TransportRequestStatus.CREATION_FAILED) {
             return ValueState.Error;
         }
+        return ValueState.Information;
     },
 
     formatFeatureStatusText: function (featureStatusId: string): string {

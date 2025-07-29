@@ -122,8 +122,8 @@ QUnit.test(
                 TransportRequestStatus.MODIFIABLE,
                 TransportRequestStatus.CREATION_FAILED
             ),
-            ValueState.Error,
-            'Returns Modifiable as high priority'
+            ValueState.Information,
+            'Returns Information as high priority of status'
         );
     }
 );

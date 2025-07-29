@@ -35,7 +35,11 @@
         </EntitySet>
         <EntitySet Name="TargetTenants" EntityType="RetrofitService.TargetTenants"/>
         <EntitySet Name="RetrofitHeadData" EntityType="RetrofitService.RetrofitHeadData">
+          <NavigationPropertyBinding Path="toRetrofitObjects" Target="RetrofitObjects"/>
           <NavigationPropertyBinding Path="SiblingEntity" Target="RetrofitHeadData"/>
+        </EntitySet>
+        <EntitySet Name="RetrofitObjects" EntityType="RetrofitService.RetrofitObjects">
+          <NavigationPropertyBinding Path="SiblingEntity" Target="RetrofitObjects"/>
         </EntitySet>
         <ActionImport Name="fetchDataForCategorization" Action="RetrofitService.fetchDataForCategorization"/>
         <ActionImport Name="handleCategorizationResult" Action="RetrofitService.handleCategorizationResult"/>
@@ -61,8 +65,12 @@
         <Property Name="defaultTargetFeatureTitle" Type="Edm.String" MaxLength="600"/>
         <Property Name="defaultTargetFeatureStatus" Type="Edm.String"/>
         <Property Name="defaultWorkbenchTransportId" Type="Edm.String"/>
+        <Property Name="defaultWorkbenchTempTransportId" Type="Edm.String"/>
+        <Property Name="defaultWorkbenchCreationErrorMessage" Type="Edm.String"/>
         <Property Name="defaultWorkbenchTransportStatus" Type="Edm.String"/>
         <Property Name="defaultCustomizingTransportId" Type="Edm.String"/>
+        <Property Name="defaultCustomizingTempTransportId" Type="Edm.String"/>
+        <Property Name="defaultCustomizingCreationErrorMessage" Type="Edm.String"/>
         <Property Name="defaultCustomizingTransportStatus" Type="Edm.String"/>
         <Property Name="IsActiveEntity" Type="Edm.Boolean" Nullable="false" DefaultValue="true"/>
         <Property Name="HasActiveEntity" Type="Edm.Boolean" Nullable="false" DefaultValue="false"/>
@@ -93,7 +101,10 @@
         <Property Name="toc" Type="Edm.String"/>
         <Property Name="tocImportReturnCode" Type="Edm.String"/>
         <Property Name="category" Type="Edm.String"/>
-        <Property Name="status" Type="Edm.String"/>
+        <Property Name="status" Type="Edm.String" DefaultValue="WaitForCategorization"/>
+        <NavigationProperty Name="toRetrofitObjects" Type="Collection(RetrofitService.RetrofitObjects)">
+          <OnDelete Action="Cascade"/>
+        </NavigationProperty>
         <Property Name="sourceTransportType" Type="Edm.String"/>
         <Property Name="sourceTransportDescription" Type="Edm.String"/>
         <Property Name="sourceTransportFeatureId" Type="Edm.Guid"/>
@@ -109,6 +120,43 @@
         <Property Name="HasDraftEntity" Type="Edm.Boolean" Nullable="false" DefaultValue="false"/>
         <NavigationProperty Name="DraftAdministrativeData" Type="RetrofitService.DraftAdministrativeData" ContainsTarget="true"/>
         <NavigationProperty Name="SiblingEntity" Type="RetrofitService.RetrofitHeadData"/>
+      </EntityType>
+      <EntityType Name="RetrofitObjects">
+        <Key>
+          <PropertyRef Name="ID"/>
+          <PropertyRef Name="IsActiveEntity"/>
+        </Key>
+        <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+        <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+        <Property Name="sourceTransportId" Type="Edm.String"/>
+        <Property Name="as4pos" Type="Edm.String"/>
+        <Property Name="programId" Type="Edm.String"/>
+        <Property Name="objectType" Type="Edm.String"/>
+        <Property Name="objectName" Type="Edm.String"/>
+        <Property Name="as4posk" Type="Edm.String"/>
+        <Property Name="objFunc" Type="Edm.String"/>
+        <Property Name="lockFlag" Type="Edm.String"/>
+        <Property Name="genNum" Type="Edm.String"/>
+        <Property Name="lang" Type="Edm.String"/>
+        <Property Name="activity" Type="Edm.String"/>
+        <Property Name="masterType" Type="Edm.String"/>
+        <Property Name="masterName" Type="Edm.String"/>
+        <Property Name="viewName" Type="Edm.String"/>
+        <Property Name="tableKey" Type="Edm.String"/>
+        <Property Name="sortFlag" Type="Edm.String"/>
+        <Property Name="flag" Type="Edm.String"/>
+        <Property Name="objectCategory" Type="Edm.String"/>
+        <Property Name="objectCategoryReason" Type="Edm.String"/>
+        <Property Name="implementationStatus" Type="Edm.String" DefaultValue="Open"/>
+        <Property Name="targetTransportId" Type="Edm.String"/>
+        <Property Name="IsActiveEntity" Type="Edm.Boolean" Nullable="false" DefaultValue="true"/>
+        <Property Name="HasActiveEntity" Type="Edm.Boolean" Nullable="false" DefaultValue="false"/>
+        <Property Name="HasDraftEntity" Type="Edm.Boolean" Nullable="false" DefaultValue="false"/>
+        <NavigationProperty Name="DraftAdministrativeData" Type="RetrofitService.DraftAdministrativeData" ContainsTarget="true"/>
+        <NavigationProperty Name="SiblingEntity" Type="RetrofitService.RetrofitObjects"/>
       </EntityType>
       <EntityType Name="DraftAdministrativeData">
         <Key>
@@ -137,7 +185,7 @@
         <Property Name="objFunc" Type="Edm.String"/>
         <Property Name="lockFlag" Type="Edm.String"/>
         <Property Name="genNum" Type="Edm.String"/>
-        <Property Name="language" Type="Edm.String"/>
+        <Property Name="lang" Type="Edm.String"/>
         <Property Name="activity" Type="Edm.String"/>
         <Property Name="masterType" Type="Edm.String"/>
         <Property Name="masterName" Type="Edm.String"/>
@@ -186,6 +234,11 @@
         <Parameter Name="in" Type="RetrofitService.RetrofitHeadData"/>
         <Parameter Name="SideEffectsQualifier" Type="Edm.String"/>
         <ReturnType Type="RetrofitService.RetrofitHeadData"/>
+      </Action>
+      <Action Name="draftPrepare" IsBound="true" EntitySetPath="in">
+        <Parameter Name="in" Type="RetrofitService.RetrofitObjects"/>
+        <Parameter Name="SideEffectsQualifier" Type="Edm.String"/>
+        <ReturnType Type="RetrofitService.RetrofitObjects"/>
       </Action>
       <Action Name="draftActivate" IsBound="true" EntitySetPath="in">
         <Parameter Name="in" Type="RetrofitService.RetrofitProjects"/>
@@ -444,6 +497,12 @@
           </Collection>
         </Annotation>
       </Annotations>
+      <Annotations Target="RetrofitService.RetrofitProjects/defaultWorkbenchTempTransportId">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+      </Annotations>
+      <Annotations Target="RetrofitService.RetrofitProjects/defaultWorkbenchCreationErrorMessage">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+      </Annotations>
       <Annotations Target="RetrofitService.RetrofitProjects/defaultWorkbenchTransportStatus">
         <Annotation Term="UI.Hidden" Bool="true"/>
         <Annotation Term="Validation.AllowedValues">
@@ -458,6 +517,12 @@
             </Record>
           </Collection>
         </Annotation>
+      </Annotations>
+      <Annotations Target="RetrofitService.RetrofitProjects/defaultCustomizingTempTransportId">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+      </Annotations>
+      <Annotations Target="RetrofitService.RetrofitProjects/defaultCustomizingCreationErrorMessage">
+        <Annotation Term="UI.Hidden" Bool="true"/>
       </Annotations>
       <Annotations Target="RetrofitService.RetrofitProjects/defaultCustomizingTransportStatus">
         <Annotation Term="UI.Hidden" Bool="true"/>
@@ -486,6 +551,25 @@
       <Annotations Target="RetrofitService.RetrofitProjects/DraftAdministrativeData">
         <Annotation Term="UI.Hidden" Bool="true"/>
       </Annotations>
+      <Annotations Target="RetrofitService.createDefaultTargetFeature(RetrofitService.RetrofitProjects)">
+        <Annotation Term="Common.SideEffects">
+          <Record Type="Common.SideEffectsType">
+            <PropertyValue Property="TargetProperties">
+              <Collection>
+                <String>defaultTargetFeatureId</String>
+                <String>defaultTargetFeatureTitle</String>
+                <String>defaultTargetFeatureStatus</String>
+                <String>defaultWorkbenchTransportId</String>
+                <String>defaultWorkbenchTempTransportId</String>
+                <String>defaultWorkbenchTransportStatus</String>
+                <String>defaultCustomizingTransportId</String>
+                <String>defaultCustomizingTempTransportId</String>
+                <String>defaultCustomizingTransportStatus</String>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+      </Annotations>
       <Annotations Target="RetrofitService.RetrofitHeadData">
         <Annotation Term="UI.PresentationVariant">
           <Record Type="UI.PresentationVariantType">
@@ -509,7 +593,46 @@
               <PropertyValue Property="Value" Path="targetTransportId"/>
               <Annotation Term="UI.Hidden" Bool="true"/>
             </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="sourceTransportId"/>
+              <Annotation Term="UI.Hidden" Bool="true"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="sourceTransportType"/>
+              <Annotation Term="UI.Hidden" Bool="true"/>
+            </Record>
           </Collection>
+        </Annotation>
+        <Annotation Term="UI.HeaderInfo">
+          <Record Type="UI.HeaderInfoType">
+            <PropertyValue Property="TypeName" String="Object"/>
+            <PropertyValue Property="TypeNamePlural" String="Objects"/>
+            <PropertyValue Property="Title">
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="sourceTransportId"/>
+              </Record>
+            </PropertyValue>
+            <PropertyValue Property="Description">
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="sourceTransportType"/>
+              </Record>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.HeaderFacets">
+          <Collection>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="ID" String="ProjectDetails"/>
+              <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#ObjectHeaderInformation"/>
+            </Record>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.FieldGroup" Qualifier="ObjectHeaderInformation">
+          <Record Type="UI.FieldGroupType">
+            <PropertyValue Property="Data">
+              <Collection/>
+            </PropertyValue>
+          </Record>
         </Annotation>
       </Annotations>
       <Annotations Target="RetrofitService.EntityContainer/RetrofitHeadData">
@@ -582,11 +705,9 @@
         <Annotation Term="Core.Description" String="User's unique ID"/>
         <Annotation Term="Common.Label" String="Changed By"/>
       </Annotations>
-      <Annotations Target="RetrofitService.RetrofitHeadData/sourceTransportId">
-        <Annotation Term="UI.Hidden" Bool="true"/>
-      </Annotations>
       <Annotations Target="RetrofitService.RetrofitHeadData/sourceTenant">
         <Annotation Term="Common.Label" String="Source System"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
       </Annotations>
       <Annotations Target="RetrofitService.RetrofitHeadData/targetTenant">
         <Annotation Term="UI.Hidden" Bool="true"/>
@@ -602,15 +723,65 @@
       </Annotations>
       <Annotations Target="RetrofitService.RetrofitHeadData/category">
         <Annotation Term="UI.Hidden" Bool="true"/>
+        <Annotation Term="Validation.AllowedValues">
+          <Collection>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="Auto"/>
+              <PropertyValue Property="Value" String="Auto"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="Manual"/>
+              <PropertyValue Property="Value" String="Manual"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="Mixed"/>
+              <PropertyValue Property="Value" String="Mixed"/>
+            </Record>
+          </Collection>
+        </Annotation>
       </Annotations>
       <Annotations Target="RetrofitService.RetrofitHeadData/status">
         <Annotation Term="UI.Hidden" Bool="true"/>
-      </Annotations>
-      <Annotations Target="RetrofitService.RetrofitHeadData/sourceTransportType">
-        <Annotation Term="UI.Hidden" Bool="true"/>
+        <Annotation Term="Validation.AllowedValues">
+          <Collection>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="WaitForCategorization"/>
+              <PropertyValue Property="Value" String="WaitForCategorization"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="Open"/>
+              <PropertyValue Property="Value" String="Open"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="CategorizationError"/>
+              <PropertyValue Property="Value" String="CategorizationError"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="RetrofitStarted"/>
+              <PropertyValue Property="Value" String="RetrofitStarted"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="RetrofitError"/>
+              <PropertyValue Property="Value" String="RetrofitError"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="Retrofitted"/>
+              <PropertyValue Property="Value" String="Retrofitted"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="ManuallyRetrofitted"/>
+              <PropertyValue Property="Value" String="ManuallyRetrofitted"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="PartiallyRetrofitted"/>
+              <PropertyValue Property="Value" String="PartiallyRetrofitted"/>
+            </Record>
+          </Collection>
+        </Annotation>
       </Annotations>
       <Annotations Target="RetrofitService.RetrofitHeadData/sourceTransportDescription">
         <Annotation Term="Common.Label" String="Source Description"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
       </Annotations>
       <Annotations Target="RetrofitService.RetrofitHeadData/sourceTransportFeatureId">
         <Annotation Term="UI.Hidden" Bool="true"/>
@@ -623,6 +794,7 @@
       </Annotations>
       <Annotations Target="RetrofitService.RetrofitHeadData/targetTransportDescription">
         <Annotation Term="Common.Label" String="Target Description"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
       </Annotations>
       <Annotations Target="RetrofitService.RetrofitHeadData/targetTransportFeatureId">
         <Annotation Term="UI.Hidden" Bool="true"/>
@@ -647,6 +819,88 @@
         <Annotation Term="UI.Hidden" Bool="true"/>
       </Annotations>
       <Annotations Target="RetrofitService.RetrofitHeadData/DraftAdministrativeData">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+      </Annotations>
+      <Annotations Target="RetrofitService.EntityContainer/RetrofitObjects">
+        <Annotation Term="Common.DraftNode">
+          <Record Type="Common.DraftNodeType">
+            <PropertyValue Property="PreparationAction" String="RetrofitService.draftPrepare"/>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="RetrofitService.RetrofitObjects/ID">
+        <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+      </Annotations>
+      <Annotations Target="RetrofitService.RetrofitObjects/createdAt">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Immutable" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Common.Label" String="Created On"/>
+      </Annotations>
+      <Annotations Target="RetrofitService.RetrofitObjects/createdBy">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Immutable" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Core.Description" String="User's unique ID"/>
+        <Annotation Term="Common.Label" String="Created By"/>
+      </Annotations>
+      <Annotations Target="RetrofitService.RetrofitObjects/modifiedAt">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Common.Label" String="Changed On"/>
+      </Annotations>
+      <Annotations Target="RetrofitService.RetrofitObjects/modifiedBy">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Core.Description" String="User's unique ID"/>
+        <Annotation Term="Common.Label" String="Changed By"/>
+      </Annotations>
+      <Annotations Target="RetrofitService.RetrofitObjects/objectCategory">
+        <Annotation Term="Validation.AllowedValues">
+          <Collection>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="Auto"/>
+              <PropertyValue Property="Value" String="Auto"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="Manual"/>
+              <PropertyValue Property="Value" String="Manual"/>
+            </Record>
+          </Collection>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="RetrofitService.RetrofitObjects/implementationStatus">
+        <Annotation Term="Validation.AllowedValues">
+          <Collection>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="Open"/>
+              <PropertyValue Property="Value" String="Open"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="Implemented"/>
+              <PropertyValue Property="Value" String="Implemented"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="NotImplemented"/>
+              <PropertyValue Property="Value" String="NotImplemented"/>
+            </Record>
+          </Collection>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="RetrofitService.RetrofitObjects/IsActiveEntity">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+      </Annotations>
+      <Annotations Target="RetrofitService.RetrofitObjects/HasActiveEntity">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+      </Annotations>
+      <Annotations Target="RetrofitService.RetrofitObjects/HasDraftEntity">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+      </Annotations>
+      <Annotations Target="RetrofitService.RetrofitObjects/DraftAdministrativeData">
         <Annotation Term="UI.Hidden" Bool="true"/>
       </Annotations>
       <Annotations Target="RetrofitService.DraftAdministrativeData">

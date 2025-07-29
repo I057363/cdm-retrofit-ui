@@ -243,5 +243,28 @@ export default class ProjectDetailSteps {
                     .iChangeSearchField(searchField);
             }
         );
+
+        steps.register(
+            /^Select '(.*)' to do creation$/,
+            function (title: string, Given, _When, Then) {
+                Then.onProjectDetailPage.iSeeCreateButtonList(title);
+                Given.onProjectDetailPage.iClickFeatureOrTransportButton(title);
+            }
+        );
+
+        steps.register(
+            /^I should see the popup with title '(.*)'$/,
+            function (title: string, _Given, _When, Then) {
+                Then.onProjectDetailPage.iCheckPopupInfo(title);
+            }
+        );
+
+        steps.register(/^I click create button$/, function (Given) {
+            Given.onProjectDetailPage.iClickCreateButton();
+        });
+
+        steps.register(/^I should see transport is disabled$/, function (_Given, _When, Then) {
+            Then.onProjectDetailPage.iSeeTransportDisabled();
+        });
     }
 }

@@ -70,6 +70,32 @@ const customPageDefinitions = {
                 errorMessage: 'Reset Columns button not found or not clickable',
             });
         },
+        iClickCreateButton: function () {
+            return this.waitFor({
+                controlType: 'sap.m.Button',
+                id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::CustomAction::MenuActions-internalBtn',
+                actions: new Press(),
+                errorMessage: 'Create Feature button not found or not clickable',
+            });
+        },
+        iClickFeatureOrTransportButton: function (sTitle: string) {
+            let idPattern: RegExp;
+            if (sTitle === 'Feature') {
+                idPattern =
+                    /DataFieldForAction::RetrofitService\.createDefaultTargetFeature::RetrofitService\.RetrofitProjects.*-unifiedmenu$/;
+            } else if (sTitle === 'Transport') {
+                idPattern =
+                    /DataFieldForAction::RetrofitService\.createDefaultTargetTransports::RetrofitService\.RetrofitProjects.*-unifiedmenu$/;
+            } else {
+                throw new Error('Unknown title for feature button: ' + sTitle);
+            }
+            return this.waitFor({
+                controlType: 'sap.ui.unified.MenuItem',
+                id: idPattern,
+                actions: new Press(),
+                errorMessage: `Feature button "${sTitle}" not found or not clickable`,
+            });
+        },
     },
     assertions: {
         iCheckLinkById: function (sId: string, sValue: string) {
@@ -172,6 +198,76 @@ const customPageDefinitions = {
                 valueGetter: oElement => oElement.getState(),
                 expectedValue: expectedStatusState,
                 assertionMessage: `Checking ObjectStatus in row with sourceTransportId='${sourceTransportId}' has state '${expectedStatusState}'`,
+            });
+        },
+        iSeeCreateButtonList: function (sTitle: string) {
+            let idPattern: RegExp;
+            if (sTitle === 'Feature') {
+                idPattern =
+                    /DataFieldForAction::RetrofitService\.createDefaultTargetFeature::RetrofitService\.RetrofitProjects.*-unifiedmenu$/;
+            } else if (sTitle === 'Transport') {
+                idPattern =
+                    /DataFieldForAction::RetrofitService\.createDefaultTargetTransports::RetrofitService\.RetrofitProjects.*-unifiedmenu$/;
+            } else {
+                throw new Error('Unknown title for create button list: ' + sTitle);
+            }
+            return this.waitFor({
+                controlType: 'sap.ui.unified.MenuItem',
+                id: idPattern,
+                success: function (oElements) {
+                    const oElement = oElements[0];
+                    Opa5.assert.equal(
+                        oElement.getText(),
+                        sTitle,
+                        `Create button list "${sTitle}" is visible`
+                    );
+                },
+                errorMessage: `Create button list "${sTitle}" not found or not visible`,
+            });
+        },
+        iCheckPopupInfo: function (sTitle: string) {
+            return this.waitFor({
+                controlType: 'sap.m.Dialog',
+                success: function (oElements) {
+                    const oElement = oElements[0];
+                    Opa5.assert.equal(
+                        oElement.getTitle(),
+                        sTitle,
+                        'Checking popup title: ' + sTitle
+                    );
+                },
+                errorMessage: 'Popup with title: ' + sTitle + ' not found',
+            });
+        },
+        iCheckPopupBtn: function () {
+            return this.waitFor({
+                controlType: 'sap.m.Button',
+                properties: {
+                    text: 'OK',
+                },
+                searchOpenDialogs: true,
+                ancestor: {
+                    controlType: 'sap.m.Dialog',
+                    properties: {
+                        icon: 'sap-icon://alert',
+                    },
+                    searchOpenDialogs: true,
+                },
+                success: function (oElements) {
+                    const oButton = oElements[0];
+                    Opa5.assert.ok(oButton.getEnabled(), 'OK button is enabled');
+                },
+                errorMessage: 'OK button not found or not enabled',
+            });
+        },
+        iSeeTransportDisabled: function () {
+            return this.waitFor({
+                controlType: 'sap.ui.unified.MenuItem',
+                id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::CustomAction::DataFieldForAction::RetrofitService.createDefaultTargetTransports::RetrofitService.RetrofitProjects-unifiedmenu',
+                success: function (oElements) {
+                    Opa5.assert.ok(!oElements.getEnabled(), 'Transport button is disabled');
+                },
+                errorMessage: 'Transport button is not disabled as expected',
             });
         },
     },

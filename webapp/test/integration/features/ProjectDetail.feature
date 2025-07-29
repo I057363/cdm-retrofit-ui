@@ -28,7 +28,6 @@ Feature: Retrofit Project Detail feature
             | SRC0000002        | TAR000002         | sap.m.VBox            | sap.m.Link                  | sap.fe.macros.controls.FieldWrapper | sap.m.Link                  | sap.m.ObjectStatus |                    | sap.m.ObjectStatus | Error         | None        |
             | SRC0000003        | TAR000003         | sap.m.VBox            | sap.m.Link                  | sap.fe.macros.controls.FieldWrapper | sap.m.Link                  | sap.m.ObjectStatus |                    | sap.m.ObjectStatus | Error         | None        |
 
-
     @CALMBUILDPRODUCTBACKLOG-87724
     @CALMBUILDPRODUCTBACKLOG-83122
     Scenario: Check the error message when default target feature is deployed or transport is released
@@ -121,3 +120,42 @@ Feature: Retrofit Project Detail feature
         When I click the line '3' from list table in the project list page
         Then I should see the project detail page
         Then I should see the Items table with '20' lines
+
+    @CALMBUILDPRODUCTBACKLOG-83415
+    Scenario: Check create feature
+        Given I open the application
+        Then I should see the project list page with the table contents
+            | projectName       | targetTenant | openRetrofitCount |
+            | CN Test project 1 | O13.100      | 10                |
+            | CN Test project 1 | I19.100      | 5                 |
+            | CN Test project 2 | I19.200      | 100               |
+        When I click the line '1' from list table in the project list page
+        Then I should see the project detail page
+        When I click create button
+        And Select 'Feature' to do creation
+        Then I should see the popup with title 'Feature'
+
+    @CALMBUILDPRODUCTBACKLOG-83425
+    Scenario: Check create transport
+        Given I open the application
+        Then I should see the project list page with the table contents
+            | projectName       | targetTenant | openRetrofitCount |
+            | CN Test project 1 | O13.100      | 10                |
+            | CN Test project 1 | I19.100      | 5                 |
+            | CN Test project 2 | I19.200      | 100               |
+        When I click the line '1' from list table in the project list page
+        Then I should see the project detail page
+        When I click create button
+        And Select 'Transport' to do creation
+        Then I should see the popup with title 'Transport'
+
+    @CALMBUILDPRODUCTBACKLOG-83425
+    Scenario: Check create transport not available
+        Given I open the application
+        And I select the filter 'openRetrofitCountFilterMultiComboBox' with below items
+            | no |
+        And I click the line '1' from list table in the project list page
+        Then I should see the project detail page
+        When I click create button
+        Then I should see transport is disabled
+

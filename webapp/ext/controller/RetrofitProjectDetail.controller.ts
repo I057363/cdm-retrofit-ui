@@ -14,13 +14,14 @@ import Dialog from 'sap/m/Dialog';
 
 export default class RetrofitProjectDetail extends ControllerExtension {
     private _createFeatureDialog?: Dialog;
+    private _createTransportDialog?: Dialog;
 
     static overrides = {
         routing: {
             async onAfterBinding(oBindingContext: Context): Promise<void> {
                 // Since the field 'retrofitTargetProjectId' is not part of keys or visible field on object page, FE will not load it automatically when odata query is executed.
                 // However, we need it in navigation mapping (see CDS) so explicitly request it here.
-                oBindingContext.requestProperty([
+                await oBindingContext.requestProperty([
                     'retrofitTargetProjectId',
                     'defaultTargetFeatureId',
                     'defaultTargetFeatureTitle',
@@ -99,6 +100,40 @@ export default class RetrofitProjectDetail extends ControllerExtension {
             this._createFeatureDialog.open();
         } else {
             this._createFeatureDialog.open();
+        }
+    }
+
+    public async onCreateTransportOKBtnPress(): Promise<void> {
+        // @ts-expect-error Fiori Elements runtime injects base
+        const base = this.base;
+        const oBindingContext = base.getView().getBindingContext();
+        await base
+            .getExtensionAPI()
+            .editFlow.invokeAction('RetrofitService.createDefaultTargetTransports', {
+                contexts: oBindingContext,
+            });
+        this._createTransportDialog.close();
+    }
+
+    public async onCreateTransportCancelBtnPress(): Promise<void> {
+        this._createTransportDialog.close();
+    }
+
+    public async openCreateTransportDialog(): Promise<void> {
+        // @ts-expect-error Fiori Elements runtime injects base
+        const view = this.base.getView();
+        if (!this._createTransportDialog) {
+            const oDialog = await Fragment.load({
+                id: 'createTransportDialogFragment',
+                name: 'com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.CreateTransportDialog',
+                controller: view.getController(),
+            });
+            const dialog = Array.isArray(oDialog) ? oDialog[0] : oDialog;
+            this._createTransportDialog = dialog as Dialog;
+            view.addDependent(this._createTransportDialog);
+            this._createTransportDialog.open();
+        } else {
+            this._createTransportDialog.open();
         }
     }
 }

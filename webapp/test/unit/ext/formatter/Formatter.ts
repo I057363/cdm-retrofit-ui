@@ -113,9 +113,17 @@ QUnit.test(
             'Returns Error for RELEASED'
         );
         assert.equal(
-            formatter.formatTransportValueState(TransportRequestStatus.CREATION_FAILED, null),
+            formatter.formatTransportValueState(null, TransportRequestStatus.CREATION_FAILED),
             ValueState.Error,
             'Returns Error for CREATION_FAILED'
+        );
+        assert.equal(
+            formatter.formatTransportValueState(
+                TransportRequestStatus.MODIFIABLE,
+                TransportRequestStatus.CREATION_FAILED
+            ),
+            ValueState.Error,
+            'Returns Modifiable as high priority'
         );
     }
 );

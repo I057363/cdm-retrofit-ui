@@ -18,18 +18,16 @@
             />
         </control:contentDisplay>
         <control:contentEdit>
-            <HBox id="featureTitleEditBox">
-                <Input
-                    id="featureIdInput"
-                    value="{defaultTargetFeatureId}"
-                    width="10rem"
-                />
-                <Text
-                    id="featureTitleText"
-                    text="{defaultTargetFeatureTitle}"
-                    class="sapUiTinyMarginBegin"
-                />
-            </HBox>
+            <Label
+                id="featureTitleEditBox"
+                showColon="true"
+                required="true"
+                labelFor="targetFeatureEdit"
+            />
+            <macros:Field
+                metaPath="defaultTargetFeatureId"
+                id="targetFeatureEdit"
+            />
         </control:contentEdit>
     </control:FieldWrapper>
 </core:FragmentDefinition>

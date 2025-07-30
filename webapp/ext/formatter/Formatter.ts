@@ -61,7 +61,7 @@ const RETROFIT_STATUS_MAPPING = new Map([
     [RetrofitStatus.PARTIALLY_RETROFITTED, 'retrofit.status.partiallyRetrofitted'],
 ]);
 
-const RETROFIT__STATUS_STATE_MAPPING = new Map([
+const RETROFIT_STATUS_STATE_MAPPING = new Map([
     [RetrofitStatus.OPEN, ValueState.None],
     [RetrofitStatus.WAIT_FOR_CATEGORIZATION, ValueState.None],
     [RetrofitStatus.CATEGORIZATION_ERROR, ValueState.None],
@@ -168,7 +168,7 @@ export default {
     },
 
     formatRetrofitStatusState(status: RetrofitStatus): ValueState {
-        const valueState = RETROFIT__STATUS_STATE_MAPPING.get(status);
+        const valueState = RETROFIT_STATUS_STATE_MAPPING.get(status);
         return valueState ?? ValueState.Information;
     },
 

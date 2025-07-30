@@ -380,3 +380,19 @@ QUnit.test('formatRetrofitStatusState returns Information for unknown status', f
         'Returns Information for unknown status'
     );
 });
+
+QUnit.test('wrappingTexts concatenates two strings with a line break', function (assert) {
+    assert.equal(
+        formatter.wrappingTexts('foo', 'bar'),
+        'foo\nbar',
+        'Concatenates two non-empty strings with a line break'
+    );
+    assert.equal(formatter.wrappingTexts('', 'bar'), '\nbar', 'Handles empty first string');
+    assert.equal(formatter.wrappingTexts('foo', ''), 'foo\n', 'Handles empty second string');
+    assert.equal(formatter.wrappingTexts('', ''), '\n', 'Handles both strings empty');
+    assert.equal(
+        formatter.wrappingTexts(undefined, undefined),
+        'undefined\nundefined',
+        'Handles undefined values'
+    );
+});

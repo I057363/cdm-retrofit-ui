@@ -8,6 +8,7 @@
         id="defaultWorkbenchTransportStatus"
         class="sapMObjectStatusLongText"
         text="{parts: [{path: 'defaultWorkbenchTransportStatus', targetType:'any'}, {path:'defaultWorkbenchTempTransportId', targetType:'any'}, {path:'targetTenant'}  ], formatter: 'formatter.formatTransportStateText'}"
+        stateAnnouncementText=""
         state="{parts: [{path: 'defaultWorkbenchTransportStatus', targetType:'any'},{path:'defaultWorkbenchTempTransportId', targetType:'any'}], formatter: 'formatter.formatTransportValueState'}"
     />
 </core:FragmentDefinition>

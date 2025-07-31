@@ -21,6 +21,7 @@
                 inverted="true"
                 class="sapMObjectStatusLongText"
                 text="{path: 'status', formatter: 'formatter.formatRetrofitStatusText'}"
+                stateAnnouncementText=""
                 state="{path:'status', formatter: 'formatter.formatRetrofitStatusState'}"
             />
         </HBox>
@@ -46,6 +47,7 @@
                 inverted="true"
                 class="sapMObjectStatusLongText sapUiTinyMarginEnd"
                 text="{parts:[{value: 'Manual'}], formatter: 'formatter.formatRetrofitCategoryText'}"
+                stateAnnouncementText=""
                 state="{parts:[{value: 'Manual'}], formatter: 'formatter.formatRetrofitCategoryState'}"
             />
             <ObjectStatus
@@ -55,6 +57,7 @@
                 inverted="true"
                 class="sapMObjectStatusLongText"
                 text="{parts:[{value: 'Auto'}], formatter: 'formatter.formatRetrofitCategoryText'}"
+                stateAnnouncementText=""
                 state="{parts:[{value: 'Auto'}], formatter: 'formatter.formatRetrofitCategoryState'}"
             />
         </HBox>

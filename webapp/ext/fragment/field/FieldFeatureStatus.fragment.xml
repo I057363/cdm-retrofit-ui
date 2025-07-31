@@ -8,6 +8,7 @@
         id="defaultTargetFeatureStatus"
         class="sapMObjectStatusLongText"
         text="{path: 'defaultTargetFeatureStatus', formatter: 'formatter.formatFeatureStatusText'}"
+        stateAnnouncementText=""
         state="{path:'defaultTargetFeatureStatus', formatter: 'formatter.formatFeatureStatusState'}"
     />
 </core:FragmentDefinition>

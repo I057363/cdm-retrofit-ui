@@ -4,7 +4,7 @@
 >
     <Text
         core:require="{formatter: 'com/sap/calm/imp/cdm/retrofit/ui/ext/formatter/Formatter'}"
-        id="objectsMasterNameType"
-        text="{parts: [{path: 'masterName'}, {path: 'masterType'}], formatter: 'formatter.wrappingTexts'}"
+        id="autoObjectsObjectNameType"
+        text="{parts: [{path: 'objectName'}, {path: 'objectType'}], formatter: 'formatter.wrappingTexts'}"
     />
 </core:FragmentDefinition>

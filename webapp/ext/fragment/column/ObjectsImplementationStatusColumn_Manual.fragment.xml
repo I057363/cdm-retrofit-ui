@@ -5,7 +5,7 @@
     <ObjectStatus
         core:require="{formatter: 'com/sap/calm/imp/cdm/retrofit/ui/ext/formatter/Formatter'}"
         inverted="true"
-        id="objectsImplementationStatus"
+        id="manualObjectsImplementationStatus"
         class="sapMObjectStatusLongText"
         text="{path: 'implementationStatus', formatter: 'formatter.formatImplementationStatusText'}"
         state="{path:'implementationStatus', formatter: 'formatter.formatImplementationStatusState'}"

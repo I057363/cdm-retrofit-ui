@@ -8,6 +8,7 @@
         id="itemsRetrofitCategory"
         class="sapMObjectStatusLongText"
         text="{path: 'category', formatter: 'formatter.formatRetrofitCategoryText'}"
+        stateAnnouncementText=""
         state="{path:'category', formatter: 'formatter.formatRetrofitCategoryState'}"
     />
 </core:FragmentDefinition>

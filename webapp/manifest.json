@@ -394,20 +394,7 @@
                     "options": {
                         "settings": {
                             "entitySet": "RetrofitHeadData",
-                            "initialLoad": true,
-                            "views": {
-                                "paths": [
-                                    {
-                                        "key": "manual",
-                                        "annotationPath": "com.sap.vocabularies.UI.v1.SelectionPresentationVariant#spmanual"
-                                    },
-                                    {
-                                        "key": "auto",
-                                        "annotationPath": "com.sap.vocabularies.UI.v1.SelectionPresentationVariant#spauto"
-                                    }
-                                ],
-                                "showCounts": true
-                            },
+                            "sectionLayout": "Tabs",
                             "controlConfiguration": {
                                 "@com.sap.vocabularies.UI.v1.FieldGroup#ObjectHeaderInformation": {
                                     "fields": {
@@ -419,6 +406,7 @@
                                 "toRetrofitObjects/@com.sap.vocabularies.UI.v1.LineItem#manual": {
                                     "tableSettings": {
                                         "type": "ResponsiveTable",
+                                        "header": "{i18n>retrofitObject.table.name}",
                                         "disableCopyToClipboard": true,
                                         "enableExport": false,
                                         "enablePaste": false,
@@ -478,6 +466,7 @@
                                 "toRetrofitObjects/@com.sap.vocabularies.UI.v1.LineItem#auto": {
                                     "tableSettings": {
                                         "type": "ResponsiveTable",
+                                        "header": "{i18n>retrofitObject.table.name}",
                                         "disableCopyToClipboard": true,
                                         "enableExport": false,
                                         "enablePaste": false,
@@ -574,6 +563,9 @@
     "sap.fe": {
         "app": {
             "hideDraft": {
+                "enabled": true
+            },
+            "history": {
                 "enabled": true
             }
         }

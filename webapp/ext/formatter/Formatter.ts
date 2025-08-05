@@ -107,11 +107,15 @@ export default {
     },
 
     formatTransportValueState(status: TransportRequestStatus, tempTransportId: string): ValueState {
+        if (status) {
+            const valueState = TRANSPORT_INVERTED_STATUS_STATE_MAPPING.get(status);
+            return valueState ?? ValueState.Information;
+        }
+
         if (tempTransportId === TransportRequestStatus.CREATION_FAILED) {
             return ValueState.Error;
         }
-        const valueState = TRANSPORT_INVERTED_STATUS_STATE_MAPPING.get(status);
-        return valueState ?? ValueState.Information;
+        return ValueState.Information;
     },
 
     formatFeatureStatusText: function (featureStatusId: string): string {

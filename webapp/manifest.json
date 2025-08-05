@@ -395,6 +395,7 @@
                         "settings": {
                             "entitySet": "RetrofitHeadData",
                             "sectionLayout": "Tabs",
+                            "editableHeaderContent": false,
                             "controlConfiguration": {
                                 "@com.sap.vocabularies.UI.v1.FieldGroup#ObjectHeaderInformation": {
                                     "fields": {
@@ -408,6 +409,9 @@
                                         "type": "ResponsiveTable",
                                         "header": "{i18n>retrofitObject.table.name}",
                                         "disableCopyToClipboard": true,
+                                        "enableMassEdit": true,
+                                        "selectionMode": "Multi",
+                                        "selectAll": true,
                                         "enableExport": false,
                                         "enablePaste": false,
                                         "personalization": {
@@ -415,11 +419,6 @@
                                             "sort": true,
                                             "group": true,
                                             "filter": true
-                                        }
-                                    },
-                                    "actions": {
-                                        "massEdit": {
-                                            "text": "{i18n>retrofitObject.button.massEdit}"
                                         }
                                     },
                                     "columns": {
@@ -470,6 +469,7 @@
                                         "disableCopyToClipboard": true,
                                         "enableExport": false,
                                         "enablePaste": false,
+                                        "readOnly":true,
                                         "personalization": {
                                             "column": true,
                                             "sort": true,
@@ -479,7 +479,8 @@
                                     },
                                     "actions": {
                                         "reject": {
-                                            "text": "{i18n>retrofitObject.button.reject}"
+                                            "text": "{i18n>retrofitObject.button.reject}",
+                                            "visible": "{= !${ui>/isEditable} }"
                                         }
                                     },
                                     "columns": {

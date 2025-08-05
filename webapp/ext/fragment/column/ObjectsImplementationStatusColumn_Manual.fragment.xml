@@ -1,13 +1,29 @@
 <core:FragmentDefinition
     xmlns:core="sap.ui.core"
     xmlns="sap.m"
+    xmlns:control="sap.fe.macros.controls"
+    xmlns:field="sap.fe.macros.field"
+    xmlns:macros="sap.fe.macros"
 >
-    <ObjectStatus
-        core:require="{formatter: 'com/sap/calm/imp/cdm/retrofit/ui/ext/formatter/Formatter'}"
-        inverted="true"
-        id="manualObjectsImplementationStatus"
-        class="sapMObjectStatusLongText"
-        text="{path: 'implementationStatus', formatter: 'formatter.formatImplementationStatusText'}"
-        state="{path:'implementationStatus', formatter: 'formatter.formatImplementationStatusState'}"
-    />
+    <control:FieldWrapper
+        id="fieldWrapperImplementationStatus_manual"
+        editMode="{= %{ui>/isEditable} ? 'Editable' : 'Display'}"
+    >
+        <control:contentDisplay>
+            <ObjectStatus
+                core:require="{formatter: 'com/sap/calm/imp/cdm/retrofit/ui/ext/formatter/Formatter'}"
+                inverted="true"
+                id="manualObjectsImplementationStatus"
+                class="sapMObjectStatusLongText"
+                text="{path: 'implementationStatus', formatter: 'formatter.formatImplementationStatusText'}"
+                state="{path:'implementationStatus', formatter: 'formatter.formatImplementationStatusState'}"
+            />
+        </control:contentDisplay>
+        <control:contentEdit>
+            <macros:Field
+                metaPath="implementationStatus"
+                id="manualObjectsImplementationStatusVH"
+            />
+        </control:contentEdit>
+    </control:FieldWrapper>
 </core:FragmentDefinition>

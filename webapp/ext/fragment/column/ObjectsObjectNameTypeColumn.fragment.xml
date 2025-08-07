@@ -1,0 +1,9 @@
+<core:FragmentDefinition
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m"
+>
+    <Text
+        core:require="{formatter: 'com/sap/calm/imp/cdm/retrofit/ui/ext/formatter/Formatter'}"
+        text="{parts: [{path: 'objectName'}, {path: 'objectType'}], formatter: 'formatter.wrappingTexts'}"
+    />
+</core:FragmentDefinition>

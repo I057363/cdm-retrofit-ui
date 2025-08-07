@@ -4,6 +4,7 @@ import { ValueState } from 'sap/ui/core/library';
 import FeatureStatus from 'com/sap/calm/imp/cdm/retrofit/ui/ext/enum/FeatureStatus';
 import RetrofitCategory from 'com/sap/calm/imp/cdm/retrofit/ui/ext/enum/RetrofitCategory';
 import RetrofitStatus from 'com/sap/calm/imp/cdm/retrofit/ui/ext/enum/RetrofitStatus';
+import ImplementationStatus from 'com/sap/calm/imp/cdm/retrofit/ui/ext/enum/ImplementationStatus';
 
 QUnit.module('Formatter Unit Test', {
     before: () => {},
@@ -386,5 +387,67 @@ QUnit.test('formatRetrofitStatusState returns Information for unknown status', f
         formatter.formatRetrofitStatusState('UNKNOWN_STATUS' as RetrofitStatus),
         ValueState.Information,
         'Returns Information for unknown status'
+    );
+});
+
+QUnit.test('wrappingTexts concatenates two strings with a line break', function (assert) {
+    assert.equal(
+        formatter.wrappingTexts('foo', 'bar'),
+        'foo\nbar',
+        'Concatenates two non-empty strings with a line break'
+    );
+    assert.equal(formatter.wrappingTexts('', 'bar'), '\nbar', 'Handles empty first string');
+    assert.equal(formatter.wrappingTexts('foo', ''), 'foo\n', 'Handles empty second string');
+    assert.equal(formatter.wrappingTexts('', ''), '\n', 'Handles both strings empty');
+    assert.equal(
+        formatter.wrappingTexts(undefined, undefined),
+        'undefined\nundefined',
+        'Handles undefined values'
+    );
+});
+
+QUnit.test('formatImplementationStatusText returns correct i18n text', function (assert) {
+    assert.equal(
+        formatter.formatImplementationStatusText(ImplementationStatus.OPEN),
+        'Open',
+        'Returns correct text for OPEN'
+    );
+    assert.equal(
+        formatter.formatImplementationStatusText(ImplementationStatus.IMPLEMENTED),
+        'Implemented',
+        'Returns correct text for IMPLEMENTED'
+    );
+    assert.equal(
+        formatter.formatImplementationStatusText(ImplementationStatus.NOT_IMPLEMENTED),
+        'Not Implemented',
+        'Returns correct text for NOT_IMPLEMENTED'
+    );
+    assert.equal(
+        formatter.formatImplementationStatusText('UNKNOWN_STATUS' as ImplementationStatus),
+        '',
+        'Returns empty string for unknown status'
+    );
+});
+
+QUnit.test('formatImplementationStatusState returns correct ValueState', function (assert) {
+    assert.equal(
+        formatter.formatImplementationStatusState(ImplementationStatus.OPEN),
+        ValueState.None,
+        'Returns None for OPEN'
+    );
+    assert.equal(
+        formatter.formatImplementationStatusState(ImplementationStatus.IMPLEMENTED),
+        ValueState.Success,
+        'Returns Success for IMPLEMENTED'
+    );
+    assert.equal(
+        formatter.formatImplementationStatusState(ImplementationStatus.NOT_IMPLEMENTED),
+        ValueState.Error,
+        'Returns Error for NOT_IMPLEMENTED'
+    );
+    assert.equal(
+        formatter.formatImplementationStatusState('UNKNOWN_STATUS' as ImplementationStatus),
+        ValueState.None,
+        'Returns None for unknown status'
     );
 });

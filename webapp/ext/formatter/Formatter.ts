@@ -4,6 +4,7 @@ import { ValueState } from 'sap/ui/core/library';
 import UnifiedResourceBundle from '../../model/UnifiedResourceBundle';
 import RetrofitCategory from '../enum/RetrofitCategory';
 import RetrofitStatus from '../enum/RetrofitStatus';
+import ImplementationStatus from '../enum/ImplementationStatus';
 import CommonUtil from '../../util/CommonUtil';
 
 const FEATURE_STATUS_ID_2_TXT_KEY: Map<string, string> = new Map([
@@ -60,7 +61,7 @@ const RETROFIT_STATUS_MAPPING = new Map([
     [RetrofitStatus.PARTIALLY_RETROFITTED, 'retrofit.status.partiallyRetrofitted'],
 ]);
 
-const RETROFIT__STATUS_STATE_MAPPING = new Map([
+const RETROFIT_STATUS_STATE_MAPPING = new Map([
     [RetrofitStatus.OPEN, ValueState.None],
     [RetrofitStatus.WAIT_FOR_CATEGORIZATION, ValueState.None],
     [RetrofitStatus.CATEGORIZATION_ERROR, ValueState.None],
@@ -69,6 +70,18 @@ const RETROFIT__STATUS_STATE_MAPPING = new Map([
     [RetrofitStatus.RETROFITTED, ValueState.Success],
     [RetrofitStatus.MANUALLY_RETROFITTED, ValueState.None],
     [RetrofitStatus.PARTIALLY_RETROFITTED, ValueState.None],
+]);
+
+const IMPLEMENTATION_STATUS_MAPPING = new Map([
+    [ImplementationStatus.OPEN, 'retrofitObject.ImplementationStatus.Open'],
+    [ImplementationStatus.IMPLEMENTED, 'retrofitObject.ImplementationStatus.Implemented'],
+    [ImplementationStatus.NOT_IMPLEMENTED, 'retrofitObject.ImplementationStatus.NotImplemented'],
+]);
+
+const IMPLEMENTATION_STATUS_STATE_MAPPING = new Map([
+    [ImplementationStatus.OPEN, ValueState.None],
+    [ImplementationStatus.IMPLEMENTED, ValueState.Success],
+    [ImplementationStatus.NOT_IMPLEMENTED, ValueState.Error],
 ]);
 
 export default {
@@ -159,7 +172,24 @@ export default {
     },
 
     formatRetrofitStatusState(status: RetrofitStatus): ValueState {
-        const valueState = RETROFIT__STATUS_STATE_MAPPING.get(status);
+        const valueState = RETROFIT_STATUS_STATE_MAPPING.get(status);
         return valueState ?? ValueState.Information;
+    },
+
+    wrappingTexts(text1: string, text2: string): string {
+        return `${text1}\n${text2}`;
+    },
+
+    formatImplementationStatusText(status: ImplementationStatus): string {
+        const statusI18n = IMPLEMENTATION_STATUS_MAPPING.get(status);
+        if (statusI18n) {
+            return this.oBundle.getText(statusI18n);
+        }
+        return '';
+    },
+
+    formatImplementationStatusState(status: ImplementationStatus): ValueState {
+        const valueState = IMPLEMENTATION_STATUS_STATE_MAPPING.get(status);
+        return valueState ?? ValueState.None;
     },
 };

@@ -404,7 +404,7 @@
                                         }
                                     }
                                 },
-                                "toRetrofitObjects/@com.sap.vocabularies.UI.v1.LineItem#manual": {
+                                "toRetrofitObjects/@com.sap.vocabularies.UI.v1.LineItem#Manual": {
                                     "tableSettings": {
                                         "type": "ResponsiveTable",
                                         "header": "{i18n>retrofitObject.table.name}",
@@ -462,7 +462,7 @@
                                         }
                                     }
                                 },
-                                "toRetrofitObjects/@com.sap.vocabularies.UI.v1.LineItem#auto": {
+                                "toRetrofitObjects/@com.sap.vocabularies.UI.v1.LineItem#Auto": {
                                     "tableSettings": {
                                         "type": "ResponsiveTable",
                                         "header": "{i18n>retrofitObject.table.name}",

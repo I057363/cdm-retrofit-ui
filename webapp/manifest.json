@@ -428,7 +428,7 @@
                                                 "objectName",
                                                 "objectType"
                                             ],
-                                            "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.ObjectsObjectNameTypeColumn_Manual",
+                                            "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.ObjectsObjectNameTypeColumn",
                                             "position": {
                                                 "anchor": "DataField::programId",
                                                 "placement": "After"
@@ -441,7 +441,7 @@
                                                 "masterName",
                                                 "masterType"
                                             ],
-                                            "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.ObjectsMasterNameTypeColumn_Manual",
+                                            "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.ObjectsMasterNameTypeColumn",
                                             "position": {
                                                 "anchor": "DataField::viewName",
                                                 "placement": "Before"
@@ -490,7 +490,7 @@
                                                 "objectName",
                                                 "objectType"
                                             ],
-                                            "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.ObjectsObjectNameTypeColumn_Auto",
+                                            "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.ObjectsObjectNameTypeColumn",
                                             "position": {
                                                 "anchor": "DataField::programId",
                                                 "placement": "After"
@@ -503,7 +503,7 @@
                                                 "masterName",
                                                 "masterType"
                                             ],
-                                            "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.ObjectsMasterNameTypeColumn_Auto",
+                                            "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.ObjectsMasterNameTypeColumn",
                                             "position": {
                                                 "anchor": "DataField::viewName",
                                                 "placement": "Before"

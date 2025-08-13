@@ -7,7 +7,7 @@
 >
     <control:FieldWrapper
         id="fieldWrapperTargetTransport"
-        editMode="{= %{ui>/isEditable} ? 'Editable' : 'Display'}"
+        editMode="{= %{ui>/isEditable} &amp;&amp; !(%{status} === 'Retrofitted' || %{status} === 'RetrofitStarted' || %{status} === 'ManuallyRetrofitted') ? 'Editable' : 'Display'}"
     >
         <control:contentDisplay>
             <Link

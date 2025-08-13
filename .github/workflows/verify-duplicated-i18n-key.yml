@@ -1,0 +1,28 @@
+name: Verify Duplicated I18N Keys
+
+on:
+  pull_request_target:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  checks: write
+
+jobs:
+  props_check:
+    runs-on: solinas
+    steps:
+      - name: Wait for Mergeable
+        uses: a/wait-for-mergeable@fd63f48dd5fc80bf12c97135801ecbb143565e57 # v1
+
+      - name: Checkout repository
+        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5
+        with:
+          ref: ${{ env.mergedSha }}
+
+      - name: Check Duplicate Keys
+        uses: a/prop-key-check@37a6df674c39c43adf7075c9706e4204e01b6a45 # v1
+        with:
+          files: |
+            webapp/i18n/i18n.properties
+          token: ${{ secrets.GIT_PASS }}

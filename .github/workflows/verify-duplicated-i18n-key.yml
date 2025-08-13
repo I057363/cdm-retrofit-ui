@@ -25,4 +25,4 @@ jobs:
         with:
           files: |
             webapp/i18n/i18n.properties
-          token: ${{ secrets.GIT_PASS }}
+          token: ${{ secrets.GITHUB_TOKEN }}

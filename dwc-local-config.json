@@ -3,6 +3,10 @@
         {
             "name": "imp_dummy_toggle",
             "activated": true
+        },
+        {
+            "name": "imp_cdm_retrofitMVP_toggle",
+            "activated": true
         }
     ],
     "scopes": [

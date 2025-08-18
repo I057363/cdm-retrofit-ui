@@ -130,7 +130,10 @@
                 {
                     "pattern": "RetrofitProjects({key})/toRetrofitHeadData({key2}):?query:",
                     "name": "RetrofitProjectsObjectSubPage",
-                    "target": ["RetrofitProjectsObjectPage","RetrofitProjectsObjectSubPage"]
+                    "target": [
+                        "RetrofitProjectsObjectPage",
+                        "RetrofitProjectsObjectSubPage"
+                    ]
                 }
             ],
             "targets": {
@@ -274,6 +277,17 @@
                                             "sort": false,
                                             "group": false,
                                             "filter": false
+                                        },
+                                        "selectionMode": "Multi",
+                                        "selectAll": true
+                                    },
+                                    "actions": {
+                                        "BatchAction": {
+                                            "text": "batch action",
+                                            "press": ".extension.com.sap.calm.imp.cdm.retrofit.ui.ext.controller.RetrofitProjectDetail.onBatchAction",
+                                            "enabled": true,
+                                            "visible": true,
+                                            "requiresSelection": true
                                         }
                                     },
                                     "columns": {
@@ -469,7 +483,7 @@
                                         "disableCopyToClipboard": true,
                                         "enableExport": false,
                                         "enablePaste": false,
-                                        "readOnly":true,
+                                        "readOnly": true,
                                         "personalization": {
                                             "column": true,
                                             "sort": true,

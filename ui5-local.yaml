@@ -46,3 +46,7 @@ server:
           configuration:
               component: com.sap.calm.imp.cdm.retrofit.ui
               ui5Theme: sap_horizon
+builder:
+    settings:
+        includeDependency:
+            - 'x-shared-ui-lib'

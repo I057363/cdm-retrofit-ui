@@ -127,12 +127,28 @@ Feature: Retrofit Project objects
             | SRC0000026        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 |           |                    | Waiting for Categorization |
         When I click the line '3' from Items table in the project detail page
         When I go to section 'Manual'
-        When I show the details of table 'Manual'
         Then I should see the 'Manual' table with data
             | programId | objectNameType | masterNameType | view      | tableKey | implementationStatus | implementationStatusState | targetTransport | sequenceDependency | categorizationReason | changedBy   |
             | R3TR      | TEST2\nCLASS   | T009A\nTABU    | T009AView | 100901   | Open                 | None                      | TAR000001       |                    | conflicts            | mockUser111 |
             | R3TR      | TEST2\nCLASS   | T009A\nTABU    | T009AView | 100901   | Implemented          | Success                   | TAR000001       |                    | conflicts            | mockUser111 |
             | R3TR      | TEST2\nCLASS   | T009A\nTABU    | T009AView | 100901   | Not Implemented      | Error                     | TAR000001       |                    | conflicts            | mockUser111 |
+        Then I remove the columns of table 'Manual'
+            | Program ID            |
+            | Object Name / Type    |
+            | Master Name / Type    |
+            | View                  |
+            | Table Key             |
+            | Target Transport      |
+            | Sequence Dependency   |
+            | Categorization Reason |
+            | Changed By            |
+        Then I check implementationStatus
+            | implementationStatus | implementationStatusState |
+            | Open                 | None                      |
+            | Implemented          | Success                   |
+            | Not Implemented      | Error                     |
+        When I reset columns settings of table 'Manual'
+
 
     @CALMBUILDPRODUCTBACKLOG-88192
     Scenario: Check search in Manual table
@@ -151,10 +167,11 @@ Feature: Retrofit Project objects
             | SRC0000026        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 |           |                    | Waiting for Categorization |
         When I click the line '3' from Items table in the project detail page
         When I go to section 'Manual'
-        When I show the details of table 'Manual'
-        When I search 'Open' in the 'Manual' table
+        When I search 'R3TR' in the 'Manual' table
         Then I should see the 'Manual' table with data
             | programId | objectNameType | masterNameType | view      | tableKey | implementationStatus | implementationStatusState | targetTransport | sequenceDependency | categorizationReason | changedBy   |
+            | R3TR      | TEST2\nCLASS   | T009A\nTABU    | T009AView | 100901   | Open                 | None                      | TAR000001       |                    | conflicts            | mockUser111 |
+            | R3TR      | TEST2\nCLASS   | T009A\nTABU    | T009AView | 100901   | Open                 | None                      | TAR000001       |                    | conflicts            | mockUser111 |
             | R3TR      | TEST2\nCLASS   | T009A\nTABU    | T009AView | 100901   | Open                 | None                      | TAR000001       |                    | conflicts            | mockUser111 |
         When I search 'TEST3' in the 'Manual' table
         Then I should see the 'Manual' table with '0' lines
@@ -222,11 +239,23 @@ Feature: Retrofit Project objects
             | SRC0000026        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 |           |                    | Waiting for Categorization |
         When I click the line '3' from Items table in the project detail page
         When I go to section 'Automatic'
-        When I show the details of table 'Auto'
         Then I should see the 'Auto' table with data
             | programId | objectNameType | masterNameType | view      | tableKey | implementationStatus | implementationStatusState | targetTransport | sequenceDependency | categorizationReason | changedBy   |
             | R3TR      | TEST2\nCLASS   | T009A\nTABU    | T009AView | 100901   | Open                 | None                      | TAR000001       |                    | conflicts            | mockUser111 |
-
+        Then I remove the columns of table 'Auto'
+            | Program ID            |
+            | Object Name / Type    |
+            | Master Name / Type    |
+            | View                  |
+            | Table Key             |
+            | Target Transport      |
+            | Sequence Dependency   |
+            | Categorization Reason |
+            | Changed By            |
+        Then I check implementationStatus
+            | implementationStatus | implementationStatusState |
+            | Open                 | None                      |
+        When I reset columns settings of table 'Auto'
 
     @CALMBUILDPRODUCTBACKLOG-88192
     Scenario: Check search in Automatic table
@@ -245,8 +274,7 @@ Feature: Retrofit Project objects
             | SRC0000026        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 |           |                    | Waiting for Categorization |
         When I click the line '3' from Items table in the project detail page
         When I go to section 'Automatic'
-        When I show the details of table 'Auto'
-        When I search 'Open' in the 'Auto' table
+        When I search 'R3TR' in the 'Auto' table
         Then I should see the 'Auto' table with data
             | programId | objectNameType | masterNameType | view      | tableKey | implementationStatus | implementationStatusState | targetTransport | sequenceDependency | categorizationReason | changedBy   |
             | R3TR      | TEST2\nCLASS   | T009A\nTABU    | T009AView | 100901   | Open                 | None                      | TAR000001       |                    | conflicts            | mockUser111 |

@@ -28,6 +28,11 @@ interface TableFields {
     changedBy: string;
 }
 
+interface ImplementationStatusColumns {
+    implementationStatus: string;
+    implementationStatusState: string;
+}
+
 export default class ProjectRetrofitObjectSteps {
     public static register(steps: StepDefinitions) {
         steps.register(/^I should see the Retrofit Object page$/, (_Given, _When, Then) => {
@@ -92,19 +97,6 @@ export default class ProjectRetrofitObjectSteps {
 
         steps.register(/^I go to section '(.*)'$/, (section: string, _Given, When, _Then) => {
             When.onProjectRetrofitObjectPage.iGoToSection(section);
-        });
-
-        steps.register(/^I show the details of table '(.*)'$/, (tableName, _Given, When, Then) => {
-            Then.onProjectRetrofitObjectPage.iCheckShowDetailsButton(
-                tableName,
-                function (bVisible) {
-                    if (bVisible) {
-                        When.onProjectRetrofitObjectPage
-                            .onTable({ property: 'toRetrofitObjects', qualifier: tableName })
-                            .iExecuteShowHideDetails();
-                    }
-                }
-            );
         });
 
         steps.register(
@@ -204,14 +196,21 @@ export default class ProjectRetrofitObjectSteps {
                     Then.onProjectRetrofitObjectPage
                         .onTable({ property: 'toRetrofitObjects', qualifier: tableName })
                         .iCheckRows(beCheckingRow);
-
-                    Then.onProjectRetrofitObjectPage.iCheckImplementationStatus(
-                        item.implementationStatus,
-                        item.implementationStatusState
-                    );
                 });
             }
         );
+
+        steps.register(/^I check implementationStatus$/, (tableContents, _Given, _When, Then) => {
+            const expectedRows = dataTableUtils.toTable(
+                tableContents
+            ) as ImplementationStatusColumns[];
+            expectedRows.forEach(item => {
+                Then.onProjectRetrofitObjectPage.iCheckImplementationStatus(
+                    item.implementationStatus,
+                    item.implementationStatusState
+                );
+            });
+        });
 
         steps.register(
             /^I search '(.*)' in the '(.*)' table$/,

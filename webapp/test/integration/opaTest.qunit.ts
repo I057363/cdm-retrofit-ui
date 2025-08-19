@@ -6,8 +6,17 @@ sap.ui.define(
         'com/sap/calm/imp/cdm/retrofit/ui/test/integration/pages/Common',
         'com/sap/calm/imp/cdm/retrofit/ui/test/integration/pages/ProjectListPage',
         'com/sap/calm/imp/cdm/retrofit/ui/test/integration/pages/ProjectDetailPage',
+        'com/sap/calm/imp/cdm/retrofit/ui/test/integration/pages/ProjectRetrofitObjectPage',
     ],
-    function (Opa5, opa5TestHarness, Steps, Common, ProjectListPage, ProjectDetailPage) {
+    function (
+        Opa5,
+        opa5TestHarness,
+        Steps,
+        Common,
+        ProjectListPage,
+        ProjectDetailPage,
+        ProjectRetrofitObjectPage
+    ) {
         'use strict';
 
         Opa5.extendConfig({
@@ -18,11 +27,13 @@ sap.ui.define(
         Opa5.createPageObjects({
             onProjectListPage: ProjectListPage,
             onProjectDetailPage: ProjectDetailPage,
+            onProjectRetrofitObjectPage: ProjectRetrofitObjectPage,
         });
 
         const aFeatures = [
             'integration.features.ProjectList',
             'integration.features.ProjectDetail',
+            'integration.features.ProjectRetrofitObject',
         ];
         aFeatures.forEach(f => {
             opa5TestHarness.test({

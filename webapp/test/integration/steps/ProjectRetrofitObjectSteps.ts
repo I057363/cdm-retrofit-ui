@@ -95,7 +95,7 @@ export default class ProjectRetrofitObjectSteps {
             }
         );
 
-        steps.register(/^I go to section '(.*)'$/, (section: string, _Given, When, _Then) => {
+        steps.register(/^I go to section '(.*)'$/, (section: string, _Given, When) => {
             When.onProjectRetrofitObjectPage.iGoToSection(section);
         });
 

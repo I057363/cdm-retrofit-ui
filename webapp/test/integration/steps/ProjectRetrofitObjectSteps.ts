@@ -175,7 +175,7 @@ export default class ProjectRetrofitObjectSteps {
 
         steps.register(
             /^I should see the '(.*)' table with data$/,
-            (tableName, tableContents, _Given, When, Then) => {
+            (tableName, tableContents, _Given, _When, Then) => {
                 const expectedRows = dataTableUtils.toTable(tableContents) as TableFields[];
                 Then.onProjectRetrofitObjectPage
                     .onTable({ property: 'toRetrofitObjects', qualifier: tableName })

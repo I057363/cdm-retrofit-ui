@@ -125,6 +125,31 @@ const customPageDefinitions = {
                 errorMessage: `Checking Implementation Status: ${statusText} with state ${statusState} -- Assertion Failed`,
             });
         },
+        iCheckShowDetailsButton: function (
+            tableName: string,
+            fnCallback?: (bVisible: boolean) => void
+        ) {
+            return this.waitFor({
+                controlType: 'sap.m.SegmentedButton',
+                viewName: 'sap.fe.templates.ObjectPage.ObjectPage',
+                viewId: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectSubPage',
+                id:
+                    'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectSubPage--fe::table::toRetrofitObjects::LineItem::' +
+                    tableName +
+                    '-showHideDetails',
+                success: function (oButton) {
+                    if (fnCallback) {
+                        fnCallback(!!oButton);
+                    }
+                },
+                error: function () {
+                    if (fnCallback) {
+                        fnCallback(false);
+                    }
+                },
+                errorMessage: 'Checking Show Details button visibility -- Assertion Failed',
+            });
+        },
     },
 };
 

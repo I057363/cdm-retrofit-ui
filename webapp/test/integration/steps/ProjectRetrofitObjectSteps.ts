@@ -94,10 +94,17 @@ export default class ProjectRetrofitObjectSteps {
             When.onProjectRetrofitObjectPage.iGoToSection(section);
         });
 
-        steps.register(/^I show the details of table '(.*)'$/, (tableName, _Given, When, _Then) => {
-            When.onProjectRetrofitObjectPage
-                .onTable({ property: 'toRetrofitObjects', qualifier: tableName })
-                .iExecuteShowHideDetails();
+        steps.register(/^I show the details of table '(.*)'$/, (tableName, _Given, When, Then) => {
+            Then.onProjectRetrofitObjectPage.iCheckShowDetailsButton(
+                tableName,
+                function (bVisible) {
+                    if (bVisible) {
+                        When.onProjectRetrofitObjectPage
+                            .onTable({ property: 'toRetrofitObjects', qualifier: tableName })
+                            .iExecuteShowHideDetails();
+                    }
+                }
+            );
         });
 
         steps.register(

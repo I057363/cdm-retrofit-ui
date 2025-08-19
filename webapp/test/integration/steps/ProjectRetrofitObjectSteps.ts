@@ -96,7 +96,7 @@ export default class ProjectRetrofitObjectSteps {
                 When.onProjectRetrofitObjectPage.iGoToSection(section);
                 When.onProjectRetrofitObjectPage
                     .onTable({ property: 'toRetrofitObjects', qualifier: tableName })
-                    .iExecuteShowHideDetails();
+                    .iExecuteShowHideDetails(true);
             }
         );
 

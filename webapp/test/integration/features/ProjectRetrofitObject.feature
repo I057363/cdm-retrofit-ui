@@ -80,7 +80,7 @@ Feature: Retrofit Project objects
             | SRC0000025        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic |                    | Waiting for Categorization |
             | SRC0000026        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 |           |                    | Waiting for Categorization |
         When I click the line '3' from Items table in the project detail page
-        When I go to section 'Manual' and show the details of table 'Manual'
+        When I go to section 'Manual'
         When I reset columns settings of table 'Manual'
         Then I should see the 'Manual' table with columns
             | Program ID            |
@@ -126,7 +126,8 @@ Feature: Retrofit Project objects
             | SRC0000025        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic |                    | Waiting for Categorization |
             | SRC0000026        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 |           |                    | Waiting for Categorization |
         When I click the line '3' from Items table in the project detail page
-        When I go to section 'Manual' and show the details of table 'Manual'
+        When I go to section 'Manual'
+        When I show the details of table 'Manual'
         Then I should see the 'Manual' table with data
             | programId | objectNameType | masterNameType | view      | tableKey | implementationStatus | implementationStatusState | targetTransport | sequenceDependency | categorizationReason | changedBy   |
             | R3TR      | TEST2\nCLASS   | T009A\nTABU    | T009AView | 100901   | Open                 | None                      | TAR000001       |                    | conflicts            | mockUser111 |
@@ -149,7 +150,8 @@ Feature: Retrofit Project objects
             | SRC0000025        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic |                    | Waiting for Categorization |
             | SRC0000026        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 |           |                    | Waiting for Categorization |
         When I click the line '3' from Items table in the project detail page
-        When I go to section 'Manual' and show the details of table 'Manual'
+        When I go to section 'Manual'
+        When I show the details of table 'Manual'
         When I search 'Open' in the 'Manual' table
         Then I should see the 'Manual' table with data
             | programId | objectNameType | masterNameType | view      | tableKey | implementationStatus | implementationStatusState | targetTransport | sequenceDependency | categorizationReason | changedBy   |
@@ -173,7 +175,7 @@ Feature: Retrofit Project objects
             | SRC0000025        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic |                    | Waiting for Categorization |
             | SRC0000026        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 |           |                    | Waiting for Categorization |
         When I click the line '3' from Items table in the project detail page
-        When I go to section 'Automatic' and show the details of table 'Auto'
+        When I go to section 'Automatic'
         When I reset columns settings of table 'Auto'
         Then I should see the 'Auto' table with columns
             | Program ID            |
@@ -219,7 +221,8 @@ Feature: Retrofit Project objects
             | SRC0000025        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic |                    | Waiting for Categorization |
             | SRC0000026        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 |           |                    | Waiting for Categorization |
         When I click the line '3' from Items table in the project detail page
-        When I go to section 'Automatic' and show the details of table 'Auto'
+        When I go to section 'Automatic'
+        When I show the details of table 'Auto'
         Then I should see the 'Auto' table with data
             | programId | objectNameType | masterNameType | view      | tableKey | implementationStatus | implementationStatusState | targetTransport | sequenceDependency | categorizationReason | changedBy   |
             | R3TR      | TEST2\nCLASS   | T009A\nTABU    | T009AView | 100901   | Open                 | None                      | TAR000001       |                    | conflicts            | mockUser111 |
@@ -241,7 +244,8 @@ Feature: Retrofit Project objects
             | SRC0000025        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic |                    | Waiting for Categorization |
             | SRC0000026        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 |           |                    | Waiting for Categorization |
         When I click the line '3' from Items table in the project detail page
-        When I go to section 'Automatic' and show the details of table 'Auto'
+        When I go to section 'Automatic'
+        When I show the details of table 'Auto'
         When I search 'Open' in the 'Auto' table
         Then I should see the 'Auto' table with data
             | programId | objectNameType | masterNameType | view      | tableKey | implementationStatus | implementationStatusState | targetTransport | sequenceDependency | categorizationReason | changedBy   |

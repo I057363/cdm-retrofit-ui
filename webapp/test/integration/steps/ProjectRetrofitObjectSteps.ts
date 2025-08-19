@@ -90,15 +90,15 @@ export default class ProjectRetrofitObjectSteps {
             }
         );
 
-        steps.register(
-            /^I go to section '(.*)' and show the details of table '(.*)'$/,
-            (section: string, tableName: string, _Given, When, _Then) => {
-                When.onProjectRetrofitObjectPage.iGoToSection(section);
-                When.onProjectRetrofitObjectPage
-                    .onTable({ property: 'toRetrofitObjects', qualifier: tableName })
-                    .iExecuteShowHideDetails(true);
-            }
-        );
+        steps.register(/^I go to section '(.*)'$/, (section: string, _Given, When, _Then) => {
+            When.onProjectRetrofitObjectPage.iGoToSection(section);
+        });
+
+        steps.register(/^I show the details of table '(.*)'$/, (tableName, _Given, When, _Then) => {
+            When.onProjectRetrofitObjectPage
+                .onTable({ property: 'toRetrofitObjects', qualifier: tableName })
+                .iExecuteShowHideDetails();
+        });
 
         steps.register(
             /^I reset columns settings of table '(.*)'$/,

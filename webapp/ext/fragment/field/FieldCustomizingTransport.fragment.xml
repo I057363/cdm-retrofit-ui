@@ -26,6 +26,14 @@
             <macros:Field
                 metaPath="defaultCustomizingTransportId"
                 id="transportIdCustomizingSelect"
+                visible="{= %{defaultTargetFeatureId} !== null }"
+            />
+            <Input
+                id="customizingTransportIdInput"
+                valueState="Error"
+                valueStateText="You can assign transports only after assigning a feature."
+                showValueHelp="true"
+                visible="{= %{defaultTargetFeatureId} === null }"
             />
         </control:contentEdit>
     </control:FieldWrapper>

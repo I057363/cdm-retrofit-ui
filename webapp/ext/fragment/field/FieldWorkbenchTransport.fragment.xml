@@ -28,15 +28,15 @@
             <macros:Field
                 metaPath="defaultWorkbenchTransportId"
                 id="workbenchTransportIdSelect"
-                visible="{= !!${defaultTargetFeatureId, targetType: 'any'} }"
+                visible="{= %{defaultTargetFeatureId} !== null }"
             />
-            <!-- <Input
+            <Input
                 id="workbenchTransportIdInput"
-                visible="{= !${defaultTargetFeatureId, targetType: 'any'} }"
                 valueState="Error"
                 valueStateText="You can assign transports only after assigning a feature."
                 showValueHelp="true"
-            /> -->
+                visible="{= %{defaultTargetFeatureId} === null }"
+            />
         </control:contentEdit>
     </control:FieldWrapper>
 </core:FragmentDefinition>

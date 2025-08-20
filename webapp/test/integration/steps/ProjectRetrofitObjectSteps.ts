@@ -33,6 +33,10 @@ interface ImplementationStatusColumns {
     implementationStatusState: string;
 }
 
+const categoryManual = 'Manual';
+const categoryAuto = 'Automatic';
+const categoryMixed = 'Mixed';
+
 export default class ProjectRetrofitObjectSteps {
     public static register(steps: StepDefinitions) {
         steps.register(/^I should see the Retrofit Object page$/, (_Given, _When, Then) => {
@@ -60,8 +64,8 @@ export default class ProjectRetrofitObjectSteps {
                 );
 
                 if (
-                    'Manual' == expectedHeaderFields[0].category ||
-                    'Mixed' == expectedHeaderFields[0].category
+                    categoryManual == expectedHeaderFields[0].category ||
+                    categoryMixed == expectedHeaderFields[0].category
                 ) {
                     Then.onProjectRetrofitObjectPage.iCheckObjectStatusById(
                         'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectSubPage--projectDescription--objectStatusCategoryManual',
@@ -70,8 +74,8 @@ export default class ProjectRetrofitObjectSteps {
                     );
                 }
                 if (
-                    'Automatic' == expectedHeaderFields[0].category ||
-                    'Mixed' == expectedHeaderFields[0].category
+                    categoryAuto == expectedHeaderFields[0].category ||
+                    categoryMixed == expectedHeaderFields[0].category
                 ) {
                     Then.onProjectRetrofitObjectPage.iCheckObjectStatusById(
                         'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectSubPage--projectDescription--objectStatusCategoryAutomatic',
@@ -116,20 +120,13 @@ export default class ProjectRetrofitObjectSteps {
             /^I should see the '(.*)' table with columns$/,
             function (tableName, tableColumns, _Given, _When, Then) {
                 const columnNames: string[] = tableColumns;
+                const columnsConfig = {};
+                for (let i = 0; i < columnNames.length; i++) {
+                    columnsConfig[i] = { header: columnNames[i] };
+                }
                 Then.onProjectRetrofitObjectPage
                     .onTable({ property: 'toRetrofitObjects', qualifier: tableName })
-                    .iCheckColumns(columnNames.length, {
-                        0: { header: columnNames[0] },
-                        1: { header: columnNames[1] },
-                        2: { header: columnNames[2] },
-                        3: { header: columnNames[3] },
-                        4: { header: columnNames[4] },
-                        5: { header: columnNames[5] },
-                        6: { header: columnNames[6] },
-                        7: { header: columnNames[7] },
-                        8: { header: columnNames[8] },
-                        9: { header: columnNames[9] },
-                    });
+                    .iCheckColumns(columnNames.length, columnsConfig);
             }
         );
 

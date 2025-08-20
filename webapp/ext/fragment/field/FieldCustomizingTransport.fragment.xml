@@ -14,14 +14,13 @@
                 wrapping="true"
                 id="defaultCustomizingTransport"
                 text="{defaultCustomizingTransportId}"
-                visible="{= !!${defaultCustomizingTransportId} }"
                 press=".extension.com.sap.calm.imp.cdm.retrofit.ui.ext.controller.RetrofitProjectDetail.onTransportLinkPress(${defaultCustomizingTransportId})"
             />
-            <macros:Field
+            <!-- <macros:Field
                 metaPath="defaultCustomizingTransportId"
                 id="transportIdCustomizingIndicator"
                 showEmptyIndicator="true"
-            />
+            /> -->
         </control:contentDisplay>
         <control:contentEdit>
             <macros:Field

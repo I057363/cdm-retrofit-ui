@@ -15,20 +15,27 @@
                 wrapping="true"
                 id="defaultWorkbenchTransport"
                 text="{defaultWorkbenchTransportId}"
-                visible="{= !!${defaultWorkbenchTransportId} }"
                 press=".extension.com.sap.calm.imp.cdm.retrofit.ui.ext.controller.RetrofitProjectDetail.onTransportLinkPress(${defaultWorkbenchTransportId})"
             />
-            <macros:Field
+            <!-- <macros:Field
                 metaPath="defaultWorkbenchTransportId"
                 id="defaultWorkbenchTransportIdIndicator"
                 showEmptyIndicator="true"
-            />
+            /> -->
         </control:contentDisplay>
 
         <control:contentEdit>
             <macros:Field
                 metaPath="defaultWorkbenchTransportId"
                 id="workbenchTransportIdSelect"
+                visible="{= !!${defaultTargetFeatureId, targetType: 'any'} }"
+            />
+            <Input
+                id="workbenchTransportIdInput"
+                visible="{= !${defaultTargetFeatureId, targetType: 'any'} }"
+                valueState="Error"
+                valueStateText="You can assign transports only after assigning a feature."
+                showValueHelp="true"
             />
         </control:contentEdit>
     </control:FieldWrapper>

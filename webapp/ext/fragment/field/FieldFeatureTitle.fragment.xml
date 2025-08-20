@@ -14,13 +14,12 @@
                 wrapping="true"
                 id="defaultTargetFeatureTitle"
                 text="{defaultTargetFeatureTitle}"
-                visible="{= !!${defaultTargetFeatureTitle} }"
                 press=".extension.com.sap.calm.imp.cdm.retrofit.ui.ext.controller.RetrofitProjectDetail.onFeatureLinkPress(${defaultTargetFeatureId})"
             />
-            <macros:Field
+            <!-- <macros:Field
                 metaPath="defaultTargetFeatureId"
                 showEmptyIndicator="true"
-            />
+            /> -->
         </control:contentDisplay>
         <control:contentEdit>
             <macros:Field

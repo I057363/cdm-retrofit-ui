@@ -282,11 +282,10 @@
                                         "selectAll": true
                                     },
                                     "actions": {
-                                        "BatchAction": {
-                                            "text": "batch action",
-                                            "press": ".extension.com.sap.calm.imp.cdm.retrofit.ui.ext.controller.RetrofitProjectDetail.onBatchAction",
-                                            "enabled": true,
-                                            "visible": true,
+                                        "SolutionProcessTraceability": {
+                                            "press": ".extension.com.sap.calm.imp.cdm.retrofit.ui.ext.controller.RetrofitProjectDetail.openStartRetrofitBtnPress",
+                                            "enabled": ".extension.com.sap.calm.imp.cdm.retrofit.ui.ext.controller.RetrofitProjectDetail.displayStartRetrofitBtn",
+                                            "text": "Start Retrofit in UI",
                                             "requiresSelection": true
                                         }
                                     },

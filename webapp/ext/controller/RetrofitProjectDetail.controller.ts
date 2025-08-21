@@ -136,4 +136,25 @@ export default class RetrofitProjectDetail extends ControllerExtension {
             this._createTransportDialog.open();
         }
     }
+
+    public async openStartRetrofitBtnPress(
+        oBindingContext: Context,
+        aSelectedContexts: Context[]
+    ): Promise<void> {
+        // @ts-expect-error Fiori Elements runtime injects base
+        //TODO: need implement new logic
+        console.log(aSelectedContexts);
+    }
+    public displayStartRetrofitBtn(
+        oBindingContext: Context,
+        aSelectedContexts: Context[]
+    ): boolean {
+        if (aSelectedContexts.length === 0) {
+            return false;
+        } else if (aSelectedContexts.length > 1) {
+            return true;
+        } else {
+            return aSelectedContexts[0].getProperty('status') === 'Open';
+        }
+    }
 }

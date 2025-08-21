@@ -16,12 +16,8 @@
                 id="defaultWorkbenchTransport"
                 text="{defaultWorkbenchTransportId}"
                 press=".extension.com.sap.calm.imp.cdm.retrofit.ui.ext.controller.RetrofitProjectDetail.onTransportLinkPress(${defaultWorkbenchTransportId})"
+                emptyIndicatorMode="On"
             />
-            <!-- <macros:Field
-                metaPath="defaultWorkbenchTransportId"
-                id="defaultWorkbenchTransportIdIndicator"
-                showEmptyIndicator="true"
-            /> -->
         </control:contentDisplay>
 
         <control:contentEdit>

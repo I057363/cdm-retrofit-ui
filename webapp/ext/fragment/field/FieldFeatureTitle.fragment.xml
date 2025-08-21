@@ -14,6 +14,7 @@
                 wrapping="true"
                 id="defaultTargetFeatureTitle"
                 text="{defaultTargetFeatureTitle}"
+                emptyIndicatorMode="On"
                 press=".extension.com.sap.calm.imp.cdm.retrofit.ui.ext.controller.RetrofitProjectDetail.onFeatureLinkPress(${defaultTargetFeatureId})"
             />
         </control:contentDisplay>

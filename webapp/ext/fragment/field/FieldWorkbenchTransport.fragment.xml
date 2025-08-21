@@ -33,7 +33,7 @@
             <Input
                 id="workbenchTransportIdInput"
                 valueState="Error"
-                valueStateText="You can assign transports only after assigning a feature."
+                valueStateText="{i18n>noFeatureAssigned}"
                 showValueHelp="true"
                 visible="{= %{defaultTargetFeatureId} === null }"
             />

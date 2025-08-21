@@ -16,11 +16,6 @@
                 text="{defaultCustomizingTransportId}"
                 press=".extension.com.sap.calm.imp.cdm.retrofit.ui.ext.controller.RetrofitProjectDetail.onTransportLinkPress(${defaultCustomizingTransportId})"
             />
-            <!-- <macros:Field
-                metaPath="defaultCustomizingTransportId"
-                id="transportIdCustomizingIndicator"
-                showEmptyIndicator="true"
-            /> -->
         </control:contentDisplay>
         <control:contentEdit>
             <macros:Field
@@ -31,7 +26,7 @@
             <Input
                 id="customizingTransportIdInput"
                 valueState="Error"
-                valueStateText="You can assign transports only after assigning a feature."
+                valueStateText="{i18n>noFeatureAssigned}"
                 showValueHelp="true"
                 visible="{= %{defaultTargetFeatureId} === null }"
             />

@@ -4,7 +4,8 @@
 >
     <ObjectStatus
         core:require="{formatter: 'com/sap/calm/imp/cdm/retrofit/ui/ext/formatter/Formatter'}"
-        inverted="true"
+        inverted="{= %{defaultCustomizingTransportId} ?  true : false}"
+        emptyIndicatorMode="On"
         id="defaultCustomizingTransportStatus"
         class="sapMObjectStatusLongText"
         text="{parts: [{path: 'defaultCustomizingTransportStatus', targetType:'any'}, {path:'defaultCustomizingTempTransportId', targetType:'any'}, {path:'targetTenant'}  ], formatter: 'formatter.formatTransportStateText'}"

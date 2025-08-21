@@ -455,8 +455,8 @@
                                             ],
                                             "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.ObjectsImplementationStatusColumnManual",
                                             "position": {
-                                                "anchor": "DataField::sequenceDependency",
-                                                "placement": "Before"
+                                                "anchor": "DataField::tableKey",
+                                                "placement": "After"
                                             },
                                             "exportSettings": {}
                                         }
@@ -517,8 +517,8 @@
                                             ],
                                             "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.ObjectsImplementationStatusColumnAuto",
                                             "position": {
-                                                "anchor": "DataField::sequenceDependency",
-                                                "placement": "Before"
+                                                "anchor": "DataField::tableKey",
+                                                "placement": "After"
                                             },
                                             "exportSettings": {}
                                         }

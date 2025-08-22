@@ -281,14 +281,6 @@
                                         "selectionMode": "Multi",
                                         "selectAll": true
                                     },
-                                    "actions": {
-                                        "SolutionProcessTraceability": {
-                                            "press": ".extension.com.sap.calm.imp.cdm.retrofit.ui.ext.controller.RetrofitProjectDetail.openStartRetrofitBtnPress",
-                                            "enabled": ".extension.com.sap.calm.imp.cdm.retrofit.ui.ext.controller.RetrofitProjectDetail.displayStartRetrofitBtn",
-                                            "text": "Start Retrofit in UI",
-                                            "requiresSelection": true
-                                        }
-                                    },
                                     "columns": {
                                         "sourceTransportId": {
                                             "header": "{i18n>items.sourceTransport}",

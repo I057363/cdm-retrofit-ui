@@ -266,5 +266,23 @@ export default class ProjectDetailSteps {
         steps.register(/^I should see transport is disabled$/, function (_Given, _When, Then) {
             Then.onProjectDetailPage.iSeeTransportDisabled();
         });
+
+        steps.register(
+            /^I click the line '(.*)' from Items table in the project detail page$/,
+            function (lineNumber: string, Given) {
+                const parsedLineNumber = Number(lineNumber);
+                if (
+                    isNaN(parsedLineNumber) ||
+                    !Number.isInteger(parsedLineNumber) ||
+                    parsedLineNumber <= 0
+                ) {
+                    throw new Error(
+                        `Invalid line number: "${lineNumber}". Please provide a positive integer greater than 0.`
+                    );
+                }
+
+                Given.onProjectDetailPage.onTable('Items').iPressRow(parsedLineNumber - 1);
+            }
+        );
     }
 }

@@ -4,8 +4,9 @@
 >
     <ObjectStatus
         core:require="{formatter: 'com/sap/calm/imp/cdm/retrofit/ui/ext/formatter/Formatter'}"
-        inverted="true"
+        inverted="{= %{defaultTargetFeatureId} ?  true : false}"
         id="defaultTargetFeatureStatus"
+        emptyIndicatorMode="On"
         class="sapMObjectStatusLongText"
         text="{path: 'defaultTargetFeatureStatus', formatter: 'formatter.formatFeatureStatusText'}"
         stateAnnouncementText=""

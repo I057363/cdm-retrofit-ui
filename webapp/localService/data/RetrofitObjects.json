@@ -22,7 +22,10 @@
         "implementationStatus": "Open",
         "targetTransportId": "TAR000001",
         "modifiedBy": "mockUser111",
-        "toSequenceDependencies": [{ "predecessorTransportId": "" }]
+        "toSequenceDependencies": [{ "predecessorTransportId": "" }],
+        "sourceProjectId": "PROJ000001",
+        "targetTenant": "I17.200",
+        "sourceTransportReleasedTime": "2023-10-10T10:10:10"
     },
     {
         "ID": "cf93f397-4feb-49f6-a56d-1e8102260002",
@@ -47,7 +50,10 @@
         "implementationStatus": "Implemented",
         "targetTransportId": "TAR000001",
         "modifiedBy": "mockUser111",
-        "toSequenceDependencies": [{ "predecessorTransportId": "" }]
+        "toSequenceDependencies": [{ "predecessorTransportId": "" }],
+        "sourceProjectId": "PROJ000001",
+        "targetTenant": "I17.200",
+        "sourceTransportReleasedTime": "2023-10-10T10:10:10"
     },
     {
         "ID": "cf93f397-4feb-49f6-a56d-1e8102260003",
@@ -72,7 +78,10 @@
         "implementationStatus": "NotImplemented",
         "targetTransportId": "TAR000001",
         "modifiedBy": "mockUser111",
-        "toSequenceDependencies": [{ "predecessorTransportId": "" }]
+        "toSequenceDependencies": [{ "predecessorTransportId": "" }],
+        "sourceProjectId": "PROJ000001",
+        "targetTenant": "I17.200",
+        "sourceTransportReleasedTime": "2023-10-10T10:10:10"
     },
     {
         "ID": "cf93f397-4feb-49f6-a56d-1e8102260004",
@@ -97,7 +106,10 @@
         "implementationStatus": "Open",
         "targetTransportId": "TAR000001",
         "modifiedBy": "mockUser111",
-        "toSequenceDependencies": [{ "predecessorTransportId": "" }]
+        "toSequenceDependencies": [{ "predecessorTransportId": "" }],
+        "sourceProjectId": "PROJ000001",
+        "targetTenant": "I17.200",
+        "sourceTransportReleasedTime": "2023-10-10T10:10:10"
     },
     {
         "ID": "cf93f397-4feb-49f6-a56d-1e8102260005",
@@ -122,7 +134,10 @@
         "implementationStatus": "Open",
         "targetTransportId": "TAR000001",
         "modifiedBy": "mockUser111",
-        "toSequenceDependencies": [{ "predecessorTransportId": "" }]
+        "toSequenceDependencies": [{ "predecessorTransportId": "" }],
+        "sourceProjectId": "PROJ000001",
+        "targetTenant": "I17.200",
+        "sourceTransportReleasedTime": "2023-10-10T10:10:10"
     },
     {
         "ID": "cf93f397-4feb-49f6-a56d-1e8102260006",
@@ -147,7 +162,10 @@
         "implementationStatus": "Open",
         "targetTransportId": "TAR000001",
         "modifiedBy": "mockUser111",
-        "toSequenceDependencies": [{ "predecessorTransportId": "" }]
+        "toSequenceDependencies": [{ "predecessorTransportId": "" }],
+        "sourceProjectId": "PROJ000001",
+        "targetTenant": "I17.200",
+        "sourceTransportReleasedTime": "2023-10-10T10:10:10"
     },
     {
         "ID": "cf93f397-4feb-49f6-a56d-1e8102260007",
@@ -172,7 +190,10 @@
         "implementationStatus": "Implemented",
         "targetTransportId": "TAR000001",
         "modifiedBy": "mockUser111",
-        "toSequenceDependencies": [{ "predecessorTransportId": "" }]
+        "toSequenceDependencies": [{ "predecessorTransportId": "" }],
+        "sourceProjectId": "PROJ000001",
+        "targetTenant": "I17.200",
+        "sourceTransportReleasedTime": "2023-10-10T10:10:10"
     },
     {
         "ID": "cf93f397-4feb-49f6-a56d-1e8102260008",
@@ -197,7 +218,10 @@
         "implementationStatus": "NotImplemented",
         "targetTransportId": "TAR000001",
         "modifiedBy": "mockUser111",
-        "toSequenceDependencies": [{ "predecessorTransportId": "" }]
+        "toSequenceDependencies": [{ "predecessorTransportId": "" }],
+        "sourceProjectId": "PROJ000001",
+        "targetTenant": "I17.200",
+        "sourceTransportReleasedTime": "2023-10-10T10:10:10"
     },
     {
         "ID": "cf93f397-4feb-49f6-a56d-1e8102260009",
@@ -222,6 +246,9 @@
         "implementationStatus": "Open",
         "targetTransportId": "TAR000001",
         "modifiedBy": "mockUser111",
-        "toSequenceDependencies": [{ "predecessorTransportId": "" }]
+        "toSequenceDependencies": [{ "predecessorTransportId": "" }],
+        "sourceProjectId": "PROJ000001",
+        "targetTenant": "I17.200",
+        "sourceTransportReleasedTime": "2023-10-10T10:10:10"
     }
 ]

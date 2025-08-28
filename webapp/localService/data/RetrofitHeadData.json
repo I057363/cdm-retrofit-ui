@@ -16,7 +16,8 @@
         "targetTransportFeatureId": "81d586ca-10da-58f1-8155-111111111",
         "targetTransportFeatureTitle": "target tr feature test title 1",
         "targetTransportFeatureUniversalId": "4-001",
-        "sequenceDependency": ""
+        "sequenceDependency": "",
+        "toSequenceDependencies": [{ "predecessorTransportId": "" }]
     },
     {
         "sourceTransportId": "SRC0000002",
@@ -35,7 +36,8 @@
         "targetTransportFeatureId": "91e586ca-20da-58f1-8155-222222222",
         "targetTransportFeatureTitle": "target tr feature test title 2",
         "targetTransportFeatureUniversalId": "4-002",
-        "sequenceDependency": ""
+        "sequenceDependency": "",
+        "toSequenceDependencies": [{ "predecessorTransportId": "" }]
     },
     {
         "sourceTransportId": "SRC0000003",
@@ -54,7 +56,8 @@
         "targetTransportFeatureId": "a2f586ca-30da-58f1-8155-333333333",
         "targetTransportFeatureTitle": "target tr feature test title 3",
         "targetTransportFeatureUniversalId": "4-003",
-        "sequenceDependency": ""
+        "sequenceDependency": "",
+        "toSequenceDependencies": [{ "predecessorTransportId": "" }]
     },
     {
         "sourceTransportId": "SRC0000004",
@@ -73,7 +76,8 @@
         "targetTransportFeatureId": "a2f586ca-30da-58f1-8155-333333333",
         "targetTransportFeatureTitle": "target tr feature test title 3",
         "targetTransportFeatureUniversalId": "4-003",
-        "sequenceDependency": ""
+        "sequenceDependency": "",
+        "toSequenceDependencies": [{ "predecessorTransportId": "" }]
     },
     {
         "sourceTransportId": "SRC0000005",
@@ -92,7 +96,8 @@
         "targetTransportFeatureId": "a2f586ca-30da-58f1-8155-333333333",
         "targetTransportFeatureTitle": "target tr feature test title 3",
         "targetTransportFeatureUniversalId": "4-003",
-        "sequenceDependency": ""
+        "sequenceDependency": "",
+        "toSequenceDependencies": [{ "predecessorTransportId": "" }]
     },
     {
         "sourceTransportId": "SRC0000006",
@@ -111,7 +116,8 @@
         "targetTransportFeatureId": "a2f586ca-30da-58f1-8155-333333333",
         "targetTransportFeatureTitle": "target tr feature test title 3",
         "targetTransportFeatureUniversalId": "4-003",
-        "sequenceDependency": ""
+        "sequenceDependency": "",
+        "toSequenceDependencies": [{ "predecessorTransportId": "" }]
     },
     {
         "sourceTransportId": "SRC0000007",
@@ -130,7 +136,8 @@
         "targetTransportFeatureId": "a2f586ca-30da-58f1-8155-333333333",
         "targetTransportFeatureTitle": "target tr feature test title 3",
         "targetTransportFeatureUniversalId": "4-003",
-        "sequenceDependency": ""
+        "sequenceDependency": "",
+        "toSequenceDependencies": [{ "predecessorTransportId": "" }]
     },
     {
         "sourceTransportId": "SRC0000008",
@@ -149,7 +156,8 @@
         "targetTransportFeatureId": "a2f586ca-30da-58f1-8155-333333333",
         "targetTransportFeatureTitle": "target tr feature test title 3",
         "targetTransportFeatureUniversalId": "4-003",
-        "sequenceDependency": ""
+        "sequenceDependency": "",
+        "toSequenceDependencies": [{ "predecessorTransportId": "" }]
     },
     {
         "sourceTransportId": "SRC0000009",
@@ -168,7 +176,8 @@
         "targetTransportFeatureId": "a2f586ca-30da-58f1-8155-333333333",
         "targetTransportFeatureTitle": "target tr feature test title 3",
         "targetTransportFeatureUniversalId": "4-003",
-        "sequenceDependency": ""
+        "sequenceDependency": "",
+        "toSequenceDependencies": [{ "predecessorTransportId": "" }]
     },
     {
         "sourceTransportId": "SRC0000010",
@@ -187,7 +196,8 @@
         "targetTransportFeatureId": "a2f586ca-30da-58f1-8155-333333333",
         "targetTransportFeatureTitle": "target tr feature test title 3",
         "targetTransportFeatureUniversalId": "4-003",
-        "sequenceDependency": ""
+        "sequenceDependency": "",
+        "toSequenceDependencies": [{ "predecessorTransportId": "" }]
     },
     {
         "sourceTransportId": "SRC0000011",
@@ -206,7 +216,8 @@
         "targetTransportFeatureId": "a2f586ca-30da-58f1-8155-333333333",
         "targetTransportFeatureTitle": "target tr feature test title 3",
         "targetTransportFeatureUniversalId": "4-003",
-        "sequenceDependency": ""
+        "sequenceDependency": "",
+        "toSequenceDependencies": [{ "predecessorTransportId": "" }]
     },
     {
         "sourceTransportId": "SRC0000012",
@@ -225,7 +236,8 @@
         "targetTransportFeatureId": "a2f586ca-30da-58f1-8155-333333333",
         "targetTransportFeatureTitle": "target tr feature test title 3",
         "targetTransportFeatureUniversalId": "4-003",
-        "sequenceDependency": ""
+        "sequenceDependency": "",
+        "toSequenceDependencies": [{ "predecessorTransportId": "" }]
     },
     {
         "sourceTransportId": "SRC0000013",
@@ -244,7 +256,8 @@
         "targetTransportFeatureId": "a2f586ca-30da-58f1-8155-333333333",
         "targetTransportFeatureTitle": "target tr feature test title 3",
         "targetTransportFeatureUniversalId": "4-003",
-        "sequenceDependency": ""
+        "sequenceDependency": "",
+        "toSequenceDependencies": [{ "predecessorTransportId": "" }]
     },
     {
         "sourceTransportId": "SRC0000014",
@@ -263,7 +276,8 @@
         "targetTransportFeatureId": "a2f586ca-30da-58f1-8155-333333333",
         "targetTransportFeatureTitle": "target tr feature test title 3",
         "targetTransportFeatureUniversalId": "4-003",
-        "sequenceDependency": ""
+        "sequenceDependency": "",
+        "toSequenceDependencies": [{ "predecessorTransportId": "" }]
     },
     {
         "sourceTransportId": "SRC0000015",
@@ -282,7 +296,8 @@
         "targetTransportFeatureId": "a2f586ca-30da-58f1-8155-333333333",
         "targetTransportFeatureTitle": "target tr feature test title 3",
         "targetTransportFeatureUniversalId": "4-003",
-        "sequenceDependency": ""
+        "sequenceDependency": "",
+        "toSequenceDependencies": [{ "predecessorTransportId": "" }]
     },
     {
         "sourceTransportId": "SRC0000016",
@@ -301,7 +316,8 @@
         "targetTransportFeatureId": "a2f586ca-30da-58f1-8155-333333333",
         "targetTransportFeatureTitle": "target tr feature test title 3",
         "targetTransportFeatureUniversalId": "4-003",
-        "sequenceDependency": ""
+        "sequenceDependency": "",
+        "toSequenceDependencies": [{ "predecessorTransportId": "" }]
     },
     {
         "sourceTransportId": "SRC0000017",
@@ -320,7 +336,8 @@
         "targetTransportFeatureId": "a2f586ca-30da-58f1-8155-333333333",
         "targetTransportFeatureTitle": "target tr feature test title 3",
         "targetTransportFeatureUniversalId": "4-003",
-        "sequenceDependency": ""
+        "sequenceDependency": "",
+        "toSequenceDependencies": [{ "predecessorTransportId": "" }]
     },
     {
         "sourceTransportId": "SRC0000018",
@@ -339,7 +356,8 @@
         "targetTransportFeatureId": "a2f586ca-30da-58f1-8155-333333333",
         "targetTransportFeatureTitle": "target tr feature test title 3",
         "targetTransportFeatureUniversalId": "4-003",
-        "sequenceDependency": ""
+        "sequenceDependency": "",
+        "toSequenceDependencies": [{ "predecessorTransportId": "" }]
     },
     {
         "sourceTransportId": "SRC0000019",
@@ -358,7 +376,8 @@
         "targetTransportFeatureId": "a2f586ca-30da-58f1-8155-333333333",
         "targetTransportFeatureTitle": "target tr feature test title 3",
         "targetTransportFeatureUniversalId": "4-003",
-        "sequenceDependency": ""
+        "sequenceDependency": "",
+        "toSequenceDependencies": [{ "predecessorTransportId": "" }]
     },
     {
         "sourceTransportId": "SRC0000020",
@@ -377,7 +396,8 @@
         "targetTransportFeatureId": "a2f586ca-30da-58f1-8155-333333333",
         "targetTransportFeatureTitle": "target tr feature test title 3",
         "targetTransportFeatureUniversalId": "4-003",
-        "sequenceDependency": ""
+        "sequenceDependency": "",
+        "toSequenceDependencies": [{ "predecessorTransportId": "" }]
     },
     {
         "sourceTransportId": "SRC0000021",
@@ -396,7 +416,8 @@
         "targetTransportFeatureId": "a2f586ca-30da-58f1-8155-333333333",
         "targetTransportFeatureTitle": "target tr feature test title 3",
         "targetTransportFeatureUniversalId": "4-003",
-        "sequenceDependency": ""
+        "sequenceDependency": "",
+        "toSequenceDependencies": [{ "predecessorTransportId": "" }]
     },
     {
         "sourceTransportId": "SRC0000022",
@@ -415,7 +436,8 @@
         "targetTransportFeatureId": "a2f586ca-30da-58f1-8155-333333333",
         "targetTransportFeatureTitle": "target tr feature test title 3",
         "targetTransportFeatureUniversalId": "4-003",
-        "sequenceDependency": ""
+        "sequenceDependency": "",
+        "toSequenceDependencies": [{ "predecessorTransportId": "" }]
     },
     {
         "sourceTransportId": "SRC0000023",
@@ -434,7 +456,8 @@
         "targetTransportFeatureId": "a2f586ca-30da-58f1-8155-333333333",
         "targetTransportFeatureTitle": "target tr feature test title 3",
         "targetTransportFeatureUniversalId": "4-003",
-        "sequenceDependency": ""
+        "sequenceDependency": "",
+        "toSequenceDependencies": [{ "predecessorTransportId": "" }]
     },
     {
         "sourceTransportId": "SRC0000024",
@@ -453,7 +476,8 @@
         "targetTransportFeatureId": "81d586ca-10da-58f1-8155-111111111",
         "targetTransportFeatureTitle": "target tr feature test title 1",
         "targetTransportFeatureUniversalId": "4-001",
-        "sequenceDependency": ""
+        "sequenceDependency": "",
+        "toSequenceDependencies": [{ "predecessorTransportId": "" }]
     },
     {
         "sourceTransportId": "SRC0000025",
@@ -472,7 +496,8 @@
         "targetTransportFeatureId": "81d586ca-10da-58f1-8155-111111111",
         "targetTransportFeatureTitle": "target tr feature test title 1",
         "targetTransportFeatureUniversalId": "4-001",
-        "sequenceDependency": ""
+        "sequenceDependency": "",
+        "toSequenceDependencies": [{ "predecessorTransportId": "" }]
     },
     {
         "sourceTransportId": "SRC0000026",
@@ -491,6 +516,7 @@
         "targetTransportFeatureId": "81d586ca-10da-58f1-8155-111111111",
         "targetTransportFeatureTitle": "target tr feature test title 1",
         "targetTransportFeatureUniversalId": "4-001",
-        "sequenceDependency": ""
+        "sequenceDependency": "",
+        "toSequenceDependencies": [{ "predecessorTransportId": "" }]
     }
 ]

@@ -143,6 +143,8 @@ Feature: Retrofit Project objects
             | Changed By            |
         Then I check sequenceDependency of table 'Manual'
             |  |
+            |  |
+            |  |
         Then I check implementationStatus
             | implementationStatus | implementationStatusState |
             | Open                 | None                      |

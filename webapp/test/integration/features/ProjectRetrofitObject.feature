@@ -139,9 +139,10 @@ Feature: Retrofit Project objects
             | View                  |
             | Table Key             |
             | Target Transport      |
-            | Sequence Dependency   |
             | Categorization Reason |
             | Changed By            |
+        Then I check sequenceDependency of table 'Manual'
+            |  |
         Then I check implementationStatus
             | implementationStatus | implementationStatusState |
             | Open                 | None                      |
@@ -249,9 +250,10 @@ Feature: Retrofit Project objects
             | View                  |
             | Table Key             |
             | Target Transport      |
-            | Sequence Dependency   |
             | Categorization Reason |
             | Changed By            |
+        Then I check sequenceDependency of table 'Auto'
+            |  |
         Then I check implementationStatus
             | implementationStatus | implementationStatusState |
             | Open                 | None                      |

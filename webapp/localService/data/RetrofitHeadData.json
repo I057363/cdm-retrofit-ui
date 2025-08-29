@@ -497,7 +497,7 @@
         "targetTransportFeatureTitle": "target tr feature test title 1",
         "targetTransportFeatureUniversalId": "4-001",
         "sequenceDependency": "",
-        "toSequenceDependencies": [{ "predecessorTransportId": "" }]
+        "toSequenceDependencies": [{ "predecessorTransportId": "SRC0000024" }]
     },
     {
         "sourceTransportId": "SRC0000026",

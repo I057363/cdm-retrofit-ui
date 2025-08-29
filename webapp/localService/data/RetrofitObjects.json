@@ -147,7 +147,7 @@
         "implementationStatus": "Open",
         "targetTransportId": "TAR000001",
         "modifiedBy": "mockUser111",
-        "toSequenceDependencies": [{ "predecessorTransportId": "" }]
+        "toSequenceDependencies": [{ "predecessorTransportId": "SRC0000024" }]
     },
     {
         "ID": "cf93f397-4feb-49f6-a56d-1e8102260007",
@@ -172,7 +172,7 @@
         "implementationStatus": "Implemented",
         "targetTransportId": "TAR000001",
         "modifiedBy": "mockUser111",
-        "toSequenceDependencies": [{ "predecessorTransportId": "" }]
+        "toSequenceDependencies": [{ "predecessorTransportId": "SRC0000025" }]
     },
     {
         "ID": "cf93f397-4feb-49f6-a56d-1e8102260008",

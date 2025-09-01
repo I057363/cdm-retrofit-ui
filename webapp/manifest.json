@@ -144,6 +144,7 @@
                     "options": {
                         "settings": {
                             "entitySet": "RetrofitProjects",
+                            "enhanceI18n": "i18n/i18n.properties",
                             "variantManagement": "Page",
                             "liveMode": true,
                             "navigation": {
@@ -187,6 +188,7 @@
                         "settings": {
                             "editableHeaderContent": false,
                             "entitySet": "RetrofitProjects",
+                            "enhanceI18n": "i18n/i18n.properties",
                             "navigation": {
                                 "toRetrofitHeadData": {
                                     "detail": {
@@ -270,6 +272,7 @@
                                     "tableSettings": {
                                         "type": "ResponsiveTable",
                                         "disableCopyToClipboard": true,
+                                        "enhanceI18n": "i18n/i18n.properties",
                                         "enableExport": false,
                                         "enablePaste": false,
                                         "personalization": {
@@ -399,6 +402,7 @@
                     "options": {
                         "settings": {
                             "entitySet": "RetrofitHeadData",
+                            "enhanceI18n": "i18n/i18n.properties",
                             "sectionLayout": "Tabs",
                             "editableHeaderContent": false,
                             "controlConfiguration": {

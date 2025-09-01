@@ -13,7 +13,7 @@ Feature: Retrofit Project objects
         Then I should see the Items table with data
             | sourceTransportId | sourceTransportFeatureTitle    | targetTransportId | targetTransportFeatureTitle    | category  | sequenceDependency | status                     |
             | SRC0000024        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Manual    |                    | Waiting for Categorization |
-            | SRC0000025        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic |                    | Waiting for Categorization |
+            | SRC0000025        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic | SRC0000024         | Waiting for Categorization |
             | SRC0000026        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 |           |                    | Waiting for Categorization |
         When I click the line '1' from Items table in the project detail page
         Then I should see the Retrofit Object page
@@ -37,7 +37,7 @@ Feature: Retrofit Project objects
         Then I should see the Items table with data
             | sourceTransportId | sourceTransportFeatureTitle    | targetTransportId | targetTransportFeatureTitle    | category  | sequenceDependency | status                     |
             | SRC0000024        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Manual    |                    | Waiting for Categorization |
-            | SRC0000025        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic |                    | Waiting for Categorization |
+            | SRC0000025        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic | SRC0000024         | Waiting for Categorization |
             | SRC0000026        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 |           |                    | Waiting for Categorization |
         When I click the line '2' from Items table in the project detail page
         Then I should see the Retrofit Object page with header data
@@ -57,7 +57,7 @@ Feature: Retrofit Project objects
         Then I should see the Items table with data
             | sourceTransportId | sourceTransportFeatureTitle    | targetTransportId | targetTransportFeatureTitle    | category  | sequenceDependency | status                     |
             | SRC0000024        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Manual    |                    | Waiting for Categorization |
-            | SRC0000025        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic |                    | Waiting for Categorization |
+            | SRC0000025        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic | SRC0000024         | Waiting for Categorization |
             | SRC0000026        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 |           |                    | Waiting for Categorization |
         When I click the line '3' from Items table in the project detail page
         Then I should see the Retrofit Object page with header data
@@ -77,7 +77,7 @@ Feature: Retrofit Project objects
         Then I should see the Items table with data
             | sourceTransportId | sourceTransportFeatureTitle    | targetTransportId | targetTransportFeatureTitle    | category  | sequenceDependency | status                     |
             | SRC0000024        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Manual    |                    | Waiting for Categorization |
-            | SRC0000025        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic |                    | Waiting for Categorization |
+            | SRC0000025        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic | SRC0000024         | Waiting for Categorization |
             | SRC0000026        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 |           |                    | Waiting for Categorization |
         When I click the line '3' from Items table in the project detail page
         When I go to section 'Manual'
@@ -123,7 +123,7 @@ Feature: Retrofit Project objects
         Then I should see the Items table with data
             | sourceTransportId | sourceTransportFeatureTitle    | targetTransportId | targetTransportFeatureTitle    | category  | sequenceDependency | status                     |
             | SRC0000024        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Manual    |                    | Waiting for Categorization |
-            | SRC0000025        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic |                    | Waiting for Categorization |
+            | SRC0000025        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic | SRC0000024         | Waiting for Categorization |
             | SRC0000026        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 |           |                    | Waiting for Categorization |
         When I click the line '3' from Items table in the project detail page
         When I go to section 'Manual'
@@ -139,9 +139,12 @@ Feature: Retrofit Project objects
             | View                  |
             | Table Key             |
             | Target Transport      |
-            | Sequence Dependency   |
             | Categorization Reason |
             | Changed By            |
+        Then I check sequenceDependency of table 'Manual'
+            | SRC0000024 |
+            | SRC0000025 |
+            |            |
         Then I check implementationStatus
             | implementationStatus | implementationStatusState |
             | Open                 | None                      |
@@ -163,7 +166,7 @@ Feature: Retrofit Project objects
         Then I should see the Items table with data
             | sourceTransportId | sourceTransportFeatureTitle    | targetTransportId | targetTransportFeatureTitle    | category  | sequenceDependency | status                     |
             | SRC0000024        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Manual    |                    | Waiting for Categorization |
-            | SRC0000025        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic |                    | Waiting for Categorization |
+            | SRC0000025        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic | SRC0000024         | Waiting for Categorization |
             | SRC0000026        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 |           |                    | Waiting for Categorization |
         When I click the line '3' from Items table in the project detail page
         When I go to section 'Manual'
@@ -189,7 +192,7 @@ Feature: Retrofit Project objects
         Then I should see the Items table with data
             | sourceTransportId | sourceTransportFeatureTitle    | targetTransportId | targetTransportFeatureTitle    | category  | sequenceDependency | status                     |
             | SRC0000024        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Manual    |                    | Waiting for Categorization |
-            | SRC0000025        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic |                    | Waiting for Categorization |
+            | SRC0000025        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic | SRC0000024         | Waiting for Categorization |
             | SRC0000026        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 |           |                    | Waiting for Categorization |
         When I click the line '3' from Items table in the project detail page
         When I go to section 'Automatic'
@@ -235,7 +238,7 @@ Feature: Retrofit Project objects
         Then I should see the Items table with data
             | sourceTransportId | sourceTransportFeatureTitle    | targetTransportId | targetTransportFeatureTitle    | category  | sequenceDependency | status                     |
             | SRC0000024        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Manual    |                    | Waiting for Categorization |
-            | SRC0000025        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic |                    | Waiting for Categorization |
+            | SRC0000025        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic | SRC0000024         | Waiting for Categorization |
             | SRC0000026        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 |           |                    | Waiting for Categorization |
         When I click the line '3' from Items table in the project detail page
         When I go to section 'Automatic'
@@ -249,9 +252,10 @@ Feature: Retrofit Project objects
             | View                  |
             | Table Key             |
             | Target Transport      |
-            | Sequence Dependency   |
             | Categorization Reason |
             | Changed By            |
+        Then I check sequenceDependency of table 'Auto'
+            |  |
         Then I check implementationStatus
             | implementationStatus | implementationStatusState |
             | Open                 | None                      |
@@ -270,7 +274,7 @@ Feature: Retrofit Project objects
         Then I should see the Items table with data
             | sourceTransportId | sourceTransportFeatureTitle    | targetTransportId | targetTransportFeatureTitle    | category  | sequenceDependency | status                     |
             | SRC0000024        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Manual    |                    | Waiting for Categorization |
-            | SRC0000025        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic |                    | Waiting for Categorization |
+            | SRC0000025        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic | SRC0000024         | Waiting for Categorization |
             | SRC0000026        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 |           |                    | Waiting for Categorization |
         When I click the line '3' from Items table in the project detail page
         When I go to section 'Automatic'

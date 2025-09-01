@@ -272,7 +272,6 @@
                                     "tableSettings": {
                                         "type": "ResponsiveTable",
                                         "disableCopyToClipboard": true,
-                                        "enhanceI18n": "i18n/i18n.properties",
                                         "enableExport": false,
                                         "enablePaste": false,
                                         "personalization": {

@@ -1,50 +1,53 @@
-specVersion: "3.0"
+specVersion: '3.0'
 metadata:
-  name: com.sap.calm.imp.cdm.retrofit.ui
-  allowSapInternal: true
+    name: com.sap.calm.imp.cdm.retrofit.ui
+    allowSapInternal: true
 type: application
 builder:
-  customTasks:
-    - name: ui5-tooling-transpile-task
-      afterTask: replaceVersion
-    - name: ui5-tooling-modules-task
-      afterTask: ui5-tooling-transpile-task
-  resources:
-    excludes:
-      - "localService/**"
-      - "index.html"
-      - "test/**"
-      - "fonts/**"
-      - "resources/**"
+    customTasks:
+        - name: ui5-tooling-transpile-task
+          afterTask: replaceVersion
+        - name: ui5-tooling-modules-task
+          afterTask: ui5-tooling-transpile-task
+    resources:
+        excludes:
+            - 'localService/**'
+            - 'index.html'
+            - 'test/**'
+            - 'fonts/**'
+            - 'resources/**'
+    settings:
+        includeDependency:
+            - 'x-shared-ui-lib'
 server:
-  settings:
-    httpPort: 3000
-    httpsPort: 3000
-  customMiddleware:
-    # transpile TypeScript to ui5-compliant JavaScript
-    - name: ui5-tooling-transpile-middleware
-      afterMiddleware: compression
-    - name: ui5-tooling-modules-middleware
-      afterMiddleware: ui5-tooling-transpile-middleware
-    - name: ui5-middleware-dwc
-      beforeMiddleware: compression
-      configuration:
-        skipAuth: false
-        remoteUrl: "https://jupiter-calm.cfapps.eu10.hana.ondemand.com"
-        tenant: "calm-dev-eu10-004-relcallstablefeatures-1stabledata"
-        useLocalProxy: false
-        launchpadAsDefault: true
-        updateLocalConfigOnChange: false
-    - name: ui5-fall-through-proxy-dwc
-      beforeMiddleware: nonReadRequests
-    - name: fiori-tools-appreload
-      afterMiddleware: compression
-      configuration:
-        port: 35729
-        path: webapp
-        delay: 300
-    - name: fiori-tools-preview
-      afterMiddleware: fiori-tools-appreload
-      configuration:
-        component: com.sap.calm.imp.cdm.retrofit.ui
-        ui5Theme: sap_horizon
+    settings:
+        httpPort: 3000
+        httpsPort: 3000
+    customMiddleware:
+        # transpile TypeScript to ui5-compliant JavaScript
+        - name: ui5-tooling-transpile-middleware
+          afterMiddleware: compression
+        - name: ui5-tooling-modules-middleware
+          afterMiddleware: ui5-tooling-transpile-middleware
+        - name: ui5-middleware-dwc
+          beforeMiddleware: compression
+          configuration:
+              skipAuth: false
+              remoteUrl: 'https://jupiter-calm.cfapps.eu10.hana.ondemand.com'
+              tenant: 'calm-dev-eu10-004-relcallstablefeatures-1stabledata'
+              useLocalProxy: false
+              launchpadAsDefault: true
+              updateLocalConfigOnChange: false
+        - name: ui5-fall-through-proxy-dwc
+          beforeMiddleware: nonReadRequests
+        - name: fiori-tools-appreload
+          afterMiddleware: compression
+          configuration:
+              port: 35729
+              path: webapp
+              delay: 300
+        - name: fiori-tools-preview
+          afterMiddleware: fiori-tools-appreload
+          configuration:
+              component: com.sap.calm.imp.cdm.retrofit.ui
+              ui5Theme: sap_horizon

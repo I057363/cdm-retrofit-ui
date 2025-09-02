@@ -14,6 +14,7 @@
                 wrapping="true"
                 id="defaultCustomizingTransport"
                 text="{defaultCustomizingTransportId}"
+                emptyIndicatorMode="On"
                 press=".extension.com.sap.calm.imp.cdm.retrofit.ui.ext.controller.RetrofitProjectDetail.onTransportLinkPress(${defaultCustomizingTransportId})"
             />
         </control:contentDisplay>
@@ -21,6 +22,14 @@
             <macros:Field
                 metaPath="defaultCustomizingTransportId"
                 id="transportIdCustomizingSelect"
+                visible="{= %{defaultTargetFeatureId} !== null }"
+            />
+            <Input
+                id="customizingTransportIdInput"
+                valueState="Error"
+                valueStateText="{i18n>noFeatureAssigned}"
+                showValueHelp="true"
+                visible="{= %{defaultTargetFeatureId} === null }"
             />
         </control:contentEdit>
     </control:FieldWrapper>

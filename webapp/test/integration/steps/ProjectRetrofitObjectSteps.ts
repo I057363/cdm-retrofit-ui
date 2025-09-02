@@ -1,0 +1,248 @@
+import StepDefinitions from 'sap/ui/test/gherkin/StepDefinitions';
+import dataTableUtils from 'sap/ui/test/gherkin/dataTableUtils';
+
+interface HeaderFields {
+    title: string;
+    titleDescription: string;
+    statusText: string;
+    statusState: string;
+    category: string;
+    categoryManualText: string;
+    categoryManualState: string;
+    categoryAutoText: string;
+    categoryAutoState: string;
+    description: string;
+}
+
+interface TableFields {
+    programId: string;
+    objectNameType: string;
+    masterNameType: string;
+    view: string;
+    tableKey: string;
+    implementationStatus: string;
+    implementationStatusState?: string;
+    targetTransport: string;
+    sequenceDependency: string;
+    categorizationReason: string;
+    changedBy: string;
+}
+
+interface ImplementationStatusColumns {
+    implementationStatus: string;
+    implementationStatusState: string;
+}
+
+const categoryManual = 'Manual';
+const categoryAuto = 'Automatic';
+const categoryMixed = 'Mixed';
+
+export default class ProjectRetrofitObjectSteps {
+    public static register(steps: StepDefinitions) {
+        steps.register(/^I should see the Retrofit Object page$/, (_Given, _When, Then) => {
+            Then.onProjectRetrofitObjectPage.iSeeThisPage();
+        });
+
+        steps.register(
+            /^I should see the Retrofit Object page with header data$/,
+            (tableContents, _Given, When, Then) => {
+                When.onProjectRetrofitObjectPage.iClickFullScreenButton();
+                const expectedHeaderFields = dataTableUtils.toTable(
+                    tableContents,
+                ) as HeaderFields[];
+                Then.onProjectRetrofitObjectPage
+                    .onHeader()
+                    .iCheckTitle(
+                        expectedHeaderFields[0].title,
+                        expectedHeaderFields[0].titleDescription,
+                    );
+
+                Then.onProjectRetrofitObjectPage.iCheckObjectStatusById(
+                    'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectSubPage--projectDescription--objectHeaderObjectStatusStatus',
+                    expectedHeaderFields[0].statusText,
+                    expectedHeaderFields[0].statusState,
+                );
+
+                if (
+                    categoryManual == expectedHeaderFields[0].category ||
+                    categoryMixed == expectedHeaderFields[0].category
+                ) {
+                    Then.onProjectRetrofitObjectPage.iCheckObjectStatusById(
+                        'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectSubPage--projectDescription--objectStatusCategoryManual',
+                        expectedHeaderFields[0].categoryManualText,
+                        expectedHeaderFields[0].categoryManualState,
+                    );
+                }
+                if (
+                    categoryAuto == expectedHeaderFields[0].category ||
+                    categoryMixed == expectedHeaderFields[0].category
+                ) {
+                    Then.onProjectRetrofitObjectPage.iCheckObjectStatusById(
+                        'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectSubPage--projectDescription--objectStatusCategoryAutomatic',
+                        expectedHeaderFields[0].categoryAutoText,
+                        expectedHeaderFields[0].categoryAutoState,
+                    );
+                }
+
+                Then.onProjectRetrofitObjectPage.iCheckTextById(
+                    'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectSubPage--projectDescription--objectHeaderObjectStatusDescription',
+                    expectedHeaderFields[0].description,
+                );
+            },
+        );
+
+        steps.register(
+            /^I should see the Retrofit Object page with tabs$/,
+            (tabs, _Given, _When, Then) => {
+                const tabList: string[] = tabs;
+                Then.onProjectRetrofitObjectPage.iSeeTabs(tabList);
+            },
+        );
+
+        steps.register(/^I go to section '(.*)'$/, (section: string, _Given, When) => {
+            When.onProjectRetrofitObjectPage.iGoToSection(section);
+        });
+
+        steps.register(
+            /^I reset columns settings of table '(.*)'$/,
+            function (tableName, _Given, When, Then) {
+                When.onProjectRetrofitObjectPage
+                    .onTable({ property: 'toRetrofitObjects', qualifier: tableName })
+                    .iOpenColumnAdaptation();
+                When.onProjectRetrofitObjectPage.iResetColumns();
+                Then.onProjectRetrofitObjectPage
+                    .onTable({ property: 'toRetrofitObjects', qualifier: tableName })
+                    .iConfirmColumnAdaptation();
+            },
+        );
+
+        steps.register(
+            /^I should see the '(.*)' table with columns$/,
+            function (tableName, tableColumns, _Given, _When, Then) {
+                const columnNames: string[] = tableColumns;
+                const columnsConfig = {};
+                for (let i = 0; i < columnNames.length; i++) {
+                    columnsConfig[i] = { header: columnNames[i] };
+                }
+                Then.onProjectRetrofitObjectPage
+                    .onTable({ property: 'toRetrofitObjects', qualifier: tableName })
+                    .iCheckColumns(columnNames.length, columnsConfig);
+            },
+        );
+
+        steps.register(
+            /^I add the columns of table '(.*)'$/,
+            function (tableName, columns, _Given, When, Then) {
+                const hiddenColumns: string[] = columns;
+                When.onProjectRetrofitObjectPage
+                    .onTable({ property: 'toRetrofitObjects', qualifier: tableName })
+                    .iOpenColumnAdaptation();
+
+                hiddenColumns.forEach(column => {
+                    When.onProjectRetrofitObjectPage
+                        .onTable({ property: 'toRetrofitObjects', qualifier: tableName })
+                        .iAddAdaptationColumn(column);
+                });
+                Then.onProjectRetrofitObjectPage
+                    .onTable({ property: 'toRetrofitObjects', qualifier: tableName })
+                    .iConfirmColumnAdaptation();
+            },
+        );
+
+        steps.register(
+            /^I remove the columns of table '(.*)'$/,
+            function (tableName, columns, _Given, When, Then) {
+                const removeColumns: string[] = columns;
+                When.onProjectRetrofitObjectPage
+                    .onTable({ property: 'toRetrofitObjects', qualifier: tableName })
+                    .iOpenColumnAdaptation();
+
+                removeColumns.forEach(column => {
+                    When.onProjectRetrofitObjectPage
+                        .onTable({ property: 'toRetrofitObjects', qualifier: tableName })
+                        .iRemoveAdaptationColumn(column);
+                });
+
+                Then.onProjectRetrofitObjectPage
+                    .onTable({ property: 'toRetrofitObjects', qualifier: tableName })
+                    .iConfirmColumnAdaptation();
+            },
+        );
+
+        steps.register(
+            /^I check sequenceDependency of table '(.*)'$/,
+            (tableName, sequenceDependencies, _Given, _When, Then) => {
+                Then.onProjectRetrofitObjectPage
+                    .onTable({ property: 'toRetrofitObjects', qualifier: tableName })
+                    .iCheckRows(sequenceDependencies.length);
+                sequenceDependencies.forEach(item => {
+                    const beCheckingRow = {
+                        ['Sequence Dependency']: item,
+                    };
+
+                    Then.onProjectRetrofitObjectPage
+                        .onTable({ property: 'toRetrofitObjects', qualifier: tableName })
+                        .iCheckRows(beCheckingRow);
+                });
+            },
+        );
+
+        steps.register(
+            /^I should see the '(.*)' table with data$/,
+            (tableName, tableContents, _Given, _When, Then) => {
+                const expectedRows = dataTableUtils.toTable(tableContents) as TableFields[];
+                Then.onProjectRetrofitObjectPage
+                    .onTable({ property: 'toRetrofitObjects', qualifier: tableName })
+                    .iCheckRows(expectedRows.length);
+                expectedRows.forEach(item => {
+                    const beCheckingRow = {
+                        ['Program ID']: item.programId,
+                        ['Object Name / Type']: item.objectNameType.replace(/\\n/g, '\n'),
+                        ['Master Name / Type']: item.masterNameType.replace(/\\n/g, '\n'),
+                        ['View']: item.view,
+                        ['Table Key']: item.tableKey,
+                        ['Implementation Status']: item.implementationStatus,
+                        ['Target Transport']: item.targetTransport,
+                        ['Categorization Reason']: item.categorizationReason,
+                        ['Changed By']: item.changedBy,
+                    };
+
+                    Then.onProjectRetrofitObjectPage
+                        .onTable({ property: 'toRetrofitObjects', qualifier: tableName })
+                        .iCheckRows(beCheckingRow);
+                });
+            },
+        );
+
+        steps.register(/^I check implementationStatus$/, (tableContents, _Given, _When, Then) => {
+            const expectedRows = dataTableUtils.toTable(
+                tableContents,
+            ) as ImplementationStatusColumns[];
+            expectedRows.forEach(item => {
+                Then.onProjectRetrofitObjectPage.iCheckImplementationStatus(
+                    item.implementationStatus,
+                    item.implementationStatusState,
+                );
+            });
+        });
+
+        steps.register(
+            /^I search '(.*)' in the '(.*)' table$/,
+            function (searchField: string, tableName: string, Given) {
+                Given.onProjectRetrofitObjectPage
+                    .onTable({ property: 'toRetrofitObjects', qualifier: tableName })
+                    .iChangeSearchField(searchField);
+            },
+        );
+
+        steps.register(
+            /^I should see the '(.*)' table with '(.*)' lines$/,
+            function (tableName, lineNumber: string, _Given, _When, Then) {
+                const parsedLineNumber = Number(lineNumber);
+                Then.onProjectRetrofitObjectPage
+                    .onTable({ property: 'toRetrofitObjects', qualifier: tableName })
+                    .iCheckRows(parsedLineNumber);
+            },
+        );
+    }
+}

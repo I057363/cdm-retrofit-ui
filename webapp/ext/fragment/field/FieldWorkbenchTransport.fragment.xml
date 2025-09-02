@@ -16,6 +16,7 @@
                 id="defaultWorkbenchTransport"
                 text="{defaultWorkbenchTransportId}"
                 press=".extension.com.sap.calm.imp.cdm.retrofit.ui.ext.controller.RetrofitProjectDetail.onTransportLinkPress(${defaultWorkbenchTransportId})"
+                emptyIndicatorMode="On"
             />
         </control:contentDisplay>
 
@@ -23,6 +24,14 @@
             <macros:Field
                 metaPath="defaultWorkbenchTransportId"
                 id="workbenchTransportIdSelect"
+                visible="{= %{defaultTargetFeatureId} !== null }"
+            />
+            <Input
+                id="workbenchTransportIdInput"
+                valueState="Error"
+                valueStateText="{i18n>noFeatureAssigned}"
+                showValueHelp="true"
+                visible="{= %{defaultTargetFeatureId} === null }"
             />
         </control:contentEdit>
     </control:FieldWrapper>

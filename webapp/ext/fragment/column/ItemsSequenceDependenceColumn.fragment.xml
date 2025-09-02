@@ -1,10 +1,11 @@
-<core:FragmentDefinition
-    xmlns:core="sap.ui.core"
-    xmlns="sap.m"
->
-    <Text
-        wrapping="true"
-        id="itemsSequenceDependence"
-        text="{sequenceDependency}"
-    />
+<core:FragmentDefinition xmlns:core="sap.ui.core" xmlns="sap.m"
+    xmlns:reuse="com.sap.calm.x.shared.ui.scalableHorizontalLayout">
+
+    <reuse:ScalableHorizontalLayout
+        content="{path: 'toSequenceDependencies', templateShareable:false}">
+        <reuse:content>
+            <Text text="{predecessorTransportId}"
+            />
+        </reuse:content>
+    </reuse:ScalableHorizontalLayout>
 </core:FragmentDefinition>

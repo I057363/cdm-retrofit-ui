@@ -63,3 +63,6 @@ builder:
     customTasks:
         - name: ui5-tooling-transpile-task
           afterTask: replaceVersion
+    settings:
+        includeDependency:
+            - 'x-shared-ui-lib'

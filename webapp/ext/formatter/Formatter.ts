@@ -54,8 +54,8 @@ const RETROFIT_CATEGORY_REASON_TEXT_MAPPING = new Map([
     [RetrofitCategoryReason.NO_LOCK_ENTRIES, 'retrofit.categoryReason.000'],
     [RetrofitCategoryReason.HAS_CSOL_CONFLICTS, 'retrofit.categoryReason.001'],
     [RetrofitCategoryReason.SAP_NOTE_INSIDE, 'retrofit.categoryReason.002'],
-    [RetrofitCategoryReason.HAS_PFCG_ROLE_OBJECTS, 'retrofit.categoryReason.003'],
-    [RetrofitCategoryReason.HAS_BW_OBJECTS, 'retrofit.categoryReason.004'],
+    [RetrofitCategoryReason.PFCG_ROLE_OBJECTS, 'retrofit.categoryReason.003'],
+    [RetrofitCategoryReason.BW_OBJECTS, 'retrofit.categoryReason.004'],
 ]);
 
 const RETROFIT_STATUS_MAPPING = new Map([

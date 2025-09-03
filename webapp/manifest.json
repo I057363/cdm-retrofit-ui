@@ -139,6 +139,7 @@
                     "options": {
                         "settings": {
                             "entitySet": "RetrofitProjects",
+                            "enhanceI18n": "i18n/i18n.properties",
                             "variantManagement": "Page",
                             "liveMode": true,
                             "navigation": {
@@ -182,6 +183,7 @@
                         "settings": {
                             "editableHeaderContent": false,
                             "entitySet": "RetrofitProjects",
+                            "enhanceI18n": "i18n/i18n.properties",
                             "navigation": {
                                 "toRetrofitHeadData": {
                                     "detail": {
@@ -272,7 +274,9 @@
                                             "sort": false,
                                             "group": false,
                                             "filter": false
-                                        }
+                                        },
+                                        "selectionMode": "Multi",
+                                        "selectAll": true
                                     },
                                     "columns": {
                                         "sourceTransportId": {
@@ -383,6 +387,7 @@
                     "options": {
                         "settings": {
                             "entitySet": "RetrofitHeadData",
+                            "enhanceI18n": "i18n/i18n.properties",
                             "sectionLayout": "Tabs",
                             "editableHeaderContent": false,
                             "controlConfiguration": {

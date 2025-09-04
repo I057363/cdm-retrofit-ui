@@ -53,22 +53,27 @@ export default class RetrofitProjectDetail extends ControllerExtension {
                     });
                     oExtensionAPI.showMessages([oErrorMessage]);
                 }
-                if (
-                    ModelHelper.isDefaultTargetNotMaintained(
-                        oDataModel.defaultTargetFeatureTitle,
-                        oDataModel.defaultWorkbenchTransportId,
-                        oDataModel.defaultCustomizingTransportId,
-                    )
-                ) {
-                    // Show new information message as popup
-                    const oInfoMessage = new Message({
-                        type: MessageType.Information,
-                        message: oExtensionAPI
-                            .getModel('i18n')
-                            .getResourceBundle()
-                            .getText('defaultRetrofitTargetNotMaintainedInfo'),
-                    });
-                    oExtensionAPI.showMessages([oInfoMessage]);
+                //only display the  defaultRetrofitTargetNotMaintainedInfo in project detail page. not in retrofit object level page
+                if (!oDataModel.projectId) {
+                    return;
+                } else {
+                    if (
+                        ModelHelper.isDefaultTargetNotMaintained(
+                            oDataModel.defaultTargetFeatureTitle,
+                            oDataModel.defaultWorkbenchTransportId,
+                            oDataModel.defaultCustomizingTransportId,
+                        )
+                    ) {
+                        // Show new information message as popup
+                        const oInfoMessage = new Message({
+                            type: MessageType.Information,
+                            message: oExtensionAPI
+                                .getModel('i18n')
+                                .getResourceBundle()
+                                .getText('defaultRetrofitTargetNotMaintainedInfo'),
+                        });
+                        oExtensionAPI.showMessages([oInfoMessage]);
+                    }
                 }
             },
         },

@@ -29,6 +29,8 @@ export default class RetrofitProjectDetail extends ControllerExtension {
                     'defaultWorkbenchCreationErrorMessage',
                     'defaultCustomizingTempTransportId',
                     'defaultCustomizingCreationErrorMessage',
+                    'defaultWorkbenchTransportId',
+                    'defaultCustomizingTransportId',
                 ]);
 
                 const oDataModel = await oBindingContext.requestObject(oBindingContext.getPath());
@@ -38,7 +40,7 @@ export default class RetrofitProjectDetail extends ControllerExtension {
                     ModelHelper.isDefaultTargetStatusNotOk(
                         oDataModel.defaultTargetFeatureStatus,
                         oDataModel.defaultWorkbenchTransportStatus,
-                        oDataModel.defaultCustomizingTransportStatus
+                        oDataModel.defaultCustomizingTransportStatus,
                     )
                 ) {
                     // Show new error message as popup
@@ -50,6 +52,23 @@ export default class RetrofitProjectDetail extends ControllerExtension {
                             .getText('defaultRetrofitTargetError'),
                     });
                     oExtensionAPI.showMessages([oErrorMessage]);
+                }
+                if (
+                    ModelHelper.isDefaultTargetNotMaintained(
+                        oDataModel.defaultTargetFeatureTitle,
+                        oDataModel.defaultWorkbenchTransportId,
+                        oDataModel.defaultCustomizingTransportId,
+                    )
+                ) {
+                    // Show new information message as popup
+                    const oInfoMessage = new Message({
+                        type: MessageType.Information,
+                        message: oExtensionAPI
+                            .getModel('i18n')
+                            .getResourceBundle()
+                            .getText('defaultRetrofitTargetNotMaintainedInfo'),
+                    });
+                    oExtensionAPI.showMessages([oInfoMessage]);
                 }
             },
         },

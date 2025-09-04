@@ -53,7 +53,7 @@ export default class RetrofitProjectDetail extends ControllerExtension {
                     });
                     oExtensionAPI.showMessages([oErrorMessage]);
                 }
-                //only display the  defaultRetrofitTargetNotMaintainedInfo in project detail page. not in retrofit object level page
+                // Only display the defaultRetrofitTargetNotMaintainedInfo in project detail page, not in retrofit object level page.
                 if (!oDataModel.projectId) {
                     return;
                 } else {

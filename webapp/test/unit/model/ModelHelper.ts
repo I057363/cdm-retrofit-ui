@@ -57,7 +57,7 @@ QUnit.test('returns false if defaultFeatureStatus is CONFIRMED', function (asser
     const result = ModelHelper.isDefaultTargetStatusNotOk(
         FeatureStatus.CONFIRMED,
         'NOT_RELEASED',
-        'NOT_RELEASED'
+        'NOT_RELEASED',
     );
     assert.strictEqual(result, true, 'Returns false when feature is CONFIRMED');
 });
@@ -66,7 +66,7 @@ QUnit.test('returns false if defaultWorkbenchTrStatus is RELEASED', function (as
     const result = ModelHelper.isDefaultTargetStatusNotOk(
         'NOT_CONFIRMED',
         TransportRequestStatus.RELEASED,
-        'NOT_RELEASED'
+        'NOT_RELEASED',
     );
     assert.strictEqual(result, true, 'Returns false when workbench transport is RELEASED');
 });
@@ -75,7 +75,7 @@ QUnit.test('returns false if defaultCustomizingTrStatus is RELEASED', function (
     const result = ModelHelper.isDefaultTargetStatusNotOk(
         'NOT_CONFIRMED',
         'NOT_RELEASED',
-        TransportRequestStatus.RELEASED
+        TransportRequestStatus.RELEASED,
     );
     assert.strictEqual(result, true, 'Returns false when customizing transport is RELEASED');
 });
@@ -84,7 +84,7 @@ QUnit.test('returns false if all three are matched', function (assert) {
     const result = ModelHelper.isDefaultTargetStatusNotOk(
         FeatureStatus.CONFIRMED,
         TransportRequestStatus.RELEASED,
-        TransportRequestStatus.RELEASED
+        TransportRequestStatus.RELEASED,
     );
     assert.strictEqual(result, true, 'Returns false when all three are matched');
 });
@@ -93,7 +93,7 @@ QUnit.test('returns false if two are matched', function (assert) {
     const result = ModelHelper.isDefaultTargetStatusNotOk(
         FeatureStatus.CONFIRMED,
         TransportRequestStatus.RELEASED,
-        'NOT_RELEASED'
+        'NOT_RELEASED',
     );
     assert.strictEqual(result, true, 'Returns false when two are matched');
 });
@@ -102,7 +102,7 @@ QUnit.test('returns true if none are matched', function (assert) {
     const result = ModelHelper.isDefaultTargetStatusNotOk(
         'NOT_CONFIRMED',
         'NOT_RELEASED',
-        'NOT_RELEASED'
+        'NOT_RELEASED',
     );
     assert.strictEqual(result, false, 'Returns true when none are matched');
 });
@@ -116,3 +116,26 @@ QUnit.test('returns true if all are undefined', function (assert) {
     const result = ModelHelper.isDefaultTargetStatusNotOk(undefined, undefined, undefined);
     assert.strictEqual(result, false, 'Returns true when all are undefined');
 });
+
+QUnit.test('returns true if default feature title are undefined', function (assert) {
+    const result = ModelHelper.isDefaultTargetNotMaintained(undefined, 'TR001', 'TR002');
+    assert.strictEqual(result, true, 'Returns true when default feature title is undefined');
+});
+
+QUnit.test('returns true if default workbench TR are undefined', function (assert) {
+    const result = ModelHelper.isDefaultTargetNotMaintained('FT001', undefined, 'TR002');
+    assert.strictEqual(result, true, 'Returns true when default workbench TR is undefined');
+});
+
+QUnit.test('returns true if default customizing TR are undefined', function (assert) {
+    const result = ModelHelper.isDefaultTargetNotMaintained('FT001', 'TR001', undefined);
+    assert.strictEqual(result, true, 'Returns true when default customizing TR is undefined');
+});
+
+QUnit.test(
+    'returns false if default feature, default workbench TR, default customizing TR are defined',
+    function (assert) {
+        const result = ModelHelper.isDefaultTargetNotMaintained('FT001', 'TR001', 'TR002');
+        assert.strictEqual(result, false, 'Returns false when all default values are defined');
+    },
+);

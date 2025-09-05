@@ -1,4 +1,3 @@
-import Properties from 'sap/base/util/Properties';
 import ObjectPage from 'sap/fe/test/ObjectPage';
 import Opa5 from 'sap/ui/test/Opa5';
 import Press from 'sap/ui/test/actions/Press';

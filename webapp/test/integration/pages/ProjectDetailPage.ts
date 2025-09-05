@@ -1,3 +1,4 @@
+import Properties from 'sap/base/util/Properties';
 import ObjectPage from 'sap/fe/test/ObjectPage';
 import Opa5 from 'sap/ui/test/Opa5';
 import Press from 'sap/ui/test/actions/Press';
@@ -37,7 +38,6 @@ function checkControlInTable({
 function checkCategoryInTable({
     controlType,
     sourceTransportId,
-    categoryState,
     expectedValue,
     valueGetter,
     assertionMessage,
@@ -51,8 +51,42 @@ function checkCategoryInTable({
             const found = oElements.find(oElement => {
                 const ctx = oElement.getBindingContext();
                 let matches = ctx && regex.test(ctx.getPath());
-                if (matches && categoryState && oElement.getBindingPath) {
-                    matches = oElement.getState() === categoryState;
+                if (matches && oElement.getState()) {
+                    matches = oElement.getState() === expectedValue;
+                }
+                return matches;
+            });
+            Opa5.assert.ok(
+                found && (!expectedValue || valueGetter(found) === expectedValue),
+                assertionMessage ||
+                    `Checking ${controlType} in row with sourceTransportId='${sourceTransportId}'`,
+            );
+        },
+        errorMessage: `${controlType} is not clickable or not found`,
+    });
+}
+
+function checkCategoryTextInTable({
+    controlType,
+    sourceTransportId,
+    expectedValue,
+    valueGetter,
+    assertionMessage,
+}) {
+    return this.waitFor({
+        controlType,
+        properties: {
+            text: expectedValue,
+        },
+        success: function (oElements) {
+            const regex = new RegExp(
+                `^\\/RetrofitProjects\\(projectId=[^,]+,targetTenant='[^']+',IsActiveEntity=true\\)\\/toRetrofitHeadData\\(sourceTransportId='${sourceTransportId}',IsActiveEntity=true\\)$`,
+            );
+            const found = oElements.find(oElement => {
+                const ctx = oElement.getBindingContext();
+                let matches = ctx && regex.test(ctx.getPath());
+                if (matches && oElement.getText()) {
+                    matches = oElement.getText() === expectedValue;
                 }
                 return matches;
             });
@@ -213,10 +247,21 @@ const customPageDefinitions = {
             return checkCategoryInTable.call(this, {
                 controlType: 'sap.m.ObjectStatus',
                 sourceTransportId,
-                categoryState: 'Error',
                 valueGetter: oElement => oElement.getState(),
                 expectedValue: expectedCategoryState,
                 assertionMessage: `Checking ObjectStatus in row with sourceTransportId='${sourceTransportId}' has state '${expectedCategoryState}'`,
+            });
+        },
+        iCheckCategoryTextInTable: function (
+            sourceTransportId: string,
+            expectedCategoryText: string,
+        ) {
+            return checkCategoryTextInTable.call(this, {
+                controlType: 'sap.m.ObjectStatus',
+                sourceTransportId,
+                valueGetter: oElement => oElement.getText(),
+                expectedValue: expectedCategoryText,
+                assertionMessage: `Checking ObjectStatus in row with sourceTransportId='${sourceTransportId}' has text '${expectedCategoryText}'`,
             });
         },
         iCheckStatusStateInTable: function (

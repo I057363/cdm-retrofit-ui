@@ -15,6 +15,7 @@ import Dialog from 'sap/m/Dialog';
 export default class RetrofitProjectDetail extends ControllerExtension {
     private _createFeatureDialog?: Dialog;
     private _createTransportDialog?: Dialog;
+    private _rejectDialog?: Dialog;
 
     static overrides = {
         routing: {
@@ -134,6 +135,40 @@ export default class RetrofitProjectDetail extends ControllerExtension {
             this._createTransportDialog.open();
         } else {
             this._createTransportDialog.open();
+        }
+    }
+
+    public async onRejectOKBtnPress(): Promise<void> {
+        // @ts-expect-error Fiori Elements runtime injects base
+        const base = this.base;
+        const oBindingContext = base.getView().getBindingContext();
+        await base
+            .getExtensionAPI()
+            .editFlow.invokeAction('RetrofitService.onRejectForAutoObjects', {
+                contexts: oBindingContext,
+            });
+        this._rejectDialog.close();
+    }
+
+    public async onRejectCancelBtnPress(): Promise<void> {
+        this._rejectDialog.close();
+    }
+
+    public async openRejectDialog(): Promise<void> {
+        // @ts-expect-error Fiori Elements runtime injects base
+        const view = this.base.getView();
+        if (!this._rejectDialog) {
+            const oDialog = await Fragment.load({
+                id: 'rejectDialogFragment',
+                name: 'com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.RejectDialog',
+                controller: view.getController(),
+            });
+            const dialog = Array.isArray(oDialog) ? oDialog[0] : oDialog;
+            this._rejectDialog = dialog as Dialog;
+            view.addDependent(this._rejectDialog);
+            this._rejectDialog.open();
+        } else {
+            this._rejectDialog.open();
         }
     }
 }

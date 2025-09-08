@@ -14,7 +14,7 @@ function checkControlInTable({
         controlType,
         success: function (oElements) {
             const regex = new RegExp(
-                `^\\/RetrofitProjects\\(projectId=[^,]+,targetTenant='[^']+',IsActiveEntity=true\\)\\/toRetrofitHeadData\\(sourceTransportId='${sourceTransportId}',IsActiveEntity=true\\)$`
+                `^\\/RetrofitProjects\\(projectId=[^,]+,targetTenant='[^']+',IsActiveEntity=true\\)\\/toRetrofitHeadData\\(sourceTransportId='${sourceTransportId}',IsActiveEntity=true\\)$`,
             );
             const found = oElements.find(oElement => {
                 const ctx = oElement.getBindingContext();
@@ -27,7 +27,72 @@ function checkControlInTable({
             Opa5.assert.ok(
                 found && (!expectedValue || valueGetter(found) === expectedValue),
                 assertionMessage ||
-                    `Checking ${controlType} in row with sourceTransportId='${sourceTransportId}'`
+                    `Checking ${controlType} in row with sourceTransportId='${sourceTransportId}'`,
+            );
+        },
+        errorMessage: `${controlType} is not clickable or not found`,
+    });
+}
+
+function checkCategoryInTable({
+    controlType,
+    sourceTransportId,
+    expectedValue,
+    valueGetter,
+    assertionMessage,
+}) {
+    return this.waitFor({
+        controlType,
+        success: function (oElements) {
+            const regex = new RegExp(
+                `^\\/RetrofitProjects\\(projectId=[^,]+,targetTenant='[^']+',IsActiveEntity=true\\)\\/toRetrofitHeadData\\(sourceTransportId='${sourceTransportId}',IsActiveEntity=true\\)$`,
+            );
+            const found = oElements.find(oElement => {
+                const ctx = oElement.getBindingContext();
+                let matches = ctx && regex.test(ctx.getPath());
+                if (matches && oElement.getState()) {
+                    matches = oElement.getState() === expectedValue;
+                }
+                return matches;
+            });
+            Opa5.assert.ok(
+                found && (!expectedValue || valueGetter(found) === expectedValue),
+                assertionMessage ||
+                    `Checking ${controlType} in row with sourceTransportId='${sourceTransportId}'`,
+            );
+        },
+        errorMessage: `${controlType} is not clickable or not found`,
+    });
+}
+
+function checkCategoryTextInTable({
+    controlType,
+    sourceTransportId,
+    expectedValue,
+    valueGetter,
+    assertionMessage,
+}) {
+    return this.waitFor({
+        controlType,
+        properties: {
+            text: expectedValue,
+        },
+        success: function (oElements) {
+            const regex = new RegExp(
+                `^\\/RetrofitProjects\\(projectId=[^,]+,targetTenant='[^']+',IsActiveEntity=true\\)\\/toRetrofitHeadData\\(sourceTransportId='${sourceTransportId}',IsActiveEntity=true\\)$`,
+            );
+            const found = oElements.find(oElement => {
+                const ctx = oElement.getBindingContext();
+                let matches = ctx && regex.test(ctx.getPath());
+                if (matches && oElement.getText()) {
+                    matches = oElement.getText() === expectedValue;
+                }
+                return matches;
+            });
+            Opa5.assert.ok(
+                found && (!expectedValue || valueGetter(found) === expectedValue),
+                assertionMessage ||
+                    `Checking ${controlType} in row with sourceTransportId='${sourceTransportId}'`,
             );
         },
         errorMessage: `${controlType} is not clickable or not found`,
@@ -129,12 +194,12 @@ const customPageDefinitions = {
                     Opa5.assert.equal(
                         oElement.getText(),
                         sValue,
-                        'Checking ObjectStatus text: ' + sId
+                        'Checking ObjectStatus text: ' + sId,
                     );
                     Opa5.assert.equal(
                         oElement.getState(),
                         sState,
-                        'Checking ObjectStatus state: ' + sId
+                        'Checking ObjectStatus state: ' + sId,
                     );
                 },
                 errorMessage: 'Checking ObjectStatus: ' + sId + ' -- Assertion Failed',
@@ -148,7 +213,7 @@ const customPageDefinitions = {
                     Opa5.assert.equal(
                         oElement.getText(),
                         sMessage,
-                        'Checking MessageStrip text: ' + sMessage
+                        'Checking MessageStrip text: ' + sMessage,
                     );
                 },
                 errorMessage: 'Checking MessageStrip -- Assertion Failed',
@@ -176,20 +241,31 @@ const customPageDefinitions = {
         },
         iCheckCategoryStateInTable: function (
             sourceTransportId: string,
-            expectedCategoryState: string
+            expectedCategoryState: string,
         ) {
-            return checkControlInTable.call(this, {
+            return checkCategoryInTable.call(this, {
                 controlType: 'sap.m.ObjectStatus',
                 sourceTransportId,
-                propertyPath: 'category',
                 valueGetter: oElement => oElement.getState(),
                 expectedValue: expectedCategoryState,
                 assertionMessage: `Checking ObjectStatus in row with sourceTransportId='${sourceTransportId}' has state '${expectedCategoryState}'`,
             });
         },
+        iCheckCategoryTextInTable: function (
+            sourceTransportId: string,
+            expectedCategoryText: string,
+        ) {
+            return checkCategoryTextInTable.call(this, {
+                controlType: 'sap.m.ObjectStatus',
+                sourceTransportId,
+                valueGetter: oElement => oElement.getText(),
+                expectedValue: expectedCategoryText,
+                assertionMessage: `Checking ObjectStatus in row with sourceTransportId='${sourceTransportId}' has text '${expectedCategoryText}'`,
+            });
+        },
         iCheckStatusStateInTable: function (
             sourceTransportId: string,
-            expectedStatusState: string
+            expectedStatusState: string,
         ) {
             return checkControlInTable.call(this, {
                 controlType: 'sap.m.ObjectStatus',
@@ -219,7 +295,7 @@ const customPageDefinitions = {
                     Opa5.assert.equal(
                         oElement.getText(),
                         sTitle,
-                        `Create button list "${sTitle}" is visible`
+                        `Create button list "${sTitle}" is visible`,
                     );
                 },
                 errorMessage: `Create button list "${sTitle}" not found or not visible`,
@@ -233,7 +309,7 @@ const customPageDefinitions = {
                     Opa5.assert.equal(
                         oElement.getTitle(),
                         sTitle,
-                        'Checking popup title: ' + sTitle
+                        'Checking popup title: ' + sTitle,
                     );
                 },
                 errorMessage: 'Popup with title: ' + sTitle + ' not found',
@@ -280,7 +356,7 @@ const onProjectDetailPage = new ObjectPage(
         componentId: 'RetrofitProjectsObjectPage',
         entitySet: 'RetrofitProjects',
     },
-    customPageDefinitions
+    customPageDefinitions,
 );
 
 export default onProjectDetailPage;

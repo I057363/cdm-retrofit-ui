@@ -2,13 +2,26 @@
     xmlns:core="sap.ui.core"
     xmlns="sap.m"
 >
-    <ObjectStatus
-        core:require="{formatter: 'com/sap/calm/imp/cdm/retrofit/ui/ext/formatter/Formatter'}"
-        inverted="true"
-        id="itemsRetrofitCategory"
-        class="sapMObjectStatusLongText"
-        text="{path: 'category', formatter: 'formatter.formatRetrofitCategoryText'}"
-        stateAnnouncementText=""
-        state="{path:'category', formatter: 'formatter.formatRetrofitCategoryState'}"
-    />
+    <HBox>
+        <ObjectStatus
+            visible="{= %{category} === 'Mixed' || %{category} === 'Manual' }"
+            core:require="{formatter: 'com/sap/calm/imp/cdm/retrofit/ui/ext/formatter/Formatter'}"
+            inverted="true"
+            id="itemsRetrofitCategoryManual"
+            class="sapMObjectStatusLongText sapUiTinyMarginEnd"
+            text="{parts:[{value: 'Manual'}], formatter: 'formatter.formatRetrofitCategoryText'}"
+            stateAnnouncementText=""
+            state="{parts:[{value: 'Manual'}], formatter: 'formatter.formatRetrofitCategoryState'}"
+        />
+        <ObjectStatus
+            visible="{= %{category} === 'Mixed' || %{category} === 'Auto' }"
+            core:require="{formatter: 'com/sap/calm/imp/cdm/retrofit/ui/ext/formatter/Formatter'}"
+            inverted="true"
+            id="itemsRetrofitCategoryAutomatic"
+            class="sapMObjectStatusLongText sapUiTinyMarginEnd"
+            text="{parts:[{value: 'Auto'}], formatter: 'formatter.formatRetrofitCategoryText'}"
+            stateAnnouncementText=""
+            state="{parts:[{value: 'Auto'}], formatter: 'formatter.formatRetrofitCategoryState'}"
+        />
+    </HBox>
 </core:FragmentDefinition>

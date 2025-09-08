@@ -3,6 +3,7 @@ import TransportRequestStatus from '../enum/TransportRequestStatus';
 import { ValueState } from 'sap/ui/core/library';
 import UnifiedResourceBundle from '../../model/UnifiedResourceBundle';
 import RetrofitCategory from '../enum/RetrofitCategory';
+import RetrofitCategoryReason from '../enum/RetrofitCategoryReason';
 import RetrofitStatus from '../enum/RetrofitStatus';
 import ImplementationStatus from '../enum/ImplementationStatus';
 import CommonUtil from '../../util/CommonUtil';
@@ -48,6 +49,14 @@ const RETROFIT_CATEGORY_TEXT_MAPPING = new Map([
 const RETROFIT_CATEGORY_STATE_MAPPING = new Map([
     [RetrofitCategory.MANUAL, ValueState.Error],
     [RetrofitCategory.AUTOMATIC, ValueState.Success],
+]);
+
+const RETROFIT_CATEGORY_REASON_TEXT_MAPPING = new Map([
+    [RetrofitCategoryReason.NO_LOCK_ENTRIES, 'retrofit.categoryReason.000'],
+    [RetrofitCategoryReason.HAS_CSOL_CONFLICTS, 'retrofit.categoryReason.001'],
+    [RetrofitCategoryReason.SAP_NOTE_INSIDE, 'retrofit.categoryReason.002'],
+    [RetrofitCategoryReason.PFCG_ROLE_OBJECTS, 'retrofit.categoryReason.003'],
+    [RetrofitCategoryReason.BW_OBJECTS, 'retrofit.categoryReason.004'],
 ]);
 
 const RETROFIT_STATUS_MAPPING = new Map([
@@ -98,7 +107,7 @@ export default {
     formatTransportStateText(
         status: TransportRequestStatus,
         tempTransportId: string,
-        targetTenant: string
+        targetTenant: string,
     ): string {
         if (status) {
             const statusI18n = TRANSPORT_STATUS_I18N_MAPPING.get(status);
@@ -108,12 +117,12 @@ export default {
         if (tempTransportId === TransportRequestStatus.CREATION_FAILED) {
             return this.oBundle.getText(
                 TRANSPORT_STATUS_I18N_MAPPING.get(TransportRequestStatus.CREATION_FAILED),
-                targetTenant ? targetTenant.replace('.', '~') : ''
+                targetTenant ? targetTenant.replace('.', '~') : '',
             );
         }
         if (CommonUtil.isUUID(tempTransportId)) {
             return this.oBundle.getText(
-                TRANSPORT_STATUS_I18N_MAPPING.get(TransportRequestStatus.CREATION_PENDING)
+                TRANSPORT_STATUS_I18N_MAPPING.get(TransportRequestStatus.CREATION_PENDING),
             );
         }
         return '';
@@ -161,6 +170,16 @@ export default {
     formatRetrofitCategoryState(category: string): ValueState {
         const valueState = RETROFIT_CATEGORY_STATE_MAPPING.get(category as RetrofitCategory);
         return valueState ?? ValueState.Information;
+    },
+
+    formatRetrofitCategoryReasonText(reason: string): string {
+        const reasonText = RETROFIT_CATEGORY_REASON_TEXT_MAPPING.get(
+            reason as RetrofitCategoryReason,
+        );
+        if (reasonText) {
+            return this.oBundle.getText(reasonText);
+        }
+        return '';
     },
 
     formatRetrofitStatusText(status: RetrofitStatus): string {

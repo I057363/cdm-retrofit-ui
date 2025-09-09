@@ -454,6 +454,16 @@
                                                 "placement": "After"
                                             },
                                             "exportSettings": {}
+                                        },
+                                        "objectCategoryReason": {
+                                            "header": "{i18n>retrofitObjectTable.CategoryReason}",
+                                            "properties": ["objectCategoryReason"],
+                                            "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.ObjectsCategoryReasonColumn",
+                                            "position": {
+                                                "anchor": "DataField::sequenceDependency",
+                                                "placement": "After"
+                                            },
+                                            "exportSettings": {}
                                         }
                                     }
                                 },
@@ -514,6 +524,16 @@
                                             "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.ItemsSequenceDependenceColumn",
                                             "position": {
                                                 "anchor": "DataField::targetTransportId",
+                                                "placement": "After"
+                                            },
+                                            "exportSettings": {}
+                                        },
+                                        "objectCategoryReason": {
+                                            "header": "{i18n>retrofitObjectTable.CategoryReason}",
+                                            "properties": ["objectCategoryReason"],
+                                            "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.ObjectsCategoryReasonColumn",
+                                            "position": {
+                                                "anchor": "DataField::sequenceDependency",
                                                 "placement": "After"
                                             },
                                             "exportSettings": {}

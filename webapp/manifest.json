@@ -446,6 +446,16 @@
                                             },
                                             "exportSettings": {}
                                         },
+                                        "targetTransportId": {
+                                            "header": "{i18n>items.targetTransport}",
+                                            "properties": ["targetTransportId"],
+                                            "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.ObjectsTargetTransportColumnManual",
+                                            "position": {
+                                                "anchor": "DataField::implementationStatus",
+                                                "placement": "After"
+                                            },
+                                            "exportSettings": {}
+                                        },
                                         "sequenceDependency": {
                                             "header": "{i18n>items.sequenceDependency}",
                                             "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.ItemsSequenceDependenceColumn",
@@ -524,6 +534,16 @@
                                             "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.ItemsSequenceDependenceColumn",
                                             "position": {
                                                 "anchor": "DataField::targetTransportId",
+                                                "placement": "After"
+                                            },
+                                            "exportSettings": {}
+                                        },
+                                        "targetTransportId": {
+                                            "header": "{i18n>items.targetTransport}",
+                                            "properties": ["targetTransportId"],
+                                            "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.ObjectsTargetTransportColumnAuto",
+                                            "position": {
+                                                "anchor": "DataField::implementationStatus",
                                                 "placement": "After"
                                             },
                                             "exportSettings": {}

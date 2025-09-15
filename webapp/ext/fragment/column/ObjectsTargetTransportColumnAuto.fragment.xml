@@ -1,0 +1,9 @@
+<core:FragmentDefinition
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m"
+    xmlns:control="sap.fe.macros.controls"
+    xmlns:field="sap.fe.macros.field"
+    xmlns:macros="sap.fe.macros"
+>
+    <Text text="{targetTransportId}" />
+</core:FragmentDefinition>

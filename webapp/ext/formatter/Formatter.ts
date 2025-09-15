@@ -57,6 +57,11 @@ const RETROFIT_CATEGORY_REASON_TEXT_MAPPING = new Map([
     [RetrofitCategoryReason.SAP_NOTE_INSIDE, 'retrofit.categoryReason.002'],
     [RetrofitCategoryReason.PFCG_ROLE_OBJECTS, 'retrofit.categoryReason.003'],
     [RetrofitCategoryReason.BW_OBJECTS, 'retrofit.categoryReason.004'],
+    [RetrofitCategoryReason.RECATEGORIZATION_FAILED, 'retrofit.categoryReason.005'],
+    [RetrofitCategoryReason.CATEGORIZATION_RESULT_CHANGED, 'retrofit.categoryReason.006'],
+    [RetrofitCategoryReason.IMPORT_TOC_FAILED, 'retrofit.categoryReason.007'],
+    [RetrofitCategoryReason.ADJUST_ORIGINAL_SYSTEM_FOR_OBJECT_FAILED, 'retrofit.categoryReason.008'],
+    [RetrofitCategoryReason.COPY_OBJECT_TO_TARGET_TR_FAILED, 'retrofit.categoryReason.009'],
 ]);
 
 const RETROFIT_STATUS_MAPPING = new Map([

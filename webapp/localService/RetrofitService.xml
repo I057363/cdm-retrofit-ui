@@ -124,6 +124,7 @@
         <NavigationProperty Name="toRetrofitObjects" Type="Collection(RetrofitService.RetrofitObjects)">
           <OnDelete Action="Cascade"/>
         </NavigationProperty>
+        <NavigationProperty Name="toSequenceDependencies" Type="Collection(RetrofitService.VRetrofitHeadDataWithSequenceDependencies)"/>
         <Property Name="sourceTransportType" Type="Edm.String"/>
         <Property Name="sourceTransportDescription" Type="Edm.String"/>
         <Property Name="sourceTransportFeatureId" Type="Edm.Guid"/>
@@ -134,7 +135,6 @@
         <Property Name="targetTransportFeatureTitle" Type="Edm.String" MaxLength="600"/>
         <Property Name="targetTransportFeatureUniversalId" Type="Edm.String"/>
         <Property Name="sequenceDependency" Type="Edm.String"/>
-        <NavigationProperty Name="toSequenceDependencies" Type="Collection(RetrofitService.VRetrofitHeadDataWithSequenceDependencies)"/>
         <Property Name="isOpenAutoObjectExist" Type="Edm.Boolean"/>
         <Property Name="isSequenceDependencyExist" Type="Edm.Boolean"/>
         <Property Name="IsActiveEntity" Type="Edm.Boolean" Nullable="false" DefaultValue="true"/>

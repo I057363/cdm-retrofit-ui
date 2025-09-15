@@ -5,6 +5,7 @@ import FeatureStatus from 'com/sap/calm/imp/cdm/retrofit/ui/ext/enum/FeatureStat
 import RetrofitCategory from 'com/sap/calm/imp/cdm/retrofit/ui/ext/enum/RetrofitCategory';
 import RetrofitStatus from 'com/sap/calm/imp/cdm/retrofit/ui/ext/enum/RetrofitStatus';
 import ImplementationStatus from 'com/sap/calm/imp/cdm/retrofit/ui/ext/enum/ImplementationStatus';
+import RetrofitCategoryReason from 'com/sap/calm/imp/cdm/retrofit/ui/ext/enum/RetrofitCategoryReason';
 
 QUnit.module('Formatter Unit Test', {
     before: () => {},
@@ -279,6 +280,26 @@ QUnit.test('formatRetrofitCategoryState returns correct ValueState', function (a
         formatter.formatRetrofitCategoryState('UNKNOWN_CATEGORY' as RetrofitCategory),
         ValueState.Information,
         'Returns Information for unknown category'
+    );
+});
+
+QUnit.test('formatRetrofitCategoryReasonText returns i18n key for known reason', function (assert) {
+    assert.equal(
+        formatter.formatRetrofitCategoryReasonText(RetrofitCategoryReason.NO_LOCK_ENTRIES),
+        'No lock entries found',
+        'Returns correct i18n key for NO_LOCK_ENTRIES'
+    );
+    assert.equal(
+        formatter.formatRetrofitCategoryReasonText(RetrofitCategoryReason.HAS_CSOL_CONFLICTS),
+        'CSOL conflicts found',
+        'Returns correct i18n key for HAS_CSOL_CONFLICTS'
+    );
+    assert.equal(
+        formatter.formatRetrofitCategoryReasonText(
+            RetrofitCategoryReason.CATEGORIZATION_RESULT_CHANGED
+        ),
+        'Categorization result changed',
+        'Returns correct i18n key for CATEGORIZATION_RESULT_CHANGED'
     );
 });
 

@@ -115,7 +115,7 @@ export default class ProjectDetailSteps {
                     const beCheckingRow = {
                         ['Source Transport / Type']: item.sourceTransportId,
                         ['Source Feature']: item.sourceTransportFeatureTitle,
-                        ['Target Request']: item.targetTransportId,
+                        ['Target Transport']: item.targetTransportId,
                         ['Target Feature']: item.targetTransportFeatureTitle,
                         ['Sequence Dependency']: item.sequenceDependency,
                         ['Status']: item.status,
@@ -139,7 +139,7 @@ export default class ProjectDetailSteps {
                     Then.onProjectDetailPage.onTable('Items').iCheckCells(index, {
                         ['Source Transport / Type']: { controlType: item.sourceTransportIdType },
                         ['Source Feature']: { controlType: item.sourceTransportFeatureTitle },
-                        ['Target Request']: { controlType: item.targetTransportIdType },
+                        ['Target Transport']: { controlType: item.targetTransportIdType },
                         ['Target Feature']: { controlType: item.targetTransportFeatureTitle },
                         ['Category']: { controlType: item.category },
                         ['Status']: { controlType: item.status },

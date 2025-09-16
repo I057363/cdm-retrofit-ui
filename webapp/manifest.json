@@ -281,7 +281,7 @@
                                     "columns": {
                                         "sourceTransportId": {
                                             "header": "{i18n>items.sourceTransport}",
-                                            "width": "15em",
+                                            "width": "14%",
                                             "properties": [
                                                 "sourceTransportId",
                                                 "sourceTransportType"
@@ -295,6 +295,7 @@
                                         },
                                         "sourceTransportFeatureTitle": {
                                             "header": "{i18n>items.sourceFeature}",
+                                            "width": "18%",
                                             "properties": [
                                                 "sourceTransportFeatureId",
                                                 "sourceTransportFeatureTitle",
@@ -311,7 +312,7 @@
                                         },
                                         "targetTransportId": {
                                             "header": "{i18n>items.targetTransport}",
-                                            "width": "15em",
+                                            "width": "10%",
                                             "properties": ["targetTransportId"],
                                             "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.ItemsTargetTransportColumn",
                                             "position": {
@@ -322,6 +323,7 @@
                                         },
                                         "targetTransportFeatureTitle": {
                                             "header": "{i18n>items.targetFeature}",
+                                            "width": "18%",
                                             "properties": [
                                                 "targetTransportFeatureTitle",
                                                 "targetTransportFeatureId",
@@ -338,7 +340,7 @@
                                         },
                                         "category": {
                                             "header": "{i18n>items.category}",
-                                            "width": "15em",
+                                            "width": "15%",
                                             "properties": ["category"],
                                             "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.ItemsRetrofitCategoryColumn",
                                             "position": {
@@ -349,6 +351,7 @@
                                         },
                                         "sequenceDependency": {
                                             "header": "{i18n>items.sequenceDependency}",
+                                            "width": "15%",
                                             "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.ItemsSequenceDependenceColumn",
                                             "position": {
                                                 "anchor": "category",
@@ -358,7 +361,7 @@
                                         },
                                         "status": {
                                             "header": "{i18n>items.status}",
-                                            "width": "15em",
+                                            "width": "12%",
                                             "properties": ["status"],
                                             "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.ItemsRetrofitStatusColumn",
                                             "position": {

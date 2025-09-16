@@ -1279,6 +1279,11 @@
         </Annotation>
       </Annotations>
       <Annotations Target="RetrofitService.EntityContainer/FeaturesValueHelp">
+        <Annotation Term="Capabilities.FilterFunctions">
+          <Collection>
+            <String>tolower</String>
+          </Collection>
+        </Annotation>
         <Annotation Term="Capabilities.DeleteRestrictions">
           <Record Type="Capabilities.DeleteRestrictionsType">
             <PropertyValue Property="Deletable" Bool="false"/>
@@ -1475,15 +1480,36 @@
           <Collection>
             <Record Type="UI.DataField">
               <PropertyValue Property="Value" Path="programId"/>
+              <Annotation Term="HTML5.CssDefaults">
+                <Record Type="HTML5.CssDefaultsType">
+                  <PropertyValue Property="width" String="10em"/>
+                </Record>
+              </Annotation>
             </Record>
             <Record Type="UI.DataField">
               <PropertyValue Property="Value" Path="viewName"/>
+              <Annotation Term="HTML5.CssDefaults">
+                <Record Type="HTML5.CssDefaultsType">
+                  <PropertyValue Property="width" String="10em"/>
+                </Record>
+              </Annotation>
             </Record>
             <Record Type="UI.DataField">
               <PropertyValue Property="Value" Path="tableKey"/>
+              <Annotation Term="HTML5.CssDefaults">
+                <Record Type="HTML5.CssDefaultsType">
+                  <PropertyValue Property="width" String="10em"/>
+                </Record>
+              </Annotation>
             </Record>
             <Record Type="UI.DataField">
               <PropertyValue Property="Value" Path="targetTransportId"/>
+              <Annotation Term="HTML5.CssDefaults">
+                <Record Type="HTML5.CssDefaultsType">
+                  <PropertyValue Property="width" String="15em"/>
+                </Record>
+              </Annotation>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/>
             </Record>
             <Record Type="UI.DataField">
               <PropertyValue Property="Value" Path="sequenceDependency"/>
@@ -1495,6 +1521,11 @@
             </Record>
             <Record Type="UI.DataField">
               <PropertyValue Property="Value" Path="modifiedBy"/>
+              <Annotation Term="HTML5.CssDefaults">
+                <Record Type="HTML5.CssDefaultsType">
+                  <PropertyValue Property="width" String="15em"/>
+                </Record>
+              </Annotation>
             </Record>
             <Record Type="UI.DataField">
               <PropertyValue Property="Value" Path="sourceTransportId"/>
@@ -1594,15 +1625,36 @@
           <Collection>
             <Record Type="UI.DataField">
               <PropertyValue Property="Value" Path="programId"/>
+              <Annotation Term="HTML5.CssDefaults">
+                <Record Type="HTML5.CssDefaultsType">
+                  <PropertyValue Property="width" String="10em"/>
+                </Record>
+              </Annotation>
             </Record>
             <Record Type="UI.DataField">
               <PropertyValue Property="Value" Path="viewName"/>
+              <Annotation Term="HTML5.CssDefaults">
+                <Record Type="HTML5.CssDefaultsType">
+                  <PropertyValue Property="width" String="10em"/>
+                </Record>
+              </Annotation>
             </Record>
             <Record Type="UI.DataField">
               <PropertyValue Property="Value" Path="tableKey"/>
+              <Annotation Term="HTML5.CssDefaults">
+                <Record Type="HTML5.CssDefaultsType">
+                  <PropertyValue Property="width" String="10em"/>
+                </Record>
+              </Annotation>
             </Record>
             <Record Type="UI.DataField">
               <PropertyValue Property="Value" Path="targetTransportId"/>
+              <Annotation Term="HTML5.CssDefaults">
+                <Record Type="HTML5.CssDefaultsType">
+                  <PropertyValue Property="width" String="15em"/>
+                </Record>
+              </Annotation>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/>
             </Record>
             <Record Type="UI.DataField">
               <PropertyValue Property="Value" Path="sequenceDependency"/>
@@ -1614,6 +1666,11 @@
             </Record>
             <Record Type="UI.DataField">
               <PropertyValue Property="Value" Path="modifiedBy"/>
+              <Annotation Term="HTML5.CssDefaults">
+                <Record Type="HTML5.CssDefaultsType">
+                  <PropertyValue Property="width" String="15em"/>
+                </Record>
+              </Annotation>
             </Record>
             <Record Type="UI.DataField">
               <PropertyValue Property="Value" Path="sourceTransportId"/>
@@ -1898,6 +1955,26 @@
             <Record Type="Validation.AllowedValue">
               <Annotation Term="Core.SymbolicName" String="BwObjects"/>
               <PropertyValue Property="Value" String="BwObjects"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="ReCategorizationFailed"/>
+              <PropertyValue Property="Value" String="ReCategorizationFailed"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="CategorizationResultChanged"/>
+              <PropertyValue Property="Value" String="CategorizationResultChanged"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="ImportTocFailed"/>
+              <PropertyValue Property="Value" String="ImportTocFailed"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="AdjustOriginalSystemForObjectFailed"/>
+              <PropertyValue Property="Value" String="AdjustOriginalSystemForObjectFailed"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="CopyObjectToTargetTrFailed"/>
+              <PropertyValue Property="Value" String="CopyObjectToTargetTrFailed"/>
             </Record>
           </Collection>
         </Annotation>

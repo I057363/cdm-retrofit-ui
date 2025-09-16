@@ -1279,6 +1279,11 @@
         </Annotation>
       </Annotations>
       <Annotations Target="RetrofitService.EntityContainer/FeaturesValueHelp">
+        <Annotation Term="Capabilities.FilterFunctions">
+          <Collection>
+            <String>tolower</String>
+          </Collection>
+        </Annotation>
         <Annotation Term="Capabilities.DeleteRestrictions">
           <Record Type="Capabilities.DeleteRestrictionsType">
             <PropertyValue Property="Deletable" Bool="false"/>

@@ -30,19 +30,25 @@ export default class RetrofitProjectDetail extends ControllerExtension {
                     'defaultWorkbenchCreationErrorMessage',
                     'defaultCustomizingTempTransportId',
                     'defaultCustomizingCreationErrorMessage',
+                    'defaultWorkbenchTransportId',
+                    'defaultCustomizingTransportId',
                 ]);
 
                 const oDataModel = await oBindingContext.requestObject(oBindingContext.getPath());
                 const oExtensionAPI = this.base.getExtensionAPI();
                 oExtensionAPI.hideMessage();
+
+                // Only display the defaultRetrofitTargetError and defaultRetrofitTargetNotMaintainedInfo in project detail page, not in retrofit object level page.
+                if (!oDataModel.projectId) {
+                    return;
+                }
                 if (
                     ModelHelper.isDefaultTargetStatusNotOk(
                         oDataModel.defaultTargetFeatureStatus,
                         oDataModel.defaultWorkbenchTransportStatus,
-                        oDataModel.defaultCustomizingTransportStatus
+                        oDataModel.defaultCustomizingTransportStatus,
                     )
                 ) {
-                    // Show new error message as popup
                     const oErrorMessage = new Message({
                         type: MessageType.Error,
                         message: oExtensionAPI
@@ -51,6 +57,22 @@ export default class RetrofitProjectDetail extends ControllerExtension {
                             .getText('defaultRetrofitTargetError'),
                     });
                     oExtensionAPI.showMessages([oErrorMessage]);
+                }
+                if (
+                    ModelHelper.isDefaultTargetNotMaintained(
+                        oDataModel.defaultTargetFeatureTitle,
+                        oDataModel.defaultWorkbenchTransportId,
+                        oDataModel.defaultCustomizingTransportId,
+                    )
+                ) {
+                    const oInfoMessage = new Message({
+                        type: MessageType.Information,
+                        message: oExtensionAPI
+                            .getModel('i18n')
+                            .getResourceBundle()
+                            .getText('defaultRetrofitTargetNotMaintainedInfo'),
+                    });
+                    oExtensionAPI.showMessages([oInfoMessage]);
                 }
             },
         },

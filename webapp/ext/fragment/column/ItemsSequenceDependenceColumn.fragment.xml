@@ -2,7 +2,7 @@
     xmlns:reuse="com.sap.calm.x.shared.ui.scalableHorizontalLayout">
 
     <reuse:ScalableHorizontalLayout
-        content="{path: 'toSequenceDependencies', templateShareable:false}">
+        content="{path: 'toSequenceDependencies', sorter: { path: 'predecessorTransportReleasedTime', descending: false }, templateShareable:false}">
         <reuse:content>
             <Text text="{predecessorTransportId}"
             />

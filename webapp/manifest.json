@@ -462,8 +462,8 @@
                                             "properties": ["targetTransportId"],
                                             "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.ObjectsTargetTransportColumnManual",
                                             "position": {
-                                                "anchor": "DataField::implementationStatus",
-                                                "placement": "After"
+                                                "anchor": "DataField::sequenceDependency",
+                                                "placement": "Before"
                                             },
                                             "exportSettings": {}
                                         },
@@ -471,8 +471,8 @@
                                             "header": "{i18n>items.sequenceDependency}",
                                             "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.ItemsSequenceDependenceColumn",
                                             "position": {
-                                                "anchor": "DataField::targetTransportId",
-                                                "placement": "After"
+                                                "anchor": "DataField::objectCategoryReason",
+                                                "placement": "Before"
                                             },
                                             "exportSettings": {}
                                         },
@@ -481,8 +481,8 @@
                                             "properties": ["objectCategoryReason"],
                                             "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.ObjectsCategoryReasonColumn",
                                             "position": {
-                                                "anchor": "DataField::sequenceDependency",
-                                                "placement": "After"
+                                                "anchor": "DataField::modifiedBy",
+                                                "placement": "Before"
                                             },
                                             "exportSettings": {}
                                         }
@@ -549,8 +549,8 @@
                                             "properties": ["targetTransportId"],
                                             "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.ObjectsTargetTransportColumnAuto",
                                             "position": {
-                                                "anchor": "DataField::implementationStatus",
-                                                "placement": "After"
+                                                "anchor": "DataField::sequenceDependency",
+                                                "placement": "Before"
                                             },
                                             "exportSettings": {}
                                         },
@@ -558,8 +558,8 @@
                                             "header": "{i18n>items.sequenceDependency}",
                                             "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.ItemsSequenceDependenceColumn",
                                             "position": {
-                                                "anchor": "DataField::targetTransportId",
-                                                "placement": "After"
+                                                "anchor": "DataField::objectCategoryReason",
+                                                "placement": "Before"
                                             },
                                             "exportSettings": {}
                                         },
@@ -568,8 +568,8 @@
                                             "properties": ["objectCategoryReason"],
                                             "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.ObjectsCategoryReasonColumn",
                                             "position": {
-                                                "anchor": "DataField::sequenceDependency",
-                                                "placement": "After"
+                                                "anchor": "DataField::modifiedBy",
+                                                "placement": "Before"
                                             },
                                             "exportSettings": {}
                                         }

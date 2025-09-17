@@ -9,10 +9,8 @@
         editMode="{= %{ui>/isEditable} &amp;&amp; !(%{implementationStatus} === 'Implemented' || %{implementationStatus} === 'NotImplemented') ? 'Editable' : 'Display'}"
     >
         <control:contentDisplay>
-            <Link
-                wrapping="true"
+            <Text
                 text="{targetTransportId}"
-                press=".extension.com.sap.calm.imp.cdm.retrofit.ui.ext.controller.RetrofitProjectDetail.onTransportLinkPress(${targetTransportId})"
             />
         </control:contentDisplay>
         <control:contentEdit>

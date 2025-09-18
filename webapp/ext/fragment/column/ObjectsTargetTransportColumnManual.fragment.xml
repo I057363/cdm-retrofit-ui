@@ -1,0 +1,22 @@
+<core:FragmentDefinition
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m"
+    xmlns:control="sap.fe.macros.controls"
+    xmlns:field="sap.fe.macros.field"
+    xmlns:macros="sap.fe.macros"
+>
+    <control:FieldWrapper
+        editMode="{= %{ui>/isEditable} &amp;&amp; !(%{implementationStatus} === 'Implemented' || %{implementationStatus} === 'NotImplemented') ? 'Editable' : 'Display'}"
+    >
+        <control:contentDisplay>
+            <Text
+                text="{targetTransportId}"
+            />
+        </control:contentDisplay>
+        <control:contentEdit>
+            <macros:Field
+                metaPath="targetTransportId"
+            />
+        </control:contentEdit>
+    </control:FieldWrapper>
+</core:FragmentDefinition>

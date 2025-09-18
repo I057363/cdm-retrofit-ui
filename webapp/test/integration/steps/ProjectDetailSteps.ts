@@ -115,13 +115,13 @@ export default class ProjectDetailSteps {
                     const beCheckingRow = {
                         ['Source Transport / Type']: item.sourceTransportId,
                         ['Source Feature']: item.sourceTransportFeatureTitle,
-                        ['Target Request']: item.targetTransportId,
+                        ['Target Transport']: item.targetTransportId,
                         ['Target Feature']: item.targetTransportFeatureTitle,
                         ['Sequence Dependency']: item.sequenceDependency,
                         ['Status']: item.status,
                     };
 
-                    Then.onProjectDetailPage.onTable('Items').iCheckRows(beCheckingRow);
+                    Then.onProjectDetailPage.onTable('Retrofit Items').iCheckRows(beCheckingRow);
 
                     Then.onProjectDetailPage.iCheckCategoryTextInTable(
                         item.sourceTransportId,
@@ -136,10 +136,10 @@ export default class ProjectDetailSteps {
             function (tableContentsType, _Given, _When, Then) {
                 const expectedRowsType = dataTableUtils.toTable(tableContentsType) as TableFields[];
                 expectedRowsType.forEach((item, index) => {
-                    Then.onProjectDetailPage.onTable('Items').iCheckCells(index, {
+                    Then.onProjectDetailPage.onTable('Retrofit Items').iCheckCells(index, {
                         ['Source Transport / Type']: { controlType: item.sourceTransportIdType },
                         ['Source Feature']: { controlType: item.sourceTransportFeatureTitle },
-                        ['Target Request']: { controlType: item.targetTransportIdType },
+                        ['Target Transport']: { controlType: item.targetTransportIdType },
                         ['Target Feature']: { controlType: item.targetTransportFeatureTitle },
                         ['Category']: { controlType: item.category },
                         ['Status']: { controlType: item.status },
@@ -166,7 +166,7 @@ export default class ProjectDetailSteps {
             /^I should see the Items table with '(.*)' lines$/,
             function (lineNumber: string, _Given, _When, Then) {
                 const parsedLineNumber = Number(lineNumber);
-                Then.onProjectDetailPage.onTable('Items').iCheckRows(parsedLineNumber);
+                Then.onProjectDetailPage.onTable('Retrofit Items').iCheckRows(parsedLineNumber);
             },
         );
 
@@ -284,7 +284,7 @@ export default class ProjectDetailSteps {
                     );
                 }
 
-                Given.onProjectDetailPage.onTable('Items').iPressRow(parsedLineNumber - 1);
+                Given.onProjectDetailPage.onTable('Retrofit Items').iPressRow(parsedLineNumber - 1);
             },
         );
     }

@@ -46,7 +46,7 @@ export default class RetrofitProjectDetail extends ControllerExtension {
                     ModelHelper.isDefaultTargetStatusNotOk(
                         oDataModel.defaultTargetFeatureStatus,
                         oDataModel.defaultWorkbenchTransportStatus,
-                        oDataModel.defaultCustomizingTransportStatus,
+                        oDataModel.defaultCustomizingTransportStatus
                     )
                 ) {
                     const oErrorMessage = new Message({
@@ -62,7 +62,7 @@ export default class RetrofitProjectDetail extends ControllerExtension {
                     ModelHelper.isDefaultTargetNotMaintained(
                         oDataModel.defaultTargetFeatureTitle,
                         oDataModel.defaultWorkbenchTransportId,
-                        oDataModel.defaultCustomizingTransportId,
+                        oDataModel.defaultCustomizingTransportId
                     )
                 ) {
                     const oInfoMessage = new Message({
@@ -164,11 +164,9 @@ export default class RetrofitProjectDetail extends ControllerExtension {
         // @ts-expect-error Fiori Elements runtime injects base
         const base = this.base;
         const oBindingContext = base.getView().getBindingContext();
-        await base
-            .getExtensionAPI()
-            .editFlow.invokeAction('RetrofitService.onRejectForAutoObjects', {
-                contexts: oBindingContext,
-            });
+        await base.getExtensionAPI().editFlow.invokeAction('RetrofitService.rejectForAutoObjects', {
+            contexts: oBindingContext,
+        });
         this._rejectDialog.close();
     }
 

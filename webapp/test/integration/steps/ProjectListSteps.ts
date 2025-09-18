@@ -29,7 +29,7 @@ export default class ProjectListSteps {
                         needClearFilter = false;
                     }
                 });
-            }
+            },
         );
 
         steps.register(
@@ -40,14 +40,14 @@ export default class ProjectListSteps {
                 expectedRows.forEach(item => {
                     Then.onProjectListPage.onTable().iCheckRows(item);
                 });
-            }
+            },
         );
 
         steps.register(
             /^I search '(.*)' in the project list page$/,
             function (filterId: string, _Given, When) {
                 When.onProjectListPage.onFilterBar().iChangeSearchField(filterId);
-            }
+            },
         );
 
         steps.register(
@@ -60,7 +60,7 @@ export default class ProjectListSteps {
                         .iCheckAdaptationFilterField(item, { selected: true });
                     When.onProjectListPage.onFilterBar().iConfirmFilterAdaptation();
                 });
-            }
+            },
         );
 
         steps.register(
@@ -73,12 +73,21 @@ export default class ProjectListSteps {
                     parsedLineNumber <= 0
                 ) {
                     throw new Error(
-                        `Invalid line number: "${lineNumber}". Please provide a positive integer greater than 0.`
+                        `Invalid line number: "${lineNumber}". Please provide a positive integer greater than 0.`,
                     );
                 }
 
                 Given.onProjectListPage.onTable().iPressRow(parsedLineNumber - 1);
-            }
+            },
+        );
+
+        steps.register(
+            /^I click the line with title '(.*)' and target system '(.*)' from list table in the project list page$/,
+            function (title: string, targetSystem: string, Given) {
+                Given.onProjectListPage
+                    .onTable()
+                    .iPressRow({ Title: title, 'Target System': targetSystem });
+            },
         );
     }
 }

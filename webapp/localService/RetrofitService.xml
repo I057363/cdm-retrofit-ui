@@ -60,7 +60,7 @@
         <EntitySet Name="ObjectTargetTransportValueHelp" EntityType="RetrofitService.ObjectTargetTransportValueHelp">
           <NavigationPropertyBinding Path="toFeature" Target="FeaturesValueHelp"/>
         </EntitySet>
-        <EntitySet Name="ObjectImplementationStatus" EntityType="RetrofitService.ObjectImplementationStatus"/>
+        <EntitySet Name="ObjectImplementationStatusValueHelp" EntityType="RetrofitService.ObjectImplementationStatusValueHelp"/>
         <EntitySet Name="VRetrofitHeadDataWithSequenceDependencies" EntityType="RetrofitService.VRetrofitHeadDataWithSequenceDependencies"/>
         <EntitySet Name="VRetrofitObjectsWithSequenceDependencies" EntityType="RetrofitService.VRetrofitObjectsWithSequenceDependencies"/>
       </EntityContainer>
@@ -296,7 +296,7 @@
         </NavigationProperty>
         <Property Name="featureTitle" Type="Edm.String" MaxLength="600"/>
       </EntityType>
-      <EntityType Name="ObjectImplementationStatus">
+      <EntityType Name="ObjectImplementationStatusValueHelp">
         <Key>
           <PropertyRef Name="implementationStatus"/>
         </Key>
@@ -411,7 +411,7 @@
               </PropertyValue>
             </Record>
             <Record Type="UI.ReferenceFacet">
-              <PropertyValue Property="Label" String="Items"/>
+              <PropertyValue Property="Label" String="Retrofit Items"/>
               <PropertyValue Property="ID" String="items"/>
               <PropertyValue Property="Target" AnnotationPath="toRetrofitHeadData/@UI.PresentationVariant"/>
             </Record>
@@ -2022,7 +2022,7 @@
         <Annotation Term="Common.ValueListWithFixedValues" Bool="true"/>
         <Annotation Term="Common.ValueList">
           <Record Type="Common.ValueListType">
-            <PropertyValue Property="CollectionPath" String="ObjectImplementationStatus"/>
+            <PropertyValue Property="CollectionPath" String="objectImplementationStatusValueHelp"/>
             <PropertyValue Property="Parameters">
               <Collection>
                 <Record Type="Common.ValueListParameterOut">
@@ -2403,7 +2403,7 @@
       <Annotations Target="RetrofitService.ObjectTargetTransportValueHelp/featureTitle">
         <Annotation Term="Common.Label" String="Feature"/>
       </Annotations>
-      <Annotations Target="RetrofitService.EntityContainer/ObjectImplementationStatus">
+      <Annotations Target="RetrofitService.EntityContainer/ObjectImplementationStatusValueHelp">
         <Annotation Term="Capabilities.DeleteRestrictions">
           <Record Type="Capabilities.DeleteRestrictionsType">
             <PropertyValue Property="Deletable" Bool="false"/>
@@ -2420,7 +2420,7 @@
           </Record>
         </Annotation>
       </Annotations>
-      <Annotations Target="RetrofitService.ObjectImplementationStatus/implementationStatus">
+      <Annotations Target="RetrofitService.ObjectImplementationStatusValueHelp/implementationStatus">
         <Annotation Term="Common.Text" Path="implementationStatusText">
           <Annotation Term="UI.TextArrangement" EnumMember="UI.TextArrangementType/TextOnly"/>
         </Annotation>

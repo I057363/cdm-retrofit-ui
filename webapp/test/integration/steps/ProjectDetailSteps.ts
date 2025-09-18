@@ -121,7 +121,7 @@ export default class ProjectDetailSteps {
                         ['Status']: item.status,
                     };
 
-                    Then.onProjectDetailPage.onTable('Items').iCheckRows(beCheckingRow);
+                    Then.onProjectDetailPage.onTable('Retrofit Items').iCheckRows(beCheckingRow);
 
                     Then.onProjectDetailPage.iCheckCategoryTextInTable(
                         item.sourceTransportId,
@@ -136,7 +136,7 @@ export default class ProjectDetailSteps {
             function (tableContentsType, _Given, _When, Then) {
                 const expectedRowsType = dataTableUtils.toTable(tableContentsType) as TableFields[];
                 expectedRowsType.forEach((item, index) => {
-                    Then.onProjectDetailPage.onTable('Items').iCheckCells(index, {
+                    Then.onProjectDetailPage.onTable('Retrofit Items').iCheckCells(index, {
                         ['Source Transport / Type']: { controlType: item.sourceTransportIdType },
                         ['Source Feature']: { controlType: item.sourceTransportFeatureTitle },
                         ['Target Transport']: { controlType: item.targetTransportIdType },
@@ -166,7 +166,7 @@ export default class ProjectDetailSteps {
             /^I should see the Items table with '(.*)' lines$/,
             function (lineNumber: string, _Given, _When, Then) {
                 const parsedLineNumber = Number(lineNumber);
-                Then.onProjectDetailPage.onTable('Items').iCheckRows(parsedLineNumber);
+                Then.onProjectDetailPage.onTable('Retrofit Items').iCheckRows(parsedLineNumber);
             },
         );
 
@@ -284,7 +284,7 @@ export default class ProjectDetailSteps {
                     );
                 }
 
-                Given.onProjectDetailPage.onTable('Items').iPressRow(parsedLineNumber - 1);
+                Given.onProjectDetailPage.onTable('Retrofit Items').iPressRow(parsedLineNumber - 1);
             },
         );
     }

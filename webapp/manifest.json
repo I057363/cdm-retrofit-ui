@@ -498,7 +498,7 @@
                                             "press": ".extension.com.sap.calm.imp.cdm.retrofit.ui.ext.controller.RetrofitProjectDetail.openRejectDialog",
                                             "text": "{i18n>retrofitObject.button.reject}",
                                             "visible": "{= !${ui>/isEditable} }",
-                                            "enabled": "{= !!${isOpenAutoObjectExist} && ${status} !== 'RetrofitStarted' }"
+                                            "enabled": "{= %{isOpenAutoObjectExist} === true && %{status} !== 'RetrofitStarted' }"
                                         }
                                     },
                                     "columns": {

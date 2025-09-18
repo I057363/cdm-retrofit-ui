@@ -45,7 +45,6 @@
         <EntitySet Name="FeatureStatusValueHelp" EntityType="RetrofitService.FeatureStatusValueHelp"/>
         <EntitySet Name="RetrofitObjects" EntityType="RetrofitService.RetrofitObjects">
           <NavigationPropertyBinding Path="toSequenceDependencies" Target="VRetrofitObjectsWithSequenceDependencies"/>
-          <NavigationPropertyBinding Path="toSourceTransport" Target="TargetTransportsValueHelp"/>
           <NavigationPropertyBinding Path="SiblingEntity" Target="RetrofitObjects"/>
         </EntitySet>
         <EntitySet Name="TargetTransportsValueHelp" EntityType="RetrofitService.TargetTransportsValueHelp">
@@ -203,9 +202,6 @@
         <Property Name="sourceTransportReleasedTime" Type="Edm.DateTimeOffset" Precision="7"/>
         <Property Name="sequenceDependency" Type="Edm.String"/>
         <NavigationProperty Name="toSequenceDependencies" Type="Collection(RetrofitService.VRetrofitObjectsWithSequenceDependencies)"/>
-        <NavigationProperty Name="toSourceTransport" Type="RetrofitService.TargetTransportsValueHelp">
-          <ReferentialConstraint Property="sourceTransportId" ReferencedProperty="ID"/>
-        </NavigationProperty>
         <Property Name="IsActiveEntity" Type="Edm.Boolean" Nullable="false" DefaultValue="true"/>
         <Property Name="HasActiveEntity" Type="Edm.Boolean" Nullable="false" DefaultValue="false"/>
         <Property Name="HasDraftEntity" Type="Edm.Boolean" Nullable="false" DefaultValue="false"/>
@@ -2022,7 +2018,7 @@
         <Annotation Term="Common.ValueListWithFixedValues" Bool="true"/>
         <Annotation Term="Common.ValueList">
           <Record Type="Common.ValueListType">
-            <PropertyValue Property="CollectionPath" String="objectImplementationStatusValueHelp"/>
+            <PropertyValue Property="CollectionPath" String="ObjectImplementationStatusValueHelp"/>
             <PropertyValue Property="Parameters">
               <Collection>
                 <Record Type="Common.ValueListParameterOut">

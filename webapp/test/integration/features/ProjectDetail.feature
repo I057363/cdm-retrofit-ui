@@ -9,7 +9,7 @@ Feature: Retrofit Project Detail feature
             | CN Test project 1 | O13.100      | 10                |
             | CN Test project 1 | I19.100      | 5                 |
             | CN Test project 2 | I19.200      | 100               |
-        When I click the line '1' from list table in the project list page
+        When I click the line with title 'CN Test project 1' and target system 'O13.100' from list table in the project list page
         Then I should see the project detail page
         Then I should see the project detail page with header data
             | pageTitle            | sourceProjectName | targetProjectName        | targetTenant |
@@ -37,7 +37,7 @@ Feature: Retrofit Project Detail feature
             | CN Test project 1 | O13.100      | 10                |
             | CN Test project 1 | I19.100      | 5                 |
             | CN Test project 2 | I19.200      | 100               |
-        When I click the line '2' from list table in the project list page
+        When I click the line with title 'CN Test project 1' and target system 'I19.100' from list table in the project list page
         Then I should see the project detail page
         Then I should see the Default Retrofit Targets Section with data
             | targetFeatureTitle               | workbenchTransport | customizingTransport | targetFeatureStatusText | targetFeatureStatusState | workbenchTransportStatusText | workbenchTransportStatusState | customizingTransportStatusText | customizingTransportStatusState |
@@ -53,13 +53,13 @@ Feature: Retrofit Project Detail feature
             | CN Test project 1 | O13.100      | 10                |
             | CN Test project 1 | I19.100      | 5                 |
             | CN Test project 2 | I19.200      | 100               |
-        When I click the line '1' from list table in the project list page
+        When I click the line with title 'CN Test project 1' and target system 'O13.100' from list table in the project list page
         Then I should see the project detail page
         When I reset columns settings
         Then I should see the Items table with columns
             | Source Transport / Type |
             | Source Feature          |
-            | Target Request          |
+            | Target Transport        |
             | Target Feature          |
             | Category                |
             | Sequence Dependency     |
@@ -71,7 +71,7 @@ Feature: Retrofit Project Detail feature
         Then I should see the Items table with columns
             | Source Transport / Type |
             | Source Feature          |
-            | Target Request          |
+            | Target Transport        |
             | Target Feature          |
             | Category                |
             | Sequence Dependency     |
@@ -93,7 +93,7 @@ Feature: Retrofit Project Detail feature
             | CN Test project 1 | O13.100      | 10                |
             | CN Test project 1 | I19.100      | 5                 |
             | CN Test project 2 | I19.200      | 100               |
-        When I click the line '1' from list table in the project list page
+        When I click the line with title 'CN Test project 1' and target system 'O13.100' from list table in the project list page
         Then I should see the project detail page
         When I search 'Workbench' in the Items table
         Then I should see the Items table with data
@@ -129,7 +129,7 @@ Feature: Retrofit Project Detail feature
             | CN Test project 1 | O13.100      | 10                |
             | CN Test project 1 | I19.100      | 5                 |
             | CN Test project 2 | I19.200      | 100               |
-        When I click the line '1' from list table in the project list page
+        When I click the line with title 'CN Test project 1' and target system 'O13.100' from list table in the project list page
         Then I should see the project detail page
         When I click create button
         And Select 'Feature' to do creation
@@ -143,7 +143,7 @@ Feature: Retrofit Project Detail feature
             | CN Test project 1 | O13.100      | 10                |
             | CN Test project 1 | I19.100      | 5                 |
             | CN Test project 2 | I19.200      | 100               |
-        When I click the line '1' from list table in the project list page
+        When I click the line with title 'CN Test project 1' and target system 'O13.100' from list table in the project list page
         Then I should see the project detail page
         When I click create button
         And Select 'Transport' to do creation

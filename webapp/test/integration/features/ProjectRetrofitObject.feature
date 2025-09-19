@@ -8,7 +8,7 @@ Feature: Retrofit Project objects
             | CN Test project 1 | O13.100      | 10                |
             | CN Test project 1 | I19.100      | 5                 |
             | CN Test project 2 | I19.200      | 100               |
-        When I click the line '2' from list table in the project list page
+        When I click the line with title 'CN Test project 1' and target system 'I19.100' from list table in the project list page
         Then I should see the project detail page
         Then I should see the Items table with data
             | sourceTransportId | sourceTransportFeatureTitle    | targetTransportId | targetTransportFeatureTitle    | category  | sequenceDependency | status                     |
@@ -33,7 +33,7 @@ Feature: Retrofit Project objects
             | CN Test project 1 | O13.100      | 10                |
             | CN Test project 1 | I19.100      | 5                 |
             | CN Test project 2 | I19.200      | 100               |
-        When I click the line '2' from list table in the project list page
+        When I click the line with title 'CN Test project 1' and target system 'I19.100' from list table in the project list page
         Then I should see the project detail page
         Then I should see the Items table with data
             | sourceTransportId | sourceTransportFeatureTitle    | targetTransportId | targetTransportFeatureTitle    | category  | sequenceDependency | status                     |
@@ -54,7 +54,7 @@ Feature: Retrofit Project objects
             | CN Test project 1 | O13.100      | 10                |
             | CN Test project 1 | I19.100      | 5                 |
             | CN Test project 2 | I19.200      | 100               |
-        When I click the line '2' from list table in the project list page
+        When I click the line with title 'CN Test project 1' and target system 'I19.100' from list table in the project list page
         Then I should see the project detail page
         Then I should see the Items table with data
             | sourceTransportId | sourceTransportFeatureTitle    | targetTransportId | targetTransportFeatureTitle    | category  | sequenceDependency | status                     |
@@ -75,7 +75,7 @@ Feature: Retrofit Project objects
             | CN Test project 1 | O13.100      | 10                |
             | CN Test project 1 | I19.100      | 5                 |
             | CN Test project 2 | I19.200      | 100               |
-        When I click the line '2' from list table in the project list page
+        When I click the line with title 'CN Test project 1' and target system 'I19.100' from list table in the project list page
         Then I should see the project detail page
         Then I should see the Items table with data
             | sourceTransportId | sourceTransportFeatureTitle    | targetTransportId | targetTransportFeatureTitle    | category  | sequenceDependency | status                     |
@@ -122,7 +122,7 @@ Feature: Retrofit Project objects
             | CN Test project 1 | O13.100      | 10                |
             | CN Test project 1 | I19.100      | 5                 |
             | CN Test project 2 | I19.200      | 100               |
-        When I click the line '2' from list table in the project list page
+        When I click the line with title 'CN Test project 1' and target system 'I19.100' from list table in the project list page
         Then I should see the project detail page
         Then I should see the Items table with data
             | sourceTransportId | sourceTransportFeatureTitle    | targetTransportId | targetTransportFeatureTitle    | category  | sequenceDependency | status                     |
@@ -166,7 +166,7 @@ Feature: Retrofit Project objects
             | CN Test project 1 | O13.100      | 10                |
             | CN Test project 1 | I19.100      | 5                 |
             | CN Test project 2 | I19.200      | 100               |
-        When I click the line '2' from list table in the project list page
+        When I click the line with title 'CN Test project 1' and target system 'I19.100' from list table in the project list page
         Then I should see the project detail page
         Then I should see the Items table with data
             | sourceTransportId | sourceTransportFeatureTitle    | targetTransportId | targetTransportFeatureTitle    | category  | sequenceDependency | status                     |
@@ -193,7 +193,7 @@ Feature: Retrofit Project objects
             | CN Test project 1 | O13.100      | 10                |
             | CN Test project 1 | I19.100      | 5                 |
             | CN Test project 2 | I19.200      | 100               |
-        When I click the line '2' from list table in the project list page
+        When I click the line with title 'CN Test project 1' and target system 'I19.100' from list table in the project list page
         Then I should see the project detail page
         Then I should see the Items table with data
             | sourceTransportId | sourceTransportFeatureTitle    | targetTransportId | targetTransportFeatureTitle    | category  | sequenceDependency | status                     |
@@ -240,7 +240,7 @@ Feature: Retrofit Project objects
             | CN Test project 1 | O13.100      | 10                |
             | CN Test project 1 | I19.100      | 5                 |
             | CN Test project 2 | I19.200      | 100               |
-        When I click the line '2' from list table in the project list page
+        When I click the line with title 'CN Test project 1' and target system 'I19.100' from list table in the project list page
         Then I should see the project detail page
         Then I should see the Items table with data
             | sourceTransportId | sourceTransportFeatureTitle    | targetTransportId | targetTransportFeatureTitle    | category  | sequenceDependency | status                     |
@@ -277,7 +277,7 @@ Feature: Retrofit Project objects
             | CN Test project 1 | O13.100      | 10                |
             | CN Test project 1 | I19.100      | 5                 |
             | CN Test project 2 | I19.200      | 100               |
-        When I click the line '2' from list table in the project list page
+        When I click the line with title 'CN Test project 1' and target system 'I19.100' from list table in the project list page
         Then I should see the project detail page
         Then I should see the Items table with data
             | sourceTransportId | sourceTransportFeatureTitle    | targetTransportId | targetTransportFeatureTitle    | category  | sequenceDependency | status                     |

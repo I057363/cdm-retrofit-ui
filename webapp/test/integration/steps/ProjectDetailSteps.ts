@@ -32,6 +32,7 @@ interface TableFields {
     status: string;
     categoryState?: string; // Optional for backward compatibility
     statusState?: string; // Optional for backward compatibility
+    isOpenAutoObjectExist?: boolean; // Optional for backward compatibility
 }
 
 export default class ProjectDetailSteps {
@@ -52,18 +53,18 @@ export default class ProjectDetailSteps {
 
                 Then.onProjectDetailPage.iCheckLinkById(
                     'projectDescription--sourceProjectName',
-                    expectedRows[0].sourceProjectName,
+                    expectedRows[0].sourceProjectName
                 );
 
                 Then.onProjectDetailPage.iCheckLinkById(
                     'projectDescription--targetProjectName',
-                    expectedRows[0].targetProjectName,
+                    expectedRows[0].targetProjectName
                 );
                 Then.onProjectDetailPage.iCheckTextById(
                     'projectDescription--system',
-                    expectedRows[0].targetTenant,
+                    expectedRows[0].targetTenant
                 );
-            },
+            }
         );
 
         steps.register(
@@ -76,35 +77,35 @@ export default class ProjectDetailSteps {
 
                 Then.onProjectDetailPage.iCheckLinkById(
                     'defaultRetrofitFeature::defaultTargetFeatureTitle--defaultTargetFeatureTitle',
-                    expectedRows[0].targetFeatureTitle,
+                    expectedRows[0].targetFeatureTitle
                 );
                 Then.onProjectDetailPage.iCheckLinkById(
                     'defaultRetrofitTransports::defaultWorkbenchTransportId--defaultWorkbenchTransport',
-                    expectedRows[0].workbenchTransport,
+                    expectedRows[0].workbenchTransport
                 );
                 Then.onProjectDetailPage.iCheckLinkById(
                     'defaultRetrofitTransports::defaultCustomizingTransportId--defaultCustomizingTransport',
-                    expectedRows[0].customizingTransport,
+                    expectedRows[0].customizingTransport
                 );
 
                 Then.onProjectDetailPage.iCheckObjectStatusById(
                     'defaultRetrofitFeature::defaultTargetFeatureStatus--defaultTargetFeatureStatus',
                     expectedRows[0].targetFeatureStatusText,
-                    expectedRows[0].targetFeatureStatusState,
+                    expectedRows[0].targetFeatureStatusState
                 );
 
                 Then.onProjectDetailPage.iCheckObjectStatusById(
                     'defaultRetrofitTransports::defaultWorkbenchTransportStatus--defaultWorkbenchTransportStatus',
                     expectedRows[0].workbenchTransportStatusText,
-                    expectedRows[0].workbenchTransportStatusState,
+                    expectedRows[0].workbenchTransportStatusState
                 );
 
                 Then.onProjectDetailPage.iCheckObjectStatusById(
                     'defaultRetrofitTransports::defaultCustomizingTransportStatus--defaultCustomizingTransportStatus',
                     expectedRows[0].customizingTransportStatusText,
-                    expectedRows[0].customizingTransportStatusState,
+                    expectedRows[0].customizingTransportStatusState
                 );
-            },
+            }
         );
 
         steps.register(
@@ -125,10 +126,10 @@ export default class ProjectDetailSteps {
 
                     Then.onProjectDetailPage.iCheckCategoryTextInTable(
                         item.sourceTransportId,
-                        item.category,
+                        item.category
                     );
                 });
-            },
+            }
         );
 
         steps.register(
@@ -148,18 +149,18 @@ export default class ProjectDetailSteps {
                     Then.onProjectDetailPage.iCheckObjectIdentifierInTable(item.sourceTransportId);
                     Then.onProjectDetailPage.iCheckWrappedLinkInTable(
                         item.sourceTransportId,
-                        item.targetTransportId,
+                        item.targetTransportId
                     );
                     Then.onProjectDetailPage.iCheckCategoryStateInTable(
                         item.sourceTransportId,
-                        item.categoryState,
+                        item.categoryState
                     );
                     Then.onProjectDetailPage.iCheckStatusStateInTable(
                         item.sourceTransportId,
-                        item.statusState,
+                        item.statusState
                     );
                 });
-            },
+            }
         );
 
         steps.register(
@@ -167,14 +168,14 @@ export default class ProjectDetailSteps {
             function (lineNumber: string, _Given, _When, Then) {
                 const parsedLineNumber = Number(lineNumber);
                 Then.onProjectDetailPage.onTable('Retrofit Items').iCheckRows(parsedLineNumber);
-            },
+            }
         );
 
         steps.register(
             /^I should see the message strip with error message '(.*)'$/,
             function (message: string, _Given, _When, Then) {
                 Then.onProjectDetailPage.iCheckMessageStrip(message);
-            },
+            }
         );
 
         steps.register(
@@ -192,7 +193,7 @@ export default class ProjectDetailSteps {
                         5: { header: columnNames[5] },
                         6: { header: columnNames[6] },
                     });
-            },
+            }
         );
 
         steps.register(/^I add the columns$/, function (columns, _Given, When, Then) {
@@ -244,7 +245,7 @@ export default class ProjectDetailSteps {
                 Given.onProjectDetailPage
                     .onTable({ property: 'toRetrofitHeadData', qualifier: 'RetrofitHeadData' })
                     .iChangeSearchField(searchField);
-            },
+            }
         );
 
         steps.register(
@@ -252,14 +253,14 @@ export default class ProjectDetailSteps {
             function (title: string, Given, _When, Then) {
                 Then.onProjectDetailPage.iSeeCreateButtonList(title);
                 Given.onProjectDetailPage.iClickFeatureOrTransportButton(title);
-            },
+            }
         );
 
         steps.register(
             /^I should see the popup with title '(.*)'$/,
             function (title: string, _Given, _When, Then) {
                 Then.onProjectDetailPage.iCheckPopupInfo(title);
-            },
+            }
         );
 
         steps.register(/^I click create button$/, function (Given) {
@@ -280,12 +281,12 @@ export default class ProjectDetailSteps {
                     parsedLineNumber <= 0
                 ) {
                     throw new Error(
-                        `Invalid line number: "${lineNumber}". Please provide a positive integer greater than 0.`,
+                        `Invalid line number: "${lineNumber}". Please provide a positive integer greater than 0.`
                     );
                 }
 
                 Given.onProjectDetailPage.onTable('Retrofit Items').iPressRow(parsedLineNumber - 1);
-            },
+            }
         );
     }
 }

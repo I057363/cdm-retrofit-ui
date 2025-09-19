@@ -48,6 +48,14 @@ const customPageDefinitions = {
                 errorMessage: 'Reset Columns button not found or not clickable',
             });
         },
+        iClickRejectButton: function () {
+            return this.waitFor({
+                controlType: 'sap.m.Button',
+                id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectSubPage--fe::table::toRetrofitObjects::LineItem::Auto::CustomAction::reject',
+                actions: new Press(),
+                errorMessage: 'Reject button not found or not clickable',
+            });
+        },
     },
     assertions: {
         iCheckTextById: function (sId: string, sValue: string) {
@@ -123,6 +131,37 @@ const customPageDefinitions = {
                     );
                 },
                 errorMessage: `Checking Implementation Status: ${statusText} with state ${statusState} -- Assertion Failed`,
+            });
+        },
+        iSeeRejectButton: function (available: string) {
+            return this.waitFor({
+                controlType: 'sap.m.Button',
+                id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectSubPage--fe::table::toRetrofitObjects::LineItem::Auto::CustomAction::reject',
+                success: function (oElement) {
+                    if (available === 'Available') {
+                        Opa5.assert.ok(oElement.getEnabled(), 'Checking Reject Button is enabled');
+                    } else {
+                        Opa5.assert.ok(
+                            !oElement.getEnabled(),
+                            'Checking Reject Button is disabled'
+                        );
+                    }
+                },
+                errorMessage: 'Reject Button not found or not clickable',
+            });
+        },
+        iCheckPopupWindowInfo: function (sTitle: string) {
+            return this.waitFor({
+                controlType: 'sap.m.Dialog',
+                success: function (oElements) {
+                    const oElement = oElements[0];
+                    Opa5.assert.equal(
+                        oElement.getTitle(),
+                        sTitle,
+                        'Checking popup title: ' + sTitle
+                    );
+                },
+                errorMessage: 'Popup with title: ' + sTitle + ' not found',
             });
         },
     },

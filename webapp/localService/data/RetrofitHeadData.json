@@ -17,7 +17,8 @@
         "targetTransportFeatureTitle": "target tr feature test title 1",
         "targetTransportFeatureUniversalId": "4-001",
         "sequenceDependency": "",
-        "toSequenceDependencies": [{ "predecessorTransportId": "" }]
+        "toSequenceDependencies": [{ "predecessorTransportId": "" }],
+        "isOpenAutoObjectExist": false
     },
     {
         "sourceTransportId": "SRC0000002",
@@ -37,7 +38,8 @@
         "targetTransportFeatureTitle": "target tr feature test title 2",
         "targetTransportFeatureUniversalId": "4-002",
         "sequenceDependency": "",
-        "toSequenceDependencies": [{ "predecessorTransportId": "" }]
+        "toSequenceDependencies": [{ "predecessorTransportId": "" }],
+        "isOpenAutoObjectExist": false
     },
     {
         "sourceTransportId": "SRC0000003",
@@ -57,7 +59,8 @@
         "targetTransportFeatureTitle": "target tr feature test title 3",
         "targetTransportFeatureUniversalId": "4-003",
         "sequenceDependency": "",
-        "toSequenceDependencies": [{ "predecessorTransportId": "" }]
+        "toSequenceDependencies": [{ "predecessorTransportId": "" }],
+        "isOpenAutoObjectExist": false
     },
     {
         "sourceTransportId": "SRC0000004",
@@ -77,7 +80,8 @@
         "targetTransportFeatureTitle": "target tr feature test title 3",
         "targetTransportFeatureUniversalId": "4-003",
         "sequenceDependency": "",
-        "toSequenceDependencies": [{ "predecessorTransportId": "" }]
+        "toSequenceDependencies": [{ "predecessorTransportId": "" }],
+        "isOpenAutoObjectExist": false
     },
     {
         "sourceTransportId": "SRC0000005",
@@ -97,7 +101,8 @@
         "targetTransportFeatureTitle": "target tr feature test title 3",
         "targetTransportFeatureUniversalId": "4-003",
         "sequenceDependency": "",
-        "toSequenceDependencies": [{ "predecessorTransportId": "" }]
+        "toSequenceDependencies": [{ "predecessorTransportId": "" }],
+        "isOpenAutoObjectExist": false
     },
     {
         "sourceTransportId": "SRC0000006",
@@ -117,7 +122,8 @@
         "targetTransportFeatureTitle": "target tr feature test title 3",
         "targetTransportFeatureUniversalId": "4-003",
         "sequenceDependency": "",
-        "toSequenceDependencies": [{ "predecessorTransportId": "" }]
+        "toSequenceDependencies": [{ "predecessorTransportId": "" }],
+        "isOpenAutoObjectExist": false
     },
     {
         "sourceTransportId": "SRC0000007",
@@ -137,7 +143,8 @@
         "targetTransportFeatureTitle": "target tr feature test title 3",
         "targetTransportFeatureUniversalId": "4-003",
         "sequenceDependency": "",
-        "toSequenceDependencies": [{ "predecessorTransportId": "" }]
+        "toSequenceDependencies": [{ "predecessorTransportId": "" }],
+        "isOpenAutoObjectExist": false
     },
     {
         "sourceTransportId": "SRC0000008",
@@ -157,7 +164,8 @@
         "targetTransportFeatureTitle": "target tr feature test title 3",
         "targetTransportFeatureUniversalId": "4-003",
         "sequenceDependency": "",
-        "toSequenceDependencies": [{ "predecessorTransportId": "" }]
+        "toSequenceDependencies": [{ "predecessorTransportId": "" }],
+        "isOpenAutoObjectExist": false
     },
     {
         "sourceTransportId": "SRC0000009",
@@ -177,7 +185,8 @@
         "targetTransportFeatureTitle": "target tr feature test title 3",
         "targetTransportFeatureUniversalId": "4-003",
         "sequenceDependency": "",
-        "toSequenceDependencies": [{ "predecessorTransportId": "" }]
+        "toSequenceDependencies": [{ "predecessorTransportId": "" }],
+        "isOpenAutoObjectExist": false
     },
     {
         "sourceTransportId": "SRC0000010",
@@ -197,7 +206,8 @@
         "targetTransportFeatureTitle": "target tr feature test title 3",
         "targetTransportFeatureUniversalId": "4-003",
         "sequenceDependency": "",
-        "toSequenceDependencies": [{ "predecessorTransportId": "" }]
+        "toSequenceDependencies": [{ "predecessorTransportId": "" }],
+        "isOpenAutoObjectExist": false
     },
     {
         "sourceTransportId": "SRC0000011",
@@ -217,7 +227,8 @@
         "targetTransportFeatureTitle": "target tr feature test title 3",
         "targetTransportFeatureUniversalId": "4-003",
         "sequenceDependency": "",
-        "toSequenceDependencies": [{ "predecessorTransportId": "" }]
+        "toSequenceDependencies": [{ "predecessorTransportId": "" }],
+        "isOpenAutoObjectExist": false
     },
     {
         "sourceTransportId": "SRC0000012",
@@ -237,7 +248,8 @@
         "targetTransportFeatureTitle": "target tr feature test title 3",
         "targetTransportFeatureUniversalId": "4-003",
         "sequenceDependency": "",
-        "toSequenceDependencies": [{ "predecessorTransportId": "" }]
+        "toSequenceDependencies": [{ "predecessorTransportId": "" }],
+        "isOpenAutoObjectExist": false
     },
     {
         "sourceTransportId": "SRC0000013",
@@ -257,7 +269,8 @@
         "targetTransportFeatureTitle": "target tr feature test title 3",
         "targetTransportFeatureUniversalId": "4-003",
         "sequenceDependency": "",
-        "toSequenceDependencies": [{ "predecessorTransportId": "" }]
+        "toSequenceDependencies": [{ "predecessorTransportId": "" }],
+        "isOpenAutoObjectExist": false
     },
     {
         "sourceTransportId": "SRC0000014",
@@ -277,7 +290,8 @@
         "targetTransportFeatureTitle": "target tr feature test title 3",
         "targetTransportFeatureUniversalId": "4-003",
         "sequenceDependency": "",
-        "toSequenceDependencies": [{ "predecessorTransportId": "" }]
+        "toSequenceDependencies": [{ "predecessorTransportId": "" }],
+        "isOpenAutoObjectExist": false
     },
     {
         "sourceTransportId": "SRC0000015",
@@ -297,7 +311,8 @@
         "targetTransportFeatureTitle": "target tr feature test title 3",
         "targetTransportFeatureUniversalId": "4-003",
         "sequenceDependency": "",
-        "toSequenceDependencies": [{ "predecessorTransportId": "" }]
+        "toSequenceDependencies": [{ "predecessorTransportId": "" }],
+        "isOpenAutoObjectExist": false
     },
     {
         "sourceTransportId": "SRC0000016",
@@ -317,7 +332,8 @@
         "targetTransportFeatureTitle": "target tr feature test title 3",
         "targetTransportFeatureUniversalId": "4-003",
         "sequenceDependency": "",
-        "toSequenceDependencies": [{ "predecessorTransportId": "" }]
+        "toSequenceDependencies": [{ "predecessorTransportId": "" }],
+        "isOpenAutoObjectExist": false
     },
     {
         "sourceTransportId": "SRC0000017",
@@ -337,7 +353,8 @@
         "targetTransportFeatureTitle": "target tr feature test title 3",
         "targetTransportFeatureUniversalId": "4-003",
         "sequenceDependency": "",
-        "toSequenceDependencies": [{ "predecessorTransportId": "" }]
+        "toSequenceDependencies": [{ "predecessorTransportId": "" }],
+        "isOpenAutoObjectExist": false
     },
     {
         "sourceTransportId": "SRC0000018",
@@ -357,7 +374,8 @@
         "targetTransportFeatureTitle": "target tr feature test title 3",
         "targetTransportFeatureUniversalId": "4-003",
         "sequenceDependency": "",
-        "toSequenceDependencies": [{ "predecessorTransportId": "" }]
+        "toSequenceDependencies": [{ "predecessorTransportId": "" }],
+        "isOpenAutoObjectExist": false
     },
     {
         "sourceTransportId": "SRC0000019",
@@ -377,7 +395,8 @@
         "targetTransportFeatureTitle": "target tr feature test title 3",
         "targetTransportFeatureUniversalId": "4-003",
         "sequenceDependency": "",
-        "toSequenceDependencies": [{ "predecessorTransportId": "" }]
+        "toSequenceDependencies": [{ "predecessorTransportId": "" }],
+        "isOpenAutoObjectExist": false
     },
     {
         "sourceTransportId": "SRC0000020",
@@ -397,7 +416,8 @@
         "targetTransportFeatureTitle": "target tr feature test title 3",
         "targetTransportFeatureUniversalId": "4-003",
         "sequenceDependency": "",
-        "toSequenceDependencies": [{ "predecessorTransportId": "" }]
+        "toSequenceDependencies": [{ "predecessorTransportId": "" }],
+        "isOpenAutoObjectExist": false
     },
     {
         "sourceTransportId": "SRC0000021",
@@ -417,7 +437,8 @@
         "targetTransportFeatureTitle": "target tr feature test title 3",
         "targetTransportFeatureUniversalId": "4-003",
         "sequenceDependency": "",
-        "toSequenceDependencies": [{ "predecessorTransportId": "" }]
+        "toSequenceDependencies": [{ "predecessorTransportId": "" }],  
+        "isOpenAutoObjectExist": false
     },
     {
         "sourceTransportId": "SRC0000022",
@@ -437,7 +458,8 @@
         "targetTransportFeatureTitle": "target tr feature test title 3",
         "targetTransportFeatureUniversalId": "4-003",
         "sequenceDependency": "",
-        "toSequenceDependencies": [{ "predecessorTransportId": "" }]
+        "toSequenceDependencies": [{ "predecessorTransportId": "" }],
+        "isOpenAutoObjectExist": false
     },
     {
         "sourceTransportId": "SRC0000023",
@@ -457,7 +479,8 @@
         "targetTransportFeatureTitle": "target tr feature test title 3",
         "targetTransportFeatureUniversalId": "4-003",
         "sequenceDependency": "",
-        "toSequenceDependencies": [{ "predecessorTransportId": "" }]
+        "toSequenceDependencies": [{ "predecessorTransportId": "" }],
+        "isOpenAutoObjectExist": false
     },
     {
         "sourceTransportId": "SRC0000024",
@@ -477,7 +500,8 @@
         "targetTransportFeatureTitle": "target tr feature test title 1",
         "targetTransportFeatureUniversalId": "4-001",
         "sequenceDependency": "",
-        "toSequenceDependencies": [{ "predecessorTransportId": "" }]
+        "toSequenceDependencies": [{ "predecessorTransportId": "" }],
+        "isOpenAutoObjectExist": false
     },
     {
         "sourceTransportId": "SRC0000025",
@@ -497,7 +521,8 @@
         "targetTransportFeatureTitle": "target tr feature test title 1",
         "targetTransportFeatureUniversalId": "4-001",
         "sequenceDependency": "",
-        "toSequenceDependencies": [{ "predecessorTransportId": "SRC0000024" }]
+        "toSequenceDependencies": [{ "predecessorTransportId": "SRC0000024" }],
+        "isOpenAutoObjectExist": true
     },
     {
         "sourceTransportId": "SRC0000026",
@@ -517,6 +542,7 @@
         "targetTransportFeatureTitle": "target tr feature test title 1",
         "targetTransportFeatureUniversalId": "4-001",
         "sequenceDependency": "",
-        "toSequenceDependencies": [{ "predecessorTransportId": "" }]
+        "toSequenceDependencies": [{ "predecessorTransportId": "" }],
+        "isOpenAutoObjectExist": true
     }
 ]

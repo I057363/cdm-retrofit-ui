@@ -59,7 +59,7 @@ Feature: Retrofit Project Detail feature
         Then I should see the Items table with columns
             | Source Transport / Type |
             | Source Feature          |
-            | Target Request          |
+            | Target Transport        |
             | Target Feature          |
             | Category                |
             | Sequence Dependency     |
@@ -71,7 +71,7 @@ Feature: Retrofit Project Detail feature
         Then I should see the Items table with columns
             | Source Transport / Type |
             | Source Feature          |
-            | Target Request          |
+            | Target Transport        |
             | Target Feature          |
             | Category                |
             | Sequence Dependency     |

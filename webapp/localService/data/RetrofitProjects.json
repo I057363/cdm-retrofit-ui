@@ -57,6 +57,6 @@
         "defaultWorkbenchTransportId": "TEST000007",
         "defaultWorkbenchTransportStatus": "Released",
         "defaultCustomizingTransportId": "TEST000008",
-        "defaultCustomizingTransportStatus": "Modifiable"
+        "defaultCustomizingTransportStatus": "CreationPending"
     }
 ]

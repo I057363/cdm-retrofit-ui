@@ -7,6 +7,7 @@ import MessageType from 'sap/ui/core/message/MessageType';
 import ModelHelper from '../../model/ModelHelper';
 import Fragment from 'sap/ui/core/Fragment';
 import Dialog from 'sap/m/Dialog';
+import MessageBox from 'sap/m/MessageBox';
 
 /**
  * @namespace com.sap.calm.imp.cdm.retrofit.ui.ext.controller
@@ -107,9 +108,30 @@ export default class RetrofitProjectDetail extends ControllerExtension {
         this._createFeatureDialog.close();
     }
 
+    private _showTransportPendingInfo(view): boolean {
+        const oBindingContext = view.getBindingContext();
+        const oDataModel = oBindingContext.getObject();
+        if (
+            oDataModel.defaultWorkbenchTransportStatus === 'CreationPending' ||
+            oDataModel.defaultCustomizingTransportStatus === 'CreationPending'
+        ) {
+            const i18nModel = view.getModel('i18n');
+            const resourceBundle = i18nModel?.getResourceBundle();
+            const message = resourceBundle.getText('transportCreationPending');
+            const title = resourceBundle.getText('informationTitle');
+            MessageBox.information(message, { title });
+            return true;
+        }
+        return false;
+    }
+
     public async openCreateFeatureDialog(): Promise<void> {
         // @ts-expect-error Fiori Elements runtime injects base
         const view = this.base.getView();
+        await view.getBindingContext().requestObject();
+        if (this._showTransportPendingInfo(view)) {
+            return;
+        }
         if (!this._createFeatureDialog) {
             const oDialog = await Fragment.load({
                 id: 'createFeatureDialogFragment',
@@ -144,6 +166,10 @@ export default class RetrofitProjectDetail extends ControllerExtension {
     public async openCreateTransportDialog(): Promise<void> {
         // @ts-expect-error Fiori Elements runtime injects base
         const view = this.base.getView();
+        await view.getBindingContext().requestObject();
+        if (this._showTransportPendingInfo(view)) {
+            return;
+        }
         if (!this._createTransportDialog) {
             const oDialog = await Fragment.load({
                 id: 'createTransportDialogFragment',

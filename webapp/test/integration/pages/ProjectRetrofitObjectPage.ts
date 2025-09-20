@@ -132,6 +132,19 @@ const customPageDefinitions = {
                 success: function (oElement) {
                     if (available === 'Available') {
                         Opa5.assert.ok(oElement.getEnabled(), 'Checking Reject Button is enabled');
+                        new Press().executeOn(oElement);
+
+                        this.waitFor({
+                            controlType: 'sap.m.Dialog',
+                            success: function (oDialogs) {
+                                const oDialog = oDialogs[0];
+                                Opa5.assert.equal(
+                                    oDialog.getTitle(),
+                                    'Reject',
+                                    'Checking popup title: Reject'
+                                );
+                            },
+                        });
                     } else {
                         Opa5.assert.ok(
                             !oElement.getEnabled(),

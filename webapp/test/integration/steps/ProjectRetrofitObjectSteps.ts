@@ -247,7 +247,7 @@ export default class ProjectRetrofitObjectSteps {
 
         steps.register(
             /^I could see reject button is '(.*)'$/,
-            function (available: string, _Given, When, Then) {
+            function (available: string, _Given, _When, Then) {
                 Then.onProjectRetrofitObjectPage.iSeeRejectButton(available);
             }
         );

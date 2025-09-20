@@ -248,12 +248,14 @@ export default class ProjectRetrofitObjectSteps {
         steps.register(
             /^I could see reject button is '(.*)'$/,
             function (available: string, _Given, _When, Then) {
+                _When.onProjectRetrofitObjectPage.iClickFullScreenButton();
                 Then.onProjectRetrofitObjectPage.iSeeRejectButton(available);
             }
         );
 
-        steps.register(/^I click reject button$/, function (Given) {
-            Given.onProjectRetrofitObjectPage.iClickRejectButton();
+        steps.register(/^I click reject button$/, function (_Given, _When) {
+            _Given.onProjectRetrofitObjectPage.iClickFullScreenButton();
+            _When.onProjectRetrofitObjectPage.iClickRejectButton();
         });
 
         steps.register(

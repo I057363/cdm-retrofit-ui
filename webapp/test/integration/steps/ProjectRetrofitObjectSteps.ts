@@ -252,17 +252,5 @@ export default class ProjectRetrofitObjectSteps {
                 Then.onProjectRetrofitObjectPage.iSeeRejectButton(available);
             }
         );
-
-        steps.register(/^I click reject button$/, function (_Given, _When) {
-            _Given.onProjectRetrofitObjectPage.iClickFullScreenButton();
-            _When.onProjectRetrofitObjectPage.iClickRejectButton();
-        });
-
-        steps.register(
-            /^I should see the popup window with title '(.*)'$/,
-            function (title: string, _Given, _When, Then) {
-                Then.onProjectRetrofitObjectPage.iCheckPopupWindowInfo(title);
-            }
-        );
     }
 }

@@ -287,5 +287,59 @@ export default class ProjectDetailSteps {
                 Given.onProjectDetailPage.onTable('Retrofit Items').iPressRow(parsedLineNumber - 1);
             },
         );
+        steps.register(
+            /^I select the line '(.*)' from Items table in the project detail page$/,
+            function (lineNumber: string, Given) {
+                const parsedLineNumber = Number(lineNumber);
+                if (
+                    isNaN(parsedLineNumber) ||
+                    !Number.isInteger(parsedLineNumber) ||
+                    parsedLineNumber <= 0
+                ) {
+                    throw new Error(
+                        `Invalid line number: "${lineNumber}". Please provide a positive integer greater than 0.`,
+                    );
+                }
+
+                Given.onProjectDetailPage
+                    .onTable('Retrofit Items')
+                    .iSelectRows(parsedLineNumber - 1);
+            },
+        );
+        steps.register(
+            /^I unselect the line '(.*)' from Items table in the project detail page$/,
+            function (lineNumber: string, Given) {
+                const parsedLineNumber = Number(lineNumber);
+                if (
+                    isNaN(parsedLineNumber) ||
+                    !Number.isInteger(parsedLineNumber) ||
+                    parsedLineNumber <= 0
+                ) {
+                    throw new Error(
+                        `Invalid line number: "${lineNumber}". Please provide a positive integer greater than 0.`,
+                    );
+                }
+
+                Given.onProjectDetailPage
+                    .onTable('Retrofit Items')
+                    .iSelectRows(parsedLineNumber - 1);
+            },
+        );
+        steps.register(
+            /^I see the action '(.*)' is enabled$/,
+            function (actionName: string, Give, _When, Then) {
+                Then.onProjectDetailPage
+                    .onTable('Retrofit Items')
+                    .iCheckAction(actionName, { visible: true, enabled: true });
+            },
+        );
+        steps.register(
+            /^I see the action '(.*)' is disabled$/,
+            function (actionName: string, Give, _When, Then) {
+                Then.onProjectDetailPage
+                    .onTable('Retrofit Items')
+                    .iCheckAction(actionName, { visible: true, enabled: false });
+            },
+        );
     }
 }

@@ -165,4 +165,37 @@ Feature: Retrofit Project Detail feature
         Then I should see the project detail page
         When I click create button
         Then I should see transport is disabled
-
+    @CALMBUILDPRODUCTBACKLOG-83641
+    Scenario: Check start retrofit action
+        Given I open the application
+        Then I should see the project list page with the table contents
+            | projectName                        | targetTenant | openRetrofitCount |
+            | CN Test project 1                  | O13.100      | 10                |
+            | CN Test project 1                  | I19.100      | 5                 |
+            | CN Test project 2                  | I19.200      | 100               |
+            | Start Retrofit Test Source Project | II20.300     | 9                 |
+        When I click the line with title 'Start Retrofit Test Source Project' and target system 'II20.300' from list table in the project list page
+        Then I should see the project detail page
+        When I select the line '1' from Items table in the project detail page
+        Then I see the action 'Start Retrofit' is enabled
+        When I unselect the line '1' from Items table in the project detail page
+        And I select the line '2' from Items table in the project detail page
+        Then I see the action 'Start Retrofit' is enabled
+        When I unselect the line '2' from Items table in the project detail page
+        And I select the line '3' from Items table in the project detail page
+        Then I see the action 'Start Retrofit' is disabled
+        When I unselect the line '3' from Items table in the project detail page
+        And I select the line '4' from Items table in the project detail page
+        Then I see the action 'Start Retrofit' is disabled
+        When I unselect the line '4' from Items table in the project detail page
+        And I select the line '5' from Items table in the project detail page
+        Then I see the action 'Start Retrofit' is disabled
+        When I unselect the line '5' from Items table in the project detail page
+        And I select the line '6' from Items table in the project detail page
+        Then I see the action 'Start Retrofit' is disabled
+        When I unselect the line '6' from Items table in the project detail page
+        And I select the line '7' from Items table in the project detail page
+        Then I see the action 'Start Retrofit' is disabled
+        When I unselect the line '7' from Items table in the project detail page
+        And I select the line '8' from Items table in the project detail page
+        Then I see the action 'Start Retrofit' is enabled

@@ -488,6 +488,18 @@
                 <AnnotationPath>@UI.LineItem</AnnotationPath>
               </Collection>
             </PropertyValue>
+            <PropertyValue Property="SortOrder">
+              <Collection>
+                <Record Type="Common.SortOrderType">
+                  <PropertyValue Property="Property" PropertyPath="projectName"/>
+                  <PropertyValue Property="Descending" Bool="false"/>
+                </Record>
+                <Record Type="Common.SortOrderType">
+                  <PropertyValue Property="Property" PropertyPath="targetTenant"/>
+                  <PropertyValue Property="Descending" Bool="false"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
           </Record>
         </Annotation>
         <Annotation Term="Common.SideEffects" Qualifier="RefreshTargetFeature">
@@ -575,6 +587,18 @@
             <PropertyValue Property="Visualizations">
               <Collection>
                 <AnnotationPath>@UI.LineItem</AnnotationPath>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="SortOrder">
+              <Collection>
+                <Record Type="Common.SortOrderType">
+                  <PropertyValue Property="Property" PropertyPath="projectName"/>
+                  <PropertyValue Property="Descending" Bool="false"/>
+                </Record>
+                <Record Type="Common.SortOrderType">
+                  <PropertyValue Property="Property" PropertyPath="targetTenant"/>
+                  <PropertyValue Property="Descending" Bool="false"/>
+                </Record>
               </Collection>
             </PropertyValue>
           </Record>
@@ -1281,6 +1305,7 @@
             </Or>
             <Ne>
               <Path>targetTransportId</Path>
+              <Null/>
             </Ne>
             <Ne>
               <Path>targetTransportId</Path>
@@ -1514,7 +1539,7 @@
               <PropertyValue Property="Value" Path="programId"/>
               <Annotation Term="HTML5.CssDefaults">
                 <Record Type="HTML5.CssDefaultsType">
-                  <PropertyValue Property="width" String="10em"/>
+                  <PropertyValue Property="width" String="7em"/>
                 </Record>
               </Annotation>
             </Record>
@@ -1538,7 +1563,7 @@
               <PropertyValue Property="Value" Path="targetTransportId"/>
               <Annotation Term="HTML5.CssDefaults">
                 <Record Type="HTML5.CssDefaultsType">
-                  <PropertyValue Property="width" String="15em"/>
+                  <PropertyValue Property="width" String="9em"/>
                 </Record>
               </Annotation>
               <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/>
@@ -1660,7 +1685,7 @@
               <PropertyValue Property="Value" Path="programId"/>
               <Annotation Term="HTML5.CssDefaults">
                 <Record Type="HTML5.CssDefaultsType">
-                  <PropertyValue Property="width" String="10em"/>
+                  <PropertyValue Property="width" String="7em"/>
                 </Record>
               </Annotation>
             </Record>
@@ -1684,7 +1709,7 @@
               <PropertyValue Property="Value" Path="targetTransportId"/>
               <Annotation Term="HTML5.CssDefaults">
                 <Record Type="HTML5.CssDefaultsType">
-                  <PropertyValue Property="width" String="15em"/>
+                  <PropertyValue Property="width" String="9em"/>
                 </Record>
               </Annotation>
               <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/>

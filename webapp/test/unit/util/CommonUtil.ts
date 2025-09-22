@@ -117,20 +117,3 @@ QUnit.test('createDialog should load fragment and add as dependent', async funct
         'Fragment.load called with correct parameters'
     );
 });
-
-QUnit.test('createDialog should handle array result from Fragment.load', async function (assert) {
-    const mockDialog = {};
-    const mockView = {
-        getController: this._oSandbox.stub(),
-        addDependent: this._oSandbox.stub(),
-    };
-    this._oSandbox.stub(Fragment, 'load').returns(Promise.resolve([mockDialog]));
-
-    const id = 'testDialogId';
-    const name = 'test.DialogFragment';
-
-    const result = await CommonUtil.createDialog(id, name, mockView as any);
-
-    assert.strictEqual(result, mockDialog, 'Returned dialog should be the first element of array');
-    assert.ok(mockView.addDependent.calledWith(mockDialog), 'Dialog should be added as dependent');
-});

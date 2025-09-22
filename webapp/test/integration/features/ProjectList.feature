@@ -6,19 +6,21 @@ Feature: Retrofit Project List feature
         Then I should see the filter 'openRetrofitCountFilterMultiComboBox' with below items
             | yes |
         Then I should see the project list page with the table contents
-            | projectName       | targetTenant | openRetrofitCount |
-            | CN Test project 1 | O13.100      | 10                |
-            | CN Test project 1 | I19.100      | 5                 |
-            | CN Test project 2 | I19.200      | 100               |
+            | projectName                        | targetTenant | openRetrofitCount |
+            | CN Test project 1                  | O13.100      | 10                |
+            | CN Test project 1                  | I19.100      | 5                 |
+            | CN Test project 2                  | I19.200      | 100               |
+            | Start Retrofit Test Source Project | II20.300     | 9                 |
         And I select the filter 'openRetrofitCountFilterMultiComboBox' with below items
             | yes |
             | no  |
         Then I should see the project list page with the table contents
-            | projectName       | targetTenant | openRetrofitCount |
-            | CN Test project 1 | O13.100      | 10                |
-            | CN Test project 1 | I19.100      | 5                 |
-            | CN Test project 2 | I19.100      | 0                 |
-            | CN Test project 2 | I19.200      | 100               |
+            | projectName                        | targetTenant | openRetrofitCount |
+            | CN Test project 1                  | O13.100      | 10                |
+            | CN Test project 1                  | I19.100      | 5                 |
+            | CN Test project 2                  | I19.100      | 0                 |
+            | CN Test project 2                  | I19.200      | 100               |
+            | Start Retrofit Test Source Project | II20.300     | 9                 |
         And I select the filter 'openRetrofitCountFilterMultiComboBox' with below items
             | no |
         Then I should see the project list page with the table contents
@@ -26,11 +28,13 @@ Feature: Retrofit Project List feature
             | CN Test project 2 | I19.100      | 0                 |
         And I clear the filter 'openRetrofitCountFilterMultiComboBox'
         Then I should see the project list page with the table contents
-            | projectName       | targetTenant | openRetrofitCount |
-            | CN Test project 1 | O13.100      | 10                |
-            | CN Test project 1 | I19.100      | 5                 |
-            | CN Test project 2 | I19.100      | 0                 |
-            | CN Test project 2 | I19.200      | 100               |
+            | projectName                        | targetTenant | openRetrofitCount |
+            | CN Test project 1                  | O13.100      | 10                |
+            | CN Test project 1                  | I19.100      | 5                 |
+            | CN Test project 2                  | I19.100      | 0                 |
+            | CN Test project 2                  | I19.200      | 100               |
+            | Start Retrofit Test Source Project | II20.300     | 9                 |
+
 
     @CALMBUILDPRODUCTBACKLOG-83094
     Scenario: Check Target System filter in project list page

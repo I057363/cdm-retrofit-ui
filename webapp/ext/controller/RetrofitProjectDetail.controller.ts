@@ -6,7 +6,7 @@ import Message from 'sap/ui/core/message/Message';
 import MessageType from 'sap/ui/core/message/MessageType';
 import ModelHelper from '../../model/ModelHelper';
 import Dialog from 'sap/m/Dialog';
-import { DialogFragment } from '../../constant/DialogFragment';
+import DialogFragment from '../../constant/DialogFragment';
 
 /**
  * @namespace com.sap.calm.imp.cdm.retrofit.ui.ext.controller

@@ -1,4 +1,7 @@
-export class DialogFragment {
+/**
+ * @namespace com.sap.calm.imp.cdm.retrofit.ui.constant
+ */
+export default class DialogFragment {
     public static readonly CREATE_FEATURE = {
         id: 'createFeatureDialogFragment',
         name: 'com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.CreateFeatureDialog',

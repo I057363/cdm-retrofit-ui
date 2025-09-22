@@ -5,7 +5,7 @@ import JSONModel from 'sap/ui/model/json/JSONModel';
 import Messaging from 'com/sap/calm/imp/cdm/retrofit/ui/util/Messaging';
 import ControllerExtension from 'sap/ui/core/mvc/ControllerExtension';
 import Fragment from 'sap/ui/core/Fragment';
-import View from 'sap/ui/vk/View';
+import View from 'sap/ui/core/mvc/View';
 
 QUnit.module('CommonUtil Unit Test', {
     before: () => {},

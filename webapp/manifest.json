@@ -313,7 +313,7 @@
                                         },
                                         "targetTransportId": {
                                             "header": "{i18n>items.targetTransport}",
-                                            "width": "8em",
+                                            "width": "12em",
                                             "importance": "High",
                                             "properties": ["targetTransportId"],
                                             "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.ItemsTargetTransportColumn",
@@ -365,7 +365,7 @@
                                         },
                                         "status": {
                                             "header": "{i18n>items.status}",
-                                            "width": "5em",
+                                            "width": "12em",
                                             "importance": "High",
                                             "properties": ["status"],
                                             "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.ItemsRetrofitStatusColumn",
@@ -464,6 +464,8 @@
                                         },
                                         "targetTransportId": {
                                             "header": "{i18n>items.targetTransport}",
+                                            "width": "12em",
+                                            "importance": "High",
                                             "properties": ["targetTransportId"],
                                             "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.ObjectsTargetTransportColumnManual",
                                             "position": {
@@ -474,7 +476,7 @@
                                         },
                                         "sequenceDependency": {
                                             "header": "{i18n>items.sequenceDependency}",
-                                            "width": "12em",
+                                            "width": "18em",
                                             "importance": "High",
                                             "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.ItemsSequenceDependenceColumn",
                                             "position": {
@@ -553,6 +555,8 @@
                                         },
                                         "targetTransportId": {
                                             "header": "{i18n>items.targetTransport}",
+                                            "width": "12em",
+                                            "importance": "High",
                                             "properties": ["targetTransportId"],
                                             "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.ObjectsTargetTransportColumnAuto",
                                             "position": {
@@ -563,7 +567,7 @@
                                         },
                                         "sequenceDependency": {
                                             "header": "{i18n>items.sequenceDependency}",
-                                            "width": "12em",
+                                            "width": "18em",
                                             "importance": "High",
                                             "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.ItemsSequenceDependenceColumn",
                                             "position": {

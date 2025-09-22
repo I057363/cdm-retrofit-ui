@@ -5,8 +5,8 @@ import ControllerExtension from 'sap/ui/core/mvc/ControllerExtension';
 import Message from 'sap/ui/core/message/Message';
 import MessageType from 'sap/ui/core/message/MessageType';
 import ModelHelper from '../../model/ModelHelper';
-import Fragment from 'sap/ui/core/Fragment';
 import Dialog from 'sap/m/Dialog';
+import { DialogFragment } from '../../constant/DialogFragment';
 
 /**
  * @namespace com.sap.calm.imp.cdm.retrofit.ui.ext.controller
@@ -112,14 +112,11 @@ export default class RetrofitProjectDetail extends ControllerExtension {
         // @ts-expect-error Fiori Elements runtime injects base
         const view = this.base.getView();
         if (!this._createFeatureDialog) {
-            const oDialog = await Fragment.load({
-                id: 'createFeatureDialogFragment',
-                name: 'com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.CreateFeatureDialog',
-                controller: view.getController(),
-            });
-            const dialog = Array.isArray(oDialog) ? oDialog[0] : oDialog;
-            this._createFeatureDialog = dialog as Dialog;
-            view.addDependent(this._createFeatureDialog);
+            this._createFeatureDialog = await CommonUtil.createDialog(
+                DialogFragment.CREATE_FEATURE.id,
+                DialogFragment.CREATE_FEATURE.name,
+                view
+            );
             this._createFeatureDialog.open();
         } else {
             this._createFeatureDialog.open();
@@ -146,14 +143,11 @@ export default class RetrofitProjectDetail extends ControllerExtension {
         // @ts-expect-error Fiori Elements runtime injects base
         const view = this.base.getView();
         if (!this._createTransportDialog) {
-            const oDialog = await Fragment.load({
-                id: 'createTransportDialogFragment',
-                name: 'com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.CreateTransportDialog',
-                controller: view.getController(),
-            });
-            const dialog = Array.isArray(oDialog) ? oDialog[0] : oDialog;
-            this._createTransportDialog = dialog as Dialog;
-            view.addDependent(this._createTransportDialog);
+            this._createTransportDialog = await CommonUtil.createDialog(
+                DialogFragment.CREATE_TRANSPORT.id,
+                DialogFragment.CREATE_TRANSPORT.name,
+                view
+            );
             this._createTransportDialog.open();
         } else {
             this._createTransportDialog.open();
@@ -178,14 +172,11 @@ export default class RetrofitProjectDetail extends ControllerExtension {
         // @ts-expect-error Fiori Elements runtime injects base
         const view = this.base.getView();
         if (!this._rejectDialog) {
-            const oDialog = await Fragment.load({
-                id: 'rejectDialogFragment',
-                name: 'com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.RejectDialog',
-                controller: view.getController(),
-            });
-            const dialog = Array.isArray(oDialog) ? oDialog[0] : oDialog;
-            this._rejectDialog = dialog as Dialog;
-            view.addDependent(this._rejectDialog);
+            this._rejectDialog = await CommonUtil.createDialog(
+                DialogFragment.REJECT_AUTO.id,
+                DialogFragment.REJECT_AUTO.name,
+                view
+            );
             this._rejectDialog.open();
         } else {
             this._rejectDialog.open();

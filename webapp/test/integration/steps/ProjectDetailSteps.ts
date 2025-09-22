@@ -327,7 +327,7 @@ export default class ProjectDetailSteps {
         );
         steps.register(
             /^I see the action '(.*)' is enabled$/,
-            function (actionName: string, Give, _When, Then) {
+            function (actionName: string, _Give, _When, Then) {
                 Then.onProjectDetailPage
                     .onTable('Retrofit Items')
                     .iCheckAction(actionName, { visible: true, enabled: true });
@@ -335,7 +335,7 @@ export default class ProjectDetailSteps {
         );
         steps.register(
             /^I see the action '(.*)' is disabled$/,
-            function (actionName: string, Give, _When, Then) {
+            function (actionName: string, _Give, _When, Then) {
                 Then.onProjectDetailPage
                     .onTable('Retrofit Items')
                     .iCheckAction(actionName, { visible: true, enabled: false });

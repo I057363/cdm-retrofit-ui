@@ -60,7 +60,10 @@ const RETROFIT_CATEGORY_REASON_TEXT_MAPPING = new Map([
     [RetrofitCategoryReason.RECATEGORIZATION_FAILED, 'retrofit.categoryReason.005'],
     [RetrofitCategoryReason.CATEGORIZATION_RESULT_CHANGED, 'retrofit.categoryReason.006'],
     [RetrofitCategoryReason.IMPORT_TOC_FAILED, 'retrofit.categoryReason.007'],
-    [RetrofitCategoryReason.ADJUST_ORIGINAL_SYSTEM_FOR_OBJECT_FAILED, 'retrofit.categoryReason.008'],
+    [
+        RetrofitCategoryReason.ADJUST_ORIGINAL_SYSTEM_FOR_OBJECT_FAILED,
+        'retrofit.categoryReason.008',
+    ],
     [RetrofitCategoryReason.COPY_OBJECT_TO_TARGET_TR_FAILED, 'retrofit.categoryReason.009'],
 ]);
 
@@ -113,6 +116,7 @@ export default {
         status: TransportRequestStatus,
         tempTransportId: string,
         targetTenant: string,
+        defFeatureId: string,
     ): string {
         if (status) {
             const statusI18n = TRANSPORT_STATUS_I18N_MAPPING.get(status);
@@ -125,7 +129,7 @@ export default {
                 targetTenant ? targetTenant.replace('.', '~') : '',
             );
         }
-        if (CommonUtil.isUUID(tempTransportId)) {
+        if (CommonUtil.isUUID(tempTransportId) && defFeatureId != null && defFeatureId != '') {
             return this.oBundle.getText(
                 TRANSPORT_STATUS_I18N_MAPPING.get(TransportRequestStatus.CREATION_PENDING),
             );

@@ -8,7 +8,7 @@
         emptyIndicatorMode="On"
         id="defaultCustomizingTransportStatus"
         class="sapMObjectStatusLongText"
-        text="{parts: [{path: 'defaultCustomizingTransportStatus', targetType:'any'}, {path:'defaultCustomizingTempTransportId', targetType:'any'}, {path:'targetTenant'}  ], formatter: 'formatter.formatTransportStateText'}"
+        text="{parts: [{path: 'defaultCustomizingTransportStatus', targetType:'any'}, {path:'defaultCustomizingTempTransportId', targetType:'any'}, {path:'targetTenant'}, {path:'defaultTargetFeatureId', targetType:'any'}  ], formatter: 'formatter.formatTransportStateText'}"
         stateAnnouncementText=""
         state="{parts: [{path: 'defaultCustomizingTransportStatus', targetType:'any'},{path:'defaultCustomizingTempTransportId', targetType:'any'} ], formatter: 'formatter.formatTransportValueState'}"
     />

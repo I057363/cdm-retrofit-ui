@@ -112,8 +112,12 @@ export default class RetrofitProjectDetail extends ControllerExtension {
         const oBindingContext = view.getBindingContext();
         const oDataModel = oBindingContext.getObject();
         if (
-            oDataModel.defaultWorkbenchTransportStatus === 'CreationPending' ||
-            oDataModel.defaultCustomizingTransportStatus === 'CreationPending'
+            (oDataModel.defaultWorkbenchTempTransportId != null &&
+                oDataModel.defaultWorkbenchTransportId === null &&
+                oDataModel.defaultWorkbenchCreationErrorMessage === null) ||
+            (oDataModel.defaultCustomizingTempTransportId != null &&
+                oDataModel.defaultCustomizingTransportId === null &&
+                oDataModel.defaultCustomizingCreationErrorMessage === null)
         ) {
             const i18nModel = view.getModel('i18n');
             const resourceBundle = i18nModel?.getResourceBundle();

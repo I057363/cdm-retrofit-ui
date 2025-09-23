@@ -117,10 +117,8 @@ export default class RetrofitProjectDetail extends ControllerExtension {
                 DialogFragment.CREATE_FEATURE.name,
                 view
             );
-            this._createFeatureDialog.open();
-        } else {
-            this._createFeatureDialog.open();
         }
+        this._createFeatureDialog.open();
     }
 
     public async onCreateTransportOKBtnPress(): Promise<void> {
@@ -148,10 +146,8 @@ export default class RetrofitProjectDetail extends ControllerExtension {
                 DialogFragment.CREATE_TRANSPORT.name,
                 view
             );
-            this._createTransportDialog.open();
-        } else {
-            this._createTransportDialog.open();
         }
+        this._createTransportDialog.open();
     }
 
     public async onRejectOKBtnPress(): Promise<void> {
@@ -177,9 +173,7 @@ export default class RetrofitProjectDetail extends ControllerExtension {
                 DialogFragment.REJECT_AUTO.name,
                 view
             );
-            this._rejectDialog.open();
-        } else {
-            this._rejectDialog.open();
         }
+        this._rejectDialog.open();
     }
 }

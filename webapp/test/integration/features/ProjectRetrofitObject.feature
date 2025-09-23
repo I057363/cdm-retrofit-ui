@@ -304,7 +304,7 @@ Feature: Retrofit Project objects
         Then I should see the 'Auto' table with '0' lines
 
     @CALMBUILDPRODUCTBACKLOG-89047
-    Scenario: Check reject button is available in Automatic table
+    Scenario: Check Reject button is available in Automatic table
         Given I open the application
         Then I should see the project list page with the table contents
             | projectName                        | targetTenant | openRetrofitCount |
@@ -325,7 +325,7 @@ Feature: Retrofit Project objects
         Then I could see reject button is 'Available'
 
     @CALMBUILDPRODUCTBACKLOG-89047
-    Scenario: Check reject button is not available in Automatic table
+    Scenario: Check Reject button is not available in Automatic table
         Given I open the application
         Then I should see the project list page with the table contents
             | projectName                        | targetTenant | openRetrofitCount |

@@ -21,7 +21,8 @@
             {
                 "predecessorTransportId": ""
             }
-        ]
+        ],
+        "isOpenAutoObjectExist": false
     },
     {
         "sourceTransportId": "SRC0000002",
@@ -45,7 +46,8 @@
             {
                 "predecessorTransportId": ""
             }
-        ]
+        ],
+        "isOpenAutoObjectExist": false
     },
     {
         "sourceTransportId": "SRC0000003",
@@ -69,7 +71,8 @@
             {
                 "predecessorTransportId": ""
             }
-        ]
+        ],
+        "isOpenAutoObjectExist": false
     },
     {
         "sourceTransportId": "SRC0000004",
@@ -93,7 +96,8 @@
             {
                 "predecessorTransportId": ""
             }
-        ]
+        ],
+        "isOpenAutoObjectExist": false
     },
     {
         "sourceTransportId": "SRC0000005",
@@ -117,7 +121,8 @@
             {
                 "predecessorTransportId": ""
             }
-        ]
+        ],
+        "isOpenAutoObjectExist": false
     },
     {
         "sourceTransportId": "SRC0000006",
@@ -141,7 +146,8 @@
             {
                 "predecessorTransportId": ""
             }
-        ]
+        ],
+        "isOpenAutoObjectExist": false
     },
     {
         "sourceTransportId": "SRC0000007",
@@ -165,7 +171,8 @@
             {
                 "predecessorTransportId": ""
             }
-        ]
+        ],
+        "isOpenAutoObjectExist": false
     },
     {
         "sourceTransportId": "SRC0000008",
@@ -189,7 +196,8 @@
             {
                 "predecessorTransportId": ""
             }
-        ]
+        ],
+        "isOpenAutoObjectExist": false
     },
     {
         "sourceTransportId": "SRC0000009",
@@ -213,7 +221,8 @@
             {
                 "predecessorTransportId": ""
             }
-        ]
+        ],
+        "isOpenAutoObjectExist": false
     },
     {
         "sourceTransportId": "SRC0000010",
@@ -237,7 +246,8 @@
             {
                 "predecessorTransportId": ""
             }
-        ]
+        ],
+        "isOpenAutoObjectExist": false
     },
     {
         "sourceTransportId": "SRC0000011",
@@ -261,7 +271,8 @@
             {
                 "predecessorTransportId": ""
             }
-        ]
+        ],
+        "isOpenAutoObjectExist": false
     },
     {
         "sourceTransportId": "SRC0000012",
@@ -285,7 +296,8 @@
             {
                 "predecessorTransportId": ""
             }
-        ]
+        ],
+        "isOpenAutoObjectExist": false
     },
     {
         "sourceTransportId": "SRC0000013",
@@ -309,7 +321,8 @@
             {
                 "predecessorTransportId": ""
             }
-        ]
+        ],
+        "isOpenAutoObjectExist": false
     },
     {
         "sourceTransportId": "SRC0000014",
@@ -333,7 +346,8 @@
             {
                 "predecessorTransportId": ""
             }
-        ]
+        ],
+        "isOpenAutoObjectExist": false
     },
     {
         "sourceTransportId": "SRC0000015",
@@ -357,7 +371,8 @@
             {
                 "predecessorTransportId": ""
             }
-        ]
+        ],
+        "isOpenAutoObjectExist": false
     },
     {
         "sourceTransportId": "SRC0000016",
@@ -381,7 +396,8 @@
             {
                 "predecessorTransportId": ""
             }
-        ]
+        ],
+        "isOpenAutoObjectExist": false
     },
     {
         "sourceTransportId": "SRC0000017",
@@ -405,7 +421,8 @@
             {
                 "predecessorTransportId": ""
             }
-        ]
+        ],
+        "isOpenAutoObjectExist": false
     },
     {
         "sourceTransportId": "SRC0000018",
@@ -429,7 +446,8 @@
             {
                 "predecessorTransportId": ""
             }
-        ]
+        ],
+        "isOpenAutoObjectExist": false
     },
     {
         "sourceTransportId": "SRC0000019",
@@ -453,7 +471,8 @@
             {
                 "predecessorTransportId": ""
             }
-        ]
+        ],
+        "isOpenAutoObjectExist": false
     },
     {
         "sourceTransportId": "SRC0000020",
@@ -477,7 +496,8 @@
             {
                 "predecessorTransportId": ""
             }
-        ]
+        ],
+        "isOpenAutoObjectExist": false
     },
     {
         "sourceTransportId": "SRC0000021",
@@ -501,7 +521,8 @@
             {
                 "predecessorTransportId": ""
             }
-        ]
+        ],  
+        "isOpenAutoObjectExist": false
     },
     {
         "sourceTransportId": "SRC0000022",
@@ -525,7 +546,8 @@
             {
                 "predecessorTransportId": ""
             }
-        ]
+        ],
+        "isOpenAutoObjectExist": false
     },
     {
         "sourceTransportId": "SRC0000023",
@@ -549,7 +571,8 @@
             {
                 "predecessorTransportId": ""
             }
-        ]
+        ],
+        "isOpenAutoObjectExist": false
     },
     {
         "sourceTransportId": "SRC0000024",
@@ -558,7 +581,7 @@
         "sourceProjectId": "81d586ca-10da-58f1-8155-ba3f087f2314",
         "targetTransportId": "TAR000001",
         "category": "Manual",
-        "status": "WaitForCategorization",
+        "status": "Open",
         "sourceTransportType": "Workbench",
         "sourceTransportDescription": "source tr test description 1",
         "sourceTransportFeatureId": "81d586ca-10da-58f1-8155-0000000001",
@@ -573,7 +596,8 @@
             {
                 "predecessorTransportId": ""
             }
-        ]
+        ],
+        "isOpenAutoObjectExist": false
     },
     {
         "sourceTransportId": "SRC0000025",
@@ -582,7 +606,7 @@
         "sourceProjectId": "81d586ca-10da-58f1-8155-ba3f087f2314",
         "targetTransportId": "TAR000001",
         "category": "Auto",
-        "status": "WaitForCategorization",
+        "status": "Open",
         "sourceTransportType": "Workbench",
         "sourceTransportDescription": "source tr test description 2",
         "sourceTransportFeatureId": "81d586ca-10da-58f1-8155-0000000001",
@@ -597,7 +621,8 @@
             {
                 "predecessorTransportId": "SRC0000024"
             }
-        ]
+        ],
+        "isOpenAutoObjectExist": true
     },
     {
         "sourceTransportId": "SRC0000026",
@@ -606,7 +631,7 @@
         "sourceProjectId": "81d586ca-10da-58f1-8155-ba3f087f2314",
         "targetTransportId": "TAR000001",
         "category": "Mixed",
-        "status": "WaitForCategorization",
+        "status": "RetrofitStarted",
         "sourceTransportType": "Workbench",
         "sourceTransportDescription": "source tr test description 3",
         "sourceTransportFeatureId": "81d586ca-10da-58f1-8155-0000000001",
@@ -621,7 +646,8 @@
             {
                 "predecessorTransportId": ""
             }
-        ]
+        ],
+        "isOpenAutoObjectExist": true
     },
     {
         "sourceTransportId": "SRC0000027",

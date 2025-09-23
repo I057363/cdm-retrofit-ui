@@ -4,6 +4,8 @@ import { URLHelper } from 'sap/m/library';
 import JSONModel from 'sap/ui/model/json/JSONModel';
 import Messaging from 'com/sap/calm/imp/cdm/retrofit/ui/util/Messaging';
 import ControllerExtension from 'sap/ui/core/mvc/ControllerExtension';
+import Fragment from 'sap/ui/core/Fragment';
+import View from 'sap/ui/core/mvc/View';
 
 QUnit.module('CommonUtil Unit Test', {
     before: () => {},
@@ -90,4 +92,34 @@ QUnit.test('isUUID should return boolean to valid UUID', function (assert) {
     const invalidUUID = 'invalid-uuid';
     const resultInvalid = CommonUtil.isUUID(invalidUUID);
     assert.notOk(resultInvalid, 'isUUID should return false for invalid UUID');
+});
+
+QUnit.test('createDialog should load fragment and add as dependent', async function (assert) {
+    const mockDialog = {};
+    const mockView = {
+        getController: this._oSandbox.stub(),
+        addDependent: this._oSandbox.stub(),
+    } as unknown as View;
+    const fragmentLoadStub = this._oSandbox
+        .stub(Fragment, 'load')
+        .returns(Promise.resolve(mockDialog));
+
+    const id = 'testDialogId';
+    const name = 'test.DialogFragment';
+
+    const result = await CommonUtil.createDialog(id, name, mockView);
+
+    assert.strictEqual(result, mockDialog, 'Returned dialog should be the loaded fragment');
+    assert.ok(
+        (mockView.addDependent as sinon.SinonStub).calledWith(mockDialog),
+        'Dialog should be added as dependent'
+    );
+    assert.ok(
+        fragmentLoadStub.calledWith({
+            id,
+            name,
+            controller: (mockView.getController as sinon.SinonStub)(),
+        }),
+        'Fragment.load called with correct parameters'
+    );
 });

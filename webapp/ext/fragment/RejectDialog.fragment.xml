@@ -1,0 +1,20 @@
+<core:FragmentDefinition id="rejectDialogFragment" xmlns="sap.m" xmlns:core="sap.ui.core"
+    xmlns:u="sap.ui.unified"
+    xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+    core:require="{ formatMessage: 'sap/base/strings/formatMessage' }">
+    <Dialog id="idRejectDialogFragment" title="{i18n>reject}" contentWidth="30rem"
+        class="sapUiContentPadding">
+        <content>
+            <Text id="rejectText"
+                text="{i18n>rejectConfirmText}" />
+        </content>
+        <beginButton>
+            <Button id="rejectOKBtn" text="{i18n>dialogOk}" type="Emphasized"
+                press=".extension.com.sap.calm.imp.cdm.retrofit.ui.ext.controller.RetrofitProjectDetail.onRejectOKBtnPress" />
+        </beginButton>
+        <endButton>
+            <Button id="rejectCancelBtn" text="{i18n>dialogCancel}"
+                press=".extension.com.sap.calm.imp.cdm.retrofit.ui.ext.controller.RetrofitProjectDetail.onRejectCancelBtnPress" />
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

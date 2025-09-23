@@ -96,10 +96,10 @@ QUnit.test('isUUID should return boolean to valid UUID', function (assert) {
 
 QUnit.test('createDialog should load fragment and add as dependent', async function (assert) {
     const mockDialog = {};
-    const mockView: Partial<View> = {
+    const mockView = {
         getController: this._oSandbox.stub(),
         addDependent: this._oSandbox.stub(),
-    };
+    } as unknown as View;
     const fragmentLoadStub = this._oSandbox
         .stub(Fragment, 'load')
         .returns(Promise.resolve(mockDialog));
@@ -107,15 +107,18 @@ QUnit.test('createDialog should load fragment and add as dependent', async funct
     const id = 'testDialogId';
     const name = 'test.DialogFragment';
 
-    const result = await CommonUtil.createDialog(id, name, mockView as View);
+    const result = await CommonUtil.createDialog(id, name, mockView);
 
     assert.strictEqual(result, mockDialog, 'Returned dialog should be the loaded fragment');
-    assert.ok(mockView.addDependent!.calledWith(mockDialog), 'Dialog should be added as dependent');
+    assert.ok(
+        (mockView.addDependent as sinon.SinonStub).calledWith(mockDialog),
+        'Dialog should be added as dependent'
+    );
     assert.ok(
         fragmentLoadStub.calledWith({
             id,
             name,
-            controller: mockView.getController!(),
+            controller: (mockView.getController as sinon.SinonStub)(),
         }),
         'Fragment.load called with correct parameters'
     );

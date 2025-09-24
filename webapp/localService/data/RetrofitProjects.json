@@ -42,7 +42,9 @@
         "defaultWorkbenchTransportId": "TEST000005",
         "defaultWorkbenchTransportStatus": "Modifiable",
         "defaultCustomizingTransportId": "TEST000006",
-        "defaultCustomizingTransportStatus": "Modifiable"
+        "defaultCustomizingTransportStatus": "Modifiable",
+        "defaultWorkbenchCreationErrorMessage": "",
+        "defaultCustomizingCreationErrorMessage": ""
     },
     {
         "projectId": "34039b10-c97d-5c5e-b0c3-3a811a2dc3e7",
@@ -54,9 +56,12 @@
         "defaultTargetFeatureId": "34039b10-c97d-5c5e-b0c3-333333333334",
         "defaultTargetFeatureTitle": "CN Test Default Target Feature 2",
         "defaultTargetFeatureStatus": "CONFIRMED",
+        "defaultWorkbenchCreationErrorMessage": "",
+        "defaultCustomizingCreationErrorMessage": "",
         "defaultWorkbenchTransportId": "TEST000007",
         "defaultWorkbenchTransportStatus": "Released",
-        "defaultCustomizingTransportId": "TEST000008",
+        "defaultCustomizingTransportId": "",
+        "defaultCustomizingTempTransportId": "550e8400-e29b-41d4-a716-446655440000",
         "defaultCustomizingTransportStatus": "CreationPending"
     }
 ]

@@ -111,13 +111,14 @@ export default class RetrofitProjectDetail extends ControllerExtension {
     private _showTransportPendingInfo(view): boolean {
         const oBindingContext = view.getBindingContext();
         const oDataModel = oBindingContext.getObject();
+        const isEmpty = val => val == null || val === '';
         if (
             (oDataModel.defaultWorkbenchTempTransportId != null &&
-                oDataModel.defaultWorkbenchTransportId === null &&
-                oDataModel.defaultWorkbenchCreationErrorMessage === null) ||
+                isEmpty(oDataModel.defaultWorkbenchTransportId) &&
+                isEmpty(oDataModel.defaultWorkbenchCreationErrorMessage)) ||
             (oDataModel.defaultCustomizingTempTransportId != null &&
-                oDataModel.defaultCustomizingTransportId === null &&
-                oDataModel.defaultCustomizingCreationErrorMessage === null)
+                isEmpty(oDataModel.defaultCustomizingTransportId) &&
+                isEmpty(oDataModel.defaultCustomizingCreationErrorMessage))
         ) {
             const i18nModel = view.getModel('i18n');
             const resourceBundle = i18nModel?.getResourceBundle();

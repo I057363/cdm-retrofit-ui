@@ -61,5 +61,15 @@
         "defaultCustomizingTransportId": "",
         "defaultCustomizingTempTransportId": "550e8400-e29b-41d4-a716-446655440000",
         "defaultCustomizingTransportStatus": "CreationPending"
+    },
+    {
+        "projectId": "34039b10-c97d-5c5e-b0c3-3a811a2dc3e8",
+        "targetTenant": "II20.300",
+        "projectName": "Start Retrofit Test Source Project",
+        "openRetrofitCount": 9,
+        "retrofitTargetProjectId": "34039b10-c97d-5c5e-b0c3-3a8144556689",
+        "targetProjectName": "Start Retrofit Test Target Project",
+        "defaultTargetFeatureId": "34039b10-c97d-5c5e-b0c3-333333333335",
+        "defaultTargetFeatureTitle": "Start Retrofit Test Default Target Feature"
     }
 ]

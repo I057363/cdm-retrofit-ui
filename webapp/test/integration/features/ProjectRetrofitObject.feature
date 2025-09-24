@@ -4,23 +4,24 @@ Feature: Retrofit Project objects
     Scenario: Navigate from Project Detail then normal check
         Given I open the application
         Then I should see the project list page with the table contents
-            | projectName       | targetTenant | openRetrofitCount |
-            | CN Test project 1 | O13.100      | 10                |
-            | CN Test project 1 | I19.100      | 5                 |
-            | CN Test project 2 | I19.200      | 100               |
+            | projectName                        | targetTenant | openRetrofitCount |
+            | CN Test project 1                  | O13.100      | 10                |
+            | CN Test project 1                  | I19.100      | 5                 |
+            | CN Test project 2                  | I19.200      | 100               |
+            | Start Retrofit Test Source Project | II20.300     | 9                 |
         When I click the line with title 'CN Test project 1' and target system 'I19.100' from list table in the project list page
         Then I should see the project detail page
         Then I should see the Items table with data
-            | sourceTransportId | sourceTransportFeatureTitle    | targetTransportId | targetTransportFeatureTitle    | category  | sequenceDependency | status                     |
-            | SRC0000024        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Manual    |                    | Waiting for Categorization |
-            | SRC0000025        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic | SRC0000024         | Waiting for Categorization |
-            | SRC0000026        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Manual    |                    | Waiting for Categorization |
-            | SRC0000026        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic |                    | Waiting for Categorization |
+            | sourceTransportId | sourceTransportFeatureTitle    | targetTransportId | targetTransportFeatureTitle    | category  | sequenceDependency | status           |
+            | SRC0000024        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Manual    |                    | Open             |
+            | SRC0000025        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic | SRC0000024         | Open             |
+            | SRC0000026        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Manual    |                    | Retrofit Started |
+            | SRC0000026        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic |                    | Retrofit Started |
         When I click the line '1' from Items table in the project detail page
         Then I should see the Retrofit Object page
         Then I should see the Retrofit Object page with header data
-            | title      | titleDescription | statusText                 | statusState | category | categoryManualText | categoryManualState | description                  |
-            | SRC0000024 | Workbench        | Waiting for Categorization | None        | Manual   | Manual             | Error               | source tr test description 1 |
+            | title      | titleDescription | statusText | statusState | category | categoryManualText | categoryManualState | description                  |
+            | SRC0000024 | Workbench        | Open       | None        | Manual   | Manual             | Error               | source tr test description 1 |
         Then I should see the Retrofit Object page with tabs
             | Manual    |
             | Automatic |
@@ -29,60 +30,63 @@ Feature: Retrofit Project objects
     Scenario: Navigate from Project Detail then check category Automatic
         Given I open the application
         Then I should see the project list page with the table contents
-            | projectName       | targetTenant | openRetrofitCount |
-            | CN Test project 1 | O13.100      | 10                |
-            | CN Test project 1 | I19.100      | 5                 |
-            | CN Test project 2 | I19.200      | 100               |
+            | projectName                        | targetTenant | openRetrofitCount |
+            | CN Test project 1                  | O13.100      | 10                |
+            | CN Test project 1                  | I19.100      | 5                 |
+            | CN Test project 2                  | I19.200      | 100               |
+            | Start Retrofit Test Source Project | II20.300     | 9                 |
         When I click the line with title 'CN Test project 1' and target system 'I19.100' from list table in the project list page
         Then I should see the project detail page
         Then I should see the Items table with data
-            | sourceTransportId | sourceTransportFeatureTitle    | targetTransportId | targetTransportFeatureTitle    | category  | sequenceDependency | status                     |
-            | SRC0000024        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Manual    |                    | Waiting for Categorization |
-            | SRC0000025        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic | SRC0000024         | Waiting for Categorization |
-            | SRC0000026        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Manual    |                    | Waiting for Categorization |
-            | SRC0000026        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic |                    | Waiting for Categorization |
+            | sourceTransportId | sourceTransportFeatureTitle    | targetTransportId | targetTransportFeatureTitle    | category  | sequenceDependency | status           |
+            | SRC0000024        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Manual    |                    | Open             |
+            | SRC0000025        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic | SRC0000024         | Open             |
+            | SRC0000026        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Manual    |                    | Retrofit Started |
+            | SRC0000026        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic |                    | Retrofit Started |
         When I click the line '2' from Items table in the project detail page
         Then I should see the Retrofit Object page with header data
-            | title      | titleDescription | statusText                 | statusState | category  | categoryAutoText | categoryAutoState | description                  |
-            | SRC0000025 | Workbench        | Waiting for Categorization | None        | Automatic | Automatic        | Success           | source tr test description 2 |
+            | title      | titleDescription | statusText | statusState | category  | categoryAutoText | categoryAutoState | description                  |
+            | SRC0000025 | Workbench        | Open       | None        | Automatic | Automatic        | Success           | source tr test description 2 |
 
     @CALMBUILDPRODUCTBACKLOG-88192
     Scenario: Navigate from Project Detail then check category Manual and Automatic
         Given I open the application
         Then I should see the project list page with the table contents
-            | projectName       | targetTenant | openRetrofitCount |
-            | CN Test project 1 | O13.100      | 10                |
-            | CN Test project 1 | I19.100      | 5                 |
-            | CN Test project 2 | I19.200      | 100               |
+            | projectName                        | targetTenant | openRetrofitCount |
+            | CN Test project 1                  | O13.100      | 10                |
+            | CN Test project 1                  | I19.100      | 5                 |
+            | CN Test project 2                  | I19.200      | 100               |
+            | Start Retrofit Test Source Project | II20.300     | 9                 |
         When I click the line with title 'CN Test project 1' and target system 'I19.100' from list table in the project list page
         Then I should see the project detail page
         Then I should see the Items table with data
-            | sourceTransportId | sourceTransportFeatureTitle    | targetTransportId | targetTransportFeatureTitle    | category  | sequenceDependency | status                     |
-            | SRC0000024        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Manual    |                    | Waiting for Categorization |
-            | SRC0000025        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic | SRC0000024         | Waiting for Categorization |
-            | SRC0000026        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Manual    |                    | Waiting for Categorization |
-            | SRC0000026        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic |                    | Waiting for Categorization |
+            | sourceTransportId | sourceTransportFeatureTitle    | targetTransportId | targetTransportFeatureTitle    | category  | sequenceDependency | status           |
+            | SRC0000024        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Manual    |                    | Open             |
+            | SRC0000025        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic | SRC0000024         | Open             |
+            | SRC0000026        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Manual    |                    | Retrofit Started |
+            | SRC0000026        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic |                    | Retrofit Started |
         When I click the line '3' from Items table in the project detail page
         Then I should see the Retrofit Object page with header data
-            | title      | titleDescription | statusText                 | statusState | category | categoryManualText | categoryManualState | categoryAutoText | categoryAutoState | description                  |
-            | SRC0000026 | Workbench        | Waiting for Categorization | None        | Mixed    | Manual             | Error               | Automatic        | Success           | source tr test description 3 |
+            | title      | titleDescription | statusText       | statusState | category | categoryManualText | categoryManualState | categoryAutoText | categoryAutoState | description                  |
+            | SRC0000026 | Workbench        | Retrofit Started | None        | Mixed    | Manual             | Error               | Automatic        | Success           | source tr test description 3 |
 
     @CALMBUILDPRODUCTBACKLOG-88192
     Scenario: Check the Manual table columns
         Given I open the application
         Then I should see the project list page with the table contents
-            | projectName       | targetTenant | openRetrofitCount |
-            | CN Test project 1 | O13.100      | 10                |
-            | CN Test project 1 | I19.100      | 5                 |
-            | CN Test project 2 | I19.200      | 100               |
+            | projectName                        | targetTenant | openRetrofitCount |
+            | CN Test project 1                  | O13.100      | 10                |
+            | CN Test project 1                  | I19.100      | 5                 |
+            | CN Test project 2                  | I19.200      | 100               |
+            | Start Retrofit Test Source Project | II20.300     | 9                 |
         When I click the line with title 'CN Test project 1' and target system 'I19.100' from list table in the project list page
         Then I should see the project detail page
         Then I should see the Items table with data
-            | sourceTransportId | sourceTransportFeatureTitle    | targetTransportId | targetTransportFeatureTitle    | category  | sequenceDependency | status                     |
-            | SRC0000024        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Manual    |                    | Waiting for Categorization |
-            | SRC0000025        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic | SRC0000024         | Waiting for Categorization |
-            | SRC0000026        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Manual    |                    | Waiting for Categorization |
-            | SRC0000026        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic |                    | Waiting for Categorization |
+            | sourceTransportId | sourceTransportFeatureTitle    | targetTransportId | targetTransportFeatureTitle    | category  | sequenceDependency | status           |
+            | SRC0000024        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Manual    |                    | Open             |
+            | SRC0000025        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic | SRC0000024         | Open             |
+            | SRC0000026        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Manual    |                    | Retrofit Started |
+            | SRC0000026        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic |                    | Retrofit Started |
         When I click the line '3' from Items table in the project detail page
         When I go to section 'Manual'
         When I reset columns settings of table 'Manual'
@@ -118,18 +122,19 @@ Feature: Retrofit Project objects
     Scenario: Check the Manual table content
         Given I open the application
         Then I should see the project list page with the table contents
-            | projectName       | targetTenant | openRetrofitCount |
-            | CN Test project 1 | O13.100      | 10                |
-            | CN Test project 1 | I19.100      | 5                 |
-            | CN Test project 2 | I19.200      | 100               |
+            | projectName                        | targetTenant | openRetrofitCount |
+            | CN Test project 1                  | O13.100      | 10                |
+            | CN Test project 1                  | I19.100      | 5                 |
+            | CN Test project 2                  | I19.200      | 100               |
+            | Start Retrofit Test Source Project | II20.300     | 9                 |
         When I click the line with title 'CN Test project 1' and target system 'I19.100' from list table in the project list page
         Then I should see the project detail page
         Then I should see the Items table with data
-            | sourceTransportId | sourceTransportFeatureTitle    | targetTransportId | targetTransportFeatureTitle    | category  | sequenceDependency | status                     |
-            | SRC0000024        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Manual    |                    | Waiting for Categorization |
-            | SRC0000025        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic | SRC0000024         | Waiting for Categorization |
-            | SRC0000026        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Manual    |                    | Waiting for Categorization |
-            | SRC0000026        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic |                    | Waiting for Categorization |
+            | sourceTransportId | sourceTransportFeatureTitle    | targetTransportId | targetTransportFeatureTitle    | category  | sequenceDependency | status           |
+            | SRC0000024        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Manual    |                    | Open             |
+            | SRC0000025        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic | SRC0000024         | Open             |
+            | SRC0000026        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Manual    |                    | Retrofit Started |
+            | SRC0000026        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic |                    | Retrofit Started |
         When I click the line '3' from Items table in the project detail page
         When I go to section 'Manual'
         Then I should see the 'Manual' table with data
@@ -162,18 +167,19 @@ Feature: Retrofit Project objects
     Scenario: Check search in Manual table
         Given I open the application
         Then I should see the project list page with the table contents
-            | projectName       | targetTenant | openRetrofitCount |
-            | CN Test project 1 | O13.100      | 10                |
-            | CN Test project 1 | I19.100      | 5                 |
-            | CN Test project 2 | I19.200      | 100               |
+            | projectName                        | targetTenant | openRetrofitCount |
+            | CN Test project 1                  | O13.100      | 10                |
+            | CN Test project 1                  | I19.100      | 5                 |
+            | CN Test project 2                  | I19.200      | 100               |
+            | Start Retrofit Test Source Project | II20.300     | 9                 |
         When I click the line with title 'CN Test project 1' and target system 'I19.100' from list table in the project list page
         Then I should see the project detail page
         Then I should see the Items table with data
-            | sourceTransportId | sourceTransportFeatureTitle    | targetTransportId | targetTransportFeatureTitle    | category  | sequenceDependency | status                     |
-            | SRC0000024        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Manual    |                    | Waiting for Categorization |
-            | SRC0000025        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic | SRC0000024         | Waiting for Categorization |
-            | SRC0000026        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Manual    |                    | Waiting for Categorization |
-            | SRC0000026        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic |                    | Waiting for Categorization |
+            | sourceTransportId | sourceTransportFeatureTitle    | targetTransportId | targetTransportFeatureTitle    | category  | sequenceDependency | status           |
+            | SRC0000024        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Manual    |                    | Open             |
+            | SRC0000025        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic | SRC0000024         | Open             |
+            | SRC0000026        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Manual    |                    | Retrofit Started |
+            | SRC0000026        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic |                    | Retrofit Started |
         When I click the line '3' from Items table in the project detail page
         When I go to section 'Manual'
         When I search 'R3TR' in the 'Manual' table
@@ -189,18 +195,19 @@ Feature: Retrofit Project objects
     Scenario: Check the Automatic table columns
         Given I open the application
         Then I should see the project list page with the table contents
-            | projectName       | targetTenant | openRetrofitCount |
-            | CN Test project 1 | O13.100      | 10                |
-            | CN Test project 1 | I19.100      | 5                 |
-            | CN Test project 2 | I19.200      | 100               |
+            | projectName                        | targetTenant | openRetrofitCount |
+            | CN Test project 1                  | O13.100      | 10                |
+            | CN Test project 1                  | I19.100      | 5                 |
+            | CN Test project 2                  | I19.200      | 100               |
+            | Start Retrofit Test Source Project | II20.300     | 9                 |
         When I click the line with title 'CN Test project 1' and target system 'I19.100' from list table in the project list page
         Then I should see the project detail page
         Then I should see the Items table with data
-            | sourceTransportId | sourceTransportFeatureTitle    | targetTransportId | targetTransportFeatureTitle    | category  | sequenceDependency | status                     |
-            | SRC0000024        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Manual    |                    | Waiting for Categorization |
-            | SRC0000025        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic | SRC0000024         | Waiting for Categorization |
-            | SRC0000026        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Manual    |                    | Waiting for Categorization |
-            | SRC0000026        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic |                    | Waiting for Categorization |
+            | sourceTransportId | sourceTransportFeatureTitle    | targetTransportId | targetTransportFeatureTitle    | category  | sequenceDependency | status           |
+            | SRC0000024        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Manual    |                    | Open             |
+            | SRC0000025        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic | SRC0000024         | Open             |
+            | SRC0000026        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Manual    |                    | Retrofit Started |
+            | SRC0000026        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic |                    | Retrofit Started |
         When I click the line '3' from Items table in the project detail page
         When I go to section 'Automatic'
         When I reset columns settings of table 'Auto'
@@ -236,18 +243,19 @@ Feature: Retrofit Project objects
     Scenario: Check the Automatic table content
         Given I open the application
         Then I should see the project list page with the table contents
-            | projectName       | targetTenant | openRetrofitCount |
-            | CN Test project 1 | O13.100      | 10                |
-            | CN Test project 1 | I19.100      | 5                 |
-            | CN Test project 2 | I19.200      | 100               |
+            | projectName                        | targetTenant | openRetrofitCount |
+            | CN Test project 1                  | O13.100      | 10                |
+            | CN Test project 1                  | I19.100      | 5                 |
+            | CN Test project 2                  | I19.200      | 100               |
+            | Start Retrofit Test Source Project | II20.300     | 9                 |
         When I click the line with title 'CN Test project 1' and target system 'I19.100' from list table in the project list page
         Then I should see the project detail page
         Then I should see the Items table with data
-            | sourceTransportId | sourceTransportFeatureTitle    | targetTransportId | targetTransportFeatureTitle    | category  | sequenceDependency | status                     |
-            | SRC0000024        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Manual    |                    | Waiting for Categorization |
-            | SRC0000025        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic | SRC0000024         | Waiting for Categorization |
-            | SRC0000026        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Manual    |                    | Waiting for Categorization |
-            | SRC0000026        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic |                    | Waiting for Categorization |
+            | sourceTransportId | sourceTransportFeatureTitle    | targetTransportId | targetTransportFeatureTitle    | category  | sequenceDependency | status           |
+            | SRC0000024        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Manual    |                    | Open             |
+            | SRC0000025        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic | SRC0000024         | Open             |
+            | SRC0000026        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Manual    |                    | Retrofit Started |
+            | SRC0000026        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic |                    | Retrofit Started |
         When I click the line '3' from Items table in the project detail page
         When I go to section 'Automatic'
         Then I should see the 'Auto' table with data
@@ -273,18 +281,19 @@ Feature: Retrofit Project objects
     Scenario: Check search in Automatic table
         Given I open the application
         Then I should see the project list page with the table contents
-            | projectName       | targetTenant | openRetrofitCount |
-            | CN Test project 1 | O13.100      | 10                |
-            | CN Test project 1 | I19.100      | 5                 |
-            | CN Test project 2 | I19.200      | 100               |
+            | projectName                        | targetTenant | openRetrofitCount |
+            | CN Test project 1                  | O13.100      | 10                |
+            | CN Test project 1                  | I19.100      | 5                 |
+            | CN Test project 2                  | I19.200      | 100               |
+            | Start Retrofit Test Source Project | II20.300     | 9                 |
         When I click the line with title 'CN Test project 1' and target system 'I19.100' from list table in the project list page
         Then I should see the project detail page
         Then I should see the Items table with data
-            | sourceTransportId | sourceTransportFeatureTitle    | targetTransportId | targetTransportFeatureTitle    | category  | sequenceDependency | status                     |
-            | SRC0000024        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Manual    |                    | Waiting for Categorization |
-            | SRC0000025        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic | SRC0000024         | Waiting for Categorization |
-            | SRC0000026        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Manual    |                    | Waiting for Categorization |
-            | SRC0000026        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic |                    | Waiting for Categorization |
+            | sourceTransportId | sourceTransportFeatureTitle    | targetTransportId | targetTransportFeatureTitle    | category  | sequenceDependency | status           |
+            | SRC0000024        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Manual    |                    | Open             |
+            | SRC0000025        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic | SRC0000024         | Open             |
+            | SRC0000026        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Manual    |                    | Retrofit Started |
+            | SRC0000026        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic |                    | Retrofit Started |
         When I click the line '3' from Items table in the project detail page
         When I go to section 'Automatic'
         When I search 'R3TR' in the 'Auto' table
@@ -293,3 +302,45 @@ Feature: Retrofit Project objects
             | R3TR      | TEST2\nCLASS   | T009A\nTABU    | T009AView | 100901   | Open                 | None                      | TAR000001       |                    | No lock entries found | mockUser111 |
         When I search 'Te' in the 'Auto' table
         Then I should see the 'Auto' table with '0' lines
+
+    @CALMBUILDPRODUCTBACKLOG-89047
+    Scenario: Check Reject button is available in Automatic table
+        Given I open the application
+        Then I should see the project list page with the table contents
+            | projectName                        | targetTenant | openRetrofitCount |
+            | CN Test project 1                  | O13.100      | 10                |
+            | CN Test project 1                  | I19.100      | 5                 |
+            | CN Test project 2                  | I19.200      | 100               |
+            | Start Retrofit Test Source Project | II20.300     | 9                 |
+        When I click the line with title 'CN Test project 1' and target system 'I19.100' from list table in the project list page
+        Then I should see the project detail page
+        Then I should see the Items table with data
+            | sourceTransportId | sourceTransportFeatureTitle    | targetTransportId | targetTransportFeatureTitle    | category  | sequenceDependency | status           |
+            | SRC0000024        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Manual    |                    | Open             |
+            | SRC0000025        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic | SRC0000024         | Open             |
+            | SRC0000026        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Manual    |                    | Retrofit Started |
+            | SRC0000026        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic |                    | Retrofit Started |
+        When I click the line '2' from Items table in the project detail page
+        When I go to section 'Automatic'
+        Then I could see reject button is 'Available'
+
+    @CALMBUILDPRODUCTBACKLOG-89047
+    Scenario: Check Reject button is not available in Automatic table
+        Given I open the application
+        Then I should see the project list page with the table contents
+            | projectName                        | targetTenant | openRetrofitCount |
+            | CN Test project 1                  | O13.100      | 10                |
+            | CN Test project 1                  | I19.100      | 5                 |
+            | CN Test project 2                  | I19.200      | 100               |
+            | Start Retrofit Test Source Project | II20.300     | 9                 |
+        When I click the line with title 'CN Test project 1' and target system 'I19.100' from list table in the project list page
+        Then I should see the project detail page
+        Then I should see the Items table with data
+            | sourceTransportId | sourceTransportFeatureTitle    | targetTransportId | targetTransportFeatureTitle    | category  | sequenceDependency | status           |
+            | SRC0000024        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Manual    |                    | Open             |
+            | SRC0000025        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic | SRC0000024         | Open             |
+            | SRC0000026        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Manual    |                    | Retrofit Started |
+            | SRC0000026        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic |                    | Retrofit Started |
+        When I click the line '3' from Items table in the project detail page
+        When I go to section 'Automatic'
+        Then I could see reject button is 'Unavailable'

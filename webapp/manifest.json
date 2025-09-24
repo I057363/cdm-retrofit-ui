@@ -283,6 +283,7 @@
                                         "sourceTransportId": {
                                             "header": "{i18n>items.sourceTransport}",
                                             "width": "12em",
+                                            "importance": "High",
                                             "properties": [
                                                 "sourceTransportId",
                                                 "sourceTransportType"
@@ -297,7 +298,6 @@
                                         "sourceTransportFeatureTitle": {
                                             "header": "{i18n>items.sourceFeature}",
                                             "width": "15em",
-                                            "importance": "High",
                                             "properties": [
                                                 "sourceTransportFeatureId",
                                                 "sourceTransportFeatureTitle",

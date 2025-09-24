@@ -370,6 +370,9 @@
       <Action Name="startRetrofit" IsBound="true">
         <Parameter Name="_it" Type="RetrofitService.RetrofitHeadData"/>
       </Action>
+      <Action Name="rejectForAutoObjects" IsBound="true">
+        <Parameter Name="_it" Type="RetrofitService.RetrofitHeadData"/>
+      </Action>
       <Annotations Target="RetrofitService.RetrofitProjects">
         <Annotation Term="UI.HeaderFacets">
           <Collection>
@@ -1324,6 +1327,17 @@
               <Bool>true</Bool>
             </Ne>
           </And>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="RetrofitService.rejectForAutoObjects(RetrofitService.RetrofitHeadData)">
+        <Annotation Term="Common.SideEffects">
+          <Record Type="Common.SideEffectsType">
+            <PropertyValue Property="TargetProperties">
+              <Collection>
+                <String>_it</String>
+              </Collection>
+            </PropertyValue>
+          </Record>
         </Annotation>
       </Annotations>
       <Annotations Target="RetrofitService.FeaturesValueHelp">

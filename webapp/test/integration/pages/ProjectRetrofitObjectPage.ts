@@ -125,6 +125,36 @@ const customPageDefinitions = {
                 errorMessage: `Checking Implementation Status: ${statusText} with state ${statusState} -- Assertion Failed`,
             });
         },
+        iSeeRejectButton: function (available: string) {
+            return this.waitFor({
+                controlType: 'sap.m.Button',
+                id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectSubPage--fe::table::toRetrofitObjects::LineItem::Auto::CustomAction::reject',
+                success: function (oElement) {
+                    if (available === 'Available') {
+                        Opa5.assert.ok(oElement.getEnabled(), 'Checking Reject Button is enabled');
+                        new Press().executeOn(oElement);
+
+                        this.waitFor({
+                            controlType: 'sap.m.Dialog',
+                            success: function (oDialogs) {
+                                const oDialog = oDialogs[0];
+                                Opa5.assert.equal(
+                                    oDialog.getTitle(),
+                                    'Reject',
+                                    'Checking popup title: Reject'
+                                );
+                            },
+                        });
+                    } else {
+                        Opa5.assert.ok(
+                            !oElement.getEnabled(),
+                            'Checking Reject Button is disabled'
+                        );
+                    }
+                },
+                errorMessage: 'Reject Button not found or not clickable',
+            });
+        },
     },
 };
 

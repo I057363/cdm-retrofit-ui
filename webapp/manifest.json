@@ -282,7 +282,7 @@
                                     "columns": {
                                         "sourceTransportId": {
                                             "header": "{i18n>items.sourceTransport}",
-                                            "width": "12em",
+                                            "width": "13em",
                                             "importance": "High",
                                             "properties": [
                                                 "sourceTransportId",
@@ -366,7 +366,7 @@
                                         },
                                         "status": {
                                             "header": "{i18n>items.status}",
-                                            "width": "12em",
+                                            "width": "15em",
                                             "importance": "High",
                                             "properties": ["status"],
                                             "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.ItemsRetrofitStatusColumn",

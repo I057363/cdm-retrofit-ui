@@ -116,7 +116,7 @@ export default {
         status: TransportRequestStatus,
         tempTransportId: string,
         targetTenant: string,
-        defFeatureId: string,
+        defTargetFeatureId: string,
     ): string {
         if (status) {
             const statusI18n = TRANSPORT_STATUS_I18N_MAPPING.get(status);
@@ -129,7 +129,7 @@ export default {
                 targetTenant ? targetTenant.replace('.', '~') : '',
             );
         }
-        if (CommonUtil.isUUID(tempTransportId) && defFeatureId != null && defFeatureId != '') {
+        if (CommonUtil.isUUID(tempTransportId) && !!defTargetFeatureId) {
             return this.oBundle.getText(
                 TRANSPORT_STATUS_I18N_MAPPING.get(TransportRequestStatus.CREATION_PENDING),
             );

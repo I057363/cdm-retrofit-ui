@@ -15,12 +15,12 @@ QUnit.test('formatTransportId returns empty string for UUID', function (assert) 
     assert.equal(
         formatter.formatTransportId('123e4567-e89b-12d3-a456-426614174000'),
         '',
-        'Returns empty string for UUID'
+        'Returns empty string for UUID',
     );
     assert.equal(
         formatter.formatTransportId('O11K12345'),
         'O11K12345',
-        'Returns original ID for non-UUID'
+        'Returns original ID for non-UUID',
     );
 });
 
@@ -34,19 +34,21 @@ QUnit.test('formatTransportStateText returns i18n text for known status', functi
         formatter.formatTransportStateText(
             TransportRequestStatus.MODIFIABLE,
             'TR123',
-            'TARGET_TENANT'
+            'TARGET_TENANT',
+            '34039b10-c97d-5c5e-b0c3-333333333333',
         ),
         'IMP-CDM-TRANSPORT-MODIFIABLE',
-        'Returns correct i18n key for MODIFIABLE'
+        'Returns correct i18n key for MODIFIABLE',
     );
     assert.equal(
         formatter.formatTransportStateText(
             TransportRequestStatus.RELEASED,
             'TR123',
-            'TARGET_TENANT'
+            'TARGET_TENANT',
+            '34039b10-c97d-5c5e-b0c3-333333333333',
         ),
         'IMP-CDM-TRANSPORT-RELEASED',
-        'Returns correct i18n key for RELEASED'
+        'Returns correct i18n key for RELEASED',
     );
 
     formatter.oBundle.getText = originalText;
@@ -57,10 +59,11 @@ QUnit.test('formatTransportStateText returns empty string for unknown status', f
         formatter.formatTransportStateText(
             'UNKNOWN_STATUS' as TransportRequestStatus,
             'TR123',
-            'TARGET_TENANT'
+            'TARGET_TENANT',
+            '34039b10-c97d-5c5e-b0c3-333333333333',
         ),
         '',
-        'Returns empty string for unknown status'
+        'Returns empty string for unknown status',
     );
 });
 
@@ -76,14 +79,15 @@ QUnit.test(
             formatter.formatTransportStateText(
                 null,
                 TransportRequestStatus.CREATION_FAILED,
-                'MW5.100'
+                'MW5.100',
+                '34039b10-c97d-5c5e-b0c3-333333333333',
             ),
             'IMP-CDM-TRANSPORT-CREATIONFAILED',
-            'Returns correct i18n key for CREATION_FAILED'
+            'Returns correct i18n key for CREATION_FAILED',
         );
 
         formatter.oBundle.getText = originalText;
-    }
+    },
 );
 
 QUnit.test('formatTransportStateText returns schedules status for temp TR ID', function (assert) {
@@ -93,9 +97,14 @@ QUnit.test('formatTransportStateText returns schedules status for temp TR ID', f
     };
 
     assert.equal(
-        formatter.formatTransportStateText(null, '80c4f687-10d7-4273-9644-f2bf1ebcf93b', 'MW5.100'),
+        formatter.formatTransportStateText(
+            null,
+            '80c4f687-10d7-4273-9644-f2bf1ebcf93b',
+            'MW5.100',
+            '34039b10-c97d-5c5e-b0c3-333333333333',
+        ),
         'IMP-CDM-TRANSPORT-CREATIONPENDING',
-        'Returns correct i18n key for schedules status'
+        'Returns correct i18n key for schedules status',
     );
 
     formatter.oBundle.getText = originalText;
@@ -107,34 +116,34 @@ QUnit.test(
         assert.equal(
             formatter.formatTransportValueState(TransportRequestStatus.MODIFIABLE, null),
             ValueState.Information,
-            'Returns Information for MODIFIABLE'
+            'Returns Information for MODIFIABLE',
         );
         assert.equal(
             formatter.formatTransportValueState(TransportRequestStatus.RELEASED, null),
             ValueState.Error,
-            'Returns Error for RELEASED'
+            'Returns Error for RELEASED',
         );
         assert.equal(
             formatter.formatTransportValueState(null, TransportRequestStatus.CREATION_FAILED),
             ValueState.Error,
-            'Returns Error for CREATION_FAILED'
+            'Returns Error for CREATION_FAILED',
         );
         assert.equal(
             formatter.formatTransportValueState(
                 TransportRequestStatus.MODIFIABLE,
-                TransportRequestStatus.CREATION_FAILED
+                TransportRequestStatus.CREATION_FAILED,
             ),
             ValueState.Information,
-            'Returns Information as high priority of status'
+            'Returns Information as high priority of status',
         );
-    }
+    },
 );
 
 QUnit.test('formatTransportValueState returns Information for unknown status', function (assert) {
     assert.equal(
         formatter.formatTransportValueState('UNKNOWN_STATUS' as TransportRequestStatus, null),
         ValueState.Information,
-        'Returns Information for unknown status'
+        'Returns Information for unknown status',
     );
 });
 
@@ -147,42 +156,42 @@ QUnit.test('formatFeatureStatusText returns i18n key for known status', function
     assert.equal(
         formatter.formatFeatureStatusText(FeatureStatus.CREATED),
         'IMP-CDM-IN-SPECIFICATION',
-        'Returns correct i18n key for CREATED'
+        'Returns correct i18n key for CREATED',
     );
     assert.equal(
         formatter.formatFeatureStatusText(FeatureStatus.IN_REALIZATION),
         'IMP-CDM-IN_IMPLEMENTATION',
-        'Returns correct i18n key for IN_REALIZATION'
+        'Returns correct i18n key for IN_REALIZATION',
     );
     assert.equal(
         formatter.formatFeatureStatusText(FeatureStatus.IN_TESTING),
         'IMP-CDM-IN_TESTING',
-        'Returns correct i18n key for IN_TESTING'
+        'Returns correct i18n key for IN_TESTING',
     );
     assert.equal(
         formatter.formatFeatureStatusText(FeatureStatus.SUCCESSFULLY_TESTED),
         'IMP-TKM-TEST-SUCCESS',
-        'Returns correct i18n key for IN_TESTING'
+        'Returns correct i18n key for IN_TESTING',
     );
     assert.equal(
         formatter.formatFeatureStatusText(FeatureStatus.APPROVED_FOR_DEPLOYMENT),
         'IMP-CDM-READY_FOR_PRODUCTION',
-        'Returns correct i18n key for APPROVED_FOR_DEPLOYMENT'
+        'Returns correct i18n key for APPROVED_FOR_DEPLOYMENT',
     );
     assert.equal(
         formatter.formatFeatureStatusText(FeatureStatus.CONFIRMED),
         'IMP-CDM-DEPLOYED',
-        'Returns correct i18n key for CONFIRMED'
+        'Returns correct i18n key for CONFIRMED',
     );
     assert.equal(
         formatter.formatFeatureStatusText(FeatureStatus.NOT_PLANNED),
         'IMP-CDM-NOT_PLANNED',
-        'Returns correct i18n key for NOT_PLANNED'
+        'Returns correct i18n key for NOT_PLANNED',
     );
     assert.equal(
         formatter.formatFeatureStatusText('UNKNOWN_STATUS'),
         '',
-        'Returns empty string for unknown status'
+        'Returns empty string for unknown status',
     );
 
     formatter.oBundle.getText = originalText;
@@ -192,37 +201,37 @@ QUnit.test('returns correct ValueState for all known FeatureStatus', function (a
     assert.equal(
         formatter.formatFeatureStatusState(FeatureStatus.CREATED),
         ValueState.Information,
-        'CREATED returns Information'
+        'CREATED returns Information',
     );
     assert.equal(
         formatter.formatFeatureStatusState(FeatureStatus.IN_REALIZATION),
         ValueState.Information,
-        'IN_REALIZATION returns Information'
+        'IN_REALIZATION returns Information',
     );
     assert.equal(
         formatter.formatFeatureStatusState(FeatureStatus.IN_TESTING),
         ValueState.Information,
-        'IN_TESTING returns Information'
+        'IN_TESTING returns Information',
     );
     assert.equal(
         formatter.formatFeatureStatusState(FeatureStatus.SUCCESSFULLY_TESTED),
         ValueState.Information,
-        'SUCCESSFULLY_TESTED returns Information'
+        'SUCCESSFULLY_TESTED returns Information',
     );
     assert.equal(
         formatter.formatFeatureStatusState(FeatureStatus.APPROVED_FOR_DEPLOYMENT),
         ValueState.Information,
-        'APPROVED_FOR_DEPLOYMENT returns Information'
+        'APPROVED_FOR_DEPLOYMENT returns Information',
     );
     assert.equal(
         formatter.formatFeatureStatusState(FeatureStatus.CONFIRMED),
         ValueState.Error,
-        'CONFIRMED returns Error'
+        'CONFIRMED returns Error',
     );
     assert.equal(
         formatter.formatFeatureStatusState(FeatureStatus.NOT_PLANNED),
         ValueState.Information,
-        'NOT_PLANNED returns Information'
+        'NOT_PLANNED returns Information',
     );
 });
 
@@ -230,7 +239,7 @@ QUnit.test('returns ValueState.None for unknown FeatureStatus', function (assert
     assert.equal(
         formatter.formatFeatureStatusState('UNKNOWN_STATUS'),
         ValueState.None,
-        'Unknown status returns None'
+        'Unknown status returns None',
     );
 });
 
@@ -238,12 +247,12 @@ QUnit.test('formatFeatureTitle returns formatted string when title exists', func
     assert.equal(
         formatter.formatFeatureTitle('MyTitle', 'ID123'),
         'MyTitle (ID123)',
-        'Returns formatted string with title and id'
+        'Returns formatted string with title and id',
     );
     assert.equal(
         formatter.formatFeatureTitle('', 'ID123'),
         '',
-        'Returns empty string when title is missing'
+        'Returns empty string when title is missing',
     );
 });
 
@@ -251,17 +260,17 @@ QUnit.test('formatRetrofitCategoryText returns i18n key for known category', fun
     assert.equal(
         formatter.formatRetrofitCategoryText(RetrofitCategory.MANUAL),
         'Manual',
-        'Returns correct i18n key for MANUAL'
+        'Returns correct i18n key for MANUAL',
     );
     assert.equal(
         formatter.formatRetrofitCategoryText(RetrofitCategory.AUTOMATIC),
         'Automatic',
-        'Returns correct i18n key for AUTOMATIC'
+        'Returns correct i18n key for AUTOMATIC',
     );
     assert.equal(
         formatter.formatRetrofitCategoryText('UNKNOWN_CATEGORY' as RetrofitCategory),
         '',
-        'Returns empty string for unknown category'
+        'Returns empty string for unknown category',
     );
 });
 
@@ -269,17 +278,17 @@ QUnit.test('formatRetrofitCategoryState returns correct ValueState', function (a
     assert.equal(
         formatter.formatRetrofitCategoryState(RetrofitCategory.MANUAL),
         ValueState.Error,
-        'Returns Error for MANUAL'
+        'Returns Error for MANUAL',
     );
     assert.equal(
         formatter.formatRetrofitCategoryState(RetrofitCategory.AUTOMATIC),
         ValueState.Success,
-        'Returns Success for AUTOMATIC'
+        'Returns Success for AUTOMATIC',
     );
     assert.equal(
         formatter.formatRetrofitCategoryState('UNKNOWN_CATEGORY' as RetrofitCategory),
         ValueState.Information,
-        'Returns Information for unknown category'
+        'Returns Information for unknown category',
     );
 });
 
@@ -287,19 +296,19 @@ QUnit.test('formatRetrofitCategoryReasonText returns i18n key for known reason',
     assert.equal(
         formatter.formatRetrofitCategoryReasonText(RetrofitCategoryReason.NO_LOCK_ENTRIES),
         'No lock entries found',
-        'Returns correct i18n key for NO_LOCK_ENTRIES'
+        'Returns correct i18n key for NO_LOCK_ENTRIES',
     );
     assert.equal(
         formatter.formatRetrofitCategoryReasonText(RetrofitCategoryReason.HAS_CSOL_CONFLICTS),
         'CSOL conflicts found',
-        'Returns correct i18n key for HAS_CSOL_CONFLICTS'
+        'Returns correct i18n key for HAS_CSOL_CONFLICTS',
     );
     assert.equal(
         formatter.formatRetrofitCategoryReasonText(
-            RetrofitCategoryReason.CATEGORIZATION_RESULT_CHANGED
+            RetrofitCategoryReason.CATEGORIZATION_RESULT_CHANGED,
         ),
         'Categorization result changed',
-        'Returns correct i18n key for CATEGORIZATION_RESULT_CHANGED'
+        'Returns correct i18n key for CATEGORIZATION_RESULT_CHANGED',
     );
 });
 
@@ -309,51 +318,51 @@ QUnit.test(
         assert.equal(
             formatter.formatRetrofitStatusText(RetrofitStatus.WAIT_FOR_CATEGORIZATION),
             'Waiting for Categorization',
-            'Returns correct text for WAIT_FOR_CATEGORIZATION'
+            'Returns correct text for WAIT_FOR_CATEGORIZATION',
         );
         assert.equal(
             formatter.formatRetrofitStatusText(RetrofitStatus.OPEN),
             'Open',
-            'Returns correct text for OPEN'
+            'Returns correct text for OPEN',
         );
         assert.equal(
             formatter.formatRetrofitStatusText(RetrofitStatus.CATEGORIZATION_ERROR),
             'Categorization Error',
-            'Returns correct text for CATEGORIZATION_ERROR'
+            'Returns correct text for CATEGORIZATION_ERROR',
         );
         assert.equal(
             formatter.formatRetrofitStatusText(RetrofitStatus.RETROFIT_STARTED),
             'Retrofit Started',
-            'Returns correct text for RETROFIT_STATED'
+            'Returns correct text for RETROFIT_STATED',
         );
         assert.equal(
             formatter.formatRetrofitStatusText(RetrofitStatus.RETROFIT_ERROR),
             'Retrofit Error',
-            'Returns correct text for RETROFIT_ERROR'
+            'Returns correct text for RETROFIT_ERROR',
         );
         assert.equal(
             formatter.formatRetrofitStatusText(RetrofitStatus.RETROFITTED),
             'Retrofitted',
-            'Returns correct text for RETROFITTED'
+            'Returns correct text for RETROFITTED',
         );
         assert.equal(
             formatter.formatRetrofitStatusText(RetrofitStatus.MANUALLY_RETROFITTED),
             'Manually Retrofitted',
-            'Returns correct text for MANUALLY_RETROFITTED'
+            'Returns correct text for MANUALLY_RETROFITTED',
         );
         assert.equal(
             formatter.formatRetrofitStatusText(RetrofitStatus.PARTIALLY_RETROFITTED),
             'Partially Retrofitted',
-            'Returns correct text for PARTIALLY_RETROFITTED'
+            'Returns correct text for PARTIALLY_RETROFITTED',
         );
-    }
+    },
 );
 
 QUnit.test('formatRetrofitStatusText returns empty string for unknown status', function (assert) {
     assert.equal(
         formatter.formatRetrofitStatusText('UNKNOWN_STATUS' as RetrofitStatus),
         '',
-        'Returns empty string for unknown status'
+        'Returns empty string for unknown status',
     );
 });
 
@@ -363,51 +372,51 @@ QUnit.test(
         assert.equal(
             formatter.formatRetrofitStatusState(RetrofitStatus.OPEN),
             ValueState.None,
-            'Returns None for OPEN'
+            'Returns None for OPEN',
         );
         assert.equal(
             formatter.formatRetrofitStatusState(RetrofitStatus.WAIT_FOR_CATEGORIZATION),
             ValueState.None,
-            'Returns None for WAIT_FOR_CATEGORIZATION'
+            'Returns None for WAIT_FOR_CATEGORIZATION',
         );
         assert.equal(
             formatter.formatRetrofitStatusState(RetrofitStatus.CATEGORIZATION_ERROR),
             ValueState.None,
-            'Returns None for CATEGORIZATION_ERROR'
+            'Returns None for CATEGORIZATION_ERROR',
         );
         assert.equal(
             formatter.formatRetrofitStatusState(RetrofitStatus.RETROFIT_STARTED),
             ValueState.None,
-            'Returns None for RETROFIT_STATED'
+            'Returns None for RETROFIT_STATED',
         );
         assert.equal(
             formatter.formatRetrofitStatusState(RetrofitStatus.RETROFIT_ERROR),
             ValueState.Error,
-            'Returns Error for RETROFIT_ERROR'
+            'Returns Error for RETROFIT_ERROR',
         );
         assert.equal(
             formatter.formatRetrofitStatusState(RetrofitStatus.RETROFITTED),
             ValueState.Success,
-            'Returns Success for RETROFITTED'
+            'Returns Success for RETROFITTED',
         );
         assert.equal(
             formatter.formatRetrofitStatusState(RetrofitStatus.MANUALLY_RETROFITTED),
             ValueState.None,
-            'Returns None for MANUALLY_RETROFITTED'
+            'Returns None for MANUALLY_RETROFITTED',
         );
         assert.equal(
             formatter.formatRetrofitStatusState(RetrofitStatus.PARTIALLY_RETROFITTED),
             ValueState.None,
-            'Returns None for PARTIALLY_RETROFITTED'
+            'Returns None for PARTIALLY_RETROFITTED',
         );
-    }
+    },
 );
 
 QUnit.test('formatRetrofitStatusState returns Information for unknown status', function (assert) {
     assert.equal(
         formatter.formatRetrofitStatusState('UNKNOWN_STATUS' as RetrofitStatus),
         ValueState.Information,
-        'Returns Information for unknown status'
+        'Returns Information for unknown status',
     );
 });
 
@@ -415,7 +424,7 @@ QUnit.test('wrappingTexts concatenates two strings with a line break', function 
     assert.equal(
         formatter.wrappingTexts('foo', 'bar'),
         'foo\nbar',
-        'Concatenates two non-empty strings with a line break'
+        'Concatenates two non-empty strings with a line break',
     );
     assert.equal(formatter.wrappingTexts('', 'bar'), '\nbar', 'Handles empty first string');
     assert.equal(formatter.wrappingTexts('foo', ''), 'foo\n', 'Handles empty second string');
@@ -423,7 +432,7 @@ QUnit.test('wrappingTexts concatenates two strings with a line break', function 
     assert.equal(
         formatter.wrappingTexts(undefined, undefined),
         'undefined\nundefined',
-        'Handles undefined values'
+        'Handles undefined values',
     );
 });
 
@@ -431,22 +440,22 @@ QUnit.test('formatImplementationStatusText returns correct i18n text', function 
     assert.equal(
         formatter.formatImplementationStatusText(ImplementationStatus.OPEN),
         'Open',
-        'Returns correct text for OPEN'
+        'Returns correct text for OPEN',
     );
     assert.equal(
         formatter.formatImplementationStatusText(ImplementationStatus.IMPLEMENTED),
         'Implemented',
-        'Returns correct text for IMPLEMENTED'
+        'Returns correct text for IMPLEMENTED',
     );
     assert.equal(
         formatter.formatImplementationStatusText(ImplementationStatus.NOT_IMPLEMENTED),
         'Not Implemented',
-        'Returns correct text for NOT_IMPLEMENTED'
+        'Returns correct text for NOT_IMPLEMENTED',
     );
     assert.equal(
         formatter.formatImplementationStatusText('UNKNOWN_STATUS' as ImplementationStatus),
         '',
-        'Returns empty string for unknown status'
+        'Returns empty string for unknown status',
     );
 });
 
@@ -454,21 +463,21 @@ QUnit.test('formatImplementationStatusState returns correct ValueState', functio
     assert.equal(
         formatter.formatImplementationStatusState(ImplementationStatus.OPEN),
         ValueState.None,
-        'Returns None for OPEN'
+        'Returns None for OPEN',
     );
     assert.equal(
         formatter.formatImplementationStatusState(ImplementationStatus.IMPLEMENTED),
         ValueState.Success,
-        'Returns Success for IMPLEMENTED'
+        'Returns Success for IMPLEMENTED',
     );
     assert.equal(
         formatter.formatImplementationStatusState(ImplementationStatus.NOT_IMPLEMENTED),
         ValueState.Error,
-        'Returns Error for NOT_IMPLEMENTED'
+        'Returns Error for NOT_IMPLEMENTED',
     );
     assert.equal(
         formatter.formatImplementationStatusState('UNKNOWN_STATUS' as ImplementationStatus),
         ValueState.None,
-        'Returns None for unknown status'
+        'Returns None for unknown status',
     );
 });

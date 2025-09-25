@@ -1,69 +1,69 @@
 {
-    "name": "cdm-retrofit-ui",
-    "version": "1.0.0",
-    "description": "CDM Retrofit UI",
-    "keywords": [
-        "ui5",
-        "openui5",
-        "sapui5"
-    ],
-    "main": "webapp/index.html",
-    "dependencies": {
-        "x-shared-ui-lib": "1.0.0-20250606222120"
-    },
-    "devDependencies": {
-        "@ui5/cli": "4.0.26",
-        "@ui5/linter": "^1.16.1",
-        "@ui5/middleware-code-coverage": "^2.0.1",
-        "@dwc/ui5-middleware-dwc": "4.8.0",
-        "@sap/dwc-js": "^1.0.1",
-        "@sap/ux-specification": "UI5-1.130",
-        "@sap/ux-ui5-tooling": "^1.18.2",
-        "@sapui5/types": "1.136.2",
-        "@sap-ux/eslint-plugin-fiori-tools": "^0.4.0",
-        "@sap-ux/ui5-middleware-fe-mockserver": "2.2.110",
-        "ui5-tooling-modules": "^3.8.1",
-        "ui5-tooling-transpile": "^3.4.7",
-        "ui5-middleware-livereload": "^3.0.3",
-        "ui5-test-runner": "^5.3.4",
-        "typescript": "^5.5.4",
-        "@types/sinon": "^4.3.3",
-        "@typescript-eslint/eslint-plugin": "^8.0.1",
-        "@typescript-eslint/parser": "^8.0.1",
-        "nyc": "17.1.0",
-        "rimraf": "6.0.1",
-        "start-server-and-test": "^2.0.8",
-        "@babel/eslint-parser": "^7.25.1",
-        "babel-plugin-istanbul": "^7.0.0",
-        "copyfiles": "^2.4.1",
-        "x-shared-ui-translations-lib": "1.0.0-20250312101242"
-    },
-    "scripts": {
-        "postinstall": "npm run copy-translations && npm run build",
-        "prebuild": "npm run ts-typecheck && npm run ui5-lint",
-        "build": "ui5 build --config=ui5.yaml --clean-dest --dest webapps/sap-calm-imp-cdm-retrofit-ui",
-        "prestart": "npm run ts-typecheck",
-        "start": "ui5 serve -o",
-        "start-local": "ui5 serve -c ui5-local.yaml --open \"test/flpSandbox.html?sap-ui-xx-viewCache=false\"",
-        "start-mock": "ui5 serve -c ui5-mock.yaml --open \"test/flpSandbox.html?sap-ui-xx-viewCache=false#retrofit-tile\"",
-        "start-testsuite": "ui5 serve --config ui5-mock.yaml -o \"test/testsuite.qunit.html\"",
-        "start-opa": "ui5 serve --config ui5-mock.yaml -o \"test/Test.qunit.html?testsuite=test-resources/com/sap/calm/imp/cdm/retrofit/ui/testsuite.qunit&test=integration/opaTest\"",
-        "start-ut": "ui5 serve --config ui5-mock.yaml -o \"test/Test.qunit.html?testsuite=test-resources/com/sap/calm/imp/cdm/retrofit/ui/testsuite.qunit&test=unit/unitTest\"",
-        "ci-it-frontend": "npm run test-with-runner-ci",
-        "serve-coverage": "ui5 serve --config ui5-coverage.yaml --accept-remote-connections true",
-        "test-with-runner-ci": "rimraf coverage report && start-server-and-test serve-coverage http://127.0.0.1:3000 ui5-test-runner && npm run copy-test-reports",
-        "copy-test-reports": "node scripts/CopyTestReports.js",
-        "lint": "eslint webapp",
-        "ts-typecheck": "tsc --noEmit",
-        "ui5-lint": "ui5lint --details",
-        "test": "echo 'No tests executed, use ci-it-frontend script in pipeline step 'Additional Unit Tests''",
-        "copy-translations": "npx copyfiles --up 3 \"node_modules/x-shared-ui-translations-lib/i18n/**/!(*CALM_entitytypes*).properties\" \"webapp/i18n/shared-i18n\""
-    },
-    "ui5": {
-        "dependencies": [
-            "x-shared-ui-lib"
-        ]
-    },
-    "sapuxLayer": "CUSTOMER_BASE",
-    "sapux": true
+  "name": "cdm-retrofit-ui",
+  "version": "1.0.0-20250925025629+61bb9e74227cbc68829140fd4229bdea635f9a4b",
+  "description": "CDM Retrofit UI",
+  "keywords": [
+    "ui5",
+    "openui5",
+    "sapui5"
+  ],
+  "main": "webapp/index.html",
+  "dependencies": {
+    "x-shared-ui-lib": "1.0.0-20250606222120"
+  },
+  "devDependencies": {
+    "@ui5/cli": "4.0.26",
+    "@ui5/linter": "^1.16.1",
+    "@ui5/middleware-code-coverage": "^2.0.1",
+    "@dwc/ui5-middleware-dwc": "4.8.0",
+    "@sap/dwc-js": "^1.0.1",
+    "@sap/ux-specification": "UI5-1.130",
+    "@sap/ux-ui5-tooling": "^1.18.2",
+    "@sapui5/types": "1.136.2",
+    "@sap-ux/eslint-plugin-fiori-tools": "^0.4.0",
+    "@sap-ux/ui5-middleware-fe-mockserver": "2.2.110",
+    "ui5-tooling-modules": "^3.8.1",
+    "ui5-tooling-transpile": "^3.4.7",
+    "ui5-middleware-livereload": "^3.0.3",
+    "ui5-test-runner": "^5.3.4",
+    "typescript": "^5.5.4",
+    "@types/sinon": "^4.3.3",
+    "@typescript-eslint/eslint-plugin": "^8.0.1",
+    "@typescript-eslint/parser": "^8.0.1",
+    "nyc": "17.1.0",
+    "rimraf": "6.0.1",
+    "start-server-and-test": "^2.0.8",
+    "@babel/eslint-parser": "^7.25.1",
+    "babel-plugin-istanbul": "^7.0.0",
+    "copyfiles": "^2.4.1",
+    "x-shared-ui-translations-lib": "1.0.0-20250312101242"
+  },
+  "scripts": {
+    "postinstall": "npm run copy-translations && npm run build",
+    "prebuild": "npm run ts-typecheck && npm run ui5-lint",
+    "build": "ui5 build --config=ui5.yaml --clean-dest --dest webapps/sap-calm-imp-cdm-retrofit-ui",
+    "prestart": "npm run ts-typecheck",
+    "start": "ui5 serve -o",
+    "start-local": "ui5 serve -c ui5-local.yaml --open \"test/flpSandbox.html?sap-ui-xx-viewCache=false\"",
+    "start-mock": "ui5 serve -c ui5-mock.yaml --open \"test/flpSandbox.html?sap-ui-xx-viewCache=false#retrofit-tile\"",
+    "start-testsuite": "ui5 serve --config ui5-mock.yaml -o \"test/testsuite.qunit.html\"",
+    "start-opa": "ui5 serve --config ui5-mock.yaml -o \"test/Test.qunit.html?testsuite=test-resources/com/sap/calm/imp/cdm/retrofit/ui/testsuite.qunit&test=integration/opaTest\"",
+    "start-ut": "ui5 serve --config ui5-mock.yaml -o \"test/Test.qunit.html?testsuite=test-resources/com/sap/calm/imp/cdm/retrofit/ui/testsuite.qunit&test=unit/unitTest\"",
+    "ci-it-frontend": "npm run test-with-runner-ci",
+    "serve-coverage": "ui5 serve --config ui5-coverage.yaml --accept-remote-connections true",
+    "test-with-runner-ci": "rimraf coverage report && start-server-and-test serve-coverage http://127.0.0.1:3000 ui5-test-runner && npm run copy-test-reports",
+    "copy-test-reports": "node scripts/CopyTestReports.js",
+    "lint": "eslint webapp",
+    "ts-typecheck": "tsc --noEmit",
+    "ui5-lint": "ui5lint --details",
+    "test": "echo 'No tests executed, use ci-it-frontend script in pipeline step 'Additional Unit Tests''",
+    "copy-translations": "npx copyfiles --up 3 \"node_modules/x-shared-ui-translations-lib/i18n/**/!(*CALM_entitytypes*).properties\" \"webapp/i18n/shared-i18n\""
+  },
+  "ui5": {
+    "dependencies": [
+      "x-shared-ui-lib"
+    ]
+  },
+  "sapuxLayer": "CUSTOMER_BASE",
+  "sapux": true
 }

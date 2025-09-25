@@ -304,6 +304,7 @@ const customPageDefinitions = {
         iCheckPopupInfo: function (sTitle: string) {
             return this.waitFor({
                 controlType: 'sap.m.Dialog',
+                searchOpenDialogs: true, //for MessageBox popup
                 success: function (oElements) {
                     const oElement = oElements[0];
                     Opa5.assert.equal(
@@ -315,6 +316,7 @@ const customPageDefinitions = {
                 errorMessage: 'Popup with title: ' + sTitle + ' not found',
             });
         },
+
         iCheckPopupBtn: function () {
             return this.waitFor({
                 controlType: 'sap.m.Button',

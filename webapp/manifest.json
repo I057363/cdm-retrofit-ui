@@ -230,7 +230,7 @@
                                         "DataFieldForAction::RetrofitService.createDefaultTargetTransports::RetrofitService.RetrofitProjects": {
                                             "press": ".extension.com.sap.calm.imp.cdm.retrofit.ui.ext.controller.RetrofitProjectDetail.openCreateTransportDialog",
                                             "text": "{i18n>defaultRetrofitTarget.CreateTransport}",
-                                            "enabled": "{= !!%{defaultTargetFeatureId} }",
+                                            "enabled": true,
                                             "visible": true
                                         }
                                     },

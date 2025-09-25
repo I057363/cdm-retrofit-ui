@@ -6,7 +6,11 @@ import Message from 'sap/ui/core/message/Message';
 import MessageType from 'sap/ui/core/message/MessageType';
 import ModelHelper from '../../model/ModelHelper';
 import Dialog from 'sap/m/Dialog';
+import MessageBox from 'sap/m/MessageBox';
 import DialogFragment from '../../constant/DialogFragment';
+import View from 'sap/ui/core/mvc/View';
+import ProjectDetailContent from '../../type/ProjectDetailContent';
+import ResourceModel from 'sap/ui/model/resource/ResourceModel';
 
 /**
  * @namespace com.sap.calm.imp.cdm.retrofit.ui.ext.controller
@@ -46,7 +50,7 @@ export default class RetrofitProjectDetail extends ControllerExtension {
                     ModelHelper.isDefaultTargetStatusNotOk(
                         oDataModel.defaultTargetFeatureStatus,
                         oDataModel.defaultWorkbenchTransportStatus,
-                        oDataModel.defaultCustomizingTransportStatus
+                        oDataModel.defaultCustomizingTransportStatus,
                     )
                 ) {
                     const oErrorMessage = new Message({
@@ -62,7 +66,7 @@ export default class RetrofitProjectDetail extends ControllerExtension {
                     ModelHelper.isDefaultTargetNotMaintained(
                         oDataModel.defaultTargetFeatureTitle,
                         oDataModel.defaultWorkbenchTransportId,
-                        oDataModel.defaultCustomizingTransportId
+                        oDataModel.defaultCustomizingTransportId,
                     )
                 ) {
                     const oInfoMessage = new Message({
@@ -108,14 +112,46 @@ export default class RetrofitProjectDetail extends ControllerExtension {
         this._createFeatureDialog.close();
     }
 
+    private async _checkTransportInCreation(view: View): Promise<boolean> {
+        const oBindingContext = view.getBindingContext();
+        const oDataModel = oBindingContext.getObject() as ProjectDetailContent;
+        const isEmpty = (val: unknown): boolean => val == null || val === '';
+        if (
+            (oDataModel.defaultWorkbenchTempTransportId != null &&
+                isEmpty(oDataModel.defaultWorkbenchTransportId) &&
+                isEmpty(oDataModel.defaultWorkbenchCreationErrorMessage)) ||
+            (oDataModel.defaultCustomizingTempTransportId != null &&
+                isEmpty(oDataModel.defaultCustomizingTransportId) &&
+                isEmpty(oDataModel.defaultCustomizingCreationErrorMessage))
+        ) {
+            const i18nModel = view.getModel('i18n') as ResourceModel | undefined;
+            const bundleOrPromise = i18nModel?.getResourceBundle?.();
+            const bundle =
+                bundleOrPromise instanceof Promise ? await bundleOrPromise : bundleOrPromise;
+            // getResourceBundle may return the bundle or a promise depending on async configuration
+            if (bundle) {
+                MessageBox.information(bundle.getText('transportCreationPending'), {
+                    title: bundle.getText('informationTitle'),
+                });
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
     public async openCreateFeatureDialog(): Promise<void> {
         // @ts-expect-error Fiori Elements runtime injects base
         const view = this.base.getView();
+        await view.getBindingContext().requestObject();
+        if (await this._checkTransportInCreation(view)) {
+            return;
+        }
         if (!this._createFeatureDialog) {
             this._createFeatureDialog = await CommonUtil.createDialog(
                 DialogFragment.CREATE_FEATURE.id,
                 DialogFragment.CREATE_FEATURE.name,
-                view
+                view,
             );
         }
         this._createFeatureDialog.open();
@@ -140,11 +176,15 @@ export default class RetrofitProjectDetail extends ControllerExtension {
     public async openCreateTransportDialog(): Promise<void> {
         // @ts-expect-error Fiori Elements runtime injects base
         const view = this.base.getView();
+        await view.getBindingContext().requestObject();
+        if (await this._checkTransportInCreation(view)) {
+            return;
+        }
         if (!this._createTransportDialog) {
             this._createTransportDialog = await CommonUtil.createDialog(
                 DialogFragment.CREATE_TRANSPORT.id,
                 DialogFragment.CREATE_TRANSPORT.name,
-                view
+                view,
             );
         }
         this._createTransportDialog.open();
@@ -171,7 +211,7 @@ export default class RetrofitProjectDetail extends ControllerExtension {
             this._rejectDialog = await CommonUtil.createDialog(
                 DialogFragment.REJECT_AUTO.id,
                 DialogFragment.REJECT_AUTO.name,
-                view
+                view,
             );
         }
         this._rejectDialog.open();

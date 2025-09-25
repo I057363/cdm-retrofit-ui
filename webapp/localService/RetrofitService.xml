@@ -44,6 +44,7 @@
         <EntitySet Name="FeaturesValueHelp" EntityType="RetrofitService.FeaturesValueHelp"/>
         <EntitySet Name="FeatureStatusValueHelp" EntityType="RetrofitService.FeatureStatusValueHelp"/>
         <EntitySet Name="RetrofitObjects" EntityType="RetrofitService.RetrofitObjects">
+          <NavigationPropertyBinding Path="toSourceTransport" Target="TargetTransportsValueHelp"/>
           <NavigationPropertyBinding Path="toSequenceDependencies" Target="VRetrofitObjectsWithSequenceDependencies"/>
           <NavigationPropertyBinding Path="SiblingEntity" Target="RetrofitObjects"/>
         </EntitySet>
@@ -200,8 +201,12 @@
         <Property Name="implementationStatus" Type="Edm.String" DefaultValue="Open"/>
         <Property Name="targetTransportId" Type="Edm.String"/>
         <Property Name="sourceTransportReleasedTime" Type="Edm.DateTimeOffset" Precision="7"/>
+        <NavigationProperty Name="toSourceTransport" Type="RetrofitService.TargetTransportsValueHelp">
+          <ReferentialConstraint Property="sourceTransportId" ReferencedProperty="ID"/>
+        </NavigationProperty>
         <Property Name="sequenceDependency" Type="Edm.String"/>
         <NavigationProperty Name="toSequenceDependencies" Type="Collection(RetrofitService.VRetrofitObjectsWithSequenceDependencies)"/>
+        <Property Name="sourceTransportType" Type="Edm.String"/>
         <Property Name="IsActiveEntity" Type="Edm.Boolean" Nullable="false" DefaultValue="true"/>
         <Property Name="HasActiveEntity" Type="Edm.Boolean" Nullable="false" DefaultValue="false"/>
         <Property Name="HasDraftEntity" Type="Edm.Boolean" Nullable="false" DefaultValue="false"/>
@@ -536,6 +541,7 @@
               <Collection>
                 <String>defaultWorkbenchTempTransportId</String>
                 <String>defaultWorkbenchTransportStatus</String>
+                <String>toRetrofitHeadData</String>
               </Collection>
             </PropertyValue>
           </Record>
@@ -551,6 +557,7 @@
               <Collection>
                 <String>defaultCustomizingTempTransportId</String>
                 <String>defaultCustomizingTransportStatus</String>
+                <String>toRetrofitHeadData</String>
               </Collection>
             </PropertyValue>
           </Record>
@@ -637,6 +644,7 @@
               <Collection>
                 <String>defaultWorkbenchTempTransportId</String>
                 <String>defaultWorkbenchTransportStatus</String>
+                <String>toRetrofitHeadData</String>
               </Collection>
             </PropertyValue>
           </Record>
@@ -652,6 +660,7 @@
               <Collection>
                 <String>defaultCustomizingTempTransportId</String>
                 <String>defaultCustomizingTransportStatus</String>
+                <String>toRetrofitHeadData</String>
               </Collection>
             </PropertyValue>
           </Record>
@@ -933,6 +942,23 @@
                 <String>defaultCustomizingTransportStatus</String>
               </Collection>
             </PropertyValue>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="RetrofitService.EntityContainer/TargetTenants">
+        <Annotation Term="Capabilities.DeleteRestrictions">
+          <Record Type="Capabilities.DeleteRestrictionsType">
+            <PropertyValue Property="Deletable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Capabilities.InsertRestrictions">
+          <Record Type="Capabilities.InsertRestrictionsType">
+            <PropertyValue Property="Insertable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Capabilities.UpdateRestrictions">
+          <Record Type="Capabilities.UpdateRestrictionsType">
+            <PropertyValue Property="Updatable" Bool="false"/>
           </Record>
         </Annotation>
       </Annotations>
@@ -1577,10 +1603,9 @@
               <PropertyValue Property="Value" Path="targetTransportId"/>
               <Annotation Term="HTML5.CssDefaults">
                 <Record Type="HTML5.CssDefaultsType">
-                  <PropertyValue Property="width" String="9em"/>
+                  <PropertyValue Property="width" String="13em"/>
                 </Record>
               </Annotation>
-              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/>
               <Annotation Term="UI.Hidden" Bool="true"/>
             </Record>
             <Record Type="UI.DataField">
@@ -1688,7 +1713,7 @@
               <Annotation Term="UI.Hidden" Bool="true"/>
             </Record>
             <Record Type="UI.DataField">
-              <PropertyValue Property="Value" Path="sourceTransportReleasedTime"/>
+              <PropertyValue Property="Value" Path="sourceTransportType"/>
               <Annotation Term="UI.Hidden" Bool="true"/>
             </Record>
           </Collection>
@@ -1723,10 +1748,9 @@
               <PropertyValue Property="Value" Path="targetTransportId"/>
               <Annotation Term="HTML5.CssDefaults">
                 <Record Type="HTML5.CssDefaultsType">
-                  <PropertyValue Property="width" String="9em"/>
+                  <PropertyValue Property="width" String="13em"/>
                 </Record>
               </Annotation>
-              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/>
               <Annotation Term="UI.Hidden" Bool="true"/>
             </Record>
             <Record Type="UI.DataField">
@@ -1831,6 +1855,10 @@
             </Record>
             <Record Type="UI.DataField">
               <PropertyValue Property="Value" Path="sourceTransportReleasedTime"/>
+              <Annotation Term="UI.Hidden" Bool="true"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="sourceTransportType"/>
               <Annotation Term="UI.Hidden" Bool="true"/>
             </Record>
           </Collection>
@@ -2102,7 +2130,7 @@
                   <PropertyValue Property="ValueListProperty" String="tenant"/>
                 </Record>
                 <Record Type="Common.ValueListParameterIn">
-                  <PropertyValue Property="LocalDataProperty" PropertyPath="toSourceTransport.transportType"/>
+                  <PropertyValue Property="LocalDataProperty" PropertyPath="sourceTransportType"/>
                   <PropertyValue Property="ValueListProperty" String="transportType"/>
                 </Record>
                 <Record Type="Common.ValueListParameterDisplayOnly">

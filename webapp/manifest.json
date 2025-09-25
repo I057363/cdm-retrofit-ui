@@ -282,7 +282,8 @@
                                     "columns": {
                                         "sourceTransportId": {
                                             "header": "{i18n>items.sourceTransport}",
-                                            "width": "12em",
+                                            "width": "13em",
+                                            "importance": "High",
                                             "properties": [
                                                 "sourceTransportId",
                                                 "sourceTransportType"
@@ -313,7 +314,7 @@
                                         },
                                         "targetTransportId": {
                                             "header": "{i18n>items.targetTransport}",
-                                            "width": "12em",
+                                            "width": "13em",
                                             "importance": "High",
                                             "properties": ["targetTransportId"],
                                             "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.ItemsTargetTransportColumn",
@@ -342,7 +343,7 @@
                                         },
                                         "category": {
                                             "header": "{i18n>items.category}",
-                                            "width": "12em",
+                                            "width": "15em",
                                             "importance": "High",
                                             "properties": ["category"],
                                             "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.ItemsRetrofitCategoryColumn",
@@ -365,7 +366,7 @@
                                         },
                                         "status": {
                                             "header": "{i18n>items.status}",
-                                            "width": "12em",
+                                            "width": "15em",
                                             "importance": "High",
                                             "properties": ["status"],
                                             "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.ItemsRetrofitStatusColumn",
@@ -431,6 +432,7 @@
                                         "objectName": {
                                             "header": "{i18n>retrofitObjectTable.ObjectNameType}",
                                             "width": "10em",
+                                            "importance": "High",
                                             "properties": ["objectName", "objectType"],
                                             "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.ObjectsObjectNameTypeColumn",
                                             "position": {
@@ -464,7 +466,7 @@
                                         },
                                         "targetTransportId": {
                                             "header": "{i18n>items.targetTransport}",
-                                            "width": "12em",
+                                            "width": "13em",
                                             "importance": "High",
                                             "properties": ["targetTransportId"],
                                             "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.ObjectsTargetTransportColumnManual",
@@ -524,6 +526,7 @@
                                         "objectName": {
                                             "header": "{i18n>retrofitObjectTable.ObjectNameType}",
                                             "width": "10em",
+                                            "importance": "High",
                                             "properties": ["objectName", "objectType"],
                                             "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.ObjectsObjectNameTypeColumn",
                                             "position": {
@@ -557,7 +560,7 @@
                                         },
                                         "targetTransportId": {
                                             "header": "{i18n>items.targetTransport}",
-                                            "width": "12em",
+                                            "width": "13em",
                                             "importance": "High",
                                             "properties": ["targetTransportId"],
                                             "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.ObjectsTargetTransportColumnAuto",

@@ -8,6 +8,9 @@ import ModelHelper from '../../model/ModelHelper';
 import Dialog from 'sap/m/Dialog';
 import MessageBox from 'sap/m/MessageBox';
 import DialogFragment from '../../constant/DialogFragment';
+import View from 'sap/ui/core/mvc/View';
+import ProjectDetailContent from '../../type/ProjectDetailContent';
+import ResourceModel from 'sap/ui/model/resource/ResourceModel';
 
 /**
  * @namespace com.sap.calm.imp.cdm.retrofit.ui.ext.controller
@@ -109,10 +112,10 @@ export default class RetrofitProjectDetail extends ControllerExtension {
         this._createFeatureDialog.close();
     }
 
-    private _showTransportPendingInfo(view): boolean {
+    private async _checkTransportInCreation(view: View): Promise<boolean> {
         const oBindingContext = view.getBindingContext();
-        const oDataModel = oBindingContext.getObject();
-        const isEmpty = val => val == null || val === '';
+        const oDataModel = oBindingContext.getObject() as ProjectDetailContent;
+        const isEmpty = (val: unknown): boolean => val == null || val === '';
         if (
             (oDataModel.defaultWorkbenchTempTransportId != null &&
                 isEmpty(oDataModel.defaultWorkbenchTransportId) &&
@@ -121,12 +124,18 @@ export default class RetrofitProjectDetail extends ControllerExtension {
                 isEmpty(oDataModel.defaultCustomizingTransportId) &&
                 isEmpty(oDataModel.defaultCustomizingCreationErrorMessage))
         ) {
-            const i18nModel = view.getModel('i18n');
-            const resourceBundle = i18nModel?.getResourceBundle();
-            const message = resourceBundle.getText('transportCreationPending');
-            const title = resourceBundle.getText('informationTitle');
-            MessageBox.information(message, { title });
-            return true;
+            const i18nModel = view.getModel('i18n') as ResourceModel | undefined;
+            const bundleOrPromise = i18nModel?.getResourceBundle?.();
+            const bundle =
+                bundleOrPromise instanceof Promise ? await bundleOrPromise : bundleOrPromise;
+            // getResourceBundle may return the bundle or a promise depending on async configuration
+            if (bundle) {
+                MessageBox.information(bundle.getText('transportCreationPending'), {
+                    title: bundle.getText('informationTitle'),
+                });
+                return true;
+            }
+            return false;
         }
         return false;
     }
@@ -135,7 +144,7 @@ export default class RetrofitProjectDetail extends ControllerExtension {
         // @ts-expect-error Fiori Elements runtime injects base
         const view = this.base.getView();
         await view.getBindingContext().requestObject();
-        if (this._showTransportPendingInfo(view)) {
+        if (await this._checkTransportInCreation(view)) {
             return;
         }
         if (!this._createFeatureDialog) {
@@ -168,7 +177,7 @@ export default class RetrofitProjectDetail extends ControllerExtension {
         // @ts-expect-error Fiori Elements runtime injects base
         const view = this.base.getView();
         await view.getBindingContext().requestObject();
-        if (this._showTransportPendingInfo(view)) {
+        if (await this._checkTransportInCreation(view)) {
             return;
         }
         if (!this._createTransportDialog) {

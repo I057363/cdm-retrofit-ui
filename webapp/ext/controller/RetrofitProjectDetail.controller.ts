@@ -37,15 +37,14 @@ export default class RetrofitProjectDetail extends ControllerExtension {
                     'defaultWorkbenchTransportId',
                     'defaultCustomizingTransportId',
                 ]);
-
-                const oDataModel = await oBindingContext.requestObject(oBindingContext.getPath());
                 const oExtensionAPI = this.base.getExtensionAPI();
                 oExtensionAPI.hideMessage();
-
-                // Only display the defaultRetrofitTargetError and defaultRetrofitTargetNotMaintainedInfo in project detail page, not in retrofit object level page.
-                if (!oDataModel.projectId) {
+                const sCanonicalPath = oBindingContext.getCanonicalPath();
+                if (sCanonicalPath.startsWith('/RetrofitHeadData')) {
+                    // This is for retrofit head data detail page
                     return;
                 }
+                const oDataModel = await oBindingContext.requestObject(oBindingContext.getPath());
                 if (
                     ModelHelper.isDefaultTargetStatusNotOk(
                         oDataModel.defaultTargetFeatureStatus,

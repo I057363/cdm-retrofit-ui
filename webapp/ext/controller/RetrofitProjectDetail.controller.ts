@@ -5,8 +5,12 @@ import ControllerExtension from 'sap/ui/core/mvc/ControllerExtension';
 import Message from 'sap/ui/core/message/Message';
 import MessageType from 'sap/ui/core/message/MessageType';
 import ModelHelper from '../../model/ModelHelper';
-import Fragment from 'sap/ui/core/Fragment';
 import Dialog from 'sap/m/Dialog';
+import MessageBox from 'sap/m/MessageBox';
+import DialogFragment from '../../constant/DialogFragment';
+import View from 'sap/ui/core/mvc/View';
+import ProjectDetailContent from '../../type/ProjectDetailContent';
+import ResourceModel from 'sap/ui/model/resource/ResourceModel';
 
 /**
  * @namespace com.sap.calm.imp.cdm.retrofit.ui.ext.controller
@@ -15,6 +19,7 @@ import Dialog from 'sap/m/Dialog';
 export default class RetrofitProjectDetail extends ControllerExtension {
     private _createFeatureDialog?: Dialog;
     private _createTransportDialog?: Dialog;
+    private _rejectDialog?: Dialog;
 
     static overrides = {
         routing: {
@@ -107,22 +112,49 @@ export default class RetrofitProjectDetail extends ControllerExtension {
         this._createFeatureDialog.close();
     }
 
+    private async _checkTransportInCreation(view: View): Promise<boolean> {
+        const oBindingContext = view.getBindingContext();
+        const oDataModel = oBindingContext.getObject() as ProjectDetailContent;
+        const isEmpty = (val: unknown): boolean => val == null || val === '';
+        if (
+            (oDataModel.defaultWorkbenchTempTransportId != null &&
+                isEmpty(oDataModel.defaultWorkbenchTransportId) &&
+                isEmpty(oDataModel.defaultWorkbenchCreationErrorMessage)) ||
+            (oDataModel.defaultCustomizingTempTransportId != null &&
+                isEmpty(oDataModel.defaultCustomizingTransportId) &&
+                isEmpty(oDataModel.defaultCustomizingCreationErrorMessage))
+        ) {
+            const i18nModel = view.getModel('i18n') as ResourceModel | undefined;
+            const bundleOrPromise = i18nModel?.getResourceBundle?.();
+            const bundle =
+                bundleOrPromise instanceof Promise ? await bundleOrPromise : bundleOrPromise;
+            // getResourceBundle may return the bundle or a promise depending on async configuration
+            if (bundle) {
+                MessageBox.information(bundle.getText('transportCreationPending'), {
+                    title: bundle.getText('informationTitle'),
+                });
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
     public async openCreateFeatureDialog(): Promise<void> {
         // @ts-expect-error Fiori Elements runtime injects base
         const view = this.base.getView();
-        if (!this._createFeatureDialog) {
-            const oDialog = await Fragment.load({
-                id: 'createFeatureDialogFragment',
-                name: 'com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.CreateFeatureDialog',
-                controller: view.getController(),
-            });
-            const dialog = Array.isArray(oDialog) ? oDialog[0] : oDialog;
-            this._createFeatureDialog = dialog as Dialog;
-            view.addDependent(this._createFeatureDialog);
-            this._createFeatureDialog.open();
-        } else {
-            this._createFeatureDialog.open();
+        await view.getBindingContext().requestObject();
+        if (await this._checkTransportInCreation(view)) {
+            return;
         }
+        if (!this._createFeatureDialog) {
+            this._createFeatureDialog = await CommonUtil.createDialog(
+                DialogFragment.CREATE_FEATURE.id,
+                DialogFragment.CREATE_FEATURE.name,
+                view,
+            );
+        }
+        this._createFeatureDialog.open();
     }
 
     public async onCreateTransportOKBtnPress(): Promise<void> {
@@ -144,18 +176,44 @@ export default class RetrofitProjectDetail extends ControllerExtension {
     public async openCreateTransportDialog(): Promise<void> {
         // @ts-expect-error Fiori Elements runtime injects base
         const view = this.base.getView();
-        if (!this._createTransportDialog) {
-            const oDialog = await Fragment.load({
-                id: 'createTransportDialogFragment',
-                name: 'com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.CreateTransportDialog',
-                controller: view.getController(),
-            });
-            const dialog = Array.isArray(oDialog) ? oDialog[0] : oDialog;
-            this._createTransportDialog = dialog as Dialog;
-            view.addDependent(this._createTransportDialog);
-            this._createTransportDialog.open();
-        } else {
-            this._createTransportDialog.open();
+        await view.getBindingContext().requestObject();
+        if (await this._checkTransportInCreation(view)) {
+            return;
         }
+        if (!this._createTransportDialog) {
+            this._createTransportDialog = await CommonUtil.createDialog(
+                DialogFragment.CREATE_TRANSPORT.id,
+                DialogFragment.CREATE_TRANSPORT.name,
+                view,
+            );
+        }
+        this._createTransportDialog.open();
+    }
+
+    public async onRejectOKBtnPress(): Promise<void> {
+        // @ts-expect-error Fiori Elements runtime injects base
+        const base = this.base;
+        const oBindingContext = base.getView().getBindingContext();
+        await base.getExtensionAPI().editFlow.invokeAction('RetrofitService.rejectForAutoObjects', {
+            contexts: oBindingContext,
+        });
+        this._rejectDialog.close();
+    }
+
+    public async onRejectCancelBtnPress(): Promise<void> {
+        this._rejectDialog.close();
+    }
+
+    public async openRejectDialog(): Promise<void> {
+        // @ts-expect-error Fiori Elements runtime injects base
+        const view = this.base.getView();
+        if (!this._rejectDialog) {
+            this._rejectDialog = await CommonUtil.createDialog(
+                DialogFragment.REJECT_AUTO.id,
+                DialogFragment.REJECT_AUTO.name,
+                view,
+            );
+        }
+        this._rejectDialog.open();
     }
 }

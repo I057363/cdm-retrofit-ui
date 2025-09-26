@@ -123,8 +123,8 @@ export default class RetrofitProjectDetail extends ControllerExtension {
                 isEmpty(oDataModel.defaultCustomizingTransportId) &&
                 isEmpty(oDataModel.defaultCustomizingCreationErrorMessage))
         ) {
-            const i18nModel = view.getModel('i18n') as ResourceModel | undefined;
-            const bundleOrPromise = i18nModel?.getResourceBundle?.();
+            const i18nModel = view.getModel('i18n') as ResourceModel;
+            const bundleOrPromise = i18nModel.getResourceBundle?.();
             const bundle =
                 bundleOrPromise instanceof Promise ? await bundleOrPromise : bundleOrPromise;
             // getResourceBundle may return the bundle or a promise depending on async configuration

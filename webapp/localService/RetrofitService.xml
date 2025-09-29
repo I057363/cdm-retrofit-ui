@@ -207,6 +207,7 @@
         <Property Name="sequenceDependency" Type="Edm.String"/>
         <NavigationProperty Name="toSequenceDependencies" Type="Collection(RetrofitService.VRetrofitObjectsWithSequenceDependencies)"/>
         <Property Name="sourceTransportType" Type="Edm.String"/>
+        <Property Name="implementationStatusText" Type="Edm.String"/>
         <Property Name="IsActiveEntity" Type="Edm.Boolean" Nullable="false" DefaultValue="true"/>
         <Property Name="HasActiveEntity" Type="Edm.Boolean" Nullable="false" DefaultValue="false"/>
         <Property Name="HasDraftEntity" Type="Edm.Boolean" Nullable="false" DefaultValue="false"/>
@@ -1026,8 +1027,8 @@
         </Annotation>
         <Annotation Term="UI.HeaderInfo">
           <Record Type="UI.HeaderInfoType">
-            <PropertyValue Property="TypeName" String="Object"/>
-            <PropertyValue Property="TypeNamePlural" String="Objects"/>
+            <PropertyValue Property="TypeName" String="Retrofit Item"/>
+            <PropertyValue Property="TypeNamePlural" String="Retrofit Items"/>
             <PropertyValue Property="Title">
               <Record Type="UI.DataField">
                 <PropertyValue Property="Value" Path="sourceTransportId"/>
@@ -2088,6 +2089,9 @@
       </Annotations>
       <Annotations Target="RetrofitService.RetrofitObjects/implementationStatus">
         <Annotation Term="Common.Label" String="Implementation Status"/>
+        <Annotation Term="Common.Text" Path="implementationStatusText">
+          <Annotation Term="UI.TextArrangement" EnumMember="UI.TextArrangementType/TextOnly"/>
+        </Annotation>
         <Annotation Term="Common.ValueListWithFixedValues" Bool="true"/>
         <Annotation Term="Common.ValueList">
           <Record Type="Common.ValueListType">
@@ -2155,6 +2159,9 @@
         </Annotation>
       </Annotations>
       <Annotations Target="RetrofitService.RetrofitObjects/sequenceDependency">
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="RetrofitService.RetrofitObjects/implementationStatusText">
         <Annotation Term="Core.Computed" Bool="true"/>
       </Annotations>
       <Annotations Target="RetrofitService.RetrofitObjects/IsActiveEntity">
@@ -2494,7 +2501,6 @@
         <Annotation Term="Common.Text" Path="implementationStatusText">
           <Annotation Term="UI.TextArrangement" EnumMember="UI.TextArrangementType/TextOnly"/>
         </Annotation>
-        <Annotation Term="Common.Label" String="Implementation Status"/>
       </Annotations>
       <Annotations Target="RetrofitService.VRetrofitHeadDataWithSequenceDependencies/sourceProjectId">
         <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>

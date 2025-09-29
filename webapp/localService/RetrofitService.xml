@@ -775,6 +775,7 @@
         </Annotation>
       </Annotations>
       <Annotations Target="RetrofitService.RetrofitProjects/defaultWorkbenchTransportId">
+        <Annotation Term="Common.ValueListForValidation" String=""/>
         <Annotation Term="Common.ValueList">
           <Record Type="Common.ValueListType">
             <PropertyValue Property="CollectionPath" String="WorkbenchTransportsValueHelp"/>
@@ -837,6 +838,7 @@
         </Annotation>
       </Annotations>
       <Annotations Target="RetrofitService.RetrofitProjects/defaultCustomizingTransportId">
+        <Annotation Term="Common.ValueListForValidation" String=""/>
         <Annotation Term="Common.ValueList">
           <Record Type="Common.ValueListType">
             <PropertyValue Property="CollectionPath" String="CustomizingTransportsValueHelp"/>
@@ -934,6 +936,9 @@
           <Record Type="Common.SideEffectsType">
             <PropertyValue Property="TargetProperties">
               <Collection>
+                <String>defaultTargetFeatureId</String>
+                <String>defaultTargetFeatureTitle</String>
+                <String>defaultTargetFeatureStatus</String>
                 <String>defaultWorkbenchTransportId</String>
                 <String>defaultWorkbenchTempTransportId</String>
                 <String>defaultWorkbenchTransportStatus</String>
@@ -1165,6 +1170,7 @@
         <Annotation Term="UI.Hidden" Bool="true"/>
       </Annotations>
       <Annotations Target="RetrofitService.RetrofitHeadData/targetTransportId">
+        <Annotation Term="Common.ValueListForValidation" String=""/>
         <Annotation Term="Common.ValueList">
           <Record Type="Common.ValueListType">
             <PropertyValue Property="CollectionPath" String="TargetTransportsValueHelp"/>
@@ -2115,6 +2121,7 @@
       </Annotations>
       <Annotations Target="RetrofitService.RetrofitObjects/targetTransportId">
         <Annotation Term="Common.Label" String="Target Transport"/>
+        <Annotation Term="Common.ValueListForValidation" String=""/>
         <Annotation Term="Common.ValueList">
           <Record Type="Common.ValueListType">
             <PropertyValue Property="CollectionPath" String="ObjectTargetTransportValueHelp"/>

@@ -126,7 +126,7 @@ export default {
         if (tempTransportId === TransportRequestStatus.CREATION_FAILED) {
             return this.oBundle.getText(
                 TRANSPORT_STATUS_I18N_MAPPING.get(TransportRequestStatus.CREATION_FAILED),
-                targetTenant ? targetTenant.replace('.', '~') : '',
+                targetTenant || '',
             );
         }
         if (CommonUtil.isUUID(tempTransportId) && !!defTargetFeatureId) {

@@ -379,6 +379,9 @@
       <Action Name="rejectForAutoObjects" IsBound="true">
         <Parameter Name="_it" Type="RetrofitService.RetrofitHeadData"/>
       </Action>
+      <Action Name="regenerateRetrofit" IsBound="true">
+        <Parameter Name="_it" Type="RetrofitService.RetrofitHeadData"/>
+      </Action>
       <Annotations Target="RetrofitService.RetrofitProjects">
         <Annotation Term="UI.HeaderFacets">
           <Collection>
@@ -1023,6 +1026,10 @@
               <PropertyValue Property="Action" String="RetrofitService.startRetrofit"/>
               <PropertyValue Property="Label" String="Start Retrofit"/>
             </Record>
+            <Record Type="UI.DataFieldForAction">
+              <PropertyValue Property="Action" String="RetrofitService.regenerateRetrofit"/>
+              <PropertyValue Property="Label" String="Regenerate Retrofit"/>
+            </Record>
           </Collection>
         </Annotation>
         <Annotation Term="UI.HeaderInfo">
@@ -1371,6 +1378,36 @@
               </Collection>
             </PropertyValue>
           </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="RetrofitService.regenerateRetrofit(RetrofitService.RetrofitHeadData)">
+        <Annotation Term="Common.SideEffects">
+          <Record Type="Common.SideEffectsType">
+            <PropertyValue Property="TargetProperties">
+              <Collection>
+                <String>_it</String>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="Common.IsActionCritical" Bool="true"/>
+        <Annotation Term="Core.OperationAvailable">
+          <And>
+            <Or>
+              <Eq>
+                <Path>status</Path>
+                <String>CategorizationError</String>
+              </Eq>
+              <Eq>
+                <Path>status</Path>
+                <String>RetrofitError</String>
+              </Eq>
+            </Or>
+            <Eq>
+              <Path>IsActiveEntity</Path>
+              <Bool>true</Bool>
+            </Eq>
+          </And>
         </Annotation>
       </Annotations>
       <Annotations Target="RetrofitService.FeaturesValueHelp">

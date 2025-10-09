@@ -71,5 +71,15 @@
         "targetProjectName": "Start Retrofit Test Target Project",
         "defaultTargetFeatureId": "34039b10-c97d-5c5e-b0c3-333333333335",
         "defaultTargetFeatureTitle": "Start Retrofit Test Default Target Feature"
+    },
+    {
+        "projectId": "34039b10-c97d-5c5e-b0c3-3a811a2dc3e9",
+        "targetTenant": "O11.300",
+        "projectName": "Regenerate Retrofit Test Source Project",
+        "openRetrofitCount": 8,
+        "retrofitTargetProjectId": "34039b10-c97d-5c5e-b0c3-3a8144556690",
+        "targetProjectName": "Regenerate Retrofit Test Target Project",
+        "defaultTargetFeatureId": "34039b10-c97d-5c5e-b0c3-333333333336",
+        "defaultTargetFeatureTitle": "Regenerate Retrofit Test Default Target Feature"
     }
 ]

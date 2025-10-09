@@ -5,11 +5,12 @@ Feature: Retrofit Project Detail feature
     Scenario: Navigate from Project List then normal check
         Given I open the application
         Then I should see the project list page with the table contents
-            | projectName                        | targetTenant | openRetrofitCount |
-            | CN Test project 1                  | O13.100      | 10                |
-            | CN Test project 1                  | I19.100      | 5                 |
-            | CN Test project 2                  | I19.200      | 100               |
-            | Start Retrofit Test Source Project | II20.300     | 9                 |
+            | projectName                             | targetTenant | openRetrofitCount |
+            | CN Test project 1                       | O13.100      | 10                |
+            | CN Test project 1                       | I19.100      | 5                 |
+            | CN Test project 2                       | I19.200      | 100               |
+            | Start Retrofit Test Source Project      | II20.300     | 9                 |
+            | Regenerate Retrofit Test Source Project | O11.300      | 8                 |
         When I click the line with title 'CN Test project 1' and target system 'O13.100' from list table in the project list page
         Then I should see the project detail page
         Then I should see the project detail page with header data
@@ -34,11 +35,12 @@ Feature: Retrofit Project Detail feature
     Scenario: Check the error message when default target feature is deployed or transport is released
         Given I open the application
         Then I should see the project list page with the table contents
-            | projectName                        | targetTenant | openRetrofitCount |
-            | CN Test project 1                  | O13.100      | 10                |
-            | CN Test project 1                  | I19.100      | 5                 |
-            | CN Test project 2                  | I19.200      | 100               |
-            | Start Retrofit Test Source Project | II20.300     | 9                 |
+            | projectName                             | targetTenant | openRetrofitCount |
+            | CN Test project 1                       | O13.100      | 10                |
+            | CN Test project 1                       | I19.100      | 5                 |
+            | CN Test project 2                       | I19.200      | 100               |
+            | Start Retrofit Test Source Project      | II20.300     | 9                 |
+            | Regenerate Retrofit Test Source Project | O11.300      | 8                 |
         When I click the line with title 'CN Test project 1' and target system 'I19.100' from list table in the project list page
         Then I should see the project detail page
         Then I should see the Default Retrofit Targets Section with data
@@ -51,11 +53,12 @@ Feature: Retrofit Project Detail feature
     Scenario: Check the columns hidden by default and display the hidden columns after clicking the column setting
         Given I open the application
         Then I should see the project list page with the table contents
-            | projectName                        | targetTenant | openRetrofitCount |
-            | CN Test project 1                  | O13.100      | 10                |
-            | CN Test project 1                  | I19.100      | 5                 |
-            | CN Test project 2                  | I19.200      | 100               |
-            | Start Retrofit Test Source Project | II20.300     | 9                 |
+            | projectName                             | targetTenant | openRetrofitCount |
+            | CN Test project 1                       | O13.100      | 10                |
+            | CN Test project 1                       | I19.100      | 5                 |
+            | CN Test project 2                       | I19.200      | 100               |
+            | Start Retrofit Test Source Project      | II20.300     | 9                 |
+            | Regenerate Retrofit Test Source Project | O11.300      | 8                 |
         When I click the line with title 'CN Test project 1' and target system 'O13.100' from list table in the project list page
         Then I should see the project detail page
         When I reset columns settings
@@ -92,11 +95,12 @@ Feature: Retrofit Project Detail feature
     Scenario: Check search in items table
         Given I open the application
         Then I should see the project list page with the table contents
-            | projectName                        | targetTenant | openRetrofitCount |
-            | CN Test project 1                  | O13.100      | 10                |
-            | CN Test project 1                  | I19.100      | 5                 |
-            | CN Test project 2                  | I19.200      | 100               |
-            | Start Retrofit Test Source Project | II20.300     | 9                 |
+            | projectName                             | targetTenant | openRetrofitCount |
+            | CN Test project 1                       | O13.100      | 10                |
+            | CN Test project 1                       | I19.100      | 5                 |
+            | CN Test project 2                       | I19.200      | 100               |
+            | Start Retrofit Test Source Project      | II20.300     | 9                 |
+            | Regenerate Retrofit Test Source Project | O11.300      | 8                 |
         When I click the line with title 'CN Test project 1' and target system 'O13.100' from list table in the project list page
         Then I should see the project detail page
         When I search 'Workbench' in the Items table
@@ -117,11 +121,12 @@ Feature: Retrofit Project Detail feature
     Scenario: Check Items table with more entries
         Given I open the application
         Then I should see the project list page with the table contents
-            | projectName                        | targetTenant | openRetrofitCount |
-            | CN Test project 1                  | O13.100      | 10                |
-            | CN Test project 1                  | I19.100      | 5                 |
-            | CN Test project 2                  | I19.200      | 100               |
-            | Start Retrofit Test Source Project | II20.300     | 9                 |
+            | projectName                             | targetTenant | openRetrofitCount |
+            | CN Test project 1                       | O13.100      | 10                |
+            | CN Test project 1                       | I19.100      | 5                 |
+            | CN Test project 2                       | I19.200      | 100               |
+            | Start Retrofit Test Source Project      | II20.300     | 9                 |
+            | Regenerate Retrofit Test Source Project | O11.300      | 8                 |
         When I click the line '3' from list table in the project list page
         Then I should see the project detail page
         Then I should see the Items table with '20' lines
@@ -130,11 +135,12 @@ Feature: Retrofit Project Detail feature
     Scenario: Check create feature
         Given I open the application
         Then I should see the project list page with the table contents
-            | projectName                        | targetTenant | openRetrofitCount |
-            | CN Test project 1                  | O13.100      | 10                |
-            | CN Test project 1                  | I19.100      | 5                 |
-            | CN Test project 2                  | I19.200      | 100               |
-            | Start Retrofit Test Source Project | II20.300     | 9                 |
+            | projectName                             | targetTenant | openRetrofitCount |
+            | CN Test project 1                       | O13.100      | 10                |
+            | CN Test project 1                       | I19.100      | 5                 |
+            | CN Test project 2                       | I19.200      | 100               |
+            | Start Retrofit Test Source Project      | II20.300     | 9                 |
+            | Regenerate Retrofit Test Source Project | O11.300      | 8                 |
         When I click the line with title 'CN Test project 1' and target system 'O13.100' from list table in the project list page
         Then I should see the project detail page
         When I click create button
@@ -145,11 +151,12 @@ Feature: Retrofit Project Detail feature
     Scenario: Check create transport
         Given I open the application
         Then I should see the project list page with the table contents
-            | projectName                        | targetTenant | openRetrofitCount |
-            | CN Test project 1                  | O13.100      | 10                |
-            | CN Test project 1                  | I19.100      | 5                 |
-            | CN Test project 2                  | I19.200      | 100               |
-            | Start Retrofit Test Source Project | II20.300     | 9                 |
+            | projectName                             | targetTenant | openRetrofitCount |
+            | CN Test project 1                       | O13.100      | 10                |
+            | CN Test project 1                       | I19.100      | 5                 |
+            | CN Test project 2                       | I19.200      | 100               |
+            | Start Retrofit Test Source Project      | II20.300     | 9                 |
+            | Regenerate Retrofit Test Source Project | O11.300      | 8                 |
         When I click the line with title 'CN Test project 1' and target system 'O13.100' from list table in the project list page
         Then I should see the project detail page
         When I click create button
@@ -160,11 +167,12 @@ Feature: Retrofit Project Detail feature
     Scenario: Check create transport when createPending status exists
         Given I open the application
         Then I should see the project list page with the table contents
-            | projectName                        | targetTenant | openRetrofitCount |
-            | CN Test project 1                  | O13.100      | 10                |
-            | CN Test project 1                  | I19.100      | 5                 |
-            | CN Test project 2                  | I19.200      | 100               |
-            | Start Retrofit Test Source Project | II20.300     | 9                 |
+            | projectName                             | targetTenant | openRetrofitCount |
+            | CN Test project 1                       | O13.100      | 10                |
+            | CN Test project 1                       | I19.100      | 5                 |
+            | CN Test project 2                       | I19.200      | 100               |
+            | Start Retrofit Test Source Project      | II20.300     | 9                 |
+            | Regenerate Retrofit Test Source Project | O11.300      | 8                 |
         And I click the line '3' from list table in the project list page
         Then I should see the project detail page
         When I click create button
@@ -175,11 +183,12 @@ Feature: Retrofit Project Detail feature
     Scenario: Check start retrofit action
         Given I open the application
         Then I should see the project list page with the table contents
-            | projectName                        | targetTenant | openRetrofitCount |
-            | CN Test project 1                  | O13.100      | 10                |
-            | CN Test project 1                  | I19.100      | 5                 |
-            | CN Test project 2                  | I19.200      | 100               |
-            | Start Retrofit Test Source Project | II20.300     | 9                 |
+            | projectName                             | targetTenant | openRetrofitCount |
+            | CN Test project 1                       | O13.100      | 10                |
+            | CN Test project 1                       | I19.100      | 5                 |
+            | CN Test project 2                       | I19.200      | 100               |
+            | Start Retrofit Test Source Project      | II20.300     | 9                 |
+            | Regenerate Retrofit Test Source Project | O11.300      | 8                 |
         When I click the line with title 'Start Retrofit Test Source Project' and target system 'II20.300' from list table in the project list page
         Then I should see the project detail page
         When I select the line '1' from Items table in the project detail page
@@ -205,3 +214,40 @@ Feature: Retrofit Project Detail feature
         When I unselect the line '7' from Items table in the project detail page
         And I select the line '8' from Items table in the project detail page
         Then I see the action 'Start Retrofit' is enabled
+
+    @CALMBUILDPRODUCTBACKLOG-88997
+    Scenario: Regenerate Retrofit Data
+        Given I open the application
+        Then I should see the project list page with the table contents
+            | projectName                             | targetTenant | openRetrofitCount |
+            | CN Test project 1                       | O13.100      | 10                |
+            | CN Test project 1                       | I19.100      | 5                 |
+            | CN Test project 2                       | I19.200      | 100               |
+            | Start Retrofit Test Source Project      | II20.300     | 9                 |
+            | Regenerate Retrofit Test Source Project | O11.300      | 8                 |
+        When I click the line with title 'Regenerate Retrofit Test Source Project' and target system 'O11.300' from list table in the project list page
+        Then I should see the project detail page
+        When I select the line '1' from Items table in the project detail page
+        Then I see the action 'Regenerate Retrofit' is disabled
+        When I unselect the line '1' from Items table in the project detail page
+        And I select the line '2' from Items table in the project detail page
+        Then I see the action 'Regenerate Retrofit' is disabled
+        When I unselect the line '2' from Items table in the project detail page
+        And I select the line '3' from Items table in the project detail page
+        Then I see the action 'Regenerate Retrofit' is enabled
+        When I unselect the line '3' from Items table in the project detail page
+        And I select the line '4' from Items table in the project detail page
+        Then I see the action 'Regenerate Retrofit' is disabled
+        When I unselect the line '4' from Items table in the project detail page
+        And I select the line '5' from Items table in the project detail page
+        Then I see the action 'Regenerate Retrofit' is enabled
+        When I unselect the line '5' from Items table in the project detail page
+        And I select the line '6' from Items table in the project detail page
+        Then I see the action 'Regenerate Retrofit' is disabled
+        When I unselect the line '6' from Items table in the project detail page
+        And I select the line '7' from Items table in the project detail page
+        Then I see the action 'Regenerate Retrofit' is disabled
+        When I unselect the line '7' from Items table in the project detail page
+        And I select the line '8' from Items table in the project detail page
+        Then I see the action 'Regenerate Retrofit' is disabled
+

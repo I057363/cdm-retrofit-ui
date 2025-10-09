@@ -16,7 +16,7 @@ server:
           beforeMiddleware: compression
           configuration:
               skipAuth: false
-              remoteUrl: 'https://jupiter-calm.cfapps.eu10.hana.ondemand.com'
+              remoteUrl: 'https://jupiter-calm-dev-eu10-004.cfapps.eu10-004.hana.ondemand.com'
               tenant: 'calm-dev-eu10-004-relcallstablefeatures-1stabledata'
               useLocalProxy: true
               launchpadAsDefault: true

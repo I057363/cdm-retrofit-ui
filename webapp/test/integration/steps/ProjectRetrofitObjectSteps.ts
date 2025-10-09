@@ -48,19 +48,19 @@ export default class ProjectRetrofitObjectSteps {
             (tableContents, _Given, When, Then) => {
                 When.onProjectRetrofitObjectPage.iClickFullScreenButton();
                 const expectedHeaderFields = dataTableUtils.toTable(
-                    tableContents
+                    tableContents,
                 ) as HeaderFields[];
                 Then.onProjectRetrofitObjectPage
                     .onHeader()
                     .iCheckTitle(
                         expectedHeaderFields[0].title,
-                        expectedHeaderFields[0].titleDescription
+                        expectedHeaderFields[0].titleDescription,
                     );
 
                 Then.onProjectRetrofitObjectPage.iCheckObjectStatusById(
-                    'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectSubPage--projectDescription--objectHeaderObjectStatusStatus',
+                    'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectSubPage--objectHeaderDescription--objectHeaderObjectStatusStatus',
                     expectedHeaderFields[0].statusText,
-                    expectedHeaderFields[0].statusState
+                    expectedHeaderFields[0].statusState,
                 );
 
                 if (
@@ -68,9 +68,9 @@ export default class ProjectRetrofitObjectSteps {
                     categoryMixed == expectedHeaderFields[0].category
                 ) {
                     Then.onProjectRetrofitObjectPage.iCheckObjectStatusById(
-                        'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectSubPage--projectDescription--objectStatusCategoryManual',
+                        'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectSubPage--objectHeaderDescription--objectStatusCategoryManual',
                         expectedHeaderFields[0].categoryManualText,
-                        expectedHeaderFields[0].categoryManualState
+                        expectedHeaderFields[0].categoryManualState,
                     );
                 }
                 if (
@@ -78,17 +78,17 @@ export default class ProjectRetrofitObjectSteps {
                     categoryMixed == expectedHeaderFields[0].category
                 ) {
                     Then.onProjectRetrofitObjectPage.iCheckObjectStatusById(
-                        'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectSubPage--projectDescription--objectStatusCategoryAutomatic',
+                        'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectSubPage--objectHeaderDescription--objectStatusCategoryAutomatic',
                         expectedHeaderFields[0].categoryAutoText,
-                        expectedHeaderFields[0].categoryAutoState
+                        expectedHeaderFields[0].categoryAutoState,
                     );
                 }
 
                 Then.onProjectRetrofitObjectPage.iCheckTextById(
-                    'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectSubPage--projectDescription--objectHeaderObjectStatusDescription',
-                    expectedHeaderFields[0].description
+                    'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectSubPage--objectHeaderDescription--objectHeaderObjectStatusDescription',
+                    expectedHeaderFields[0].description,
                 );
-            }
+            },
         );
 
         steps.register(
@@ -96,7 +96,7 @@ export default class ProjectRetrofitObjectSteps {
             (tabs, _Given, _When, Then) => {
                 const tabList: string[] = tabs;
                 Then.onProjectRetrofitObjectPage.iSeeTabs(tabList);
-            }
+            },
         );
 
         steps.register(/^I go to section '(.*)'$/, (section: string, _Given, When) => {
@@ -113,7 +113,7 @@ export default class ProjectRetrofitObjectSteps {
                 Then.onProjectRetrofitObjectPage
                     .onTable({ property: 'toRetrofitObjects', qualifier: tableName })
                     .iConfirmColumnAdaptation();
-            }
+            },
         );
 
         steps.register(
@@ -127,7 +127,7 @@ export default class ProjectRetrofitObjectSteps {
                 Then.onProjectRetrofitObjectPage
                     .onTable({ property: 'toRetrofitObjects', qualifier: tableName })
                     .iCheckColumns(columnNames.length, columnsConfig);
-            }
+            },
         );
 
         steps.register(
@@ -146,7 +146,7 @@ export default class ProjectRetrofitObjectSteps {
                 Then.onProjectRetrofitObjectPage
                     .onTable({ property: 'toRetrofitObjects', qualifier: tableName })
                     .iConfirmColumnAdaptation();
-            }
+            },
         );
 
         steps.register(
@@ -166,7 +166,7 @@ export default class ProjectRetrofitObjectSteps {
                 Then.onProjectRetrofitObjectPage
                     .onTable({ property: 'toRetrofitObjects', qualifier: tableName })
                     .iConfirmColumnAdaptation();
-            }
+            },
         );
 
         steps.register(
@@ -184,7 +184,7 @@ export default class ProjectRetrofitObjectSteps {
                         .onTable({ property: 'toRetrofitObjects', qualifier: tableName })
                         .iCheckRows(beCheckingRow);
                 });
-            }
+            },
         );
 
         steps.register(
@@ -211,17 +211,17 @@ export default class ProjectRetrofitObjectSteps {
                         .onTable({ property: 'toRetrofitObjects', qualifier: tableName })
                         .iCheckRows(beCheckingRow);
                 });
-            }
+            },
         );
 
         steps.register(/^I check implementationStatus$/, (tableContents, _Given, _When, Then) => {
             const expectedRows = dataTableUtils.toTable(
-                tableContents
+                tableContents,
             ) as ImplementationStatusColumns[];
             expectedRows.forEach(item => {
                 Then.onProjectRetrofitObjectPage.iCheckImplementationStatus(
                     item.implementationStatus,
-                    item.implementationStatusState
+                    item.implementationStatusState,
                 );
             });
         });
@@ -232,7 +232,7 @@ export default class ProjectRetrofitObjectSteps {
                 Given.onProjectRetrofitObjectPage
                     .onTable({ property: 'toRetrofitObjects', qualifier: tableName })
                     .iChangeSearchField(searchField);
-            }
+            },
         );
 
         steps.register(
@@ -242,7 +242,7 @@ export default class ProjectRetrofitObjectSteps {
                 Then.onProjectRetrofitObjectPage
                     .onTable({ property: 'toRetrofitObjects', qualifier: tableName })
                     .iCheckRows(parsedLineNumber);
-            }
+            },
         );
 
         steps.register(
@@ -250,7 +250,7 @@ export default class ProjectRetrofitObjectSteps {
             function (available: string, _Given, _When, Then) {
                 _When.onProjectRetrofitObjectPage.iClickFullScreenButton();
                 Then.onProjectRetrofitObjectPage.iSeeRejectButton(available);
-            }
+            },
         );
     }
 }

@@ -207,6 +207,7 @@
         <Property Name="sequenceDependency" Type="Edm.String"/>
         <NavigationProperty Name="toSequenceDependencies" Type="Collection(RetrofitService.VRetrofitObjectsWithSequenceDependencies)"/>
         <Property Name="sourceTransportType" Type="Edm.String"/>
+        <Property Name="implementationStatusText" Type="Edm.String"/>
         <Property Name="IsActiveEntity" Type="Edm.Boolean" Nullable="false" DefaultValue="true"/>
         <Property Name="HasActiveEntity" Type="Edm.Boolean" Nullable="false" DefaultValue="false"/>
         <Property Name="HasDraftEntity" Type="Edm.Boolean" Nullable="false" DefaultValue="false"/>
@@ -376,6 +377,9 @@
         <Parameter Name="_it" Type="RetrofitService.RetrofitHeadData"/>
       </Action>
       <Action Name="rejectForAutoObjects" IsBound="true">
+        <Parameter Name="_it" Type="RetrofitService.RetrofitHeadData"/>
+      </Action>
+      <Action Name="regenerateRetrofit" IsBound="true">
         <Parameter Name="_it" Type="RetrofitService.RetrofitHeadData"/>
       </Action>
       <Annotations Target="RetrofitService.RetrofitProjects">
@@ -775,6 +779,7 @@
         </Annotation>
       </Annotations>
       <Annotations Target="RetrofitService.RetrofitProjects/defaultWorkbenchTransportId">
+        <Annotation Term="Common.ValueListForValidation" String=""/>
         <Annotation Term="Common.ValueList">
           <Record Type="Common.ValueListType">
             <PropertyValue Property="CollectionPath" String="WorkbenchTransportsValueHelp"/>
@@ -837,6 +842,7 @@
         </Annotation>
       </Annotations>
       <Annotations Target="RetrofitService.RetrofitProjects/defaultCustomizingTransportId">
+        <Annotation Term="Common.ValueListForValidation" String=""/>
         <Annotation Term="Common.ValueList">
           <Record Type="Common.ValueListType">
             <PropertyValue Property="CollectionPath" String="CustomizingTransportsValueHelp"/>
@@ -934,6 +940,9 @@
           <Record Type="Common.SideEffectsType">
             <PropertyValue Property="TargetProperties">
               <Collection>
+                <String>defaultTargetFeatureId</String>
+                <String>defaultTargetFeatureTitle</String>
+                <String>defaultTargetFeatureStatus</String>
                 <String>defaultWorkbenchTransportId</String>
                 <String>defaultWorkbenchTempTransportId</String>
                 <String>defaultWorkbenchTransportStatus</String>
@@ -1017,12 +1026,16 @@
               <PropertyValue Property="Action" String="RetrofitService.startRetrofit"/>
               <PropertyValue Property="Label" String="Start Retrofit"/>
             </Record>
+            <Record Type="UI.DataFieldForAction">
+              <PropertyValue Property="Action" String="RetrofitService.regenerateRetrofit"/>
+              <PropertyValue Property="Label" String="Regenerate Retrofit"/>
+            </Record>
           </Collection>
         </Annotation>
         <Annotation Term="UI.HeaderInfo">
           <Record Type="UI.HeaderInfoType">
-            <PropertyValue Property="TypeName" String="Object"/>
-            <PropertyValue Property="TypeNamePlural" String="Objects"/>
+            <PropertyValue Property="TypeName" String="Retrofit Item"/>
+            <PropertyValue Property="TypeNamePlural" String="Retrofit Items"/>
             <PropertyValue Property="Title">
               <Record Type="UI.DataField">
                 <PropertyValue Property="Value" Path="sourceTransportId"/>
@@ -1165,6 +1178,7 @@
         <Annotation Term="UI.Hidden" Bool="true"/>
       </Annotations>
       <Annotations Target="RetrofitService.RetrofitHeadData/targetTransportId">
+        <Annotation Term="Common.ValueListForValidation" String=""/>
         <Annotation Term="Common.ValueList">
           <Record Type="Common.ValueListType">
             <PropertyValue Property="CollectionPath" String="TargetTransportsValueHelp"/>
@@ -1364,6 +1378,36 @@
               </Collection>
             </PropertyValue>
           </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="RetrofitService.regenerateRetrofit(RetrofitService.RetrofitHeadData)">
+        <Annotation Term="Common.SideEffects">
+          <Record Type="Common.SideEffectsType">
+            <PropertyValue Property="TargetProperties">
+              <Collection>
+                <String>_it</String>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="Common.IsActionCritical" Bool="true"/>
+        <Annotation Term="Core.OperationAvailable">
+          <And>
+            <Or>
+              <Eq>
+                <Path>status</Path>
+                <String>CategorizationError</String>
+              </Eq>
+              <Eq>
+                <Path>status</Path>
+                <String>RetrofitError</String>
+              </Eq>
+            </Or>
+            <Eq>
+              <Path>IsActiveEntity</Path>
+              <Bool>true</Bool>
+            </Eq>
+          </And>
         </Annotation>
       </Annotations>
       <Annotations Target="RetrofitService.FeaturesValueHelp">
@@ -2082,6 +2126,9 @@
       </Annotations>
       <Annotations Target="RetrofitService.RetrofitObjects/implementationStatus">
         <Annotation Term="Common.Label" String="Implementation Status"/>
+        <Annotation Term="Common.Text" Path="implementationStatusText">
+          <Annotation Term="UI.TextArrangement" EnumMember="UI.TextArrangementType/TextOnly"/>
+        </Annotation>
         <Annotation Term="Common.ValueListWithFixedValues" Bool="true"/>
         <Annotation Term="Common.ValueList">
           <Record Type="Common.ValueListType">
@@ -2115,6 +2162,7 @@
       </Annotations>
       <Annotations Target="RetrofitService.RetrofitObjects/targetTransportId">
         <Annotation Term="Common.Label" String="Target Transport"/>
+        <Annotation Term="Common.ValueListForValidation" String=""/>
         <Annotation Term="Common.ValueList">
           <Record Type="Common.ValueListType">
             <PropertyValue Property="CollectionPath" String="ObjectTargetTransportValueHelp"/>
@@ -2148,6 +2196,9 @@
         </Annotation>
       </Annotations>
       <Annotations Target="RetrofitService.RetrofitObjects/sequenceDependency">
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="RetrofitService.RetrofitObjects/implementationStatusText">
         <Annotation Term="Core.Computed" Bool="true"/>
       </Annotations>
       <Annotations Target="RetrofitService.RetrofitObjects/IsActiveEntity">
@@ -2487,7 +2538,6 @@
         <Annotation Term="Common.Text" Path="implementationStatusText">
           <Annotation Term="UI.TextArrangement" EnumMember="UI.TextArrangementType/TextOnly"/>
         </Annotation>
-        <Annotation Term="Common.Label" String="Implementation Status"/>
       </Annotations>
       <Annotations Target="RetrofitService.VRetrofitHeadDataWithSequenceDependencies/sourceProjectId">
         <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>

@@ -37,15 +37,14 @@ export default class RetrofitProjectDetail extends ControllerExtension {
                     'defaultWorkbenchTransportId',
                     'defaultCustomizingTransportId',
                 ]);
-
-                const oDataModel = await oBindingContext.requestObject(oBindingContext.getPath());
                 const oExtensionAPI = this.base.getExtensionAPI();
                 oExtensionAPI.hideMessage();
-
-                // Only display the defaultRetrofitTargetError and defaultRetrofitTargetNotMaintainedInfo in project detail page, not in retrofit object level page.
-                if (!oDataModel.projectId) {
+                const sCanonicalPath = oBindingContext.getCanonicalPath();
+                if (sCanonicalPath.startsWith('/RetrofitHeadData')) {
+                    // This is for retrofit head data detail page
                     return;
                 }
+                const oDataModel = await oBindingContext.requestObject(oBindingContext.getPath());
                 if (
                     ModelHelper.isDefaultTargetStatusNotOk(
                         oDataModel.defaultTargetFeatureStatus,
@@ -124,8 +123,8 @@ export default class RetrofitProjectDetail extends ControllerExtension {
                 isEmpty(oDataModel.defaultCustomizingTransportId) &&
                 isEmpty(oDataModel.defaultCustomizingCreationErrorMessage))
         ) {
-            const i18nModel = view.getModel('i18n') as ResourceModel | undefined;
-            const bundleOrPromise = i18nModel?.getResourceBundle?.();
+            const i18nModel = view.getModel('i18n') as ResourceModel;
+            const bundleOrPromise = i18nModel.getResourceBundle?.();
             const bundle =
                 bundleOrPromise instanceof Promise ? await bundleOrPromise : bundleOrPromise;
             // getResourceBundle may return the bundle or a promise depending on async configuration

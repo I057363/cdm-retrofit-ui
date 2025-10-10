@@ -57,6 +57,13 @@ Feature: Retrofit Project Detail feature
             | Start Retrofit Test Source Project | II20.300     | 9                 |
         When I click the line with title 'Start Retrofit Test Source Project' and target system 'II20.300' from list table in the project list page
         Then I should see the message strip with error message 'Select a default feature and transports to fill out the retrofit targets automatically.'
+        
+
+    @CALMBUILDPRODUCTBACKLOG-89411
+    Scenario: Check the Edit button in Project Detail page is clickable
+        Given I open the application        
+        When I click the line with title 'Start Retrofit Test Source Project' and target system 'II20.300' from list table in the project list page       
+        Then I press Edit button in page 'Project Detail'
 
 
     @CALMBUILDPRODUCTBACKLOG-87724

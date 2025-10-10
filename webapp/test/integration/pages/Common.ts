@@ -1,6 +1,7 @@
 import OpaBuilder from 'sap/ui/test/OpaBuilder';
 import MultiComboBox from 'sap/m/MultiComboBox';
 import Opa5 from 'sap/ui/test/Opa5';
+import Press from 'sap/ui/test/actions/Press';
 
 export default class Common extends Opa5 {
     iStartMyApp(): void {
@@ -33,8 +34,8 @@ export default class Common extends Opa5 {
                 ) {
                     throw new Error(
                         `MultiComboBox selected keys mismatch. Expected: ${JSON.stringify(
-                            expectedKeys
-                        )}, Actual: ${JSON.stringify(selectedKeys)}`
+                            expectedKeys,
+                        )}, Actual: ${JSON.stringify(selectedKeys)}`,
                     );
                 }
             })
@@ -42,5 +43,14 @@ export default class Common extends Opa5 {
             .error("can't find MultiComboBox with id: " + selectId)
             .execute();
         return this;
+    }
+    pressEditButton(pageName: string): this {
+        return this.waitFor({
+            controlType: 'sap.m.Button',
+            // id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::CustomAction::MenuActions-internalBtn',
+            id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::StandardAction::Edit',
+            actions: new Press(),
+            errorMessage: 'Edit button not found or not clickable',
+        });
     }
 }

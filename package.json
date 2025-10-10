@@ -9,7 +9,7 @@
     ],
     "main": "webapp/index.html",
     "dependencies": {
-        "x-shared-ui-lib": "1.0.0-20250606222120"
+        "x-shared-ui-lib": "1.0.0-20251007211815"
     },
     "devDependencies": {
         "@ui5/cli": "4.0.30",

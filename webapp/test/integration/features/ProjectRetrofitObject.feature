@@ -71,7 +71,7 @@ Feature: Retrofit Project objects
         When I click the line '3' from Items table in the project detail page
         Then I should see the Retrofit Object page with header data
             | title      | titleDescription | statusText       | statusState | category | categoryManualText | categoryManualState | categoryAutoText | categoryAutoState | description                  |
-            | SRC0000026 | Workbench        | Retrofit Started | None        | Mixed    | Manual             | Error               | Automatic        | Success           | source tr test description 3 |
+            | SRC0000026 | Workbench        | Retrofit Started | Information | Mixed    | Manual             | Error               | Automatic        | Success           | source tr test description 3 |
 
     @CALMBUILDPRODUCTBACKLOG-88192
     Scenario: Check the Manual table columns
@@ -146,7 +146,7 @@ Feature: Retrofit Project objects
             | programId | objectNameType | masterNameType | view      | tableKey | implementationStatus | implementationStatusState | targetTransport | sequenceDependency | categorizationReason | changedBy   |
             | R3TR      | TEST2\nCLASS   | T009A\nTABU    | T009AView | 100901   | Open                 | None                      | TAR000001       |                    | CSOL conflicts found | mockUser111 |
             | R3TR      | TEST2\nCLASS   | T009A\nTABU    | T009AView | 100901   | Implemented          | Success                   | TAR000001       |                    | PFCG role objects    | mockUser111 |
-            | R3TR      | TEST2\nCLASS   | T009A\nTABU    | T009AView | 100901   | Not Implemented      | Error                     | TAR000001       |                    | BW objects           | mockUser111 |
+            | R3TR      | TEST2\nCLASS   | T009A\nTABU    | T009AView | 100901   | Not Implemented      | Success                   | TAR000001       |                    | BW objects           | mockUser111 |
         Then I remove the columns of table 'Manual'
             | Program ID            |
             | Object Name / Type    |
@@ -164,7 +164,7 @@ Feature: Retrofit Project objects
             | implementationStatus | implementationStatusState |
             | Open                 | None                      |
             | Implemented          | Success                   |
-            | Not Implemented      | Error                     |
+            | Not Implemented      | Success                   |
         When I reset columns settings of table 'Manual'
 
 

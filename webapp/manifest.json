@@ -427,7 +427,6 @@
                                         "type": "ResponsiveTable",
                                         "header": "{i18n>retrofitObject.table.name}",
                                         "disableCopyToClipboard": true,
-                                        "enableMassEdit": true,
                                         "selectionMode": "Multi",
                                         "selectAll": true,
                                         "enableExport": false,

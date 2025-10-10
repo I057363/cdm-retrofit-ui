@@ -81,12 +81,12 @@ const RETROFIT_STATUS_MAPPING = new Map([
 const RETROFIT_STATUS_STATE_MAPPING = new Map([
     [RetrofitStatus.OPEN, ValueState.None],
     [RetrofitStatus.WAIT_FOR_CATEGORIZATION, ValueState.None],
-    [RetrofitStatus.CATEGORIZATION_ERROR, ValueState.None],
-    [RetrofitStatus.RETROFIT_STARTED, ValueState.None],
+    [RetrofitStatus.CATEGORIZATION_ERROR, ValueState.Error],
+    [RetrofitStatus.RETROFIT_STARTED, ValueState.Information],
     [RetrofitStatus.RETROFIT_ERROR, ValueState.Error],
     [RetrofitStatus.RETROFITTED, ValueState.Success],
-    [RetrofitStatus.MANUALLY_RETROFITTED, ValueState.None],
-    [RetrofitStatus.PARTIALLY_RETROFITTED, ValueState.None],
+    [RetrofitStatus.MANUALLY_RETROFITTED, ValueState.Success],
+    [RetrofitStatus.PARTIALLY_RETROFITTED, ValueState.Information],
 ]);
 
 const IMPLEMENTATION_STATUS_MAPPING = new Map([
@@ -98,7 +98,7 @@ const IMPLEMENTATION_STATUS_MAPPING = new Map([
 const IMPLEMENTATION_STATUS_STATE_MAPPING = new Map([
     [ImplementationStatus.OPEN, ValueState.None],
     [ImplementationStatus.IMPLEMENTED, ValueState.Success],
-    [ImplementationStatus.NOT_IMPLEMENTED, ValueState.Error],
+    [ImplementationStatus.NOT_IMPLEMENTED, ValueState.Success],
 ]);
 
 export default {

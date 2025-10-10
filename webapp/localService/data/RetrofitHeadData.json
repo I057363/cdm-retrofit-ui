@@ -521,7 +521,7 @@
             {
                 "predecessorTransportId": ""
             }
-        ],  
+        ],
         "isOpenAutoObjectExist": false
     },
     {
@@ -654,6 +654,7 @@
         "sourceTenant": "SRC.001",
         "targetTenant": "II20.300",
         "sourceProjectId": "34039b10-c97d-5c5e-b0c3-3a811a2dc3e8",
+        "targetTransportStatus": "Modifiable",
         "targetTransportId": "TAR000001",
         "category": "Mixed",
         "status": "Open",
@@ -681,6 +682,7 @@
         "sourceTenant": "SRC.001",
         "targetTenant": "II20.300",
         "sourceProjectId": "34039b10-c97d-5c5e-b0c3-3a811a2dc3e8",
+        "targetTransportStatus": "Modifiable",
         "targetTransportId": "TAR000001",
         "category": "Mixed",
         "status": "PartiallyRetrofitted",
@@ -763,6 +765,7 @@
         "targetTenant": "II20.300",
         "sourceProjectId": "34039b10-c97d-5c5e-b0c3-3a811a2dc3e8",
         "targetTransportId": "TAR000001",
+        "targetTransportStatus": "Modifiable",
         "category": "Mixed",
         "status": "Open",
         "sourceTransportType": "Workbench",
@@ -789,6 +792,7 @@
         "sourceTenant": "SRC.001",
         "targetTenant": "II20.300",
         "sourceProjectId": "34039b10-c97d-5c5e-b0c3-3a811a2dc3e8",
+        "targetTransportStatus": "Modifiable",
         "targetTransportId": "TAR000001",
         "category": "Mixed",
         "status": "Open",
@@ -816,6 +820,7 @@
         "sourceTenant": "SRC.001",
         "targetTenant": "II20.300",
         "sourceProjectId": "34039b10-c97d-5c5e-b0c3-3a811a2dc3e8",
+        "targetTransportStatus": "Modifiable",
         "targetTransportId": "TAR000001",
         "category": "Mixed",
         "status": "Open",
@@ -843,6 +848,7 @@
         "sourceTenant": "SRC.001",
         "targetTenant": "II20.300",
         "sourceProjectId": "34039b10-c97d-5c5e-b0c3-3a811a2dc3e8",
+        "targetTransportStatus": "Modifiable",
         "targetTransportId": "TAR000001",
         "category": "Mixed",
         "status": "WaitForCategorization",
@@ -870,6 +876,7 @@
         "sourceTenant": "SRC.001",
         "targetTenant": "II20.300",
         "sourceProjectId": "34039b10-c97d-5c5e-b0c3-3a811a2dc3e8",
+        "targetTransportStatus": "Modifiable",
         "targetTransportId": "TAR000002",
         "category": "Mixed",
         "status": "PartiallyRetrofitted",

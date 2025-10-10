@@ -27,7 +27,9 @@
                 "uri": "/ui/transportCockpitService/v1/odata/v4/RetrofitService/",
                 "type": "OData",
                 "settings": {
-                    "annotations": ["annotation"],
+                    "annotations": [
+                        "annotation"
+                    ],
                     "localUri": "localService/RetrofitService.xml",
                     "odataVersion": "4.0"
                 }
@@ -128,7 +130,10 @@
                 {
                     "pattern": "RetrofitProjects({key})/toRetrofitHeadData({key2}):?query:",
                     "name": "RetrofitProjectsObjectSubPage",
-                    "target": ["RetrofitProjectsObjectPage", "RetrofitProjectsObjectSubPage"]
+                    "target": [
+                        "RetrofitProjectsObjectPage",
+                        "RetrofitProjectsObjectSubPage"
+                    ]
                 }
             ],
             "targets": {
@@ -316,7 +321,9 @@
                                             "header": "{i18n>items.targetTransport}",
                                             "width": "13em",
                                             "importance": "High",
-                                            "properties": ["targetTransportId"],
+                                            "properties": [
+                                                "targetTransportId"
+                                            ],
                                             "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.ItemsTargetTransportColumn",
                                             "position": {
                                                 "anchor": "sourceTransportFeatureTitle",
@@ -345,7 +352,9 @@
                                             "header": "{i18n>items.category}",
                                             "width": "15em",
                                             "importance": "High",
-                                            "properties": ["category"],
+                                            "properties": [
+                                                "category"
+                                            ],
                                             "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.ItemsRetrofitCategoryColumn",
                                             "position": {
                                                 "anchor": "targetTransportFeatureTitle",
@@ -368,7 +377,9 @@
                                             "header": "{i18n>items.status}",
                                             "width": "15em",
                                             "importance": "High",
-                                            "properties": ["status"],
+                                            "properties": [
+                                                "status"
+                                            ],
                                             "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.ItemsRetrofitStatusColumn",
                                             "position": {
                                                 "anchor": "sequenceDependency",
@@ -416,6 +427,7 @@
                                         "type": "ResponsiveTable",
                                         "header": "{i18n>retrofitObject.table.name}",
                                         "disableCopyToClipboard": true,
+                                        "enableMassEdit": true,
                                         "selectionMode": "Multi",
                                         "selectAll": true,
                                         "enableExport": false,
@@ -432,7 +444,10 @@
                                             "header": "{i18n>retrofitObjectTable.ObjectNameType}",
                                             "width": "10em",
                                             "importance": "High",
-                                            "properties": ["objectName", "objectType"],
+                                            "properties": [
+                                                "objectName",
+                                                "objectType"
+                                            ],
                                             "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.ObjectsObjectNameTypeColumn",
                                             "position": {
                                                 "anchor": "DataField::programId",
@@ -443,7 +458,10 @@
                                         "masterName": {
                                             "header": "{i18n>retrofitObjectTable.MasterNameType}",
                                             "width": "10em",
-                                            "properties": ["masterName", "masterType"],
+                                            "properties": [
+                                                "masterName",
+                                                "masterType"
+                                            ],
                                             "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.ObjectsMasterNameTypeColumn",
                                             "position": {
                                                 "anchor": "DataField::viewName",
@@ -455,7 +473,9 @@
                                             "header": "{i18n>retrofitObjectTable.ImplementationStatus}",
                                             "width": "12em",
                                             "importance": "High",
-                                            "properties": ["implementationStatus"],
+                                            "properties": [
+                                                "implementationStatus"
+                                            ],
                                             "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.ObjectsImplementationStatusColumnManual",
                                             "position": {
                                                 "anchor": "DataField::tableKey",
@@ -467,7 +487,9 @@
                                             "header": "{i18n>items.targetTransport}",
                                             "width": "13em",
                                             "importance": "High",
-                                            "properties": ["targetTransportId"],
+                                            "properties": [
+                                                "targetTransportId"
+                                            ],
                                             "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.ObjectsTargetTransportColumnManual",
                                             "position": {
                                                 "anchor": "DataField::sequenceDependency",
@@ -488,7 +510,9 @@
                                         },
                                         "objectCategoryReason": {
                                             "header": "{i18n>retrofitObjectTable.CategoryReason}",
-                                            "properties": ["objectCategoryReason"],
+                                            "properties": [
+                                                "objectCategoryReason"
+                                            ],
                                             "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.ObjectsCategoryReasonColumn",
                                             "position": {
                                                 "anchor": "DataField::modifiedBy",
@@ -526,7 +550,10 @@
                                             "header": "{i18n>retrofitObjectTable.ObjectNameType}",
                                             "width": "10em",
                                             "importance": "High",
-                                            "properties": ["objectName", "objectType"],
+                                            "properties": [
+                                                "objectName",
+                                                "objectType"
+                                            ],
                                             "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.ObjectsObjectNameTypeColumn",
                                             "position": {
                                                 "anchor": "DataField::programId",
@@ -537,7 +564,10 @@
                                         "masterName": {
                                             "header": "{i18n>retrofitObjectTable.MasterNameType}",
                                             "width": "10em",
-                                            "properties": ["masterName", "masterType"],
+                                            "properties": [
+                                                "masterName",
+                                                "masterType"
+                                            ],
                                             "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.ObjectsMasterNameTypeColumn",
                                             "position": {
                                                 "anchor": "DataField::viewName",
@@ -549,7 +579,9 @@
                                             "header": "{i18n>retrofitObjectTable.ImplementationStatus}",
                                             "width": "12em",
                                             "importance": "High",
-                                            "properties": ["implementationStatus"],
+                                            "properties": [
+                                                "implementationStatus"
+                                            ],
                                             "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.ObjectsImplementationStatusColumnAuto",
                                             "position": {
                                                 "anchor": "DataField::tableKey",
@@ -561,7 +593,9 @@
                                             "header": "{i18n>items.targetTransport}",
                                             "width": "13em",
                                             "importance": "High",
-                                            "properties": ["targetTransportId"],
+                                            "properties": [
+                                                "targetTransportId"
+                                            ],
                                             "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.ObjectsTargetTransportColumnAuto",
                                             "position": {
                                                 "anchor": "DataField::sequenceDependency",
@@ -582,7 +616,9 @@
                                         },
                                         "objectCategoryReason": {
                                             "header": "{i18n>retrofitObjectTable.CategoryReason}",
-                                            "properties": ["objectCategoryReason"],
+                                            "properties": [
+                                                "objectCategoryReason"
+                                            ],
                                             "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.column.ObjectsCategoryReasonColumn",
                                             "position": {
                                                 "anchor": "DataField::modifiedBy",

@@ -139,6 +139,7 @@
         <Property Name="targetTransportFeatureId" Type="Edm.Guid"/>
         <Property Name="targetTransportFeatureTitle" Type="Edm.String" MaxLength="600"/>
         <Property Name="targetTransportFeatureUniversalId" Type="Edm.String"/>
+        <Property Name="targetTransportStatus" Type="Edm.String"/>
         <Property Name="sequenceDependency" Type="Edm.String"/>
         <Property Name="isOpenAutoObjectExist" Type="Edm.Boolean"/>
         <Property Name="isSequenceDependencyExist" Type="Edm.Boolean"/>
@@ -981,6 +982,7 @@
                 <PropertyPath>targetTransportId</PropertyPath>
                 <PropertyPath>isOpenAutoObjectExist</PropertyPath>
                 <PropertyPath>isSequenceDependencyExist</PropertyPath>
+                <PropertyPath>targetTransportStatus</PropertyPath>
                 <PropertyPath>toRetrofitObjects/objectCategory</PropertyPath>
                 <PropertyPath>toRetrofitObjects/implementationStatus</PropertyPath>
               </Collection>
@@ -1029,6 +1031,10 @@
             <Record Type="UI.DataFieldForAction">
               <PropertyValue Property="Action" String="RetrofitService.regenerateRetrofit"/>
               <PropertyValue Property="Label" String="Regenerate Retrofit"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="targetTransportStatus"/>
+              <Annotation Term="UI.Hidden" Bool="true"/>
             </Record>
           </Collection>
         </Annotation>
@@ -1104,6 +1110,7 @@
                 <PropertyPath>targetTransportId</PropertyPath>
                 <PropertyPath>isOpenAutoObjectExist</PropertyPath>
                 <PropertyPath>isSequenceDependencyExist</PropertyPath>
+                <PropertyPath>targetTransportStatus</PropertyPath>
                 <PropertyPath>toRetrofitObjects/objectCategory</PropertyPath>
                 <PropertyPath>toRetrofitObjects/implementationStatus</PropertyPath>
               </Collection>
@@ -1301,6 +1308,20 @@
       <Annotations Target="RetrofitService.RetrofitHeadData/targetTransportFeatureUniversalId">
         <Annotation Term="UI.Hidden" Bool="true"/>
       </Annotations>
+      <Annotations Target="RetrofitService.RetrofitHeadData/targetTransportStatus">
+        <Annotation Term="Validation.AllowedValues">
+          <Collection>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="Modifiable"/>
+              <PropertyValue Property="Value" String="Modifiable"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="Released"/>
+              <PropertyValue Property="Value" String="Released"/>
+            </Record>
+          </Collection>
+        </Annotation>
+      </Annotations>
       <Annotations Target="RetrofitService.RetrofitHeadData/sequenceDependency">
         <Annotation Term="UI.Hidden" Bool="true"/>
         <Annotation Term="Core.Computed" Bool="true"/>
@@ -1366,6 +1387,10 @@
               <Path>isSequenceDependencyExist</Path>
               <Bool>true</Bool>
             </Ne>
+            <Eq>
+              <Path>targetTransportStatus</Path>
+              <String>Modifiable</String>
+            </Eq>
           </And>
         </Annotation>
       </Annotations>

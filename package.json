@@ -12,7 +12,7 @@
         "x-shared-ui-lib": "1.0.0-20250606222120"
     },
     "devDependencies": {
-        "@ui5/cli": "4.0.26",
+        "@ui5/cli": "4.0.30",
         "@ui5/linter": "^1.16.1",
         "@ui5/middleware-code-coverage": "^2.0.1",
         "@dwc/ui5-middleware-dwc": "4.8.0",

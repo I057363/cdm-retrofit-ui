@@ -60,10 +60,14 @@ Feature: Retrofit Project Detail feature
         
 
     @CALMBUILDPRODUCTBACKLOG-89411
-    Scenario: Check the Edit button in Project Detail page is clickable
+    Scenario: Check the Edit button in Project Detail page
         Given I open the application        
-        When I click the line with title 'Start Retrofit Test Source Project' and target system 'II20.300' from list table in the project list page       
+        When I click the line with title 'Start Retrofit Test Source Project' and target system 'II20.300' from list table in the project list page  
+        # Then I should see the Default Retrofit Targets Section with display mode     
         Then I press Edit button in page 'Project Detail'
+        Then I should see the Default Retrofit Targets Section with edit mode
+        Then I press Save button in page 'Project Detail'
+        # Then I should see the Default Retrofit Targets Section with display mode
 
 
     @CALMBUILDPRODUCTBACKLOG-87724

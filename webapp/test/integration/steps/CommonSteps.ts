@@ -29,5 +29,8 @@ export default class CommonSteps {
         steps.register(/^I press Edit button in page '(.*)'$/, function (pageName: string) {
             common.pressEditButton(pageName);
         });
+        steps.register(/^I press Save button in page '(.*)'$/, function (pageName: string) {
+            common.pressSaveButton(pageName);
+        });
     }
 }

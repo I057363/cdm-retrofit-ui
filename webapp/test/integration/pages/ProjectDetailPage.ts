@@ -161,6 +161,7 @@ const customPageDefinitions = {
                 errorMessage: `Feature button "${sTitle}" not found or not clickable`,
             });
         },
+        // iClickEditButtonInProjectDetailPage: function (editId: string) {
     },
     assertions: {
         iCheckLinkById: function (sId: string, sValue: string) {
@@ -346,6 +347,62 @@ const customPageDefinitions = {
                     Opa5.assert.ok(!oElements.getEnabled(), 'Transport button is disabled');
                 },
                 errorMessage: 'Transport button is not disabled as expected',
+            });
+        },
+        iCheckDefaultRetrofitTargetFeatureInEditMode: function (bEditable) {
+            return this.waitFor({
+                controlType: 'sap.m.Input',
+                visible: false,
+                matchers: function (oControl) {
+                    return oControl.getId().indexOf('defaultTargetFeatureTitle') !== -1;
+                },
+                success: function (aInputs) {
+                    const oInput = aInputs[0];
+                    Opa5.assert.equal(
+                        oInput.getEditable(),
+                        bEditable,
+                        "Default Target Feature editable is '" + bEditable + "'.",
+                    );
+                },
+                errorMessage: 'Could not check Default Target Feature edit mode.',
+            });
+        },
+
+        iCheckDefaultRetrofitWorkbenchTransportInEditMode: function (bEditable) {
+            return this.waitFor({
+                controlType: 'sap.m.Input',
+                visible: false,
+                matchers: function (oControl) {
+                    return oControl.getId().indexOf('defaultWorkbenchTransport') !== -1;
+                },
+                success: function (aInputs) {
+                    const oInput = aInputs[0];
+                    Opa5.assert.equal(
+                        oInput.getEditable(),
+                        bEditable,
+                        "Default Workbench Transport editable is '" + bEditable + "'.",
+                    );
+                },
+                errorMessage: 'Could not check Default Workbench Transport edit mode.',
+            });
+        },
+
+        iCheckDefaultRetrofitCustomizingTransportInEditMode: function (bEditable) {
+            return this.waitFor({
+                controlType: 'sap.m.Input',
+                visible: false,
+                matchers: function (oControl) {
+                    return oControl.getId().indexOf('defaultCustomizingTransport') !== -1;
+                },
+                success: function (aInputs) {
+                    const oInput = aInputs[0];
+                    Opa5.assert.equal(
+                        oInput.getEditable(),
+                        bEditable,
+                        "Default Customizing Transport editable is '" + bEditable + "'.",
+                    );
+                },
+                errorMessage: 'Could not check Default Customizing Transport edit mode.',
             });
         },
     },

@@ -279,7 +279,7 @@
                                             "column": true,
                                             "sort": false,
                                             "group": false,
-                                            "filter": false
+                                            "filter": true
                                         },
                                         "selectionMode": "Multi",
                                         "selectAll": true

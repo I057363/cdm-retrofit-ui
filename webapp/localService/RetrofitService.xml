@@ -96,6 +96,7 @@
         <Property Name="HasDraftEntity" Type="Edm.Boolean" Nullable="false" DefaultValue="false"/>
         <NavigationProperty Name="DraftAdministrativeData" Type="RetrofitService.DraftAdministrativeData" ContainsTarget="true"/>
         <NavigationProperty Name="SiblingEntity" Type="RetrofitService.RetrofitProjects"/>
+        <Property Name="DraftMessages" Type="Collection(RetrofitService.DRAFT_DraftAdministrativeData_DraftMessage)" Nullable="true"/>
       </EntityType>
       <EntityType Name="TargetTenants">
         <Key>
@@ -150,6 +151,7 @@
         <Property Name="HasDraftEntity" Type="Edm.Boolean" Nullable="false" DefaultValue="false"/>
         <NavigationProperty Name="DraftAdministrativeData" Type="RetrofitService.DraftAdministrativeData" ContainsTarget="true"/>
         <NavigationProperty Name="SiblingEntity" Type="RetrofitService.RetrofitHeadData"/>
+        <Property Name="DraftMessages" Type="Collection(RetrofitService.DRAFT_DraftAdministrativeData_DraftMessage)" Nullable="true"/>
       </EntityType>
       <EntityType Name="FeaturesValueHelp">
         <Key>
@@ -216,6 +218,7 @@
         <Property Name="HasDraftEntity" Type="Edm.Boolean" Nullable="false" DefaultValue="false"/>
         <NavigationProperty Name="DraftAdministrativeData" Type="RetrofitService.DraftAdministrativeData" ContainsTarget="true"/>
         <NavigationProperty Name="SiblingEntity" Type="RetrofitService.RetrofitObjects"/>
+        <Property Name="DraftMessages" Type="Collection(RetrofitService.DRAFT_DraftAdministrativeData_DraftMessage)" Nullable="true"/>
       </EntityType>
       <EntityType Name="TargetTransportsValueHelp">
         <Key>
@@ -353,6 +356,15 @@
         <Property Name="InProcessByUser" Type="Edm.String" MaxLength="256"/>
         <Property Name="DraftIsProcessedByMe" Type="Edm.Boolean"/>
       </EntityType>
+      <ComplexType Name="DRAFT_DraftAdministrativeData_DraftMessage">
+        <Property Name="code" Type="Edm.String"/>
+        <Property Name="message" Type="Edm.String"/>
+        <Property Name="target" Type="Edm.String"/>
+        <Property Name="additionalTargets" Type="Collection(Edm.String)" Nullable="true"/>
+        <Property Name="transition" Type="Edm.Boolean"/>
+        <Property Name="numericSeverity" Type="Edm.Byte"/>
+        <Property Name="longtextUrl" Type="Edm.String"/>
+      </ComplexType>
       <Action Name="createDefaultTargetFeature" IsBound="true">
         <Parameter Name="in" Type="RetrofitService.RetrofitProjects"/>
       </Action>
@@ -392,6 +404,9 @@
       <Action Name="regenerateRetrofit" IsBound="true">
         <Parameter Name="_it" Type="RetrofitService.RetrofitHeadData"/>
       </Action>
+      <Annotations Target="RetrofitService.EntityContainer">
+        <Annotation Term="Common.AddressViaNavigationPath" Bool="true"/>
+      </Annotations>
       <Annotations Target="RetrofitService.RetrofitProjects">
         <Annotation Term="UI.HeaderFacets">
           <Collection>
@@ -576,6 +591,23 @@
             </PropertyValue>
           </Record>
         </Annotation>
+        <Annotation Term="Common.SideEffects" Qualifier="alwaysFetchMessages">
+          <Record Type="Common.SideEffectsType">
+            <PropertyValue Property="SourceEntities">
+              <Collection>
+                <NavigationPropertyPath></NavigationPropertyPath>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="TargetProperties">
+              <Collection>
+                <String>DraftMessages</String>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="Common.Messages">
+          <Path>DraftMessages</Path>
+        </Annotation>
       </Annotations>
       <Annotations Target="RetrofitService.EntityContainer/RetrofitProjects">
         <Annotation Term="Capabilities.FilterRestrictions">
@@ -684,6 +716,20 @@
             <PropertyValue Property="ActivationAction" String="RetrofitService.draftActivate"/>
             <PropertyValue Property="EditAction" String="RetrofitService.draftEdit"/>
             <PropertyValue Property="PreparationAction" String="RetrofitService.draftPrepare"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Common.SideEffects" Qualifier="alwaysFetchMessages">
+          <Record Type="Common.SideEffectsType">
+            <PropertyValue Property="SourceEntities">
+              <Collection>
+                <NavigationPropertyPath></NavigationPropertyPath>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="TargetProperties">
+              <Collection>
+                <String>DraftMessages</String>
+              </Collection>
+            </PropertyValue>
           </Record>
         </Annotation>
       </Annotations>
@@ -926,6 +972,9 @@
       <Annotations Target="RetrofitService.RetrofitProjects/DraftAdministrativeData">
         <Annotation Term="UI.Hidden" Bool="true"/>
       </Annotations>
+      <Annotations Target="RetrofitService.RetrofitProjects/DraftMessages">
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
       <Annotations Target="RetrofitService.createDefaultTargetFeature(RetrofitService.RetrofitProjects)">
         <Annotation Term="Common.SideEffects">
           <Record Type="Common.SideEffectsType">
@@ -1116,6 +1165,23 @@
             </PropertyValue>
           </Record>
         </Annotation>
+        <Annotation Term="Common.SideEffects" Qualifier="alwaysFetchMessages">
+          <Record Type="Common.SideEffectsType">
+            <PropertyValue Property="SourceEntities">
+              <Collection>
+                <NavigationPropertyPath></NavigationPropertyPath>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="TargetProperties">
+              <Collection>
+                <String>DraftMessages</String>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="Common.Messages">
+          <Path>DraftMessages</Path>
+        </Annotation>
       </Annotations>
       <Annotations Target="RetrofitService.EntityContainer/RetrofitHeadData">
         <Annotation Term="Capabilities.FilterRestrictions">
@@ -1192,6 +1258,20 @@
         <Annotation Term="Common.DraftNode">
           <Record Type="Common.DraftNodeType">
             <PropertyValue Property="PreparationAction" String="RetrofitService.draftPrepare"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Common.SideEffects" Qualifier="alwaysFetchMessages">
+          <Record Type="Common.SideEffectsType">
+            <PropertyValue Property="SourceEntities">
+              <Collection>
+                <NavigationPropertyPath></NavigationPropertyPath>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="TargetProperties">
+              <Collection>
+                <String>DraftMessages</String>
+              </Collection>
+            </PropertyValue>
           </Record>
         </Annotation>
       </Annotations>
@@ -1285,6 +1365,7 @@
         </Annotation>
         <Annotation Term="Common.Label" String="UI.ProjectDetailPage.RetrofitStatus"/>
         <Annotation Term="Common.ValueListWithFixedValues" Bool="true"/>
+        <Annotation Term="Common.FilterDefaultValue" String="Open"/>
         <Annotation Term="Common.ValueList">
           <Record Type="Common.ValueListType">
             <PropertyValue Property="CollectionPath" String="RetrofitStatusValueHelp"/>
@@ -1399,6 +1480,9 @@
       </Annotations>
       <Annotations Target="RetrofitService.RetrofitHeadData/DraftAdministrativeData">
         <Annotation Term="UI.Hidden" Bool="true"/>
+      </Annotations>
+      <Annotations Target="RetrofitService.RetrofitHeadData/DraftMessages">
+        <Annotation Term="Core.Computed" Bool="true"/>
       </Annotations>
       <Annotations Target="RetrofitService.startRetrofit(RetrofitService.RetrofitHeadData)">
         <Annotation Term="Common.SideEffects">
@@ -1996,6 +2080,23 @@
             </Record>
           </Collection>
         </Annotation>
+        <Annotation Term="Common.SideEffects" Qualifier="alwaysFetchMessages">
+          <Record Type="Common.SideEffectsType">
+            <PropertyValue Property="SourceEntities">
+              <Collection>
+                <NavigationPropertyPath></NavigationPropertyPath>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="TargetProperties">
+              <Collection>
+                <String>DraftMessages</String>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="Common.Messages">
+          <Path>DraftMessages</Path>
+        </Annotation>
       </Annotations>
       <Annotations Target="RetrofitService.EntityContainer/RetrofitObjects">
         <Annotation Term="Capabilities.FilterRestrictions">
@@ -2097,6 +2198,20 @@
         <Annotation Term="Common.DraftNode">
           <Record Type="Common.DraftNodeType">
             <PropertyValue Property="PreparationAction" String="RetrofitService.draftPrepare"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Common.SideEffects" Qualifier="alwaysFetchMessages">
+          <Record Type="Common.SideEffectsType">
+            <PropertyValue Property="SourceEntities">
+              <Collection>
+                <NavigationPropertyPath></NavigationPropertyPath>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="TargetProperties">
+              <Collection>
+                <String>DraftMessages</String>
+              </Collection>
+            </PropertyValue>
           </Record>
         </Annotation>
       </Annotations>
@@ -2301,6 +2416,9 @@
       </Annotations>
       <Annotations Target="RetrofitService.RetrofitObjects/DraftAdministrativeData">
         <Annotation Term="UI.Hidden" Bool="true"/>
+      </Annotations>
+      <Annotations Target="RetrofitService.RetrofitObjects/DraftMessages">
+        <Annotation Term="Core.Computed" Bool="true"/>
       </Annotations>
       <Annotations Target="RetrofitService.TargetTransportsValueHelp">
         <Annotation Term="UI.SelectionFields">

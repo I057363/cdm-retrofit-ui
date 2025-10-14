@@ -11,6 +11,8 @@ import DialogFragment from '../../constant/DialogFragment';
 import View from 'sap/ui/core/mvc/View';
 import ProjectDetailContent from '../../type/ProjectDetailContent';
 import ResourceModel from 'sap/ui/model/resource/ResourceModel';
+import Filter from 'sap/ui/model/Filter';
+import FilterOperator from 'sap/ui/model/FilterOperator';
 
 /**
  * @namespace com.sap.calm.imp.cdm.retrofit.ui.ext.controller
@@ -20,6 +22,8 @@ export default class RetrofitProjectDetail extends ControllerExtension {
     private _createFeatureDialog?: Dialog;
     private _createTransportDialog?: Dialog;
     private _rejectDialog?: Dialog;
+    // Ensure we only inject the default status filter once per controller instance
+    private _defaultStatusApplied = false;
 
     static overrides = {
         routing: {
@@ -214,5 +218,73 @@ export default class RetrofitProjectDetail extends ControllerExtension {
             );
         }
         this._rejectDialog.open();
+    }
+
+    // Custom minimal event interface to avoid relying on full sap.ui.base.Event typings
+    public onBeforeRebindRetrofitItemsTable(oEvent: {
+        getParameter?: (name: string) => unknown;
+        getParameters?: (name: string) => unknown;
+    }): void {
+        // Apply a default filter status = 'Open' only once and only if user hasn't already set a status filter
+        if (this._defaultStatusApplied) {
+            return; // already injected
+        }
+
+        try {
+            const collectionBindingInfo = oEvent?.getParameter
+                ? oEvent.getParameter('collectionBindingInfo')
+                : oEvent?.getParameters?.('collectionBindingInfo');
+            if (!collectionBindingInfo) {
+                return; // Can't proceed without binding info API
+            }
+
+            interface CollectionBindingInfoAPI {
+                addFilter?(f: Filter): void;
+                getFilters?(): Filter[];
+                filters?: Filter[];
+            }
+            const api = collectionBindingInfo as unknown as CollectionBindingInfoAPI;
+
+            // Try to detect existing status filter (defensive: inspect internal structure if available)
+            type MaybeFilter = Filter & {
+                sPath?: string;
+                path?: string;
+                aFilters?: MaybeFilter[];
+                filters?: MaybeFilter[];
+            };
+            const existingFilters: MaybeFilter[] =
+                (api.getFilters?.() as MaybeFilter[]) || (api.filters as MaybeFilter[]) || [];
+            const inspect = (filterObj: MaybeFilter | undefined): boolean => {
+                if (!filterObj) return false;
+                if (filterObj.sPath === 'status' || filterObj.path === 'status') {
+                    return true;
+                }
+                const nested = filterObj.aFilters || filterObj.filters;
+                return Array.isArray(nested) && nested.some(inspect);
+            };
+            const hasStatusFilter = existingFilters.some(inspect);
+            if (hasStatusFilter) {
+                this._defaultStatusApplied = true; // don't try again next time
+                return;
+            }
+
+            const oStatusFilter = new Filter({
+                path: 'status',
+                operator: FilterOperator.EQ,
+                value1: 'Open',
+            });
+            if (api.addFilter) {
+                api.addFilter(oStatusFilter);
+            } else {
+                // Fallback: push into filters array if API doesn't offer addFilter
+                if (Array.isArray(api.filters)) {
+                    api.filters.push(oStatusFilter);
+                }
+            }
+            this._defaultStatusApplied = true;
+        } catch {
+            // Fail silently; we don't want to block binding if FE internal signature changes
+            // console.debug('Failed to inject default status filter', e);
+        }
     }
 }

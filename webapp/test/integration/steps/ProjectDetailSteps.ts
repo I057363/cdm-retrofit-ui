@@ -350,5 +350,25 @@ export default class ProjectDetailSteps {
                 Then.onProjectDetailPage.iCheckDefaultRetrofitCustomizingTransportInEditMode(true);
             },
         );
+        steps.register(
+            /^I should see the target transport for source transport '(.*)' in header is with edit mode$/,
+            function (sourceTransportId: string, _Given, _When, Then) {
+                Then.onProjectDetailPage.iCheckTargetTransportEditableStatusInHeaderTable(
+                    sourceTransportId,
+                    'sap.ui.mdc.field.FieldInput',
+                    true,
+                );
+            },
+        );
+        steps.register(
+            /^I should see the target transport for source transport '(.*)' in header is with display mode$/,
+            function (sourceTransportId: string, _Given, _When, Then) {
+                Then.onProjectDetailPage.iCheckTargetTransportEditableStatusInHeaderTable(
+                    sourceTransportId,
+                    'sap.fe.macros.controls.FieldWrapper',
+                    false,
+                );
+            },
+        );
     }
 }

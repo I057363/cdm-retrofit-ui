@@ -49,27 +49,35 @@ Feature: Retrofit Project Detail feature
         Then I should see the message strip with error message 'You cannot use released transports or deployed features for retrofits.'
 
     @CALMBUILDPRODUCTBACKLOG-89411
+    @CALMBUILDPRODUCTBACKLOG-87034
     Scenario: Check the information message when default target feature/transport is not maintained
         Given I open the application
         Then I should see the project list page with the table contents
-            | projectName                        | targetTenant | openRetrofitCount |
-            | CN Test project 1                  | O13.100      | 10                |
-            | CN Test project 1                  | I19.100      | 5                 |
-            | CN Test project 2                  | I19.200      | 100               |
-            | Start Retrofit Test Source Project | II20.300     | 9                 |
+            | projectName                             | targetTenant | openRetrofitCount |
+            | CN Test project 1                       | O13.100      | 10                |
+            | CN Test project 1                       | I19.100      | 5                 |
+            | CN Test project 2                       | I19.200      | 100               |
+            | Start Retrofit Test Source Project      | II20.300     | 9                 |
+            | Regenerate Retrofit Test Source Project | O11.300      | 8                 |
         When I click the line with title 'Start Retrofit Test Source Project' and target system 'II20.300' from list table in the project list page
         Then I should see the message strip with error message 'Select a default feature and transports to fill out the retrofit targets automatically.'
         
 
     @CALMBUILDPRODUCTBACKLOG-89411
+    @CALMBUILDPRODUCTBACKLOG-87034
     Scenario: Check the Edit button in Project Detail page
         Given I open the application        
         When I click the line with title 'Start Retrofit Test Source Project' and target system 'II20.300' from list table in the project list page  
-        # Then I should see the Default Retrofit Targets Section with display mode     
+           
         Then I press Edit button in page 'Project Detail'
         Then I should see the Default Retrofit Targets Section with edit mode
-        Then I press Save button in page 'Project Detail'
-        # Then I should see the Default Retrofit Targets Section with display mode
+        Then I should see the target transport for source transport 'SRC0000027' in header is with edit mode
+        Then I should see the target transport for source transport 'SRC0000028' in header is with edit mode
+        Then I should see the target transport for source transport 'SRC0000031' in header is with display mode
+        Then I press Save button in page 'Project Detail'        
+        Then I should see the target transport for source transport 'SRC0000027' in header is with display mode
+        Then I should see the target transport for source transport 'SRC0000028' in header is with display mode
+        Then I should see the target transport for source transport 'SRC0000031' in header is with display mode
 
 
     @CALMBUILDPRODUCTBACKLOG-87724

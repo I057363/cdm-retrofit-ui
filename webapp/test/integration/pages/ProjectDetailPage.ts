@@ -1,6 +1,7 @@
 import ObjectPage from 'sap/fe/test/ObjectPage';
 import Opa5 from 'sap/ui/test/Opa5';
 import Press from 'sap/ui/test/actions/Press';
+import BindingPath from 'sap/ui/test/matchers/BindingPath';
 
 function checkControlInTable({
     controlType,
@@ -349,7 +350,7 @@ const customPageDefinitions = {
                 errorMessage: 'Transport button is not disabled as expected',
             });
         },
-        iCheckDefaultRetrofitTargetFeatureInEditMode: function (bEditable) {
+        iCheckDefaultRetrofitTargetFeatureInEditMode: function (bEditable: boolean) {
             return this.waitFor({
                 controlType: 'sap.m.Input',
                 visible: false,
@@ -368,7 +369,7 @@ const customPageDefinitions = {
             });
         },
 
-        iCheckDefaultRetrofitWorkbenchTransportInEditMode: function (bEditable) {
+        iCheckDefaultRetrofitWorkbenchTransportInEditMode: function (bEditable: boolean) {
             return this.waitFor({
                 controlType: 'sap.m.Input',
                 visible: false,
@@ -387,7 +388,7 @@ const customPageDefinitions = {
             });
         },
 
-        iCheckDefaultRetrofitCustomizingTransportInEditMode: function (bEditable) {
+        iCheckDefaultRetrofitCustomizingTransportInEditMode: function (bEditable: boolean) {
             return this.waitFor({
                 controlType: 'sap.m.Input',
                 visible: false,
@@ -403,6 +404,55 @@ const customPageDefinitions = {
                     );
                 },
                 errorMessage: 'Could not check Default Customizing Transport edit mode.',
+            });
+        },
+
+        iCheckTargetTransportEditableStatusInHeaderTable: function (
+            sourceTransportId: string,
+            controlType: string,
+            expectedEditable: boolean,
+        ) {
+            return this.waitFor({
+                // controlType: 'sap.ui.mdc.field.FieldInput', for Edit MOED
+                //  controlType: "sap.fe.macros.controls.FieldWrapper", for Display MODE
+
+                controlType: controlType, // Depending on the actual rendering control, adjust this type if necessary
+                success: function (oElements) {
+                    const regex = new RegExp(`sourceTransportId='${sourceTransportId}'`);
+                    const found = oElements.find(oElement => {
+                        // 向上遍历父节点，找到 ColumnListItem 并检查其 binding context path 是否包含 sourceTransportId
+                        let parent = oElement.getParent && oElement.getParent();
+                        while (parent) {
+                            const metaName =
+                                parent.getMetadata &&
+                                parent.getMetadata().getName &&
+                                parent.getMetadata().getName();
+                            if (metaName === 'sap.m.ColumnListItem') {
+                                const ctx = parent.getBindingContext && parent.getBindingContext();
+                                return !!(ctx && regex.test(ctx.getPath()));
+                            }
+                            parent = parent.getParent && parent.getParent();
+                        }
+                        return false;
+                    });
+
+                    Opa5.assert.ok(
+                        found,
+                        `Found target transport FieldInput in header row with sourceTransportId='${sourceTransportId}'`,
+                    );
+
+                    const actualEditable =
+                        found && typeof found.getEditable === 'function'
+                            ? found.getEditable()
+                            : false;
+
+                    Opa5.assert.equal(
+                        actualEditable,
+                        expectedEditable,
+                        `Target Transport in row with sourceTransportId='${sourceTransportId}' editable expected='${expectedEditable}' actual='${actualEditable}'`,
+                    );
+                },
+                errorMessage: `TargetTransport FieldInput not found for sourceTransportId='${sourceTransportId}'`,
             });
         },
     },

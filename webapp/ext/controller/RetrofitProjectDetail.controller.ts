@@ -13,6 +13,7 @@ import ProjectDetailContent from '../../type/ProjectDetailContent';
 import ResourceModel from 'sap/ui/model/resource/ResourceModel';
 import Filter from 'sap/ui/model/Filter';
 import FilterOperator from 'sap/ui/model/FilterOperator';
+import RetrofitStatus from '../enum/RetrofitStatus';
 
 /**
  * @namespace com.sap.calm.imp.cdm.retrofit.ui.ext.controller
@@ -269,9 +270,39 @@ export default class RetrofitProjectDetail extends ControllerExtension {
             }
 
             const oStatusFilter = new Filter({
-                path: 'status',
-                operator: FilterOperator.EQ,
-                value1: 'Open',
+                filters: [
+                    new Filter({
+                        path: 'status',
+                        operator: FilterOperator.EQ,
+                        value1: RetrofitStatus.OPEN,
+                    }),
+                    new Filter({
+                        path: 'status',
+                        operator: FilterOperator.EQ,
+                        value1: RetrofitStatus.WAIT_FOR_CATEGORIZATION,
+                    }),
+                    new Filter({
+                        path: 'status',
+                        operator: FilterOperator.EQ,
+                        value1: RetrofitStatus.RETROFIT_ERROR,
+                    }),
+                    new Filter({
+                        path: 'status',
+                        operator: FilterOperator.EQ,
+                        value1: RetrofitStatus.CATEGORIZATION_ERROR,
+                    }),
+                    new Filter({
+                        path: 'status',
+                        operator: FilterOperator.EQ,
+                        value1: RetrofitStatus.PARTIALLY_RETROFITTED,
+                    }),
+                    new Filter({
+                        path: 'status',
+                        operator: FilterOperator.EQ,
+                        value1: RetrofitStatus.RETROFIT_STARTED,
+                    }),
+                ],
+                and: false, // OR
             });
             if (api.addFilter) {
                 api.addFilter(oStatusFilter);

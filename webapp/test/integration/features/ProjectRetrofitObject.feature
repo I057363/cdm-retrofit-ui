@@ -4,11 +4,12 @@ Feature: Retrofit Project objects
     Scenario: Navigate from Project Detail then normal check
         Given I open the application
         Then I should see the project list page with the table contents
-            | projectName                        | targetTenant | openRetrofitCount |
-            | CN Test project 1                  | O13.100      | 10                |
-            | CN Test project 1                  | I19.100      | 5                 |
-            | CN Test project 2                  | I19.200      | 100               |
-            | Start Retrofit Test Source Project | II20.300     | 9                 |
+            | projectName                             | targetTenant | openRetrofitCount |
+            | CN Test project 1                       | O13.100      | 10                |
+            | CN Test project 1                       | I19.100      | 5                 |
+            | CN Test project 2                       | I19.200      | 100               |
+            | Start Retrofit Test Source Project      | II20.300     | 9                 |
+            | Regenerate Retrofit Test Source Project | O11.300      | 8                 |
         When I click the line with title 'CN Test project 1' and target system 'I19.100' from list table in the project list page
         Then I should see the project detail page
         Then I should see the Items table with data
@@ -30,11 +31,12 @@ Feature: Retrofit Project objects
     Scenario: Navigate from Project Detail then check category Automatic
         Given I open the application
         Then I should see the project list page with the table contents
-            | projectName                        | targetTenant | openRetrofitCount |
-            | CN Test project 1                  | O13.100      | 10                |
-            | CN Test project 1                  | I19.100      | 5                 |
-            | CN Test project 2                  | I19.200      | 100               |
-            | Start Retrofit Test Source Project | II20.300     | 9                 |
+            | projectName                             | targetTenant | openRetrofitCount |
+            | CN Test project 1                       | O13.100      | 10                |
+            | CN Test project 1                       | I19.100      | 5                 |
+            | CN Test project 2                       | I19.200      | 100               |
+            | Start Retrofit Test Source Project      | II20.300     | 9                 |
+            | Regenerate Retrofit Test Source Project | O11.300      | 8                 |
         When I click the line with title 'CN Test project 1' and target system 'I19.100' from list table in the project list page
         Then I should see the project detail page
         Then I should see the Items table with data
@@ -52,11 +54,12 @@ Feature: Retrofit Project objects
     Scenario: Navigate from Project Detail then check category Manual and Automatic
         Given I open the application
         Then I should see the project list page with the table contents
-            | projectName                        | targetTenant | openRetrofitCount |
-            | CN Test project 1                  | O13.100      | 10                |
-            | CN Test project 1                  | I19.100      | 5                 |
-            | CN Test project 2                  | I19.200      | 100               |
-            | Start Retrofit Test Source Project | II20.300     | 9                 |
+            | projectName                             | targetTenant | openRetrofitCount |
+            | CN Test project 1                       | O13.100      | 10                |
+            | CN Test project 1                       | I19.100      | 5                 |
+            | CN Test project 2                       | I19.200      | 100               |
+            | Start Retrofit Test Source Project      | II20.300     | 9                 |
+            | Regenerate Retrofit Test Source Project | O11.300      | 8                 |
         When I click the line with title 'CN Test project 1' and target system 'I19.100' from list table in the project list page
         Then I should see the project detail page
         Then I should see the Items table with data
@@ -68,17 +71,18 @@ Feature: Retrofit Project objects
         When I click the line '3' from Items table in the project detail page
         Then I should see the Retrofit Object page with header data
             | title      | titleDescription | statusText       | statusState | category | categoryManualText | categoryManualState | categoryAutoText | categoryAutoState | description                  |
-            | SRC0000026 | Workbench        | Retrofit Started | None        | Mixed    | Manual             | Error               | Automatic        | Success           | source tr test description 3 |
+            | SRC0000026 | Workbench        | Retrofit Started | Information | Mixed    | Manual             | Error               | Automatic        | Success           | source tr test description 3 |
 
     @CALMBUILDPRODUCTBACKLOG-88192
     Scenario: Check the Manual table columns
         Given I open the application
         Then I should see the project list page with the table contents
-            | projectName                        | targetTenant | openRetrofitCount |
-            | CN Test project 1                  | O13.100      | 10                |
-            | CN Test project 1                  | I19.100      | 5                 |
-            | CN Test project 2                  | I19.200      | 100               |
-            | Start Retrofit Test Source Project | II20.300     | 9                 |
+            | projectName                             | targetTenant | openRetrofitCount |
+            | CN Test project 1                       | O13.100      | 10                |
+            | CN Test project 1                       | I19.100      | 5                 |
+            | CN Test project 2                       | I19.200      | 100               |
+            | Start Retrofit Test Source Project      | II20.300     | 9                 |
+            | Regenerate Retrofit Test Source Project | O11.300      | 8                 |
         When I click the line with title 'CN Test project 1' and target system 'I19.100' from list table in the project list page
         Then I should see the project detail page
         Then I should see the Items table with data
@@ -122,11 +126,12 @@ Feature: Retrofit Project objects
     Scenario: Check the Manual table content
         Given I open the application
         Then I should see the project list page with the table contents
-            | projectName                        | targetTenant | openRetrofitCount |
-            | CN Test project 1                  | O13.100      | 10                |
-            | CN Test project 1                  | I19.100      | 5                 |
-            | CN Test project 2                  | I19.200      | 100               |
-            | Start Retrofit Test Source Project | II20.300     | 9                 |
+            | projectName                             | targetTenant | openRetrofitCount |
+            | CN Test project 1                       | O13.100      | 10                |
+            | CN Test project 1                       | I19.100      | 5                 |
+            | CN Test project 2                       | I19.200      | 100               |
+            | Start Retrofit Test Source Project      | II20.300     | 9                 |
+            | Regenerate Retrofit Test Source Project | O11.300      | 8                 |
         When I click the line with title 'CN Test project 1' and target system 'I19.100' from list table in the project list page
         Then I should see the project detail page
         Then I should see the Items table with data
@@ -141,7 +146,7 @@ Feature: Retrofit Project objects
             | programId | objectNameType | masterNameType | view      | tableKey | implementationStatus | implementationStatusState | targetTransport | sequenceDependency | categorizationReason | changedBy   |
             | R3TR      | TEST2\nCLASS   | T009A\nTABU    | T009AView | 100901   | Open                 | None                      | TAR000001       |                    | CSOL conflicts found | mockUser111 |
             | R3TR      | TEST2\nCLASS   | T009A\nTABU    | T009AView | 100901   | Implemented          | Success                   | TAR000001       |                    | PFCG role objects    | mockUser111 |
-            | R3TR      | TEST2\nCLASS   | T009A\nTABU    | T009AView | 100901   | Not Implemented      | Error                     | TAR000001       |                    | BW objects           | mockUser111 |
+            | R3TR      | TEST2\nCLASS   | T009A\nTABU    | T009AView | 100901   | Not Implemented      | Success                   | TAR000001       |                    | BW objects           | mockUser111 |
         Then I remove the columns of table 'Manual'
             | Program ID            |
             | Object Name / Type    |
@@ -159,7 +164,7 @@ Feature: Retrofit Project objects
             | implementationStatus | implementationStatusState |
             | Open                 | None                      |
             | Implemented          | Success                   |
-            | Not Implemented      | Error                     |
+            | Not Implemented      | Success                   |
         When I reset columns settings of table 'Manual'
 
 
@@ -167,11 +172,12 @@ Feature: Retrofit Project objects
     Scenario: Check search in Manual table
         Given I open the application
         Then I should see the project list page with the table contents
-            | projectName                        | targetTenant | openRetrofitCount |
-            | CN Test project 1                  | O13.100      | 10                |
-            | CN Test project 1                  | I19.100      | 5                 |
-            | CN Test project 2                  | I19.200      | 100               |
-            | Start Retrofit Test Source Project | II20.300     | 9                 |
+            | projectName                             | targetTenant | openRetrofitCount |
+            | CN Test project 1                       | O13.100      | 10                |
+            | CN Test project 1                       | I19.100      | 5                 |
+            | CN Test project 2                       | I19.200      | 100               |
+            | Start Retrofit Test Source Project      | II20.300     | 9                 |
+            | Regenerate Retrofit Test Source Project | O11.300      | 8                 |
         When I click the line with title 'CN Test project 1' and target system 'I19.100' from list table in the project list page
         Then I should see the project detail page
         Then I should see the Items table with data
@@ -195,11 +201,12 @@ Feature: Retrofit Project objects
     Scenario: Check the Automatic table columns
         Given I open the application
         Then I should see the project list page with the table contents
-            | projectName                        | targetTenant | openRetrofitCount |
-            | CN Test project 1                  | O13.100      | 10                |
-            | CN Test project 1                  | I19.100      | 5                 |
-            | CN Test project 2                  | I19.200      | 100               |
-            | Start Retrofit Test Source Project | II20.300     | 9                 |
+            | projectName                             | targetTenant | openRetrofitCount |
+            | CN Test project 1                       | O13.100      | 10                |
+            | CN Test project 1                       | I19.100      | 5                 |
+            | CN Test project 2                       | I19.200      | 100               |
+            | Start Retrofit Test Source Project      | II20.300     | 9                 |
+            | Regenerate Retrofit Test Source Project | O11.300      | 8                 |
         When I click the line with title 'CN Test project 1' and target system 'I19.100' from list table in the project list page
         Then I should see the project detail page
         Then I should see the Items table with data
@@ -243,11 +250,12 @@ Feature: Retrofit Project objects
     Scenario: Check the Automatic table content
         Given I open the application
         Then I should see the project list page with the table contents
-            | projectName                        | targetTenant | openRetrofitCount |
-            | CN Test project 1                  | O13.100      | 10                |
-            | CN Test project 1                  | I19.100      | 5                 |
-            | CN Test project 2                  | I19.200      | 100               |
-            | Start Retrofit Test Source Project | II20.300     | 9                 |
+            | projectName                             | targetTenant | openRetrofitCount |
+            | CN Test project 1                       | O13.100      | 10                |
+            | CN Test project 1                       | I19.100      | 5                 |
+            | CN Test project 2                       | I19.200      | 100               |
+            | Start Retrofit Test Source Project      | II20.300     | 9                 |
+            | Regenerate Retrofit Test Source Project | O11.300      | 8                 |
         When I click the line with title 'CN Test project 1' and target system 'I19.100' from list table in the project list page
         Then I should see the project detail page
         Then I should see the Items table with data
@@ -281,11 +289,12 @@ Feature: Retrofit Project objects
     Scenario: Check search in Automatic table
         Given I open the application
         Then I should see the project list page with the table contents
-            | projectName                        | targetTenant | openRetrofitCount |
-            | CN Test project 1                  | O13.100      | 10                |
-            | CN Test project 1                  | I19.100      | 5                 |
-            | CN Test project 2                  | I19.200      | 100               |
-            | Start Retrofit Test Source Project | II20.300     | 9                 |
+            | projectName                             | targetTenant | openRetrofitCount |
+            | CN Test project 1                       | O13.100      | 10                |
+            | CN Test project 1                       | I19.100      | 5                 |
+            | CN Test project 2                       | I19.200      | 100               |
+            | Start Retrofit Test Source Project      | II20.300     | 9                 |
+            | Regenerate Retrofit Test Source Project | O11.300      | 8                 |
         When I click the line with title 'CN Test project 1' and target system 'I19.100' from list table in the project list page
         Then I should see the project detail page
         Then I should see the Items table with data
@@ -307,11 +316,12 @@ Feature: Retrofit Project objects
     Scenario: Check Reject button is available in Automatic table
         Given I open the application
         Then I should see the project list page with the table contents
-            | projectName                        | targetTenant | openRetrofitCount |
-            | CN Test project 1                  | O13.100      | 10                |
-            | CN Test project 1                  | I19.100      | 5                 |
-            | CN Test project 2                  | I19.200      | 100               |
-            | Start Retrofit Test Source Project | II20.300     | 9                 |
+            | projectName                             | targetTenant | openRetrofitCount |
+            | CN Test project 1                       | O13.100      | 10                |
+            | CN Test project 1                       | I19.100      | 5                 |
+            | CN Test project 2                       | I19.200      | 100               |
+            | Start Retrofit Test Source Project      | II20.300     | 9                 |
+            | Regenerate Retrofit Test Source Project | O11.300      | 8                 |
         When I click the line with title 'CN Test project 1' and target system 'I19.100' from list table in the project list page
         Then I should see the project detail page
         Then I should see the Items table with data
@@ -328,11 +338,12 @@ Feature: Retrofit Project objects
     Scenario: Check Reject button is not available in Automatic table
         Given I open the application
         Then I should see the project list page with the table contents
-            | projectName                        | targetTenant | openRetrofitCount |
-            | CN Test project 1                  | O13.100      | 10                |
-            | CN Test project 1                  | I19.100      | 5                 |
-            | CN Test project 2                  | I19.200      | 100               |
-            | Start Retrofit Test Source Project | II20.300     | 9                 |
+            | projectName                             | targetTenant | openRetrofitCount |
+            | CN Test project 1                       | O13.100      | 10                |
+            | CN Test project 1                       | I19.100      | 5                 |
+            | CN Test project 2                       | I19.200      | 100               |
+            | Start Retrofit Test Source Project      | II20.300     | 9                 |
+            | Regenerate Retrofit Test Source Project | O11.300      | 8                 |
         When I click the line with title 'CN Test project 1' and target system 'I19.100' from list table in the project list page
         Then I should see the project detail page
         Then I should see the Items table with data

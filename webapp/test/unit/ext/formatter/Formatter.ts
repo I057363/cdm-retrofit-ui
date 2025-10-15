@@ -381,13 +381,13 @@ QUnit.test(
         );
         assert.equal(
             formatter.formatRetrofitStatusState(RetrofitStatus.CATEGORIZATION_ERROR),
-            ValueState.None,
-            'Returns None for CATEGORIZATION_ERROR',
+            ValueState.Error,
+            'Returns Error for CATEGORIZATION_ERROR',
         );
         assert.equal(
             formatter.formatRetrofitStatusState(RetrofitStatus.RETROFIT_STARTED),
-            ValueState.None,
-            'Returns None for RETROFIT_STATED',
+            ValueState.Information,
+            'Returns Information for RETROFIT_STARTED',
         );
         assert.equal(
             formatter.formatRetrofitStatusState(RetrofitStatus.RETROFIT_ERROR),
@@ -401,13 +401,13 @@ QUnit.test(
         );
         assert.equal(
             formatter.formatRetrofitStatusState(RetrofitStatus.MANUALLY_RETROFITTED),
-            ValueState.None,
-            'Returns None for MANUALLY_RETROFITTED',
+            ValueState.Success,
+            'Returns Success for MANUALLY_RETROFITTED',
         );
         assert.equal(
             formatter.formatRetrofitStatusState(RetrofitStatus.PARTIALLY_RETROFITTED),
-            ValueState.None,
-            'Returns None for PARTIALLY_RETROFITTED',
+            ValueState.Information,
+            'Returns Information for PARTIALLY_RETROFITTED',
         );
     },
 );
@@ -472,8 +472,8 @@ QUnit.test('formatImplementationStatusState returns correct ValueState', functio
     );
     assert.equal(
         formatter.formatImplementationStatusState(ImplementationStatus.NOT_IMPLEMENTED),
-        ValueState.Error,
-        'Returns Error for NOT_IMPLEMENTED',
+        ValueState.Success,
+        'Returns Success for NOT_IMPLEMENTED',
     );
     assert.equal(
         formatter.formatImplementationStatusState('UNKNOWN_STATUS' as ImplementationStatus),

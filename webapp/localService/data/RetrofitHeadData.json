@@ -521,7 +521,7 @@
             {
                 "predecessorTransportId": ""
             }
-        ],  
+        ],
         "isOpenAutoObjectExist": false
     },
     {
@@ -654,6 +654,7 @@
         "sourceTenant": "SRC.001",
         "targetTenant": "II20.300",
         "sourceProjectId": "34039b10-c97d-5c5e-b0c3-3a811a2dc3e8",
+        "targetTransportStatus": "Modifiable",
         "targetTransportId": "TAR000001",
         "category": "Mixed",
         "status": "Open",
@@ -681,6 +682,7 @@
         "sourceTenant": "SRC.001",
         "targetTenant": "II20.300",
         "sourceProjectId": "34039b10-c97d-5c5e-b0c3-3a811a2dc3e8",
+        "targetTransportStatus": "Modifiable",
         "targetTransportId": "TAR000001",
         "category": "Mixed",
         "status": "PartiallyRetrofitted",
@@ -763,6 +765,7 @@
         "targetTenant": "II20.300",
         "sourceProjectId": "34039b10-c97d-5c5e-b0c3-3a811a2dc3e8",
         "targetTransportId": "TAR000001",
+        "targetTransportStatus": "Modifiable",
         "category": "Mixed",
         "status": "Open",
         "sourceTransportType": "Workbench",
@@ -789,6 +792,7 @@
         "sourceTenant": "SRC.001",
         "targetTenant": "II20.300",
         "sourceProjectId": "34039b10-c97d-5c5e-b0c3-3a811a2dc3e8",
+        "targetTransportStatus": "Modifiable",
         "targetTransportId": "TAR000001",
         "category": "Mixed",
         "status": "Open",
@@ -816,6 +820,7 @@
         "sourceTenant": "SRC.001",
         "targetTenant": "II20.300",
         "sourceProjectId": "34039b10-c97d-5c5e-b0c3-3a811a2dc3e8",
+        "targetTransportStatus": "Modifiable",
         "targetTransportId": "TAR000001",
         "category": "Mixed",
         "status": "Open",
@@ -843,6 +848,7 @@
         "sourceTenant": "SRC.001",
         "targetTenant": "II20.300",
         "sourceProjectId": "34039b10-c97d-5c5e-b0c3-3a811a2dc3e8",
+        "targetTransportStatus": "Modifiable",
         "targetTransportId": "TAR000001",
         "category": "Mixed",
         "status": "WaitForCategorization",
@@ -870,9 +876,226 @@
         "sourceTenant": "SRC.001",
         "targetTenant": "II20.300",
         "sourceProjectId": "34039b10-c97d-5c5e-b0c3-3a811a2dc3e8",
+        "targetTransportStatus": "Modifiable",
         "targetTransportId": "TAR000002",
         "category": "Mixed",
         "status": "PartiallyRetrofitted",
+        "sourceTransportType": "Workbench",
+        "sourceTransportDescription": "positive: all conditions satisfied",
+        "sourceTransportFeatureId": "81d586ca-10da-58f1-8155-0000000001",
+        "sourceTransportFeatureTitle": "source tr feature test title 1",
+        "sourceTransportFeatureUniversalId": "3-990",
+        "targetTransportDescription": "target tr test description",
+        "targetTransportFeatureId": "81d586ca-10da-58f1-8155-111111111",
+        "targetTransportFeatureTitle": "target tr feature test title 1",
+        "targetTransportFeatureUniversalId": "4-001",
+        "sequenceDependency": "",
+        "toSequenceDependencies": [
+            {
+                "predecessorTransportId": ""
+            }
+        ],
+        "IsActiveEntity": true,
+        "isOpenAutoObjectExist": true,
+        "isSequenceDependencyExist": false
+    },
+    {
+        "sourceTransportId": "SRC0000036",
+        "sourceTenant": "SRC.001",
+        "targetTenant": "O11.300",
+        "sourceProjectId": "34039b10-c97d-5c5e-b0c3-3a811a2dc3e9",
+        "targetTransportId": "TAR000002",
+        "category": "",
+        "status": "WaitForCategorization",
+        "sourceTransportType": "Workbench",
+        "sourceTransportDescription": "positive: all conditions satisfied",
+        "sourceTransportFeatureId": "81d586ca-10da-58f1-8155-0000000001",
+        "sourceTransportFeatureTitle": "source tr feature test title 1",
+        "sourceTransportFeatureUniversalId": "3-990",
+        "targetTransportDescription": "target tr test description",
+        "targetTransportFeatureId": "81d586ca-10da-58f1-8155-111111111",
+        "targetTransportFeatureTitle": "target tr feature test title 1",
+        "targetTransportFeatureUniversalId": "4-001",
+        "sequenceDependency": "",
+        "toSequenceDependencies": [
+            {
+                "predecessorTransportId": ""
+            }
+        ],
+        "IsActiveEntity": true,
+        "isOpenAutoObjectExist": false,
+        "isSequenceDependencyExist": false
+    },
+    {
+        "sourceTransportId": "SRC0000037",
+        "sourceTenant": "SRC.001",
+        "targetTenant": "O11.300",
+        "sourceProjectId": "34039b10-c97d-5c5e-b0c3-3a811a2dc3e9",
+        "targetTransportId": "TAR000002",
+        "category": "Mixed",
+        "status": "Open",
+        "sourceTransportType": "Workbench",
+        "sourceTransportDescription": "positive: all conditions satisfied",
+        "sourceTransportFeatureId": "81d586ca-10da-58f1-8155-0000000001",
+        "sourceTransportFeatureTitle": "source tr feature test title 1",
+        "sourceTransportFeatureUniversalId": "3-990",
+        "targetTransportDescription": "target tr test description",
+        "targetTransportFeatureId": "81d586ca-10da-58f1-8155-111111111",
+        "targetTransportFeatureTitle": "target tr feature test title 1",
+        "targetTransportFeatureUniversalId": "4-001",
+        "sequenceDependency": "",
+        "toSequenceDependencies": [
+            {
+                "predecessorTransportId": ""
+            }
+        ],
+        "IsActiveEntity": true,
+        "isOpenAutoObjectExist": true,
+        "isSequenceDependencyExist": false
+    },
+    {
+        "sourceTransportId": "SRC0000038",
+        "sourceTenant": "SRC.001",
+        "targetTenant": "O11.300",
+        "sourceProjectId": "34039b10-c97d-5c5e-b0c3-3a811a2dc3e9",
+        "targetTransportId": "TAR000002",
+        "category": "",
+        "status": "CategorizationError",
+        "sourceTransportType": "Workbench",
+        "sourceTransportDescription": "positive: all conditions satisfied",
+        "sourceTransportFeatureId": "81d586ca-10da-58f1-8155-0000000001",
+        "sourceTransportFeatureTitle": "source tr feature test title 1",
+        "sourceTransportFeatureUniversalId": "3-990",
+        "targetTransportDescription": "target tr test description",
+        "targetTransportFeatureId": "81d586ca-10da-58f1-8155-111111111",
+        "targetTransportFeatureTitle": "target tr feature test title 1",
+        "targetTransportFeatureUniversalId": "4-001",
+        "sequenceDependency": "",
+        "toSequenceDependencies": [
+            {
+                "predecessorTransportId": ""
+            }
+        ],
+        "IsActiveEntity": true,
+        "isOpenAutoObjectExist": false,
+        "isSequenceDependencyExist": false
+    },
+    {
+        "sourceTransportId": "SRC0000039",
+        "sourceTenant": "SRC.001",
+        "targetTenant": "O11.300",
+        "sourceProjectId": "34039b10-c97d-5c5e-b0c3-3a811a2dc3e9",
+        "targetTransportId": "TAR000002",
+        "category": "Mixed",
+        "status": "RetrofitStarted",
+        "sourceTransportType": "Workbench",
+        "sourceTransportDescription": "positive: all conditions satisfied",
+        "sourceTransportFeatureId": "81d586ca-10da-58f1-8155-0000000001",
+        "sourceTransportFeatureTitle": "source tr feature test title 1",
+        "sourceTransportFeatureUniversalId": "3-990",
+        "targetTransportDescription": "target tr test description",
+        "targetTransportFeatureId": "81d586ca-10da-58f1-8155-111111111",
+        "targetTransportFeatureTitle": "target tr feature test title 1",
+        "targetTransportFeatureUniversalId": "4-001",
+        "sequenceDependency": "",
+        "toSequenceDependencies": [
+            {
+                "predecessorTransportId": ""
+            }
+        ],
+        "IsActiveEntity": true,
+        "isOpenAutoObjectExist": true,
+        "isSequenceDependencyExist": false
+    },
+    {
+        "sourceTransportId": "SRC0000040",
+        "sourceTenant": "SRC.001",
+        "targetTenant": "O11.300",
+        "sourceProjectId": "34039b10-c97d-5c5e-b0c3-3a811a2dc3e9",
+        "targetTransportId": "TAR000002",
+        "category": "Mixed",
+        "status": "RetrofitError",
+        "sourceTransportType": "Workbench",
+        "sourceTransportDescription": "positive: all conditions satisfied",
+        "sourceTransportFeatureId": "81d586ca-10da-58f1-8155-0000000001",
+        "sourceTransportFeatureTitle": "source tr feature test title 1",
+        "sourceTransportFeatureUniversalId": "3-990",
+        "targetTransportDescription": "target tr test description",
+        "targetTransportFeatureId": "81d586ca-10da-58f1-8155-111111111",
+        "targetTransportFeatureTitle": "target tr feature test title 1",
+        "targetTransportFeatureUniversalId": "4-001",
+        "sequenceDependency": "",
+        "toSequenceDependencies": [
+            {
+                "predecessorTransportId": ""
+            }
+        ],
+        "IsActiveEntity": true,
+        "isOpenAutoObjectExist": true,
+        "isSequenceDependencyExist": false
+    },
+    {
+        "sourceTransportId": "SRC0000041",
+        "sourceTenant": "SRC.001",
+        "targetTenant": "O11.300",
+        "sourceProjectId": "34039b10-c97d-5c5e-b0c3-3a811a2dc3e9",
+        "targetTransportId": "TAR000002",
+        "category": "Mixed",
+        "status": "PartiallyRetrofitted",
+        "sourceTransportType": "Workbench",
+        "sourceTransportDescription": "positive: all conditions satisfied",
+        "sourceTransportFeatureId": "81d586ca-10da-58f1-8155-0000000001",
+        "sourceTransportFeatureTitle": "source tr feature test title 1",
+        "sourceTransportFeatureUniversalId": "3-990",
+        "targetTransportDescription": "target tr test description",
+        "targetTransportFeatureId": "81d586ca-10da-58f1-8155-111111111",
+        "targetTransportFeatureTitle": "target tr feature test title 1",
+        "targetTransportFeatureUniversalId": "4-001",
+        "sequenceDependency": "",
+        "toSequenceDependencies": [
+            {
+                "predecessorTransportId": ""
+            }
+        ],
+        "IsActiveEntity": true,
+        "isOpenAutoObjectExist": true,
+        "isSequenceDependencyExist": false
+    },
+    {
+        "sourceTransportId": "SRC0000042",
+        "sourceTenant": "SRC.001",
+        "targetTenant": "O11.300",
+        "sourceProjectId": "34039b10-c97d-5c5e-b0c3-3a811a2dc3e9",
+        "targetTransportId": "TAR000002",
+        "category": "Mixed",
+        "status": "ManuallyRetrofitted",
+        "sourceTransportType": "Workbench",
+        "sourceTransportDescription": "positive: all conditions satisfied",
+        "sourceTransportFeatureId": "81d586ca-10da-58f1-8155-0000000001",
+        "sourceTransportFeatureTitle": "source tr feature test title 1",
+        "sourceTransportFeatureUniversalId": "3-990",
+        "targetTransportDescription": "target tr test description",
+        "targetTransportFeatureId": "81d586ca-10da-58f1-8155-111111111",
+        "targetTransportFeatureTitle": "target tr feature test title 1",
+        "targetTransportFeatureUniversalId": "4-001",
+        "sequenceDependency": "",
+        "toSequenceDependencies": [
+            {
+                "predecessorTransportId": ""
+            }
+        ],
+        "IsActiveEntity": true,
+        "isOpenAutoObjectExist": true,
+        "isSequenceDependencyExist": false
+    },
+    {
+        "sourceTransportId": "SRC0000043",
+        "sourceTenant": "SRC.001",
+        "targetTenant": "O11.300",
+        "sourceProjectId": "34039b10-c97d-5c5e-b0c3-3a811a2dc3e9",
+        "targetTransportId": "TAR000002",
+        "category": "Mixed",
+        "status": "Retrofitted",
         "sourceTransportType": "Workbench",
         "sourceTransportDescription": "positive: all conditions satisfied",
         "sourceTransportFeatureId": "81d586ca-10da-58f1-8155-0000000001",

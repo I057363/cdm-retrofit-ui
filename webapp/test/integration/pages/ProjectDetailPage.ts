@@ -1,7 +1,6 @@
 import ObjectPage from 'sap/fe/test/ObjectPage';
 import Opa5 from 'sap/ui/test/Opa5';
 import Press from 'sap/ui/test/actions/Press';
-import BindingPath from 'sap/ui/test/matchers/BindingPath';
 
 function checkControlInTable({
     controlType,

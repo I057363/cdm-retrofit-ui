@@ -15,7 +15,7 @@
         "@ui5/cli": "4.0.30",
         "@ui5/linter": "^1.16.1",
         "@ui5/middleware-code-coverage": "^2.0.1",
-        "@dwc/ui5-middleware-dwc": "4.8.0",
+        "@dwc/ui5-middleware-dwc": "4.9.0",
         "@sap/dwc-js": "^1.0.1",
         "@sap/ux-specification": "UI5-1.130",
         "@sap/ux-ui5-tooling": "^1.18.2",

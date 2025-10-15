@@ -414,13 +414,13 @@ const customPageDefinitions = {
         ) {
             return this.waitFor({
                 // controlType: 'sap.ui.mdc.field.FieldInput', for Edit MOED
-                //  controlType: "sap.fe.macros.controls.FieldWrapper", for Display MODE
+                //  controlType: 'sap.fe.macros.controls.FieldWrapper', for Display MODE
 
                 controlType: controlType, // Depending on the actual rendering control, adjust this type if necessary
                 success: function (oElements) {
                     const regex = new RegExp(`sourceTransportId='${sourceTransportId}'`);
                     const found = oElements.find(oElement => {
-                        // 向上遍历父节点，找到 ColumnListItem 并检查其 binding context path 是否包含 sourceTransportId
+                        // Traverse up the parent chain to find the ColumnListItem and check whether its binding context path contains sourceTransportId
                         let parent = oElement.getParent && oElement.getParent();
                         while (parent) {
                             const metaName =

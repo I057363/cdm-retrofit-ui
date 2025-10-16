@@ -266,6 +266,12 @@ export default class ProjectDetailSteps {
         steps.register(/^I click create button$/, function (Given) {
             Given.onProjectDetailPage.iClickCreateButton();
         });
+        steps.register(/^I press Edit button in project detail page$/, function (Given) {
+            Given.onProjectDetailPage.iClickEditButton();
+        });
+        steps.register(/^I press Save button in project detail page$/, function (Given) {
+            Given.onProjectDetailPage.iClickSaveButton();
+        });
 
         steps.register(/^I should see transport is disabled$/, function (_Given, _When, Then) {
             Then.onProjectDetailPage.iSeeTransportDisabled();

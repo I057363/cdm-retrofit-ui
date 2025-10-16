@@ -69,12 +69,12 @@ Feature: Retrofit Project Detail feature
         Given I open the application        
         When I click the line with title 'Start Retrofit Test Source Project' and target system 'II20.300' from list table in the project list page  
            
-        Then I press Edit button in page 'Project Detail'
+        Given I press Edit button in project detail page
         Then I should see the Default Retrofit Targets Section with edit mode
         Then I should see the target transport for source transport 'SRC0000027' in header is with edit mode
         Then I should see the target transport for source transport 'SRC0000028' in header is with edit mode
         Then I should see the target transport for source transport 'SRC0000031' in header is with display mode
-        Then I press Save button in page 'Project Detail'        
+        Given I press Save button in project detail page
         Then I should see the target transport for source transport 'SRC0000027' in header is with display mode
         Then I should see the target transport for source transport 'SRC0000028' in header is with display mode
         Then I should see the target transport for source transport 'SRC0000031' in header is with display mode

@@ -143,6 +143,23 @@ const customPageDefinitions = {
                 errorMessage: 'Create Feature button not found or not clickable',
             });
         },
+        iClickEditButton: function () {
+            return this.waitFor({
+                controlType: 'sap.m.Button',
+                id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::StandardAction::Edit',
+                actions: new Press(),
+                errorMessage: 'Edit button not found or not clickable',
+            });
+        },
+        iClickSaveButton: function () {
+            return this.waitFor({
+                controlType: 'sap.m.Button',
+                id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::FooterBar::StandardAction::Save',
+                actions: new Press(),
+                errorMessage: 'Save button not found or not clickable',
+            });
+        },
+
         iClickFeatureOrTransportButton: function (sTitle: string) {
             let idPattern: RegExp;
             if (sTitle === 'Feature') {

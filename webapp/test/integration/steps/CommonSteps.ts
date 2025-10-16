@@ -26,11 +26,5 @@ export default class CommonSteps {
         steps.register(/^I should see the filter with empty value$/, function (filterId: string) {
             common.checkMultiComboBoxSelectedKeys(filterId, []);
         });
-        steps.register(/^I press Edit button in page '(.*)'$/, function (pageName: string) {
-            common.pressEditButton(pageName);
-        });
-        steps.register(/^I press Save button in page '(.*)'$/, function (pageName: string) {
-            common.pressSaveButton(pageName);
-        });
     }
 }

@@ -44,20 +44,4 @@ export default class Common extends Opa5 {
             .execute();
         return this;
     }
-    pressEditButton(pageName: string): this {
-        return this.waitFor({
-            controlType: 'sap.m.Button',
-            id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::StandardAction::Edit',
-            actions: new Press(),
-            errorMessage: 'Edit button not found or not clickable',
-        });
-    }
-    pressSaveButton(pageName: string): this {
-        return this.waitFor({
-            controlType: 'sap.m.Button',
-            id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::FooterBar::StandardAction::Save',
-            actions: new Press(),
-            errorMessage: 'Save button not found or not clickable',
-        });
-    }
 }

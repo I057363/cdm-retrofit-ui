@@ -9,7 +9,7 @@
     ],
     "main": "webapp/index.html",
     "dependencies": {
-        "x-shared-ui-lib": "1.0.0-20250606222120"
+        "x-shared-ui-lib": "1.0.0-20251010211532"
     },
     "devDependencies": {
         "@ui5/cli": "4.0.30",
@@ -36,7 +36,7 @@
         "@babel/eslint-parser": "^7.25.1",
         "babel-plugin-istanbul": "^7.0.0",
         "copyfiles": "^2.4.1",
-        "x-shared-ui-translations-lib": "1.0.0-20250312101242"
+        "x-shared-ui-translations-lib": "1.0.0-20251015055928"
     },
     "scripts": {
         "postinstall": "npm run copy-translations && npm run build",

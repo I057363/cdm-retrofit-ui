@@ -376,5 +376,13 @@ export default class ProjectDetailSteps {
                 );
             },
         );
+        steps.register(
+            /^I should see the target transport for source transport '(.*)' in header is with value help icon clickable$/,
+            function (sourceTransportId: string, _Given, _When, Then) {
+                Then.onProjectDetailPage.iCheckTargetTransportValueHelpIconClickableInHeaderTable(
+                    sourceTransportId,
+                );
+            },
+        );
     }
 }

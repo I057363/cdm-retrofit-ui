@@ -471,6 +471,71 @@ const customPageDefinitions = {
                 errorMessage: `TargetTransport FieldInput not found for sourceTransportId='${sourceTransportId}'`,
             });
         },
+        iCheckTargetTransportValueHelpIconClickableInHeaderTable: function (
+            sourceTransportId: string,
+        ) {
+            return this.waitFor({
+                controlType: 'sap.ui.core.Icon',
+                viewName: 'sap.fe.templates.ObjectPage.ObjectPage',
+                viewId: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage',
+                success: function (oElements) {
+                    const ctxRegex = new RegExp(`sourceTransportId='${sourceTransportId}'`);
+                    const found = oElements.find(oElement => {
+                        // only consider icons whose src contains "value-help"
+                        const src = oElement.getSrc?.();
+                        if (!src || !/value\-help/.test(src)) {
+                            return false;
+                        }
+
+                        // traverse up to find the ColumnListItem and check its binding context path
+                        let parent = oElement.getParent?.();
+                        while (parent) {
+                            const metaName = parent.getMetadata?.()?.getName?.();
+                            if (metaName === 'sap.m.ColumnListItem') {
+                                const ctxPath = parent.getBindingContext?.()?.getPath?.();
+                                return !!(ctxPath && ctxRegex.test(ctxPath));
+                            }
+                            parent = parent.getParent?.();
+                        }
+                        return false;
+                    });
+
+                    Opa5.assert.ok(
+                        found,
+                        `Found value-help icon in target-transport column for sourceTransportId='${sourceTransportId}'`,
+                    );
+
+                    // Determine "clickable" by DOM presence and common interactive indicators
+                    let clickable = false;
+                    if (found) {
+                        const dom = found.getDomRef?.();
+                        const hasTabindex =
+                            !!dom && dom.getAttribute && dom.getAttribute('tabindex') !== null;
+                        const hasPointerClass =
+                            !!dom &&
+                            dom.classList &&
+                            dom.classList.contains &&
+                            dom.classList.contains('sapUiIconPointer');
+                        // Some icons may be wrapped; check parent DOM too as fallback
+                        const wrapperHasPointer =
+                            !!dom &&
+                            dom.parentElement &&
+                            dom.parentElement.classList &&
+                            dom.parentElement.classList.contains('sapUiIconPointer');
+                        clickable = !!(
+                            dom &&
+                            (hasTabindex || hasPointerClass || wrapperHasPointer)
+                        );
+                    }
+
+                    Opa5.assert.ok(
+                        clickable,
+                        `Value-help icon for sourceTransportId='${sourceTransportId}' should be clickable`,
+                    );
+                },
+                errorMessage: `Value-help icon not found for sourceTransportId='${sourceTransportId}'`,
+            });
+        },
     },
 };
 

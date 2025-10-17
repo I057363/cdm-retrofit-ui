@@ -60,9 +60,17 @@ const customPageDefinitions = {
         iClickSaveButton: function () {
             return this.waitFor({
                 controlType: 'sap.m.Button',
-                id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectSubPage--fe::StandardAction::Save',
+                id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectSubPage--fe::FooterBar::StandardAction::Save',
                 actions: new Press(),
                 errorMessage: 'Save button in Object Page not found or not clickable',
+            });
+        },
+        iClickCancelButton: function () {
+            return this.waitFor({
+                controlType: 'sap.m.Button',
+                id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectSubPage--fe::FooterBar::StandardAction::Cancel',
+                actions: new Press(),
+                errorMessage: 'Cancel button in Object Page not found or not clickable',
             });
         },
     },

@@ -48,6 +48,23 @@ const customPageDefinitions = {
                 errorMessage: 'Reset Columns button not found or not clickable',
             });
         },
+
+        iClickEditButton: function () {
+            return this.waitFor({
+                controlType: 'sap.m.Button',
+                id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectSubPage--fe::StandardAction::Edit',
+                actions: new Press(),
+                errorMessage: 'Edit button in Object Page not found or not clickable',
+            });
+        },
+        iClickSaveButton: function () {
+            return this.waitFor({
+                controlType: 'sap.m.Button',
+                id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectSubPage--fe::StandardAction::Save',
+                actions: new Press(),
+                errorMessage: 'Save button in Object Page not found or not clickable',
+            });
+        },
     },
     assertions: {
         iCheckTextById: function (sId: string, sValue: string) {
@@ -70,12 +87,12 @@ const customPageDefinitions = {
                     Opa5.assert.equal(
                         oElement.getText(),
                         sValue,
-                        'Checking ObjectStatus text: ' + sId
+                        'Checking ObjectStatus text: ' + sId,
                     );
                     Opa5.assert.equal(
                         oElement.getState(),
                         sState,
-                        'Checking ObjectStatus state: ' + sId
+                        'Checking ObjectStatus state: ' + sId,
                     );
                 },
                 errorMessage: 'Checking ObjectStatus: ' + sId + ' -- Assertion Failed',
@@ -93,7 +110,7 @@ const customPageDefinitions = {
                     Opa5.assert.equal(
                         oElements.length,
                         aTabList.length,
-                        'Checking Tabs: ' + aTabList.join(', ')
+                        'Checking Tabs: ' + aTabList.join(', '),
                     );
                 },
                 errorMessage: 'Checking Tabs: ' + aTabList.join(', ') + ' -- Assertion Failed',
@@ -119,7 +136,7 @@ const customPageDefinitions = {
                     });
                     Opa5.assert.ok(
                         found,
-                        `Checking Implementation Status: ${statusText} with state ${statusState}`
+                        `Checking Implementation Status: ${statusText} with state ${statusState}`,
                     );
                 },
                 errorMessage: `Checking Implementation Status: ${statusText} with state ${statusState} -- Assertion Failed`,
@@ -141,14 +158,14 @@ const customPageDefinitions = {
                                 Opa5.assert.equal(
                                     oDialog.getTitle(),
                                     'Reject',
-                                    'Checking popup title: Reject'
+                                    'Checking popup title: Reject',
                                 );
                             },
                         });
                     } else {
                         Opa5.assert.ok(
                             !oElement.getEnabled(),
-                            'Checking Reject Button is disabled'
+                            'Checking Reject Button is disabled',
                         );
                     }
                 },
@@ -165,7 +182,7 @@ const onProjectRetrofitObjectPage = new ObjectPage(
         componentId: 'RetrofitProjectsObjectSubPage',
         entitySet: 'RetrofitHeadData',
     },
-    customPageDefinitions
+    customPageDefinitions,
 );
 
 export default onProjectRetrofitObjectPage;

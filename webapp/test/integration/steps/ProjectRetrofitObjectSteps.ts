@@ -252,5 +252,12 @@ export default class ProjectRetrofitObjectSteps {
                 Then.onProjectRetrofitObjectPage.iSeeRejectButton(available);
             },
         );
+
+        steps.register(/^I press Edit button in Object Page$/, function (_Given) {
+            _Given.onProjectRetrofitObjectPage.iClickEditButton();
+        });
+        steps.register(/^I press Save button in Object Page$/, function (_Given) {
+            _Given.onProjectRetrofitObjectPage.iClickSaveButton();
+        });
     }
 }

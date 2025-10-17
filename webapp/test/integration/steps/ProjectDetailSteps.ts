@@ -349,11 +349,12 @@ export default class ProjectDetailSteps {
             },
         );
         steps.register(
-            /^I should see the Default Retrofit Targets Section with edit mode/,
+            /^I should see the Default Retrofit Targets Section with edit mode and I check the value help dialog for Default Targets$/,
             function (_Given, _When, Then) {
                 Then.onProjectDetailPage.iCheckDefaultRetrofitTargetFeatureInEditMode(true);
                 Then.onProjectDetailPage.iCheckDefaultRetrofitWorkbenchTransportInEditMode(true);
                 Then.onProjectDetailPage.iCheckDefaultRetrofitCustomizingTransportInEditMode(true);
+                Then.onProjectDetailPage.iCancelOpenValueHelp();
             },
         );
         steps.register(

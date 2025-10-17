@@ -70,7 +70,7 @@ Feature: Retrofit Project Detail feature
         When I click the line with title 'Start Retrofit Test Source Project' and target system 'II20.300' from list table in the project list page  
            
         Given I press Edit button in project detail page
-        Then I should see the Default Retrofit Targets Section with edit mode
+        Then I should see the Default Retrofit Targets Section with edit mode and I check the value help dialog for Default Targets
         Then I should see the target transport for source transport 'SRC0000027' in header is with edit mode
         Then I should see the target transport for source transport 'SRC0000027' in header is with value help icon clickable
         Then I should see the target transport for source transport 'SRC0000028' in header is with edit mode

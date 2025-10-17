@@ -380,11 +380,23 @@ const customPageDefinitions = {
                         bEditable,
                         "Default Target Feature editable is '" + bEditable + "'.",
                     );
+
+                    // open value help when editable
+                    if (oInput && bEditable) {
+                        if (typeof oInput.fireValueHelpRequest === 'function') {
+                            oInput.fireValueHelpRequest();
+                            Opa5.assert.ok(true, 'Open value help for Default Target Feature');
+                        } else {
+                            Opa5.assert.ok(
+                                false,
+                                'Input control does not support fireValueHelpRequest for Default Target Feature',
+                            );
+                        }
+                    }
                 },
                 errorMessage: 'Could not check Default Target Feature edit mode.',
             });
         },
-
         iCheckDefaultRetrofitWorkbenchTransportInEditMode: function (bEditable: boolean) {
             return this.waitFor({
                 controlType: 'sap.m.Input',
@@ -399,11 +411,22 @@ const customPageDefinitions = {
                         bEditable,
                         "Default Workbench Transport editable is '" + bEditable + "'.",
                     );
+                    // open value help when editable
+                    if (oInput && bEditable) {
+                        if (typeof oInput.fireValueHelpRequest === 'function') {
+                            oInput.fireValueHelpRequest();
+                            Opa5.assert.ok(true, 'Open value help for Default Workbench Transport');
+                        } else {
+                            Opa5.assert.ok(
+                                false,
+                                'Input control does not support fireValueHelpRequest for Default Workbench Transport',
+                            );
+                        }
+                    }
                 },
                 errorMessage: 'Could not check Default Workbench Transport edit mode.',
             });
         },
-
         iCheckDefaultRetrofitCustomizingTransportInEditMode: function (bEditable: boolean) {
             return this.waitFor({
                 controlType: 'sap.m.Input',
@@ -418,8 +441,33 @@ const customPageDefinitions = {
                         bEditable,
                         "Default Customizing Transport editable is '" + bEditable + "'.",
                     );
+                    // open value help when editable
+                    if (oInput && bEditable) {
+                        oInput.fireValueHelpRequest();
+                        Opa5.assert.ok(true, 'Open value help for Default Customizing Transport');
+                    } else {
+                        Opa5.assert.ok(
+                            false,
+                            'Input control not found for Default Customizing Transport value help',
+                        );
+                    }
                 },
                 errorMessage: 'Could not check Default Customizing Transport edit mode.',
+            });
+        },
+
+        iCancelOpenValueHelp: function () {
+            return this.waitFor({
+                controlType: 'sap.m.Button',
+                properties: {
+                    text: 'Cancel',
+                },
+                searchOpenDialogs: true,
+                actions: new Press(),
+                success: function () {
+                    Opa5.assert.ok(true, "Press 'Cancel' button to close value help");
+                },
+                errorMessage: 'Cancel button in value help not found',
             });
         },
 

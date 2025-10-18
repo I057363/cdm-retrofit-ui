@@ -25,10 +25,7 @@ export default class RetrofitProjectsList extends ControllerExtension {
 
             if (!oStartupParameters?.projectId) {
                 return;
-            } else {
-                this.startupProjectId = oStartupParameters.projectId;
             }
-
             const aFilters = [
                 new Filter({
                     path: 'projectId',
@@ -44,7 +41,7 @@ export default class RetrofitProjectsList extends ControllerExtension {
                 });
             const aContexts = await oBinding.requestContexts();
 
-            if (aContexts?.length == 0) {
+            if (aContexts?.length === 0) {
                 console.log(
                     '[RetrofitProjectsList] No matching project found for id=' +
                         oStartupParameters.projectId,
@@ -52,7 +49,7 @@ export default class RetrofitProjectsList extends ControllerExtension {
                 return;
             }
 
-            if (aContexts?.length == 1) {
+            if (aContexts?.length === 1) {
                 const sProjectId = aContexts[0].getProperty('projectId');
                 const sTargetTenant = aContexts[0].getProperty('targetTenant');
                 console.log(
@@ -111,7 +108,7 @@ export default class RetrofitProjectsList extends ControllerExtension {
 
         const collectionBindingInfoAPI = event.getParameter('collectionBindingInfo');
 
-        //Add a filter
+        // Add a filter
         const filter = new Filter({
             path: 'projectId',
             operator: FilterOperator.EQ,

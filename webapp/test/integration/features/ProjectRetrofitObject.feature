@@ -1,4 +1,4 @@
-Feature: Retrofit Project objects
+Feature: Retrofit Project objects   
 
     @CALMBUILDPRODUCTBACKLOG-88192
     Scenario: Navigate from Project Detail then normal check
@@ -355,9 +355,8 @@ Feature: Retrofit Project objects
         When I click the line '3' from Items table in the project detail page
         When I go to section 'Automatic'
         Then I could see reject button is 'Unavailable'
-
     @CALMBUILDPRODUCTBACKLOG-89411
-        Scenario: Check the Edit mode in Manual table content
+    Scenario: Edit Mode Check: the implementation status column is editable in Manual table, and Not editable in Automatic table.
         Given I open the application
         Then I should see the project list page with the table contents
             | projectName                             | targetTenant | openRetrofitCount |
@@ -381,6 +380,19 @@ Feature: Retrofit Project objects
             | R3TR      | TEST2\nCLASS   | T009A\nTABU    | T009AView | 100901   | Open                 | None                      | TAR000001       |                    | CSOL conflicts found | mockUser111 |
             | R3TR      | TEST2\nCLASS   | T009A\nTABU    | T009AView | 100901   | Implemented          | Success                   | TAR000001       |                    | PFCG role objects    | mockUser111 |
             | R3TR      | TEST2\nCLASS   | T009A\nTABU    | T009AView | 100901   | Not Implemented      | Success                   | TAR000001       |                    | BW objects           | mockUser111 |
+       
         When I press Edit button in Object Page
+        Then I check implementation status of Object Page in Manual table is in edit mode
         When I press Save button in Object Page
+        When I go to section 'Automatic'
+        Then I should see the 'Auto' table with data
+            | programId | objectNameType | masterNameType | view      | tableKey | implementationStatus | implementationStatusState | targetTransport | sequenceDependency | categorizationReason  | changedBy   |
+            | R3TR      | TEST2\nCLASS   | T009A\nTABU    | T009AView | 100901   | Open                 | None                      | TAR000001       |                    | No lock entries found | mockUser111 |
+        When I press Edit button in Object Page
+        Then I check implementation status of Object Page in Automatic table is Not editable
+        When I press Save button in Object Page
+
+   
+   
+
         

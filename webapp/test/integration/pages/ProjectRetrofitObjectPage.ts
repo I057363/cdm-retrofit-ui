@@ -1,4 +1,5 @@
 import ObjectPage from 'sap/fe/test/ObjectPage';
+import Control from 'sap/ui/core/Control';
 import Opa5 from 'sap/ui/test/Opa5';
 import Press from 'sap/ui/test/actions/Press';
 
@@ -178,6 +179,90 @@ const customPageDefinitions = {
                     }
                 },
                 errorMessage: 'Reject Button not found or not clickable',
+            });
+        },
+        iCheckImplementationStatusIsEditable: function (bExpectedEditable: boolean) {
+            return this.waitFor({
+                controlType: 'sap.fe.macros.controls.FieldWrapper', // for Manual table
+                viewName: 'sap.fe.templates.ObjectPage.ObjectPage',
+                viewId: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectSubPage',
+                bindingPath: {
+                    path: '/',
+                    propertyPath: 'isEditable',
+                    modelName: 'ui',
+                },
+                descendant: {
+                    controlType: 'sap.ui.mdc.Field',
+                    bindingPath: {
+                        propertyPath: 'implementationStatus',
+                    },
+                },
+                visible: false,
+                success: (aWrappers: Control[]) => {
+                    Opa5.assert.ok(
+                        aWrappers.length > 0,
+                        'Found FieldWrapper(s) for implementationStatus column',
+                    );
+                    // For each wrapper found, ensure there is a FieldInput descendant and that it's editable
+                    const aChecks = aWrappers.map(oWrapper => {
+                        return this.waitFor({
+                            controlType: 'sap.ui.mdc.field.FieldInput',
+                            ancestor: oWrapper,
+                            visible: false,
+                            success: (aInputs: Control[]) => {
+                                Opa5.assert.ok(
+                                    aInputs.length > 0,
+                                    'Found FieldInput inside FieldWrapper for implementationStatus',
+                                );
+                                aInputs.forEach(oInput => {
+                                    const hasGetEditable = (
+                                        input: unknown,
+                                    ): input is { getEditable: () => boolean } =>
+                                        typeof (input as unknown as { getEditable?: () => boolean })
+                                            .getEditable === 'function';
+                                    const editable = hasGetEditable(oInput)
+                                        ? oInput.getEditable()
+                                        : false;
+                                    Opa5.assert.equal(
+                                        editable,
+                                        bExpectedEditable,
+                                        `implementationStatus editable expected='${bExpectedEditable}' actual='${editable}'`,
+                                    );
+                                });
+                            },
+                            errorMessage:
+                                'FieldInput for implementationStatus not found under FieldWrapper',
+                        });
+                    });
+                    return Promise.all(aChecks);
+                },
+                errorMessage: 'FieldWrapper with implementationStatus descendant not found',
+            });
+        },
+
+        iAssertImplementationStatusInAutomaticTableNotEditable: function () {
+            this.waitFor({
+                controlType: 'sap.m.ObjectStatus',
+                viewName: 'sap.fe.templates.ObjectPage.ObjectPage',
+                viewId: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectSubPage',
+                visible: false,
+                matchers: function (oControl) {
+                    // 只匹配 implementationStatus 字段相关的 ObjectStatus 控件
+                    return oControl.getId().indexOf('implementationStatus') !== -1;
+                },
+                success: function (aControls) {
+                    const oControl = aControls[0];
+                    // ObjectStatus 没有 getEditable，只能判断 getEnabled
+                    const bEnabled = oControl.getEnabled ? oControl.getEnabled() : false;
+                    // 自动表格 implementationStatus 应为不可编辑（enabled=false）
+                    Opa5.assert.equal(
+                        bEnabled,
+                        false,
+                        'Implementation Status in Automatic Table is with control type sap.m.ObjectStatus, not editable.',
+                    );
+                },
+                errorMessage:
+                    'Unable to find implementation Status with ObjectStatus control in Automatic Table',
             });
         },
     },

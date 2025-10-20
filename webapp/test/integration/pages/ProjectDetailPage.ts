@@ -1,6 +1,7 @@
 import ObjectPage from 'sap/fe/test/ObjectPage';
 import Opa5 from 'sap/ui/test/Opa5';
 import Press from 'sap/ui/test/actions/Press';
+import OpaBuilder from 'sap/ui/test/OpaBuilder';
 
 function checkControlInTable({
     controlType,
@@ -97,6 +98,25 @@ function checkCategoryTextInTable({
         },
         errorMessage: `${controlType} is not clickable or not found`,
     });
+}
+
+export function navigateToRetrofitAppFromOtherApp(projectId: string): void {
+    if (!projectId) {
+        throw new Error('projectId is required for deep-link navigation');
+    }
+    const encodedId = encodeURIComponent(projectId);
+    this.iStartMyAppInAFrame(`flpSandbox.html#retrofit-tile?projectId=${encodedId}`);
+
+    OpaBuilder.create(this)
+        .hasType('sap.uxap.ObjectPageLayout')
+        .success(function () {
+            Opa5.assert.ok(
+                true,
+                'Navigated to Retrofit per Project Object Page (ProjectDetailPage)',
+            );
+        })
+        .error('Object Page not loaded after navigation')
+        .execute();
 }
 
 const customPageDefinitions = {

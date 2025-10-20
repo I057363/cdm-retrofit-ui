@@ -251,3 +251,8 @@ Feature: Retrofit Project Detail feature
         And I select the line '8' from Items table in the project detail page
         Then I see the action 'Regenerate Retrofit' is disabled
 
+    @CALMBUILDPRODUCTBACKLOG-90622
+    Scenario: Navigate to Retrofit with Project with single Tenant
+        Given I navigate to retrofit with project with single tenant
+        Then I should see the project detail page
+

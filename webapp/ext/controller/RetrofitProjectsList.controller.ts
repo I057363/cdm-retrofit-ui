@@ -61,11 +61,6 @@ export default class RetrofitProjectsList extends ControllerExtension {
                 });
             } else {
                 this.projectIdInStartupParams = oStartupParameters.projectId;
-
-                sap.ui.require(
-                    ['com/sap/calm/imp/cdm/retrofit/ui/ext/formatter/OpenRetrofitsFilterFormatter'],
-                    () => this.setDefaultFilterValues(),
-                );
             }
         },
     };
@@ -79,7 +74,7 @@ export default class RetrofitProjectsList extends ControllerExtension {
 
         const selected = oFilterControl.getSelectedKeys();
 
-        if (selected.length === 0 && !this.projectIdInStartupParams) {
+        if (selected.length === 0 /*&& !this.projectIdInStartupParams*/) {
             oFilterControl.setSelectedKeys([Constants.YES_OPTION]);
         }
     }

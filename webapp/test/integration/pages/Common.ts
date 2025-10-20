@@ -1,7 +1,7 @@
 import OpaBuilder from 'sap/ui/test/OpaBuilder';
 import MultiComboBox from 'sap/m/MultiComboBox';
 import Opa5 from 'sap/ui/test/Opa5';
-import Press from 'sap/ui/test/actions/Press';
+// import Press from 'sap/ui/test/actions/Press';
 
 export default class Common extends Opa5 {
     iStartMyApp(): void {

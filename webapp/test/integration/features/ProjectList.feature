@@ -70,3 +70,13 @@ Feature: Retrofit Project List feature
             | Open Retrofits |
             | Target System  |
 
+    @CALMBUILDPRODUCTBACKLOG-90622
+    Scenario: Navigate to Retrofit with Project with multi Tenant
+        Given I navigate to retrofit with project with multi tenant
+        Then I should see the project list page with the table contents
+            | projectName       | targetTenant | openRetrofitCount |
+            | CN Test project 1 | O13.100      | 10                |
+            | CN Test project 1 | I19.100      | 5                 |
+        Then I should see the filter with empty value
+
+

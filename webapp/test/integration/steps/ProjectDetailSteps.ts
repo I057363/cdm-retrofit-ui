@@ -349,10 +349,22 @@ export default class ProjectDetailSteps {
             },
         );
         steps.register(
-            /^I should see the Default Retrofit Targets Section with edit mode and I check the value help dialog for Default Targets$/,
+            /^I should see the Default Retrofit feature with edit mode and I check the value help dialog for Default Feature$/,
             function (_Given, _When, Then) {
                 Then.onProjectDetailPage.iCheckDefaultRetrofitTargetFeatureInEditMode(true);
+                Then.onProjectDetailPage.iCancelOpenValueHelp();
+            },
+        );
+        steps.register(
+            /^I should see the Default workbench transport with edit mode and I check the value help dialog for Default Workbench Transport$/,
+            function (_Given, _When, Then) {
                 Then.onProjectDetailPage.iCheckDefaultRetrofitWorkbenchTransportInEditMode(true);
+                Then.onProjectDetailPage.iCancelOpenValueHelp();
+            },
+        );
+        steps.register(
+            /^I should see the Default customizing transport with edit mode and I check the value help dialog for Default Customizing Transport$/,
+            function (_Given, _When, Then) {
                 Then.onProjectDetailPage.iCheckDefaultRetrofitCustomizingTransportInEditMode(true);
                 Then.onProjectDetailPage.iCancelOpenValueHelp();
             },

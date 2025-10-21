@@ -26,6 +26,33 @@ export default class RetrofitProjectDetail extends ControllerExtension {
     private _rejectDialog?: Dialog;
     // Ensure we only inject the default status filter once per controller instance
     private _defaultStatusApplied = false;
+    // Cache for the default status OR MultiFilter
+    private _defaultStatusFilter?: Filter;
+    private static readonly DEFAULT_STATUS_VALUES = [
+        RetrofitStatus.OPEN,
+        RetrofitStatus.WAIT_FOR_CATEGORIZATION,
+        RetrofitStatus.RETROFIT_ERROR,
+        RetrofitStatus.CATEGORIZATION_ERROR,
+        RetrofitStatus.PARTIALLY_RETROFITTED,
+        RetrofitStatus.RETROFIT_STARTED,
+    ];
+
+    private _buildDefaultStatusFilter(): Filter {
+        if (!this._defaultStatusFilter) {
+            this._defaultStatusFilter = new Filter({
+                filters: RetrofitProjectDetail.DEFAULT_STATUS_VALUES.map(
+                    status =>
+                        new Filter({
+                            path: 'status',
+                            operator: FilterOperator.EQ,
+                            value1: status,
+                        }),
+                ),
+                and: false,
+            });
+        }
+        return this._defaultStatusFilter;
+    }
 
     static overrides = {
         routing: {
@@ -224,48 +251,20 @@ export default class RetrofitProjectDetail extends ControllerExtension {
 
     public onBeforeRebindRetrofitItemsTable(oEvent: {
         getParameter?: (name: string) => unknown;
-        getParameters?: (name: string) => unknown;
     }): void {
         if (this._defaultStatusApplied) {
             return;
         }
-
         const collectionBindingInfo = oEvent.getParameter('collectionBindingInfo');
         if (!collectionBindingInfo) {
             return; // Can't proceed without binding info API
         }
-
         const api = collectionBindingInfo as CollectionBindingInfo;
-        const raw = api.getFilters();
-        const existingFilters: Filter[] = (Array.isArray(raw) ? raw : [raw]).filter(
-            (f): f is Filter => !!f,
-        );
-        const hasStatusFilter = existingFilters.some(f => f.getPath() === 'status');
-        if (hasStatusFilter) {
+        if (api.getFilters() !== undefined) {
             this._defaultStatusApplied = true;
             return;
         }
-
-        const STATUS_FILTER_VALUES = [
-            RetrofitStatus.OPEN,
-            RetrofitStatus.WAIT_FOR_CATEGORIZATION,
-            RetrofitStatus.RETROFIT_ERROR,
-            RetrofitStatus.CATEGORIZATION_ERROR,
-            RetrofitStatus.PARTIALLY_RETROFITTED,
-            RetrofitStatus.RETROFIT_STARTED,
-        ];
-        const oStatusFilter = new Filter({
-            filters: STATUS_FILTER_VALUES.map(
-                status =>
-                    new Filter({
-                        path: 'status',
-                        operator: FilterOperator.EQ,
-                        value1: status,
-                    }),
-            ),
-            and: false,
-        });
-        api.addFilter(oStatusFilter);
+        api.addFilter(this._buildDefaultStatusFilter());
         this._defaultStatusApplied = true;
     }
 }

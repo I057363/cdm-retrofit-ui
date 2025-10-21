@@ -26,9 +26,9 @@ Feature: Retrofit Project Detail feature
             | SRC0000003        | source tr feature test title 3 | TAR000003         | target tr feature test title 3 | Manual   |                    | Waiting for Categorization |
         Then I should see the Items table contents with Type
             | sourceTransportId | targetTransportId | sourceTransportIdType | sourceTransportFeatureTitle | targetTransportIdType               | targetTransportFeatureTitle | category   | sequenceDependency | status             | categoryState | statusState |
-            | SRC0000001        | TAR000001         | sap.m.VBox            | sap.m.Link                  | sap.fe.macros.controls.FieldWrapper | sap.m.Link                  | sap.m.HBox |                    | sap.m.ObjectStatus | Error         | None        |
-            | SRC0000002        | TAR000002         | sap.m.VBox            | sap.m.Link                  | sap.fe.macros.controls.FieldWrapper | sap.m.Link                  | sap.m.HBox |                    | sap.m.ObjectStatus | Error         | None        |
-            | SRC0000003        | TAR000003         | sap.m.VBox            | sap.m.Link                  | sap.fe.macros.controls.FieldWrapper | sap.m.Link                  | sap.m.HBox |                    | sap.m.ObjectStatus | Error         | None        |
+            | SRC0000001        | TAR000001         | sap.m.VBox            | sap.m.Link                  | sap.fe.macros.controls.FieldWrapper | sap.m.VBox                  | sap.m.HBox |                    | sap.m.ObjectStatus | Error         | None        |
+            | SRC0000002        | TAR000002         | sap.m.VBox            | sap.m.Link                  | sap.fe.macros.controls.FieldWrapper | sap.m.VBox                  | sap.m.HBox |                    | sap.m.ObjectStatus | Error         | None        |
+            | SRC0000003        | TAR000003         | sap.m.VBox            | sap.m.Link                  | sap.fe.macros.controls.FieldWrapper | sap.m.VBox                  | sap.m.HBox |                    | sap.m.ObjectStatus | Error         | None        |
 
     @CALMBUILDPRODUCTBACKLOG-87724
     @CALMBUILDPRODUCTBACKLOG-83122

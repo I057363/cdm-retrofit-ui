@@ -280,10 +280,11 @@
                                             "column": true,
                                             "sort": false,
                                             "group": false,
-                                            "filter": false
+                                            "filter": true
                                         },
                                         "selectionMode": "Multi",
-                                        "selectAll": true
+                                        "selectAll": true,
+                                        "beforeRebindTable": ".extension.com.sap.calm.imp.cdm.retrofit.ui.ext.controller.RetrofitProjectDetail.onBeforeRebindRetrofitItemsTable"
                                     },
                                     "columns": {
                                         "sourceTransportId": {

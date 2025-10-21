@@ -6,6 +6,10 @@ export default class Common extends Opa5 {
     iStartMyApp(): void {
         this.iStartMyAppInAFrame('flpSandbox.html#retrofit-tile');
     }
+
+    iCloseMyApp(): void {
+        this.iTeardownMyAppFrame();
+    }
     selectMultiComboBoxItems(selectId: string, selectedKeys: string[]): this {
         OpaBuilder.create(this)
             .hasType('sap.m.MultiComboBox')

@@ -259,6 +259,10 @@ export default class ProjectRetrofitObjectSteps {
         steps.register(/^I press Save button in Object Page$/, function (_Given) {
             _Given.onProjectRetrofitObjectPage.iClickSaveButton();
         });
+        steps.register(/^I press Cancel button in Object Page$/, function (_Given) {
+            _Given.onProjectRetrofitObjectPage.iClickCancelButton();
+        });
+
         steps.register(
             /^I check implementation status of Object Page in Manual table is in edit mode$/,
             function (_Given, _When, Then) {
@@ -269,6 +273,12 @@ export default class ProjectRetrofitObjectSteps {
             /^I check implementation status of Object Page in Automatic table is Not editable$/,
             function (_Given, _When, Then) {
                 Then.onProjectRetrofitObjectPage.iAssertImplementationStatusInAutomaticTableNotEditable();
+            },
+        );
+        steps.register(
+            /^I check target transport of Object Page in Automatic table is Not editable$/,
+            function (_Given, _When, Then) {
+                Then.onProjectRetrofitObjectPage.iAssertTargetTransportInAutomaticTableNotEditable();
             },
         );
     }

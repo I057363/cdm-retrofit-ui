@@ -265,6 +265,28 @@ const customPageDefinitions = {
                     'Unable to find implementation Status with ObjectStatus control in Automatic Table',
             });
         },
+        iAssertTargetTransportInAutomaticTableNotEditable: function () {
+            this.waitFor({
+                controlType: 'sap.m.Text',
+                viewName: 'sap.fe.templates.ObjectPage.ObjectPage',
+                viewId: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectSubPage',
+                bindingPath: {
+                    propertyPath: 'targetTransportId',
+                },
+                success: function (aTexts) {
+                    Opa5.assert.ok(
+                        aTexts.length > 0,
+                        'Target Transport column is not editable (rendered as sap.m.Text)',
+                    );
+                },
+                error: function () {
+                    Opa5.assert.ok(
+                        false,
+                        'Target Transport column is not rendered as sap.m.Text. Not sure editable or not',
+                    );
+                },
+            });
+        },
     },
 };
 

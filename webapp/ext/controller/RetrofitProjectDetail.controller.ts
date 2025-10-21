@@ -24,9 +24,7 @@ export default class RetrofitProjectDetail extends ControllerExtension {
     private _createFeatureDialog?: Dialog;
     private _createTransportDialog?: Dialog;
     private _rejectDialog?: Dialog;
-    // Ensure we only inject the default status filter once per controller instance
     private _defaultStatusApplied = false;
-    // Cache for the default status OR MultiFilter
     private _defaultStatusFilter?: Filter;
     private static readonly DEFAULT_STATUS_VALUES = [
         RetrofitStatus.OPEN,

@@ -14,6 +14,7 @@ import ResourceModel from 'sap/ui/model/resource/ResourceModel';
 import Filter from 'sap/ui/model/Filter';
 import FilterOperator from 'sap/ui/model/FilterOperator';
 import RetrofitStatus from '../enum/RetrofitStatus';
+import CollectionBindingInfo from 'sap/fe/macros/CollectionBindingInfo';
 
 /**
  * @namespace com.sap.calm.imp.cdm.retrofit.ui.ext.controller
@@ -221,101 +222,52 @@ export default class RetrofitProjectDetail extends ControllerExtension {
         this._rejectDialog.open();
     }
 
-    // Custom minimal event interface to avoid relying on full sap.ui.base.Event typings
     public onBeforeRebindRetrofitItemsTable(oEvent: {
         getParameter?: (name: string) => unknown;
         getParameters?: (name: string) => unknown;
     }): void {
-        // Apply a default filter status = 'Open' only once and only if user hasn't already set a status filter
         if (this._defaultStatusApplied) {
-            return; // already injected
+            return;
         }
 
-        try {
-            const collectionBindingInfo = oEvent?.getParameter
-                ? oEvent.getParameter('collectionBindingInfo')
-                : oEvent?.getParameters?.('collectionBindingInfo');
-            if (!collectionBindingInfo) {
-                return; // Can't proceed without binding info API
-            }
+        const collectionBindingInfo = oEvent.getParameter('collectionBindingInfo');
+        if (!collectionBindingInfo) {
+            return; // Can't proceed without binding info API
+        }
 
-            interface CollectionBindingInfoAPI {
-                addFilter?(f: Filter): void;
-                getFilters?(): Filter[];
-                filters?: Filter[];
-            }
-            const api = collectionBindingInfo as unknown as CollectionBindingInfoAPI;
-
-            // Try to detect existing status filter (defensive: inspect internal structure if available)
-            type MaybeFilter = Filter & {
-                sPath?: string;
-                path?: string;
-                aFilters?: MaybeFilter[];
-                filters?: MaybeFilter[];
-            };
-            const existingFilters: MaybeFilter[] =
-                (api.getFilters?.() as MaybeFilter[]) || (api.filters as MaybeFilter[]) || [];
-            const inspect = (filterObj: MaybeFilter | undefined): boolean => {
-                if (!filterObj) return false;
-                if (filterObj.sPath === 'status' || filterObj.path === 'status') {
-                    return true;
-                }
-                const nested = filterObj.aFilters || filterObj.filters;
-                return Array.isArray(nested) && nested.some(inspect);
-            };
-            const hasStatusFilter = existingFilters.some(inspect);
-            if (hasStatusFilter) {
-                this._defaultStatusApplied = true; // don't try again next time
-                return;
-            }
-
-            const oStatusFilter = new Filter({
-                filters: [
-                    new Filter({
-                        path: 'status',
-                        operator: FilterOperator.EQ,
-                        value1: RetrofitStatus.OPEN,
-                    }),
-                    new Filter({
-                        path: 'status',
-                        operator: FilterOperator.EQ,
-                        value1: RetrofitStatus.WAIT_FOR_CATEGORIZATION,
-                    }),
-                    new Filter({
-                        path: 'status',
-                        operator: FilterOperator.EQ,
-                        value1: RetrofitStatus.RETROFIT_ERROR,
-                    }),
-                    new Filter({
-                        path: 'status',
-                        operator: FilterOperator.EQ,
-                        value1: RetrofitStatus.CATEGORIZATION_ERROR,
-                    }),
-                    new Filter({
-                        path: 'status',
-                        operator: FilterOperator.EQ,
-                        value1: RetrofitStatus.PARTIALLY_RETROFITTED,
-                    }),
-                    new Filter({
-                        path: 'status',
-                        operator: FilterOperator.EQ,
-                        value1: RetrofitStatus.RETROFIT_STARTED,
-                    }),
-                ],
-                and: false, // OR
-            });
-            if (api.addFilter) {
-                api.addFilter(oStatusFilter);
-            } else {
-                // Fallback: push into filters array if API doesn't offer addFilter
-                if (Array.isArray(api.filters)) {
-                    api.filters.push(oStatusFilter);
-                }
-            }
+        const api = collectionBindingInfo as CollectionBindingInfo;
+        const rawFilters = typeof api.getFilters === 'function' ? api.getFilters() : [];
+        const existingFilters: Filter[] = Array.isArray(rawFilters)
+            ? rawFilters.filter((f): f is Filter => !!f)
+            : rawFilters
+              ? [rawFilters as Filter]
+              : [];
+        const hasStatusFilter = existingFilters.some(f => f.getPath() === 'status');
+        if (hasStatusFilter) {
             this._defaultStatusApplied = true;
-        } catch {
-            // Fail silently; we don't want to block binding if FE internal signature changes
-            // console.debug('Failed to inject default status filter', e);
+            return;
         }
+
+        const STATUS_FILTER_VALUES = [
+            RetrofitStatus.OPEN,
+            RetrofitStatus.WAIT_FOR_CATEGORIZATION,
+            RetrofitStatus.RETROFIT_ERROR,
+            RetrofitStatus.CATEGORIZATION_ERROR,
+            RetrofitStatus.PARTIALLY_RETROFITTED,
+            RetrofitStatus.RETROFIT_STARTED,
+        ];
+        const oStatusFilter = new Filter({
+            filters: STATUS_FILTER_VALUES.map(
+                status =>
+                    new Filter({
+                        path: 'status',
+                        operator: FilterOperator.EQ,
+                        value1: status,
+                    }),
+            ),
+            and: false,
+        });
+        api.addFilter(oStatusFilter);
+        this._defaultStatusApplied = true;
     }
 }

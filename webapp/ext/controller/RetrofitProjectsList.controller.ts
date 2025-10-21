@@ -33,6 +33,9 @@ export default class RetrofitProjectsList extends ControllerExtension {
 
                 return;
             }
+
+            this.projectIdInStartupParams = oStartupParameters.projectId;
+
             const aFilters = [
                 new Filter({
                     path: 'projectId',
@@ -59,8 +62,6 @@ export default class RetrofitProjectsList extends ControllerExtension {
                 this.base.getExtensionAPI().routing.navigateToRoute('RetrofitProjectsObjectPage', {
                     key: `projectId=${sProjectId},targetTenant='${sTargetTenant}',IsActiveEntity=true`,
                 });
-            } else {
-                this.projectIdInStartupParams = oStartupParameters.projectId;
             }
         },
     };

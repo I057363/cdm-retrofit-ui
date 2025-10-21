@@ -356,6 +356,7 @@ Feature: Retrofit Project objects
         When I go to section 'Automatic'
         Then I could see reject button is 'Unavailable'
     @CALMBUILDPRODUCTBACKLOG-89411
+    @CALMBUILDPRODUCTBACKLOG-87120
     Scenario: Edit Mode Check: the implementation status column is editable in Manual table, and Not editable in Automatic table.
         Given I open the application
         Then I should see the project list page with the table contents

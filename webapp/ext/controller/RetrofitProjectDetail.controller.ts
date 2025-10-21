@@ -236,12 +236,10 @@ export default class RetrofitProjectDetail extends ControllerExtension {
         }
 
         const api = collectionBindingInfo as CollectionBindingInfo;
-        const rawFilters = typeof api.getFilters === 'function' ? api.getFilters() : [];
-        const existingFilters: Filter[] = Array.isArray(rawFilters)
-            ? rawFilters.filter((f): f is Filter => !!f)
-            : rawFilters
-              ? [rawFilters as Filter]
-              : [];
+        const raw = api.getFilters();
+        const existingFilters: Filter[] = (Array.isArray(raw) ? raw : [raw]).filter(
+            (f): f is Filter => !!f,
+        );
         const hasStatusFilter = existingFilters.some(f => f.getPath() === 'status');
         if (hasStatusFilter) {
             this._defaultStatusApplied = true;

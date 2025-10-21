@@ -1,5 +1,6 @@
 import StepDefinitions from 'sap/ui/test/gherkin/StepDefinitions';
 import dataTableUtils from 'sap/ui/test/gherkin/dataTableUtils';
+import { iNavigateToRetrofitAppFromOtherApp } from '../pages/ProjectListPage';
 
 interface TableFields {
     projectId: string;
@@ -87,6 +88,18 @@ export default class ProjectListSteps {
                 Given.onProjectListPage
                     .onTable()
                     .iPressRow({ Title: title, 'Target System': targetSystem });
+            },
+        );
+
+        steps.register(
+            /^I navigate to retrofit with project with multi tenant$/,
+            (Given, _When, Then) => {
+                // Use imported navigation helper instead of relying on Given context method
+                iNavigateToRetrofitAppFromOtherApp.call(
+                    Given,
+                    '81d586ca-10da-58f1-8155-ba3f087f2314',
+                );
+                Then.onProjectListPage.iSeeThisPage();
             },
         );
     }

@@ -24,7 +24,6 @@ export default class RetrofitProjectDetail extends ControllerExtension {
     private _createFeatureDialog?: Dialog;
     private _createTransportDialog?: Dialog;
     private _rejectDialog?: Dialog;
-    private _defaultStatusApplied = false;
     private _defaultStatusFilter?: Filter;
     private static readonly DEFAULT_STATUS_VALUES = [
         RetrofitStatus.OPEN,
@@ -250,19 +249,14 @@ export default class RetrofitProjectDetail extends ControllerExtension {
     public onBeforeRebindRetrofitItemsTable(oEvent: {
         getParameter?: (name: string) => unknown;
     }): void {
-        if (this._defaultStatusApplied) {
-            return;
-        }
         const collectionBindingInfo = oEvent.getParameter('collectionBindingInfo');
         if (!collectionBindingInfo) {
             return; // Can't proceed without binding info API
         }
         const api = collectionBindingInfo as CollectionBindingInfo;
         if (api.getFilters() !== undefined) {
-            this._defaultStatusApplied = true;
             return;
         }
         api.addFilter(this._buildDefaultStatusFilter());
-        this._defaultStatusApplied = true;
     }
 }

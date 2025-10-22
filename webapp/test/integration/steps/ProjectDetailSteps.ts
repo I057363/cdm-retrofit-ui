@@ -118,7 +118,6 @@ export default class ProjectDetailSteps {
                         ['Source Transport / Type']: item.sourceTransportId,
                         ['Source Feature']: item.sourceTransportFeatureTitle,
                         ['Target Transport']: item.targetTransportId,
-                        ['Target Feature']: item.targetTransportFeatureTitle,
                         ['Sequence Dependency']: item.sequenceDependency,
                         ['Status']: item.status,
                     };

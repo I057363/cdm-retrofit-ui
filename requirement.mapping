@@ -16,5 +16,9 @@
     {
         "source_reference": "Feature: Retrofit Project objects",
         "jira_keys": ["CALMBUILDPRODUCTBACKLOG-88192"]
+    },
+    {
+        "source_reference": "Formatter Unit Test",
+        "jira_keys": ["CALMBUILDPRODUCTBACKLOG-87130"]
     }
 ]

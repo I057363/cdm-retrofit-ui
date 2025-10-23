@@ -276,9 +276,23 @@ export default class ProjectRetrofitObjectSteps {
             },
         );
         steps.register(
-            /^I check target transport of Object Page in Automatic table is Not editable$/,
+            /^I check none of target transport in Automatic table of Object Page is editable$/,
             function (_Given, _When, Then) {
                 Then.onProjectRetrofitObjectPage.iAssertTargetTransportInAutomaticTableNotEditable();
+            },
+        );
+        steps.register(
+            /^I check target transport for ObjectID (.*) with OPEN implementation status in Manual table has value help icon and clickable$/,
+            function (objectId: string, _Given, _When, Then) {
+                Then.onProjectRetrofitObjectPage.iCheckTargetTransportValueHelpIconClickableByObjectId(
+                    objectId,
+                );
+            },
+        );
+        steps.register(
+            /^Manual Table Target Transport is editable for ImplementationStatus Open$/,
+            function (_Given, _When, Then) {
+                Then.onProjectRetrofitObjectPage.iAssertManualTableTargetTransportEditableIfImplementationStatusOpen();
             },
         );
     }

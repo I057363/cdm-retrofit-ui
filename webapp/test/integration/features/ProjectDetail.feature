@@ -163,7 +163,7 @@ Feature: Retrofit Project Detail feature
         And Select 'Transport' to do creation
         Then I should see the popup with title 'Transport'
 
-    @CALMBUILDPRODUCTBACKLOG-83425
+    @CALMBUILDPRODUCTBACKLOG-88987
     Scenario: Check create transport when createPending status exists
         Given I open the application
         Then I should see the project list page with the table contents

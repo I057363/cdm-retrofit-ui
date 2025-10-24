@@ -246,14 +246,14 @@ const customPageDefinitions = {
                 viewId: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectSubPage',
                 visible: false,
                 matchers: function (oControl) {
-                    // 只匹配 implementationStatus 字段相关的 ObjectStatus 控件
+                    // Only match ObjectStatus controls related to implementationStatus field
                     return oControl.getId().indexOf('implementationStatus') !== -1;
                 },
                 success: function (aControls) {
                     const oControl = aControls[0];
-                    // ObjectStatus 没有 getEditable，只能判断 getEnabled
+                    // ObjectStatus does not have getEditable, only getEnabled can be checked
                     const bEnabled = oControl.getEnabled ? oControl.getEnabled() : false;
-                    // 自动表格 implementationStatus 应为不可编辑（enabled=false）
+                    // implementationStatus in automatic table should be non-editable (enabled=false)
                     Opa5.assert.equal(
                         bEnabled,
                         false,

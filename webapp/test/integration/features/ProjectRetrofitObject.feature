@@ -414,9 +414,3 @@ Feature: Retrofit Project objects
         Then I check implementation status of Object Page in Automatic table is Not editable
         When I press Save button in Object Page
         
-
-    
-   
-   
-
-        

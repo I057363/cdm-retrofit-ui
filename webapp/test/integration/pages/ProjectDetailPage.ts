@@ -224,7 +224,6 @@ const customPageDefinitions = {
                 errorMessage: `Feature button "${sTitle}" not found or not clickable`,
             });
         },
-        // iClickEditButtonInProjectDetailPage: function (editId: string) {
     },
     assertions: {
         iCheckLinkById: function (sId: string, sValue: string) {

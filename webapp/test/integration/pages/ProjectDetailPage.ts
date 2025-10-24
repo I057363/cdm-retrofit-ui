@@ -368,6 +368,24 @@ const customPageDefinitions = {
                 errorMessage: 'Transport button is not disabled as expected',
             });
         },
+
+        iShouldNotSeeButton: function (buttonName: string) {
+            return this.waitFor({
+                controlType: 'sap.m.Button',
+                visible: false,
+                success: function (aButtons) {
+                    const oTarget = aButtons.find(
+                        oBtn => typeof oBtn.getText === 'function' && oBtn.getText() === buttonName,
+                    );
+
+                    Opa5.assert.ok(
+                        !oTarget || !oTarget.getVisible(),
+                        ` ${oTarget ? oTarget.getText() : 'null'} button  is not visible`,
+                    );
+                },
+                errorMessage: 'Button "' + buttonName + '" is visible',
+            });
+        },
     },
 };
 

@@ -1,7 +1,7 @@
 [
     {
         "source_reference": "Feature: Retrofit Project List feature",
-        "jira_keys": ["CALMBUILDPRODUCTBACKLOG-83094"]
+        "jira_keys": ["CALMBUILDPRODUCTBACKLOG-83094","CALMBUILDPRODUCTBACKLOG-90622"]
     },
     {
         "source_reference": "Feature: Retrofit Project Detail feature",
@@ -10,7 +10,10 @@
             "CALMBUILDPRODUCTBACKLOG-83122",
             "CALMBUILDPRODUCTBACKLOG-83415",
             "CALMBUILDPRODUCTBACKLOG-83425",
-            "CALMBUILDPRODUCTBACKLOG-83641"
+            "CALMBUILDPRODUCTBACKLOG-83641"，
+            "CALMBUILDPRODUCTBACKLOG-87130",
+            "CALMBUILDPRODUCTBACKLOG-90622",
+            
         ]
     },
     {

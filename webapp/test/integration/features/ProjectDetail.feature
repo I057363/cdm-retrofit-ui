@@ -32,6 +32,7 @@ Feature: Retrofit Project Detail feature
 
     @CALMBUILDPRODUCTBACKLOG-87724
     @CALMBUILDPRODUCTBACKLOG-83122
+    @CALMBUILDPRODUCTBACKLOG-87130
     Scenario: Check the error message when default target feature is deployed or transport is released
         Given I open the application
         Then I should see the project list page with the table contents
@@ -47,6 +48,10 @@ Feature: Retrofit Project Detail feature
             | targetFeatureTitle               | workbenchTransport | customizingTransport | targetFeatureStatusText | targetFeatureStatusState | workbenchTransportStatusText | workbenchTransportStatusState | customizingTransportStatusText | customizingTransportStatusState |
             | CN Test Default Target Feature 1 | TEST000003         | TEST000004           | In Implementation       | Information              | Released                     | Error                         | Modifiable                     | Information                     |
         Then I should see the message strip with error message 'You cannot use released transports or deployed features for retrofits.'
+        And I should not see the 'Edit' button
+        And I should not see the 'Create' button
+        And I should not see the 'Start Retrofit' button
+        And I should not see the 'Regenerate Retrofit' button
 
     @CALMBUILDPRODUCTBACKLOG-87724
     @CALMBUILDPRODUCTBACKLOG-83122
@@ -255,4 +260,5 @@ Feature: Retrofit Project Detail feature
     Scenario: Navigate to Retrofit with Project with single Tenant
         Given I navigate to retrofit with project with single tenant
         Then I should see the project detail page
+
 

@@ -15,6 +15,7 @@ import Filter from 'sap/ui/model/Filter';
 import FilterOperator from 'sap/ui/model/FilterOperator';
 import RetrofitStatus from '../enum/RetrofitStatus';
 import CollectionBindingInfo from 'sap/fe/macros/CollectionBindingInfo';
+import Button from 'sap/m/Button';
 
 /**
  * @namespace com.sap.calm.imp.cdm.retrofit.ui.ext.controller
@@ -51,7 +52,7 @@ export default class RetrofitProjectDetail extends ControllerExtension {
         return this._defaultStatusFilter;
     }
 
-    static overrides = {
+    public static readonly overrides = {
         routing: {
             async onAfterBinding(oBindingContext: Context): Promise<void> {
                 // Since the field 'retrofitTargetProjectId' is not part of keys or visible field on object page, FE will not load it automatically when odata query is executed.
@@ -66,6 +67,7 @@ export default class RetrofitProjectDetail extends ControllerExtension {
                     'defaultCustomizingCreationErrorMessage',
                     'defaultWorkbenchTransportId',
                     'defaultCustomizingTransportId',
+                    'isEditAllowed',
                 ]);
                 const oExtensionAPI = this.base.getExtensionAPI();
                 oExtensionAPI.hideMessage();
@@ -107,10 +109,27 @@ export default class RetrofitProjectDetail extends ControllerExtension {
                     });
                     oExtensionAPI.showMessages([oInfoMessage]);
                 }
+
+                this.setActionButtonsVisibility(!!oDataModel.isEditAllowed);
             },
         },
     };
 
+    public setActionButtonsVisibility(isActionButtonVisible: boolean): void {
+        const aActionButtonIds: string[] = [
+            'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::StandardAction::Edit',
+            'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::CustomAction::MenuActions-internalBtn',
+            'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::table::toRetrofitHeadData::LineItem::RetrofitHeadData::DataFieldForAction::RetrofitService.regenerateRetrofit',
+            'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::table::toRetrofitHeadData::LineItem::RetrofitHeadData::DataFieldForAction::RetrofitService.startRetrofit',
+        ];
+        const oView = this.getView();
+        for (const sId of aActionButtonIds) {
+            const oCtrl = oView.byId(sId);
+            if (oCtrl instanceof Button) {
+                oCtrl.setVisible(isActionButtonVisible);
+            }
+        }
+    }
     public onProjectLinkPress(projectID): void {
         const params = { guid: projectID };
         CommonUtil.onInternalAppLinkPress(SemanticObjects.PROJECT, params);

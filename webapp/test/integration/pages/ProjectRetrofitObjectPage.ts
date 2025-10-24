@@ -61,7 +61,10 @@ const customPageDefinitions = {
             return this.waitFor({
                 controlType: 'sap.m.Button',
                 id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectSubPage--fe::FooterBar::StandardAction::Save',
-                actions: new Press(),
+                success: function (oButton) {
+                    new Press().executeOn(oButton);
+                    Opa5.assert.ok(true, 'Save button in Object Page pressed successfully');
+                },
                 errorMessage: 'Save button in Object Page not found or not clickable',
             });
         },

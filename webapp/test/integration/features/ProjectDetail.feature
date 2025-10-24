@@ -65,7 +65,7 @@ Feature: Retrofit Project Detail feature
 
     @CALMBUILDPRODUCTBACKLOG-89411
     @CALMBUILDPRODUCTBACKLOG-87034
-    Scenario: Check the Edit button in Project Detail page
+    Scenario: Check the edit mode in Project Detail page
         Given I open the application        
         When I click the line with title 'Start Retrofit Test Source Project' and target system 'II20.300' from list table in the project list page  
            

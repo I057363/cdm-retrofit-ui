@@ -61,6 +61,7 @@
           <NavigationPropertyBinding Path="toFeature" Target="FeaturesValueHelp"/>
         </EntitySet>
         <EntitySet Name="ObjectImplementationStatusValueHelp" EntityType="RetrofitService.ObjectImplementationStatusValueHelp"/>
+        <EntitySet Name="RetrofitStatusValueHelp" EntityType="RetrofitService.RetrofitStatusValueHelp"/>
         <EntitySet Name="VRetrofitHeadDataWithSequenceDependencies" EntityType="RetrofitService.VRetrofitHeadDataWithSequenceDependencies"/>
         <EntitySet Name="VRetrofitObjectsWithSequenceDependencies" EntityType="RetrofitService.VRetrofitObjectsWithSequenceDependencies"/>
       </EntityContainer>
@@ -144,6 +145,7 @@
         <Property Name="sequenceDependency" Type="Edm.String"/>
         <Property Name="isOpenAutoObjectExist" Type="Edm.Boolean"/>
         <Property Name="isSequenceDependencyExist" Type="Edm.Boolean"/>
+        <Property Name="retrofitStatusText" Type="Edm.String"/>
         <Property Name="IsActiveEntity" Type="Edm.Boolean" Nullable="false" DefaultValue="true"/>
         <Property Name="HasActiveEntity" Type="Edm.Boolean" Nullable="false" DefaultValue="false"/>
         <Property Name="HasDraftEntity" Type="Edm.Boolean" Nullable="false" DefaultValue="false"/>
@@ -308,6 +310,13 @@
         </Key>
         <Property Name="implementationStatus" Type="Edm.String" Nullable="false"/>
         <Property Name="implementationStatusText" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="RetrofitStatusValueHelp">
+        <Key>
+          <PropertyRef Name="status"/>
+        </Key>
+        <Property Name="status" Type="Edm.String" Nullable="false"/>
+        <Property Name="retrofitStatusText" Type="Edm.String"/>
       </EntityType>
       <EntityType Name="VRetrofitHeadDataWithSequenceDependencies">
         <Key>
@@ -1085,6 +1094,14 @@
               <PropertyValue Property="Value" Path="targetTransportStatus"/>
               <Annotation Term="UI.Hidden" Bool="true"/>
             </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="status"/>
+              <Annotation Term="UI.Hidden" Bool="true"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="retrofitStatusText"/>
+              <Annotation Term="UI.Hidden" Bool="true"/>
+            </Record>
           </Collection>
         </Annotation>
         <Annotation Term="UI.HeaderInfo">
@@ -1167,6 +1184,40 @@
         </Annotation>
       </Annotations>
       <Annotations Target="RetrofitService.EntityContainer/RetrofitHeadData">
+        <Annotation Term="Capabilities.FilterRestrictions">
+          <Record Type="Capabilities.FilterRestrictionsType">
+            <PropertyValue Property="NonFilterableProperties">
+              <Collection>
+                <PropertyPath>sourceTransportDescription</PropertyPath>
+                <PropertyPath>sourceTenant</PropertyPath>
+                <PropertyPath>targetTransportDescription</PropertyPath>
+                <PropertyPath>sourceTransportId</PropertyPath>
+                <PropertyPath>sourceTransportType</PropertyPath>
+                <PropertyPath>targetTransportId</PropertyPath>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="RequiredProperties">
+              <Collection>
+                <PropertyPath>status</PropertyPath>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="Capabilities.InsertRestrictions">
+          <Record Type="Capabilities.InsertRestrictionsType">
+            <PropertyValue Property="Insertable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Capabilities.UpdateRestrictions">
+          <Record Type="Capabilities.UpdateRestrictionsType">
+            <PropertyValue Property="Updatable" Bool="true"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Capabilities.DeleteRestrictions">
+          <Record Type="Capabilities.DeleteRestrictionsType">
+            <PropertyValue Property="Deletable" Bool="false"/>
+          </Record>
+        </Annotation>
         <Annotation Term="UI.PresentationVariant">
           <Record Type="UI.PresentationVariantType">
             <PropertyValue Property="RequestAtLeast">
@@ -1221,21 +1272,6 @@
                 <String>DraftMessages</String>
               </Collection>
             </PropertyValue>
-          </Record>
-        </Annotation>
-        <Annotation Term="Capabilities.InsertRestrictions">
-          <Record Type="Capabilities.InsertRestrictionsType">
-            <PropertyValue Property="Insertable" Bool="false"/>
-          </Record>
-        </Annotation>
-        <Annotation Term="Capabilities.UpdateRestrictions">
-          <Record Type="Capabilities.UpdateRestrictionsType">
-            <PropertyValue Property="Updatable" Bool="true"/>
-          </Record>
-        </Annotation>
-        <Annotation Term="Capabilities.DeleteRestrictions">
-          <Record Type="Capabilities.DeleteRestrictionsType">
-            <PropertyValue Property="Deletable" Bool="false"/>
           </Record>
         </Annotation>
       </Annotations>
@@ -1324,7 +1360,24 @@
         </Annotation>
       </Annotations>
       <Annotations Target="RetrofitService.RetrofitHeadData/status">
-        <Annotation Term="UI.Hidden" Bool="true"/>
+        <Annotation Term="Common.Text" Path="retrofitStatusText">
+          <Annotation Term="UI.TextArrangement" EnumMember="UI.TextArrangementType/TextOnly"/>
+        </Annotation>
+        <Annotation Term="Common.Label" String="Status"/>
+        <Annotation Term="Common.ValueListWithFixedValues" Bool="true"/>
+        <Annotation Term="Common.ValueList">
+          <Record Type="Common.ValueListType">
+            <PropertyValue Property="CollectionPath" String="RetrofitStatusValueHelp"/>
+            <PropertyValue Property="Parameters">
+              <Collection>
+                <Record Type="Common.ValueListParameterOut">
+                  <PropertyValue Property="LocalDataProperty" PropertyPath="status"/>
+                  <PropertyValue Property="ValueListProperty" String="status"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
         <Annotation Term="Validation.AllowedValues">
           <Collection>
             <Record Type="Validation.AllowedValue">
@@ -1410,6 +1463,9 @@
         <Annotation Term="Core.Computed" Bool="true"/>
       </Annotations>
       <Annotations Target="RetrofitService.RetrofitHeadData/isSequenceDependencyExist">
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="RetrofitService.RetrofitHeadData/retrofitStatusText">
         <Annotation Term="Core.Computed" Bool="true"/>
       </Annotations>
       <Annotations Target="RetrofitService.RetrofitHeadData/IsActiveEntity">
@@ -1868,6 +1924,10 @@
               <PropertyValue Property="Value" Path="sourceTransportType"/>
               <Annotation Term="UI.Hidden" Bool="true"/>
             </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="implementationStatusText"/>
+              <Annotation Term="UI.Hidden" Bool="true"/>
+            </Record>
           </Collection>
         </Annotation>
         <Annotation Term="UI.LineItem" Qualifier="Auto">
@@ -2011,6 +2071,10 @@
             </Record>
             <Record Type="UI.DataField">
               <PropertyValue Property="Value" Path="sourceTransportType"/>
+              <Annotation Term="UI.Hidden" Bool="true"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="implementationStatusText"/>
               <Annotation Term="UI.Hidden" Bool="true"/>
             </Record>
           </Collection>
@@ -2680,6 +2744,29 @@
         <Annotation Term="Common.Text" Path="implementationStatusText">
           <Annotation Term="UI.TextArrangement" EnumMember="UI.TextArrangementType/TextOnly"/>
         </Annotation>
+      </Annotations>
+      <Annotations Target="RetrofitService.EntityContainer/RetrofitStatusValueHelp">
+        <Annotation Term="Capabilities.DeleteRestrictions">
+          <Record Type="Capabilities.DeleteRestrictionsType">
+            <PropertyValue Property="Deletable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Capabilities.InsertRestrictions">
+          <Record Type="Capabilities.InsertRestrictionsType">
+            <PropertyValue Property="Insertable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Capabilities.UpdateRestrictions">
+          <Record Type="Capabilities.UpdateRestrictionsType">
+            <PropertyValue Property="Updatable" Bool="false"/>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="RetrofitService.RetrofitStatusValueHelp/status">
+        <Annotation Term="Common.Text" Path="retrofitStatusText">
+          <Annotation Term="UI.TextArrangement" EnumMember="UI.TextArrangementType/TextOnly"/>
+        </Annotation>
+        <Annotation Term="Common.Label" String="Status"/>
       </Annotations>
       <Annotations Target="RetrofitService.VRetrofitHeadDataWithSequenceDependencies/sourceProjectId">
         <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>

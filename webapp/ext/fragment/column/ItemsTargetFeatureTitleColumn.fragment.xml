@@ -2,10 +2,27 @@
     xmlns:core="sap.ui.core"
     xmlns="sap.m"
 >
-    <Link
-        wrapping="true"
-        id="itemsTargetFeatureTitle"
-        text="{targetTransportFeatureTitle}"
-        press=".extension.com.sap.calm.imp.cdm.retrofit.ui.ext.controller.RetrofitProjectDetail.onFeatureLinkPress(${targetTransportFeatureId})"
-    />
+    <VBox id="itemsTargetFeatureTitleColumnVBox">
+        <Text
+            id="itemsTargetFeatureTitleNoAuth"
+            text="{i18n>notAuthorized}"
+            core:require="{formatter: 'com/sap/calm/imp/cdm/retrofit/ui/ext/formatter/Formatter'}"
+            visible="{parts:[
+                {path:'targetTransportFeatureId', targetType:'any'},
+                {path:'targetTransportFeatureTitle', targetType:'any'}
+            ], formatter:'formatter.featureNoAuthVisible'}"
+            wrapping="true"
+        />
+        <Link
+            id="itemsTargetFeatureTitle"
+            text="{targetTransportFeatureTitle}"
+            wrapping="true"
+            core:require="{formatter: 'com/sap/calm/imp/cdm/retrofit/ui/ext/formatter/Formatter'}"
+            visible="{parts:[
+                {path:'targetTransportFeatureId', targetType:'any'},
+                {path:'targetTransportFeatureTitle', targetType:'any'}
+            ], formatter:'formatter.featureLinkVisible'}"
+            press=".extension.com.sap.calm.imp.cdm.retrofit.ui.ext.controller.RetrofitProjectDetail.onFeatureLinkPress(${targetTransportFeatureId})"
+        />
+    </VBox>
 </core:FragmentDefinition>

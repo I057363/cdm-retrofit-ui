@@ -220,4 +220,30 @@ export default {
         const valueState = IMPLEMENTATION_STATUS_STATE_MAPPING.get(status);
         return valueState ?? ValueState.None;
     },
+
+    // Visibility helpers for target feature title column
+    featureNoAuthVisible(
+        targetTransportFeatureId: string,
+        targetTransportFeatureTitle: string,
+    ): boolean {
+        // Show 'not authorized' text when id exists and title is null/undefined
+        return (
+            targetTransportFeatureId !== null &&
+            targetTransportFeatureId !== undefined &&
+            (targetTransportFeatureTitle === null || targetTransportFeatureTitle === undefined)
+        );
+    },
+
+    featureLinkVisible(
+        targetTransportFeatureId: string,
+        targetTransportFeatureTitle: string,
+    ): boolean {
+        // Show link when id exists and title exists
+        return (
+            targetTransportFeatureId !== null &&
+            targetTransportFeatureId !== undefined &&
+            targetTransportFeatureTitle !== null &&
+            targetTransportFeatureTitle !== undefined
+        );
+    },
 };

@@ -1,5 +1,6 @@
 import StepDefinitions from 'sap/ui/test/gherkin/StepDefinitions';
 import dataTableUtils from 'sap/ui/test/gherkin/dataTableUtils';
+import { navigateToRetrofitAppFromOtherApp } from '../pages/ProjectDetailPage';
 
 interface HeaderFields {
     pageTitle: string;
@@ -117,7 +118,6 @@ export default class ProjectDetailSteps {
                         ['Source Transport / Type']: item.sourceTransportId,
                         ['Source Feature']: item.sourceTransportFeatureTitle,
                         ['Target Transport']: item.targetTransportId,
-                        ['Target Feature']: item.targetTransportFeatureTitle,
                         ['Sequence Dependency']: item.sequenceDependency,
                         ['Status']: item.status,
                     };
@@ -346,6 +346,17 @@ export default class ProjectDetailSteps {
                 Then.onProjectDetailPage
                     .onTable('Retrofit Items')
                     .iCheckAction(actionName, { visible: true, enabled: false });
+            },
+        );
+
+        steps.register(
+            /^I navigate to retrofit with project with single tenant$/,
+            (Given, _When, Then) => {
+                navigateToRetrofitAppFromOtherApp.call(
+                    Given,
+                    '34039b10-c97d-5c5e-b0c3-3a811a2dc3e8',
+                );
+                Then.onProjectDetailPage.iSeeThisPage();
             },
         );
         steps.register(

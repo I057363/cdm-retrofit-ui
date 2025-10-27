@@ -91,6 +91,7 @@
         <Property Name="defaultCustomizingTempTransportId" Type="Edm.String"/>
         <Property Name="defaultCustomizingCreationErrorMessage" Type="Edm.String"/>
         <Property Name="defaultCustomizingTransportStatus" Type="Edm.String"/>
+        <Property Name="isEditAllowed" Type="Edm.Boolean"/>
         <Property Name="IsActiveEntity" Type="Edm.Boolean" Nullable="false" DefaultValue="true"/>
         <Property Name="HasActiveEntity" Type="Edm.Boolean" Nullable="false" DefaultValue="false"/>
         <Property Name="HasDraftEntity" Type="Edm.Boolean" Nullable="false" DefaultValue="false"/>
@@ -137,6 +138,7 @@
         <Property Name="sourceTransportFeatureId" Type="Edm.Guid"/>
         <Property Name="sourceTransportFeatureTitle" Type="Edm.String" MaxLength="600"/>
         <Property Name="sourceTransportFeatureUniversalId" Type="Edm.String"/>
+        <Property Name="sourceTransportReleasedTime" Type="Edm.DateTimeOffset" Precision="7"/>
         <Property Name="targetTransportDescription" Type="Edm.String"/>
         <Property Name="targetTransportFeatureId" Type="Edm.Guid"/>
         <Property Name="targetTransportFeatureTitle" Type="Edm.String" MaxLength="600"/>
@@ -516,6 +518,14 @@
               <PropertyValue Property="Value" Path="defaultTargetFeatureId"/>
               <Annotation Term="UI.Hidden" Bool="true"/>
             </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="retrofitTargetProjectId"/>
+              <Annotation Term="UI.Hidden" Bool="true"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="isEditAllowed"/>
+              <Annotation Term="UI.Hidden" Bool="true"/>
+            </Record>
           </Collection>
         </Annotation>
         <Annotation Term="UI.PresentationVariant">
@@ -535,6 +545,11 @@
                   <PropertyValue Property="Property" PropertyPath="targetTenant"/>
                   <PropertyValue Property="Descending" Bool="false"/>
                 </Record>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="RequestAtLeast">
+              <Collection>
+                <PropertyPath>retrofitTargetProjectId</PropertyPath>
               </Collection>
             </PropertyValue>
           </Record>
@@ -655,6 +670,11 @@
                   <PropertyValue Property="Property" PropertyPath="targetTenant"/>
                   <PropertyValue Property="Descending" Bool="false"/>
                 </Record>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="RequestAtLeast">
+              <Collection>
+                <PropertyPath>retrofitTargetProjectId</PropertyPath>
               </Collection>
             </PropertyValue>
           </Record>
@@ -960,6 +980,9 @@
           </Collection>
         </Annotation>
       </Annotations>
+      <Annotations Target="RetrofitService.RetrofitProjects/isEditAllowed">
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
       <Annotations Target="RetrofitService.RetrofitProjects/IsActiveEntity">
         <Annotation Term="UI.Hidden" Bool="true"/>
       </Annotations>
@@ -989,6 +1012,8 @@
                 <String>defaultCustomizingTransportId</String>
                 <String>defaultCustomizingTempTransportId</String>
                 <String>defaultCustomizingTransportStatus</String>
+                <String>projectId</String>
+                <String>retrofitTargetProjectId</String>
               </Collection>
             </PropertyValue>
           </Record>
@@ -1008,6 +1033,8 @@
                 <String>defaultCustomizingTransportId</String>
                 <String>defaultCustomizingTempTransportId</String>
                 <String>defaultCustomizingTransportStatus</String>
+                <String>projectId</String>
+                <String>retrofitTargetProjectId</String>
               </Collection>
             </PropertyValue>
           </Record>
@@ -1043,6 +1070,7 @@
                 <PropertyPath>targetTransportStatus</PropertyPath>
                 <PropertyPath>toRetrofitObjects/objectCategory</PropertyPath>
                 <PropertyPath>toRetrofitObjects/implementationStatus</PropertyPath>
+                <PropertyPath>sourceProjectId</PropertyPath>
               </Collection>
             </PropertyValue>
             <PropertyValue Property="Visualizations">
@@ -1064,6 +1092,10 @@
             </Record>
             <Record Type="UI.DataField">
               <PropertyValue Property="Value" Path="sourceTransportType"/>
+              <Annotation Term="UI.Hidden" Bool="true"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="sourceTransportReleasedTime"/>
               <Annotation Term="UI.Hidden" Bool="true"/>
             </Record>
             <Record Type="UI.DataField">
@@ -1100,6 +1132,10 @@
             </Record>
             <Record Type="UI.DataField">
               <PropertyValue Property="Value" Path="retrofitStatusText"/>
+              <Annotation Term="UI.Hidden" Bool="true"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="sourceProjectId"/>
               <Annotation Term="UI.Hidden" Bool="true"/>
             </Record>
           </Collection>
@@ -1230,6 +1266,7 @@
                 <PropertyPath>targetTransportStatus</PropertyPath>
                 <PropertyPath>toRetrofitObjects/objectCategory</PropertyPath>
                 <PropertyPath>toRetrofitObjects/implementationStatus</PropertyPath>
+                <PropertyPath>sourceProjectId</PropertyPath>
               </Collection>
             </PropertyValue>
             <PropertyValue Property="Visualizations">

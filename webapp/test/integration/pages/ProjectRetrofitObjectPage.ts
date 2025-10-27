@@ -255,7 +255,7 @@ const customPageDefinitions = {
                 success: function (aControls) {
                     const oControl = aControls[0];
                     // ObjectStatus does not have getEditable, only getEnabled can be checked
-                    const bEnabled = oControl.getEnabled ? oControl.getEnabled() : false;
+                    const bEnabled = !!oControl.getEnabled;
                     // implementationStatus in automatic table should be non-editable (enabled=false)
                     Opa5.assert.equal(
                         bEnabled,

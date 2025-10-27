@@ -72,6 +72,7 @@ export default class RetrofitProjectDetail extends ControllerExtension {
                 const oExtensionAPI = this.base.getExtensionAPI();
                 oExtensionAPI.hideMessage();
                 const sCanonicalPath = oBindingContext.getCanonicalPath();
+
                 if (sCanonicalPath.startsWith('/RetrofitHeadData')) {
                     // This is for retrofit head data detail page
                     return;
@@ -113,6 +114,37 @@ export default class RetrofitProjectDetail extends ControllerExtension {
                 this.setActionButtonsVisibility(!!oDataModel.isEditAllowed);
             },
         },
+
+        onPageReady: async function (): Promise<void> {
+            // Perform any necessary actions before rendering the view
+            const ctx = this.base.getView().getBindingContext();
+            if (!ctx) {
+                return;
+            }
+            if (ctx.getCanonicalPath().startsWith('/RetrofitProjects')) {
+                return;
+            }
+            const FULL_NAV_SEGMENT = '/toRetrofitHeadData';
+            const fullPath = ctx.getPath();
+            const navIdx = fullPath.indexOf(FULL_NAV_SEGMENT);
+            if (navIdx === -1) {
+                return; // Not in retrofit head data navigation
+            }
+
+            const parentPath = fullPath.substring(0, navIdx);
+
+            try {
+                const parentCtxBinding = ctx.getModel().bindContext(parentPath);
+                const parentCtx = parentCtxBinding.getBoundContext() as Context | null;
+                if (!parentCtx) {
+                    return;
+                }
+                const parentObj = (await parentCtx.requestObject()) as { isEditAllowed?: boolean };
+                this.setActionButtonsVisibility(!!parentObj.isEditAllowed);
+            } catch (e) {
+                console.debug('onPageReady parent context resolution failed', e);
+            }
+        },
     };
 
     public setActionButtonsVisibility(isActionButtonVisible: boolean): void {
@@ -121,6 +153,8 @@ export default class RetrofitProjectDetail extends ControllerExtension {
             'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::CustomAction::MenuActions-internalBtn',
             'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::table::toRetrofitHeadData::LineItem::RetrofitHeadData::DataFieldForAction::RetrofitService.regenerateRetrofit',
             'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::table::toRetrofitHeadData::LineItem::RetrofitHeadData::DataFieldForAction::RetrofitService.startRetrofit',
+            'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectSubPage--fe::table::toRetrofitObjects::LineItem::Auto::CustomAction::reject',
+            'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectSubPage--fe::StandardAction::Edit',
         ];
         const oView = this.getView();
         for (const sId of aActionButtonIds) {

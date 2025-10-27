@@ -600,7 +600,7 @@ const customPageDefinitions = {
                     const found = oElements.find(oElement => {
                         // only consider icons whose src contains "value-help"
                         const src = oElement.getSrc?.();
-                        if (!src || !/value\-help/.test(src)) {
+                        if (!src || !/value-help/.test(src)) {
                             return false;
                         }
 

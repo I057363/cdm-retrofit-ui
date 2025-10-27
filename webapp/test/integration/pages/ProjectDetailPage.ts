@@ -197,6 +197,7 @@ const customPageDefinitions = {
                     this.waitFor({
                         controlType: 'sap.m.Button',
                         id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::FooterBar::StandardAction::Save',
+                        visible: false,
                         actions: new Press(),
                         success: function () {
                             Opa5.assert.ok(

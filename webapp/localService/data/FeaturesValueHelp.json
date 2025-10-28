@@ -1,0 +1,32 @@
+[
+    {
+        "ID": "34039b10-c97d-5c5e-b0c3-333333333333",
+        "createdAt": "2025-10-01T08:00:00Z",
+        "modifiedAt": "2025-10-10T10:00:00Z",
+        "universalId": "F-001",
+        "title": "CN Test Default Target Feature 1",
+        "projectId": "34039b10-c97d-5c5e-b0c3-3a8144556677",
+        "status": "IN_REALIZATION",
+        "statusText": "In Implementation"
+    },
+    {
+        "ID": "91e586ca-20da-58f1-8155-0000000002",
+        "createdAt": "2025-10-02T09:00:00Z",
+        "modifiedAt": "2025-10-11T11:00:00Z",
+        "universalId": "F-002",
+        "title": "Default Feature 2",
+        "projectId": "34039b10-c97d-5c5e-b0c3-3a8144556677",
+        "status": "CREATED",
+        "statusText": "Created"
+    },
+    {
+        "ID": "a2f586ca-30da-58f1-8155-0000000003",
+        "createdAt": "2025-10-03T10:00:00Z",
+        "modifiedAt": "2025-10-12T12:00:00Z",
+        "universalId": "F-003",
+        "title": "Default Feature 3",
+        "projectId": "34039b10-c97d-5c5e-b0c3-3a8144556677",
+        "status": "IN_TESTING",
+        "statusText": "In Testing"
+    }
+]

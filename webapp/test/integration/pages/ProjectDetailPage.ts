@@ -550,7 +550,7 @@ const customPageDefinitions = {
             expectedEditable: boolean,
         ) {
             return this.waitFor({
-                // controlType: 'sap.ui.mdc.field.FieldInput', for Edit MOED
+                // controlType: 'sap.ui.mdc.field.FieldInput', for Edit MODE
                 //  controlType: 'sap.fe.macros.controls.FieldWrapper', for Display MODE
 
                 controlType: controlType, // Depending on the actual rendering control, adjust this type if necessary

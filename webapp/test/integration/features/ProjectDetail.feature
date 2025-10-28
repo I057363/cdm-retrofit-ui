@@ -33,7 +33,6 @@ Feature: Retrofit Project Detail feature
 
     @CALMBUILDPRODUCTBACKLOG-87724
     @CALMBUILDPRODUCTBACKLOG-83122
-    @CALMBUILDPRODUCTBACKLOG-87130
     Scenario: Check the error message when default target feature is deployed or transport is released
         Given I open the application
         Then I should see the project list page with the table contents

@@ -172,60 +172,91 @@ const customPageDefinitions = {
                 errorMessage: 'Edit button not found or not clickable',
             });
         },
-        iClickSaveButton: function () {
-            // first try to close all blocking popups
+        iClickCancelButton: function () {
             return this.waitFor({
-                controlType: 'sap.m.Dialog',
-                searchOpenDialogs: true,
+                controlType: 'sap.m.Button',
+                id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::FooterBar::StandardAction::Cancel',
                 visible: false,
-                success: function (dialogs) {
-                    for (const dialog of dialogs) {
-                        // Prefer to click Cancel or OK button first
-                        const cancelBtn = dialog
-                            .getButtons()
-                            .find(btn => btn.getText && btn.getText() === 'Cancel');
-                        const okBtn = dialog
-                            .getButtons()
-                            .find(btn => btn.getText && btn.getText() === 'OK');
-                        if (cancelBtn) {
-                            new Press().executeOn(cancelBtn);
-                        } else if (okBtn) {
-                            new Press().executeOn(okBtn);
-                        }
-                    }
-                    // After closing dialogs, try Save again
-                    this.waitFor({
-                        controlType: 'sap.m.Button',
-                        id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::FooterBar::StandardAction::Save',
-                        visible: false,
-                        actions: new Press(),
-                        success: function () {
-                            Opa5.assert.ok(
-                                true,
-                                'Save button found and clicked after closing dialogs',
-                            );
-                        },
-                        error: function () {
-                            Opa5.assert.ok(
-                                false,
-                                'Save button still not clickable after closing dialogs',
-                            );
-                        },
-                    });
-                }.bind(this),
+                success: function (button) {
+                    new Press().executeOn(button);
+                },
+                errorMessage: 'Cancel button not found or not clickable',
+            });
+        },
+        iClickSaveButton: function () {
+            // First try to find and press the Save button directly
+            return this.waitFor({
+                controlType: 'sap.m.Button',
+                id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::FooterBar::StandardAction::Save',
+                visible: false,
+                actions: new Press(),
+                success: function () {
+                    Opa5.assert.ok(true, 'Save button found and clicked');
+                },
                 error: function () {
-                    // If there is no blocking popup, try Save directly
+                    // If Save button not found, try to close blocking dialogs, then try Save again
                     this.waitFor({
-                        controlType: 'sap.m.Button',
-                        id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::FooterBar::StandardAction::Save',
+                        controlType: 'sap.m.Dialog',
+                        searchOpenDialogs: true,
                         visible: false,
-                        actions: new Press(),
-                        success: function () {
-                            Opa5.assert.ok(true, 'Save button found and clicked');
-                        },
+                        success: function (dialogs) {
+                            if (dialogs && dialogs.length > 0) {
+                                for (const dialog of dialogs) {
+                                    // Prefer to click Cancel or OK button first
+                                    const cancelBtn = dialog
+                                        .getButtons()
+                                        .find(btn => btn.getText && btn.getText() === 'Cancel');
+                                    const okBtn = dialog
+                                        .getButtons()
+                                        .find(btn => btn.getText && btn.getText() === 'OK');
+                                    if (cancelBtn) {
+                                        new Press().executeOn(cancelBtn);
+                                    } else if (okBtn) {
+                                        new Press().executeOn(okBtn);
+                                    }
+                                }
+                            }
+                            // After closing dialogs (or if none), try Save again
+                            this.waitFor({
+                                controlType: 'sap.m.Button',
+                                id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::FooterBar::StandardAction::Save',
+                                visible: false,
+                                actions: new Press(),
+                                success: function () {
+                                    Opa5.assert.ok(
+                                        true,
+                                        'Save button found and clicked after closing dialogs',
+                                    );
+                                },
+                                error: function () {
+                                    Opa5.assert.ok(
+                                        false,
+                                        'Save button not found or not clickable after closing dialogs',
+                                    );
+                                },
+                            });
+                        }.bind(this),
                         error: function () {
-                            Opa5.assert.ok(false, 'Save button not found or not clickable');
-                        },
+                            // If no dialog found, try Save again
+                            this.waitFor({
+                                controlType: 'sap.m.Button',
+                                id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::FooterBar::StandardAction::Save',
+                                visible: false,
+                                actions: new Press(),
+                                success: function () {
+                                    Opa5.assert.ok(
+                                        true,
+                                        'Save button found and clicked after dialog search',
+                                    );
+                                },
+                                error: function () {
+                                    Opa5.assert.ok(
+                                        false,
+                                        'Save button not found or not clickable after dialog search',
+                                    );
+                                },
+                            });
+                        }.bind(this),
                     });
                 }.bind(this),
             });
@@ -248,8 +279,38 @@ const customPageDefinitions = {
                 errorMessage: `Feature button "${sTitle}" not found or not clickable`,
             });
         },
+        iSetValueToDefaultCustomizingTransport: function (value: string) {
+            return this.waitFor({
+                id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::FormContainer::defaultRetrofitTransports::defaultCustomizingTransportId--transportIdCustomizingSelect::Field-edit-inner',
+                actions: function (oInput) {
+                    oInput.setValue(value);
+                    oInput.fireChange({ value: value });
+                },
+                success: function () {
+                    Opa5.assert.ok(
+                        true,
+                        'Trying to set value ' +
+                            value +
+                            ' for defaultCustomizingTransportId input.',
+                    );
+                },
+                errorMessage: 'Could not set value for defaultCustomizingTransportId input.',
+            });
+        },
     },
     assertions: {
+        iCheckTheValueStateErrorForDefaultCustomizingTransport: function (state: string) {
+            return this.waitFor({
+                id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::FormContainer::defaultRetrofitTransports::defaultCustomizingTransportId--transportIdCustomizingSelect::Field-edit-inner',
+                actions: function (oInput) {
+                    Opa5.assert.equal(
+                        oInput.getValueState(),
+                        state,
+                        "Default Customizing Transport value state is '" + state + "'.",
+                    );
+                },
+            });
+        },
         iCheckLinkById: function (sId: string, sValue: string) {
             return this.waitFor({
                 controlType: 'sap.m.Link',
@@ -439,7 +500,7 @@ const customPageDefinitions = {
                 controlType: 'sap.m.Input',
                 visible: false,
                 matchers: function (oControl) {
-                    return oControl.getId().indexOf('defaultTargetFeatureTitle') !== -1;
+                    return oControl.getId().includes('defaultTargetFeatureTitle');
                 },
                 success: function (aInputs) {
                     const oInput = aInputs[0];
@@ -470,7 +531,7 @@ const customPageDefinitions = {
                 controlType: 'sap.m.Input',
                 visible: false,
                 matchers: function (oControl) {
-                    return oControl.getId().indexOf('defaultWorkbenchTransport') !== -1;
+                    return oControl.getId().includes('defaultWorkbenchTransport');
                 },
                 success: function (aInputs) {
                     const oInput = aInputs[0];
@@ -500,7 +561,7 @@ const customPageDefinitions = {
                 controlType: 'sap.m.Input',
                 visible: false,
                 matchers: function (oControl) {
-                    return oControl.getId().indexOf('defaultCustomizingTransport') !== -1;
+                    return oControl.getId().includes('defaultCustomizingTransport');
                 },
                 success: function (aInputs) {
                     const oInput = aInputs[0];
@@ -544,6 +605,7 @@ const customPageDefinitions = {
                 },
             });
         },
+
         iCheckTargetTransportEditableStatusInHeaderTable: function (
             sourceTransportId: string,
             controlType: string,

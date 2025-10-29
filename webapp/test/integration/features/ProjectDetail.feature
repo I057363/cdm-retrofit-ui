@@ -65,7 +65,7 @@ Feature: Retrofit Project Detail feature
 
     @CALMBUILDPRODUCTBACKLOG-89411
     @CALMBUILDPRODUCTBACKLOG-87034
-    Scenario: Check the edit mode in Project Detail page
+    Scenario: Check the edit mode: the elements editable or not in Project Detail page
         Given I open the application        
         When I click the line with title 'Start Retrofit Test Source Project' and target system 'II20.300' from list table in the project list page  
            
@@ -82,7 +82,29 @@ Feature: Retrofit Project Detail feature
         Then I should see the target transport for source transport 'SRC0000027' in header is with display mode
         Then I should see the target transport for source transport 'SRC0000028' in header is with display mode
         Then I should see the target transport for source transport 'SRC0000031' in header is with display mode
+    
 
+    @CALMBUILDPRODUCTBACKLOG-89411
+    @CALMBUILDPRODUCTBACKLOG-87034
+    Scenario: Check the edit mode: the correct value is set in value help list in Project Detail page
+        Given I open the application        
+        When I click the line with title 'Start Retrofit Test Source Project' and target system 'II20.300' from list table in the project list page
+        Given I press Edit button in project detail page
+        Then I set valid value 'CT0001' for the Default customizing transport
+        Then I check Default customizing transport state 'None'
+        Given I press Save button in project detail page    
+
+
+    @CALMBUILDPRODUCTBACKLOG-89411
+    @CALMBUILDPRODUCTBACKLOG-87034
+    Scenario: Check the edit mode: the non-existing value is set according to value help validations in Project Detail page
+        Given I open the application        
+        When I click the line with title 'Start Retrofit Test Source Project' and target system 'II20.300' from list table in the project list page
+        Given I press Edit button in project detail page
+        When I set not existing value 'NoExistCT999' for the Default customizing transport
+        Then I check Default customizing transport state 'Error'         
+        Given I press Cancel button in project detail page        
+  
 
     @CALMBUILDPRODUCTBACKLOG-87724
     @CALMBUILDPRODUCTBACKLOG-83122

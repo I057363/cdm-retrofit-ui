@@ -272,6 +272,9 @@ export default class ProjectDetailSteps {
         steps.register(/^I press Save button in project detail page$/, function (Given) {
             Given.onProjectDetailPage.iClickSaveButton();
         });
+        steps.register(/^I press Cancel button in project detail page$/, function (Given) {
+            Given.onProjectDetailPage.iClickCancelButton();
+        });
 
         steps.register(/^I should see transport is disabled$/, function (_Given, _When, Then) {
             Then.onProjectDetailPage.iSeeTransportDisabled();
@@ -380,6 +383,29 @@ export default class ProjectDetailSteps {
                 Then.onProjectDetailPage.iCancelOpenValueHelp();
             },
         );
+        steps.register(
+            /^I set not existing value '(.*)' for the Default customizing transport$/,
+            function (value: string, _Given, When) {
+                When.onProjectDetailPage.iSetValueToDefaultCustomizingTransport(value);
+            },
+        );
+
+        steps.register(
+            /^I set valid value '(.*)' for the Default customizing transport$/,
+            function (value: string, _Given, When) {
+                When.onProjectDetailPage.iSetValueToDefaultCustomizingTransport(value);
+            },
+        );
+
+        steps.register(
+            /^I check Default customizing transport state '(.*)'$/,
+            function (state: string, _Given, _When, Then) {
+                Then.onProjectDetailPage.iCheckTheValueStateErrorForDefaultCustomizingTransport(
+                    state,
+                );
+            },
+        );
+
         steps.register(
             /^I should see the target transport for source transport '(.*)' in header is with edit mode$/,
             function (sourceTransportId: string, _Given, _When, Then) {

@@ -125,7 +125,9 @@ export default class RetrofitProjectDetail extends ControllerExtension {
                 return;
             }
             if (ctx.getCanonicalPath().startsWith('/RetrofitProjects')) {
-                this.hideAllActionButtons(!!this._isEditAllowed);
+                if (!this._isEditAllowed) {
+                    this.hideAllActionButtons();
+                }
                 return;
             }
 
@@ -142,11 +144,13 @@ export default class RetrofitProjectDetail extends ControllerExtension {
                 return;
             }
             const parentObj = (await parentCtx.requestObject()) as { isEditAllowed?: boolean };
-            this.hideAllActionButtons(!!parentObj.isEditAllowed);
+            if (!parentObj.isEditAllowed) {
+                this.hideAllActionButtons();
+            }
         },
     };
 
-    public hideAllActionButtons(isHideButton: boolean): void {
+    public hideAllActionButtons(): void {
         const aActionButtonIds: string[] = [
             'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::StandardAction::Edit',
             'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::CustomAction::MenuActions-internalBtn',
@@ -159,7 +163,7 @@ export default class RetrofitProjectDetail extends ControllerExtension {
         for (const sId of aActionButtonIds) {
             const oCtrl = oView.byId(sId);
             if (oCtrl instanceof Button) {
-                oCtrl.setVisible(isHideButton);
+                oCtrl.setVisible(false);
             }
         }
     }

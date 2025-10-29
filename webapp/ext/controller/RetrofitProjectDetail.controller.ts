@@ -26,7 +26,10 @@ export default class RetrofitProjectDetail extends ControllerExtension {
     private _createTransportDialog?: Dialog;
     private _rejectDialog?: Dialog;
     private _defaultStatusFilter?: Filter;
+    // @ts-expect-error Fiori Elements runtime injects base
+    // this value is used in static context methods
     private _isEditAllowed?: boolean;
+
     private static readonly DEFAULT_STATUS_VALUES = [
         RetrofitStatus.OPEN,
         RetrofitStatus.WAIT_FOR_CATEGORIZATION,
@@ -142,7 +145,8 @@ export default class RetrofitProjectDetail extends ControllerExtension {
             this.hideAllActionButtons(!!parentObj.isEditAllowed);
         },
     };
-    private hideAllActionButtons(isActionButtonVisible: boolean): void {
+
+    public hideAllActionButtons(isHideButton: boolean): void {
         const aActionButtonIds: string[] = [
             'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::StandardAction::Edit',
             'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::CustomAction::MenuActions-internalBtn',
@@ -155,7 +159,7 @@ export default class RetrofitProjectDetail extends ControllerExtension {
         for (const sId of aActionButtonIds) {
             const oCtrl = oView.byId(sId);
             if (oCtrl instanceof Button) {
-                oCtrl.setVisible(isActionButtonVisible);
+                oCtrl.setVisible(isHideButton);
             }
         }
     }

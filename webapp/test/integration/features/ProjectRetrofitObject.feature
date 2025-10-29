@@ -385,6 +385,7 @@ Feature: Retrofit Project objects
         And I should not see the 'Start Retrofit' button
         And I should not see the 'Regenerate Retrofit' button
         When I click the line '1' from Items table in the project detail page
+        When I click the full screen button
         When I go to section 'Automatic'
-        Then I should not see the 'Edit' button
-        And I should not see the 'Reject' button
+        Then I should not see the 'Edit' button in object page
+        And I should not see the 'Reject' button in object page

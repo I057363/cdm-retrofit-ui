@@ -379,7 +379,7 @@ const customPageDefinitions = {
                     );
 
                     Opa5.assert.ok(
-                        !oTarget || !oTarget.getVisible(),
+                        oTarget && !oTarget.getVisible(),
                         ` ${oTarget ? oTarget.getText() : 'null'} button  is not visible`,
                     );
                 },

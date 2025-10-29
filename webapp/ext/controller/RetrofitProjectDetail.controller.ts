@@ -26,6 +26,7 @@ export default class RetrofitProjectDetail extends ControllerExtension {
     private _createTransportDialog?: Dialog;
     private _rejectDialog?: Dialog;
     private _defaultStatusFilter?: Filter;
+    private _isEditAllowed?: boolean;
     private static readonly DEFAULT_STATUS_VALUES = [
         RetrofitStatus.OPEN,
         RetrofitStatus.WAIT_FOR_CATEGORIZATION,
@@ -78,6 +79,7 @@ export default class RetrofitProjectDetail extends ControllerExtension {
                     return;
                 }
                 const oDataModel = await oBindingContext.requestObject(oBindingContext.getPath());
+                this._isEditAllowed = oDataModel.isEditAllowed;
                 if (
                     ModelHelper.isDefaultTargetStatusNotOk(
                         oDataModel.defaultTargetFeatureStatus,
@@ -110,8 +112,6 @@ export default class RetrofitProjectDetail extends ControllerExtension {
                     });
                     oExtensionAPI.showMessages([oInfoMessage]);
                 }
-
-                this.setActionButtonsVisibility(!!oDataModel.isEditAllowed);
             },
         },
 
@@ -122,32 +122,27 @@ export default class RetrofitProjectDetail extends ControllerExtension {
                 return;
             }
             if (ctx.getCanonicalPath().startsWith('/RetrofitProjects')) {
+                this.hideAllActionButtons(!!this._isEditAllowed);
                 return;
             }
-            const FULL_NAV_SEGMENT = '/toRetrofitHeadData';
+
             const fullPath = ctx.getPath();
-            const navIdx = fullPath.indexOf(FULL_NAV_SEGMENT);
+            const navIdx = fullPath.indexOf('/toRetrofitHeadData');
             if (navIdx === -1) {
                 return; // Not in retrofit head data navigation
             }
 
             const parentPath = fullPath.substring(0, navIdx);
-
-            try {
-                const parentCtxBinding = ctx.getModel().bindContext(parentPath);
-                const parentCtx = parentCtxBinding.getBoundContext() as Context | null;
-                if (!parentCtx) {
-                    return;
-                }
-                const parentObj = (await parentCtx.requestObject()) as { isEditAllowed?: boolean };
-                this.setActionButtonsVisibility(!!parentObj.isEditAllowed);
-            } catch (e) {
-                console.debug('onPageReady parent context resolution failed', e);
+            const parentCtxBinding = ctx.getModel().bindContext(parentPath);
+            const parentCtx = parentCtxBinding.getBoundContext() as Context | null;
+            if (!parentCtx) {
+                return;
             }
+            const parentObj = (await parentCtx.requestObject()) as { isEditAllowed?: boolean };
+            this.hideAllActionButtons(!!parentObj.isEditAllowed);
         },
     };
-
-    public setActionButtonsVisibility(isActionButtonVisible: boolean): void {
+    private hideAllActionButtons(isActionButtonVisible: boolean): void {
         const aActionButtonIds: string[] = [
             'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::StandardAction::Edit',
             'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::CustomAction::MenuActions-internalBtn',
@@ -164,6 +159,7 @@ export default class RetrofitProjectDetail extends ControllerExtension {
             }
         }
     }
+
     public onProjectLinkPress(projectID): void {
         const params = { guid: projectID };
         CommonUtil.onInternalAppLinkPress(SemanticObjects.PROJECT, params);

@@ -26,6 +26,7 @@ export default class RetrofitProjectDetail extends ControllerExtension {
     private _rejectDialog?: Dialog;
     private _defaultStatusApplied = false;
     private _defaultStatusFilter?: Filter;
+    private _showChangeTrackingDialog?: Dialog;
     private static readonly DEFAULT_STATUS_VALUES = [
         RetrofitStatus.OPEN,
         RetrofitStatus.WAIT_FOR_CATEGORIZATION,
@@ -44,7 +45,7 @@ export default class RetrofitProjectDetail extends ControllerExtension {
                             path: 'status',
                             operator: FilterOperator.EQ,
                             value1: status,
-                        }),
+                        })
                 ),
                 and: false,
             });
@@ -80,7 +81,7 @@ export default class RetrofitProjectDetail extends ControllerExtension {
                     ModelHelper.isDefaultTargetStatusNotOk(
                         oDataModel.defaultTargetFeatureStatus,
                         oDataModel.defaultWorkbenchTransportStatus,
-                        oDataModel.defaultCustomizingTransportStatus,
+                        oDataModel.defaultCustomizingTransportStatus
                     )
                 ) {
                     const oErrorMessage = new Message({
@@ -96,7 +97,7 @@ export default class RetrofitProjectDetail extends ControllerExtension {
                     ModelHelper.isDefaultTargetNotMaintained(
                         oDataModel.defaultTargetFeatureTitle,
                         oDataModel.defaultWorkbenchTransportId,
-                        oDataModel.defaultCustomizingTransportId,
+                        oDataModel.defaultCustomizingTransportId
                     )
                 ) {
                     const oInfoMessage = new Message({
@@ -181,7 +182,7 @@ export default class RetrofitProjectDetail extends ControllerExtension {
             this._createFeatureDialog = await CommonUtil.createDialog(
                 DialogFragment.CREATE_FEATURE.id,
                 DialogFragment.CREATE_FEATURE.name,
-                view,
+                view
             );
         }
         this._createFeatureDialog.open();
@@ -214,7 +215,7 @@ export default class RetrofitProjectDetail extends ControllerExtension {
             this._createTransportDialog = await CommonUtil.createDialog(
                 DialogFragment.CREATE_TRANSPORT.id,
                 DialogFragment.CREATE_TRANSPORT.name,
-                view,
+                view
             );
         }
         this._createTransportDialog.open();
@@ -241,10 +242,27 @@ export default class RetrofitProjectDetail extends ControllerExtension {
             this._rejectDialog = await CommonUtil.createDialog(
                 DialogFragment.REJECT_AUTO.id,
                 DialogFragment.REJECT_AUTO.name,
-                view,
+                view
             );
         }
         this._rejectDialog.open();
+    }
+
+    public async showChangeTracking(): Promise<void> {
+        // @ts-expect-error Fiori Elements runtime injects base
+        const view = this.base.getView();
+        if (!this._showChangeTrackingDialog) {
+            this._showChangeTrackingDialog = await CommonUtil.createDialog(
+                DialogFragment.CHANGE_TRACKING.id,
+                DialogFragment.CHANGE_TRACKING.name,
+                view
+            );
+        }
+        this._showChangeTrackingDialog.open();
+    }
+
+    public async closeChangeTracking(): Promise<void> {
+        this._showChangeTrackingDialog.close();
     }
 
     public onBeforeRebindRetrofitItemsTable(oEvent: {

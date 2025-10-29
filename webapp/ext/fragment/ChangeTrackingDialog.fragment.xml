@@ -1,0 +1,28 @@
+<core:FragmentDefinition id="changeTrackingDialogFragment" xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns:macros="sap.fe.macros" xmlns:macrosTable="sap.fe.macros.table">
+    <Dialog id="idChangeTrackingDialogFragment" title="{i18n>changeTrackingDialogHeader}" contentWidth="90%" resizable="true">
+        <VBox id="_IDGenVBox" class="sapUiSmallMargin">
+
+        <macros:VariantManagement id="changeTrackingVariantManagement" for="changeTracking" showSetAsDefault="true" headerLevel="H2" />
+
+        <macros:Table
+                id="changeTracking"
+                metaPath="changes/@com.sap.vocabularies.UI.v1.PresentationVariant"
+                readOnly="true"
+                disableCopyToClipboard="true"
+                enableAutoColumnWidth="true"
+                widthIncludingColumnHeader="true"
+                enableExport="true"
+                personalization="true"
+                modeForNoDataMessage="illustratedMessage-Auto"
+                ignoredFields="up__uuid">
+            </macros:Table>  
+        </VBox>
+
+        <endButton>
+            <Button
+                id="btnClose"
+                text="{i18n>changeTrackingClose}"
+                press=".extension.com.sap.calm.imp.cdm.retrofit.ui.ext.controller.RetrofitProjectDetail.closeChangeTracking" />
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

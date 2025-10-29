@@ -439,8 +439,7 @@
                                             "group": true,
                                             "filter": true
                                         },
-                                        "enableMassEdit": true,
-                                        "massEdit": {
+                                        "enableMassEdit": {
                                             "visibleFields": "@com.sap.vocabularies.UI.v1.FieldGroup#MassEditFields"
                                         }
                                     },

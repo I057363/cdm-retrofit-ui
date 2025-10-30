@@ -97,7 +97,7 @@ Feature: Retrofit Project Detail feature
 
     @CALMBUILDPRODUCTBACKLOG-89411
     @CALMBUILDPRODUCTBACKLOG-87034
-    Scenario: Check the edit mode: the non-existing value is set according to value help validations in Project Detail page
+    Scenario: Check the edit mode: the non-existing value (not in scope of value help) is set with Error State in Project Detail page
         Given I open the application        
         When I click the line with title 'Start Retrofit Test Source Project' and target system 'II20.300' from list table in the project list page
         Given I press Edit button in project detail page

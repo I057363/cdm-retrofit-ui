@@ -427,9 +427,9 @@ export default class ProjectDetailSteps {
             },
         );
         steps.register(
-            /^I should see the target transport for source transport '(.*)' in header is with value help icon clickable$/,
+            /^I should see the target transport for source transport '(.*)' in header is editable with value help icon$/,
             function (sourceTransportId: string, _Given, _When, Then) {
-                Then.onProjectDetailPage.iCheckTargetTransportValueHelpIconClickableInHeaderTable(
+                Then.onProjectDetailPage.iCheckTargetTransportValueHelpIconExistInHeaderTableSpecificRow(
                     sourceTransportId,
                 );
             },

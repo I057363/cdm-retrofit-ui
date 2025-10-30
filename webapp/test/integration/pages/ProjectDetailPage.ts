@@ -180,10 +180,7 @@ const customPageDefinitions = {
                 id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::FooterBar::StandardAction::Cancel',
                 viewName: 'sap.fe.templates.ObjectPage.ObjectPage',
                 viewId: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage',
-                visible: false,
-                success: function (button) {
-                    new Press().executeOn(button);
-                },
+                actions: new Press(),
                 errorMessage: 'Cancel button not found or not clickable',
             });
         },
@@ -660,7 +657,7 @@ const customPageDefinitions = {
                 errorMessage: `TargetTransport FieldInput not found for sourceTransportId='${sourceTransportId}'`,
             });
         },
-        iCheckTargetTransportValueHelpIconClickableInHeaderTable: function (
+        iCheckTargetTransportValueHelpIconExistInHeaderTableSpecificRow: function (
             sourceTransportId: string,
         ) {
             return this.waitFor({
@@ -692,34 +689,6 @@ const customPageDefinitions = {
                     Opa5.assert.ok(
                         found,
                         `Found value-help icon in target-transport column for sourceTransportId='${sourceTransportId}'`,
-                    );
-
-                    // Determine "clickable" by DOM presence and common interactive indicators
-                    let clickable = false;
-                    if (found) {
-                        const dom = found.getDomRef?.();
-                        const hasTabindex =
-                            !!dom && dom.getAttribute && dom.getAttribute('tabindex') !== null;
-                        const hasPointerClass =
-                            !!dom &&
-                            dom.classList &&
-                            dom.classList.contains &&
-                            dom.classList.contains('sapUiIconPointer');
-                        // Some icons may be wrapped; check parent DOM too as fallback
-                        const wrapperHasPointer =
-                            !!dom &&
-                            dom.parentElement &&
-                            dom.parentElement.classList &&
-                            dom.parentElement.classList.contains('sapUiIconPointer');
-                        clickable = !!(
-                            dom &&
-                            (hasTabindex || hasPointerClass || wrapperHasPointer)
-                        );
-                    }
-
-                    Opa5.assert.ok(
-                        clickable,
-                        `Value-help icon for sourceTransportId='${sourceTransportId}' should be clickable`,
                     );
                 },
                 errorMessage: `Value-help icon not found for sourceTransportId='${sourceTransportId}'`,

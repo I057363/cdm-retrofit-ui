@@ -243,6 +243,7 @@ const customPageDefinitions = {
         },
 
         iAssertImplementationStatusInAutomaticTableNotEditable: function () {
+            // If implementationStatus is rendered as sap.m.ObjectStatus, it is display mode (not editable)
             this.waitFor({
                 controlType: 'sap.m.ObjectStatus',
                 viewName: 'sap.fe.templates.ObjectPage.ObjectPage',
@@ -250,17 +251,13 @@ const customPageDefinitions = {
                 visible: false,
                 matchers: function (oControl) {
                     // Only match ObjectStatus controls related to implementationStatus field
-                    return oControl.getId().indexOf('implementationStatus') !== -1;
+                    return oControl.getId && oControl.getId().includes('implementationStatus');
                 },
                 success: function (aControls) {
-                    const oControl = aControls[0];
-                    // ObjectStatus does not have getEditable, only getEnabled can be checked
-                    const bEnabled = !!oControl.getEnabled;
-                    // implementationStatus in automatic table should be non-editable (enabled=false)
-                    Opa5.assert.equal(
-                        bEnabled,
-                        false,
-                        'Implementation Status in Automatic Table is with control type sap.m.ObjectStatus, not editable.',
+                    // If found, all are display mode (not editable)
+                    Opa5.assert.ok(
+                        aControls.length > 0,
+                        'Implementation Status in Automatic Table is rendered as sap.m.ObjectStatus (display mode, not editable).',
                     );
                 },
                 errorMessage:

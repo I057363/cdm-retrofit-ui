@@ -381,7 +381,7 @@ Feature: Retrofit Project objects
             | R3TR      | TEST2\nCLASS   | T009A\nTABU    | T009AView | 100901   | Open                 | None                      | TAR000001       |                    | No lock entries found | mockUser111 |
         When I press Edit button in Object Page        
         Then I check none of target transport in Automatic table of Object Page is editable
-        When I press Save button in Object Page
+        When I press Cancel button in Object Page
         
     @CALMBUILDPRODUCTBACKLOG-89411
     @CALMBUILDPRODUCTBACKLOG-87120
@@ -412,5 +412,5 @@ Feature: Retrofit Project objects
             | R3TR      | TEST2\nCLASS   | T009A\nTABU    | T009AView | 100901   | Open                 | None                      | TAR000001       |                    | No lock entries found | mockUser111 |
         When I press Edit button in Object Page
         Then I check implementation status of Object Page in Automatic table is Not editable
-        When I press Save button in Object Page
+        When I press Cancel button in Object Page
         

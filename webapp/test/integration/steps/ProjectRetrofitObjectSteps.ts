@@ -270,13 +270,13 @@ export default class ProjectRetrofitObjectSteps {
             },
         );
         steps.register(
-            /^I check implementation status of Object Page in Automatic table is Not editable$/,
+            /^I check implementation status in Automatic table of Object Page is Not editable$/,
             function (_Given, _When, Then) {
                 Then.onProjectRetrofitObjectPage.iAssertImplementationStatusInAutomaticTableNotEditable();
             },
         );
         steps.register(
-            /^I check none of target transport in Automatic table of Object Page is editable$/,
+            /^I check target transport in Automatic table of Object Page is Not editable$/,
             function (_Given, _When, Then) {
                 Then.onProjectRetrofitObjectPage.iAssertTargetTransportInAutomaticTableNotEditable();
             },

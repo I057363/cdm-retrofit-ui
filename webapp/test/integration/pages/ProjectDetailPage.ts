@@ -185,9 +185,9 @@ const customPageDefinitions = {
                         success: function () {
                             Opa5.assert.ok(true, 'Edit button found and clicked (global)');
                         },
-                        errorMessage: 'Edit button not found or not clickable in any area',
+                        errorMessage: 'Edit button not found or not clickable',
                     });
-                },
+                }.bind(this),
             });
         },
         iClickCancelButton: function () {

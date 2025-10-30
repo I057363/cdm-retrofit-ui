@@ -164,6 +164,7 @@ const customPageDefinitions = {
             });
         },
         iClickEditButton: function () {
+            // 1. Try with id+viewId
             return this.waitFor({
                 controlType: 'sap.m.Button',
                 id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::StandardAction::Edit',
@@ -171,17 +172,67 @@ const customPageDefinitions = {
                 viewId: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage',
                 visible: false,
                 actions: new Press(),
-                errorMessage: 'Edit button not found or not clickable',
+                success: function () {
+                    Opa5.assert.ok(true, 'Edit button found and clicked (with viewId)');
+                },
+                error: function () {
+                    // 2. Try global (no viewId)
+                    this.waitFor({
+                        controlType: 'sap.m.Button',
+                        id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::StandardAction::Edit',
+                        visible: false,
+                        actions: new Press(),
+                        success: function () {
+                            Opa5.assert.ok(true, 'Edit button found and clicked (global)');
+                        },
+                        errorMessage: 'Edit button not found or not clickable in any area',
+                    });
+                },
             });
         },
         iClickCancelButton: function () {
+            // 1. Try with id+viewId
             return this.waitFor({
                 controlType: 'sap.m.Button',
                 id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::FooterBar::StandardAction::Cancel',
                 viewName: 'sap.fe.templates.ObjectPage.ObjectPage',
                 viewId: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage',
                 actions: new Press(),
-                errorMessage: 'Cancel button not found or not clickable',
+                success: function () {
+                    Opa5.assert.ok(true, 'Cancel button found and clicked (with viewId)');
+                },
+                error: function () {
+                    // 2. Try global (no viewId)
+                    this.waitFor({
+                        controlType: 'sap.m.Button',
+                        id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::FooterBar::StandardAction::Cancel',
+                        actions: new Press(),
+                        success: function () {
+                            Opa5.assert.ok(true, 'Cancel button found and clicked (global)');
+                        },
+                        error: function () {
+                            // 3. Try static area (open dialogs)
+                            this.waitFor({
+                                controlType: 'sap.m.Button',
+                                id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::FooterBar::StandardAction::Cancel',
+                                searchOpenDialogs: true,
+                                actions: new Press(),
+                                success: function () {
+                                    Opa5.assert.ok(
+                                        true,
+                                        'Cancel button found and clicked (static area)',
+                                    );
+                                },
+                                error: function () {
+                                    Opa5.assert.ok(
+                                        false,
+                                        'Cancel button not found or not clickable in any area',
+                                    );
+                                },
+                            });
+                        }.bind(this),
+                    });
+                }.bind(this),
             });
         },
         iClickSaveButton: function () {

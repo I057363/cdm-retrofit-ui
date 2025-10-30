@@ -215,13 +215,13 @@ QUnit.test('returns correct ValueState for all known FeatureStatus', function (a
     );
     assert.equal(
         formatter.formatFeatureStatusState(FeatureStatus.SUCCESSFULLY_TESTED),
-        ValueState.Information,
-        'SUCCESSFULLY_TESTED returns Information',
+        ValueState.Error,
+        'SUCCESSFULLY_TESTED returns Error',
     );
     assert.equal(
         formatter.formatFeatureStatusState(FeatureStatus.APPROVED_FOR_DEPLOYMENT),
-        ValueState.Information,
-        'APPROVED_FOR_DEPLOYMENT returns Information',
+        ValueState.Error,
+        'APPROVED_FOR_DEPLOYMENT returns Error',
     );
     assert.equal(
         formatter.formatFeatureStatusState(FeatureStatus.CONFIRMED),
@@ -230,8 +230,8 @@ QUnit.test('returns correct ValueState for all known FeatureStatus', function (a
     );
     assert.equal(
         formatter.formatFeatureStatusState(FeatureStatus.NOT_PLANNED),
-        ValueState.Information,
-        'NOT_PLANNED returns Information',
+        ValueState.Error,
+        'NOT_PLANNED returns Error',
     );
 });
 

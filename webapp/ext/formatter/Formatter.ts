@@ -22,10 +22,10 @@ const FEATURE_STATUS_ID_2_STATE: Map<string, ValueState> = new Map([
     [FeatureStatus.CREATED, ValueState.Information],
     [FeatureStatus.IN_REALIZATION, ValueState.Information],
     [FeatureStatus.IN_TESTING, ValueState.Information],
-    [FeatureStatus.SUCCESSFULLY_TESTED, ValueState.Information],
-    [FeatureStatus.APPROVED_FOR_DEPLOYMENT, ValueState.Information],
+    [FeatureStatus.SUCCESSFULLY_TESTED, ValueState.Error],
+    [FeatureStatus.APPROVED_FOR_DEPLOYMENT, ValueState.Error],
     [FeatureStatus.CONFIRMED, ValueState.Error],
-    [FeatureStatus.NOT_PLANNED, ValueState.Information],
+    [FeatureStatus.NOT_PLANNED, ValueState.Error],
 ]);
 
 const TRANSPORT_STATUS_I18N_MAPPING = new Map([

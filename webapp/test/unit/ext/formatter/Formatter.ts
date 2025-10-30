@@ -124,6 +124,11 @@ QUnit.test(
             'Returns Error for RELEASED',
         );
         assert.equal(
+            formatter.formatTransportValueState(TransportRequestStatus.CREATION_PENDING, null),
+            ValueState.None,
+            'Returns None for CREATION_PENDING',
+        );
+        assert.equal(
             formatter.formatTransportValueState(null, TransportRequestStatus.CREATION_FAILED),
             ValueState.Error,
             'Returns Error for CREATION_FAILED',

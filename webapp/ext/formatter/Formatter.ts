@@ -39,6 +39,7 @@ const TRANSPORT_INVERTED_STATUS_STATE_MAPPING = new Map([
     [TransportRequestStatus.MODIFIABLE, ValueState.Information],
     [TransportRequestStatus.RELEASED, ValueState.Error],
     [TransportRequestStatus.CREATION_FAILED, ValueState.Error],
+    [TransportRequestStatus.CREATION_PENDING, ValueState.None],
 ]);
 
 const RETROFIT_CATEGORY_TEXT_MAPPING = new Map([

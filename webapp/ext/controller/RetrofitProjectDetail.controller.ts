@@ -134,6 +134,7 @@ export default class RetrofitProjectDetail extends ControllerExtension {
             .editFlow.invokeAction('RetrofitService.createDefaultTargetFeature', {
                 contexts: oBindingContext,
             });
+        this.hideMessage();
         this._createFeatureDialog.close();
     }
 
@@ -195,6 +196,7 @@ export default class RetrofitProjectDetail extends ControllerExtension {
             .editFlow.invokeAction('RetrofitService.createDefaultTargetTransports', {
                 contexts: oBindingContext,
             });
+        this.hideMessage();
         this._createTransportDialog.close();
     }
 
@@ -258,5 +260,10 @@ export default class RetrofitProjectDetail extends ControllerExtension {
             return;
         }
         api.addFilter(this._buildDefaultStatusFilter());
+    }
+    private hideMessage(): void {
+        // @ts-expect-error Fiori Elements runtime injects base
+        const oExtensionAPI = this.base.getExtensionAPI();
+        oExtensionAPI.hideMessage();
     }
 }

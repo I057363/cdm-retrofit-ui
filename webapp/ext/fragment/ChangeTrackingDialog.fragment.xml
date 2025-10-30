@@ -4,9 +4,9 @@
 
         <macros:VariantManagement id="changeTrackingVariantManagement" for="changeTracking" showSetAsDefault="true" headerLevel="H2" />
 
-        <macros:Table
+        <macrosTable:Table
                 id="changeTracking"
-                metaPath="changes/@com.sap.vocabularies.UI.v1.PresentationVariant"
+                metaPath="toChanges/@com.sap.vocabularies.UI.v1.PresentationVariant"
                 readOnly="true"
                 disableCopyToClipboard="true"
                 enableAutoColumnWidth="true"
@@ -15,7 +15,7 @@
                 personalization="true"
                 modeForNoDataMessage="illustratedMessage-Auto"
                 ignoredFields="up__uuid">
-            </macros:Table>  
+            </macrosTable:Table>  
         </VBox>
 
         <endButton>

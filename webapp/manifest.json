@@ -295,7 +295,8 @@
                                                 {
                                                     "annotationPath": "com.sap.vocabularies.UI.v1.SelectionVariant#Finished"
                                                 }
-                                            ]
+                                            ],
+                                            "showCounts": true
                                         },
                                         "beforeRebindTable": ".extension.com.sap.calm.imp.cdm.retrofit.ui.ext.controller.RetrofitProjectDetail.onBeforeRebindRetrofitItemsTable"
                                     },

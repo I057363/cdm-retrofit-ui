@@ -1818,6 +1818,20 @@
             </PropertyValue>
           </Record>
         </Annotation>
+        <Annotation Term="UI.FieldGroup" Qualifier="MassEditFields">
+          <Record Type="UI.FieldGroupType">
+            <PropertyValue Property="Data">
+              <Collection>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="targetTransportId"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="implementationStatus"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
         <Annotation Term="UI.LineItem" Qualifier="Manual">
           <Collection>
             <Record Type="UI.DataField">
@@ -2366,6 +2380,7 @@
       </Annotations>
       <Annotations Target="RetrofitService.RetrofitObjects/implementationStatus">
         <Annotation Term="Common.Label" String="Implementation Status"/>
+        <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Editable"/>
         <Annotation Term="Common.Text" Path="implementationStatusText">
           <Annotation Term="UI.TextArrangement" EnumMember="UI.TextArrangementType/TextOnly"/>
         </Annotation>
@@ -2402,6 +2417,7 @@
       </Annotations>
       <Annotations Target="RetrofitService.RetrofitObjects/targetTransportId">
         <Annotation Term="Common.Label" String="Target Transport"/>
+        <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Editable"/>
         <Annotation Term="Common.ValueListForValidation" String=""/>
         <Annotation Term="Common.ValueList">
           <Record Type="Common.ValueListType">

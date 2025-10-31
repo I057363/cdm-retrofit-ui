@@ -44,6 +44,12 @@ export default class ProjectRetrofitObjectSteps {
         });
 
         steps.register(
+            /^I click the Full Screen button on the Retrofit Object page$/,
+            (_Given, _When) => {
+                _When.onProjectRetrofitObjectPage.iClickFullScreenButton();
+            },
+        );
+        steps.register(
             /^I should see the Retrofit Object page with header data$/,
             (tableContents, _Given, When, Then) => {
                 When.onProjectRetrofitObjectPage.iClickFullScreenButton();

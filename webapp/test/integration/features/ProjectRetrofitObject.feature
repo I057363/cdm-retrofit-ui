@@ -369,6 +369,7 @@ Feature: Retrofit Project objects
             | SRC0000026        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Manual    |                    | Retrofit Started |
             | SRC0000026        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic |                    | Retrofit Started |
         When I click the line '3' from Items table in the project detail page
+        When I click the Full Screen button on the Retrofit Object page
         When I go to section 'Automatic'
         Then I should see the 'Auto' table with data
             | programId | objectNameType | masterNameType | view      | tableKey | implementationStatus | implementationStatusState | targetTransport | sequenceDependency | categorizationReason  | changedBy   |

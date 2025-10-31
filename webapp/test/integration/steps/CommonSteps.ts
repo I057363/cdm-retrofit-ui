@@ -9,7 +9,7 @@ export default class CommonSteps {
             function (filterId: string, selectedItems: string[]) {
                 const headers: string[] = selectedItems;
                 common.selectMultiComboBoxItems(filterId, headers);
-            }
+            },
         );
         steps.register(/^I clear the filter '(.*)'$/, function (filterId: string) {
             const headers: string[] = [];
@@ -20,11 +20,15 @@ export default class CommonSteps {
             function (filterId: string, selectedItems: string[]) {
                 const headers: string[] = selectedItems;
                 common.checkMultiComboBoxSelectedKeys(filterId, headers);
-            }
+            },
         );
 
         steps.register(/^I should see the filter with empty value$/, function (filterId: string) {
             common.checkMultiComboBoxSelectedKeys(filterId, []);
+        });
+
+        steps.register(/^I close my application$/, function () {
+            common.iCloseMyApp();
         });
     }
 }

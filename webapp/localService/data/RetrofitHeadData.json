@@ -767,7 +767,7 @@
         "targetTransportId": "TAR000001",
         "targetTransportStatus": "Modifiable",
         "category": "Mixed",
-        "status": "Open",
+        "status": "RetrofitStarted",
         "sourceTransportType": "Workbench",
         "sourceTransportDescription": "negative: IsActiveEntity false",
         "sourceTransportFeatureId": "81d586ca-10da-58f1-8155-0000000001",

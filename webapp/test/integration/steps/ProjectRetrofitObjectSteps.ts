@@ -295,11 +295,5 @@ export default class ProjectRetrofitObjectSteps {
                 );
             },
         );
-        steps.register(
-            /^Manual Table Target Transport is editable for ImplementationStatus Open$/,
-            function (_Given, _When, Then) {
-                Then.onProjectRetrofitObjectPage.iAssertManualTableTargetTransportEditableIfImplementationStatusOpen();
-            },
-        );
     }
 }

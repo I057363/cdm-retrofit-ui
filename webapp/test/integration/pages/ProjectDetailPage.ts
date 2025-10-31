@@ -163,6 +163,158 @@ const customPageDefinitions = {
                 errorMessage: 'Create Feature button not found or not clickable',
             });
         },
+        iClickEditButton: function () {
+            // 1. Try with id+viewId
+            return this.waitFor({
+                controlType: 'sap.m.Button',
+                id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::StandardAction::Edit',
+                viewName: 'sap.fe.templates.ObjectPage.ObjectPage',
+                viewId: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage',
+                visible: false,
+                actions: new Press(),
+                success: function () {
+                    Opa5.assert.ok(true, 'Edit button found and clicked (with viewId)');
+                },
+                error: function () {
+                    // 2. Try global (no viewId)
+                    this.waitFor({
+                        controlType: 'sap.m.Button',
+                        id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::StandardAction::Edit',
+                        visible: false,
+                        actions: new Press(),
+                        success: function () {
+                            Opa5.assert.ok(true, 'Edit button found and clicked (global)');
+                        },
+                        errorMessage: 'Edit button not found or not clickable',
+                    });
+                }.bind(this),
+            });
+        },
+        iClickCancelButton: function () {
+            // 1. Try with id+viewId
+            return this.waitFor({
+                controlType: 'sap.m.Button',
+                id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::FooterBar::StandardAction::Cancel',
+                viewName: 'sap.fe.templates.ObjectPage.ObjectPage',
+                viewId: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage',
+                actions: new Press(),
+                success: function () {
+                    Opa5.assert.ok(true, 'Cancel button found and clicked (with viewId)');
+                },
+                error: function () {
+                    // 2. Try global (no viewId)
+                    this.waitFor({
+                        controlType: 'sap.m.Button',
+                        id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::FooterBar::StandardAction::Cancel',
+                        actions: new Press(),
+                        success: function () {
+                            Opa5.assert.ok(true, 'Cancel button found and clicked (global)');
+                        },
+                        error: function () {
+                            // 3. Try static area (open dialogs)
+                            this.waitFor({
+                                controlType: 'sap.m.Button',
+                                id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::FooterBar::StandardAction::Cancel',
+                                searchOpenDialogs: true,
+                                actions: new Press(),
+                                success: function () {
+                                    Opa5.assert.ok(
+                                        true,
+                                        'Cancel button found and clicked (static area)',
+                                    );
+                                },
+                                error: function () {
+                                    Opa5.assert.ok(
+                                        false,
+                                        'Cancel button not found or not clickable in any area',
+                                    );
+                                },
+                            });
+                        }.bind(this),
+                    });
+                }.bind(this),
+            });
+        },
+        iClickSaveButton: function () {
+            // First try to find and press the Save button directly
+            return this.waitFor({
+                controlType: 'sap.m.Button',
+                id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::FooterBar::StandardAction::Save',
+                viewName: 'sap.fe.templates.ObjectPage.ObjectPage',
+                viewId: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage',
+                visible: false,
+                actions: new Press(),
+                success: function () {
+                    Opa5.assert.ok(true, 'Save button found and clicked');
+                },
+                error: function () {
+                    // If Save button not found, try to close blocking dialogs, then try Save again
+                    this.waitFor({
+                        controlType: 'sap.m.Dialog',
+                        searchOpenDialogs: true,
+                        visible: false,
+                        success: function (dialogs) {
+                            if (dialogs && dialogs.length > 0) {
+                                for (const dialog of dialogs) {
+                                    // Prefer to click Cancel or OK button first
+                                    const cancelBtn = dialog
+                                        .getButtons()
+                                        .find(btn => btn.getText && btn.getText() === 'Cancel');
+                                    const okBtn = dialog
+                                        .getButtons()
+                                        .find(btn => btn.getText && btn.getText() === 'OK');
+                                    if (cancelBtn) {
+                                        new Press().executeOn(cancelBtn);
+                                    } else if (okBtn) {
+                                        new Press().executeOn(okBtn);
+                                    }
+                                }
+                            }
+                            // After closing dialogs (or if none), try Save again
+                            this.waitFor({
+                                controlType: 'sap.m.Button',
+                                id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::FooterBar::StandardAction::Save',
+                                visible: false,
+                                actions: new Press(),
+                                success: function () {
+                                    Opa5.assert.ok(
+                                        true,
+                                        'Save button found and clicked after closing dialogs',
+                                    );
+                                },
+                                error: function () {
+                                    Opa5.assert.ok(
+                                        false,
+                                        'Save button not found or not clickable after closing dialogs',
+                                    );
+                                },
+                            });
+                        }.bind(this),
+                        error: function () {
+                            // If no dialog found, try Save again
+                            this.waitFor({
+                                controlType: 'sap.m.Button',
+                                id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::FooterBar::StandardAction::Save',
+                                visible: false,
+                                actions: new Press(),
+                                success: function () {
+                                    Opa5.assert.ok(
+                                        true,
+                                        'Save button found and clicked after dialog search',
+                                    );
+                                },
+                                error: function () {
+                                    Opa5.assert.ok(
+                                        false,
+                                        'Save button not found or not clickable after dialog search',
+                                    );
+                                },
+                            });
+                        }.bind(this),
+                    });
+                }.bind(this),
+            });
+        },
         iClickFeatureOrTransportButton: function (sTitle: string) {
             let idPattern: RegExp;
             if (sTitle === 'Feature') {
@@ -181,8 +333,38 @@ const customPageDefinitions = {
                 errorMessage: `Feature button "${sTitle}" not found or not clickable`,
             });
         },
+        iSetValueToDefaultCustomizingTransport: function (value: string) {
+            return this.waitFor({
+                id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::FormContainer::defaultRetrofitTransports::defaultCustomizingTransportId--transportIdCustomizingSelect::Field-edit-inner',
+                actions: function (oInput) {
+                    oInput.setValue(value);
+                    oInput.fireChange({ value: value });
+                },
+                success: function () {
+                    Opa5.assert.ok(
+                        true,
+                        'Trying to set value ' +
+                            value +
+                            ' for defaultCustomizingTransportId input.',
+                    );
+                },
+                errorMessage: 'Could not set value for defaultCustomizingTransportId input.',
+            });
+        },
     },
     assertions: {
+        iCheckTheValueStateErrorForDefaultCustomizingTransport: function (state: string) {
+            return this.waitFor({
+                id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::FormContainer::defaultRetrofitTransports::defaultCustomizingTransportId--transportIdCustomizingSelect::Field-edit-inner',
+                actions: function (oInput) {
+                    Opa5.assert.equal(
+                        oInput.getValueState(),
+                        state,
+                        "Default Customizing Transport value state is '" + state + "'.",
+                    );
+                },
+            });
+        },
         iCheckLinkById: function (sId: string, sValue: string) {
             return this.waitFor({
                 controlType: 'sap.m.Link',
@@ -336,7 +518,6 @@ const customPageDefinitions = {
                 errorMessage: 'Popup with title: ' + sTitle + ' not found',
             });
         },
-
         iCheckPopupBtn: function () {
             return this.waitFor({
                 controlType: 'sap.m.Button',
@@ -366,6 +547,202 @@ const customPageDefinitions = {
                     Opa5.assert.ok(!oElements.getEnabled(), 'Transport button is disabled');
                 },
                 errorMessage: 'Transport button is not disabled as expected',
+            });
+        },
+        iCheckDefaultRetrofitTargetFeatureInEditMode: function (bEditable: boolean) {
+            return this.waitFor({
+                controlType: 'sap.m.Input',
+                visible: false,
+                matchers: function (oControl) {
+                    return oControl.getId().includes('defaultTargetFeatureTitle');
+                },
+                success: function (aInputs) {
+                    const oInput = aInputs[0];
+                    Opa5.assert.equal(
+                        oInput.getEditable(),
+                        bEditable,
+                        "Default Target Feature editable is '" + bEditable + "'.",
+                    );
+
+                    // open value help when editable
+                    if (oInput && bEditable) {
+                        if (typeof oInput.fireValueHelpRequest === 'function') {
+                            oInput.fireValueHelpRequest();
+                            Opa5.assert.ok(true, 'Open value help for Default Target Feature');
+                        } else {
+                            Opa5.assert.ok(
+                                false,
+                                'Input control does not support fireValueHelpRequest for Default Target Feature',
+                            );
+                        }
+                    }
+                },
+                errorMessage: 'Could not check Default Target Feature edit mode.',
+            });
+        },
+        iCheckDefaultRetrofitWorkbenchTransportInEditMode: function (bEditable: boolean) {
+            return this.waitFor({
+                controlType: 'sap.m.Input',
+                visible: false,
+                matchers: function (oControl) {
+                    return oControl.getId().includes('defaultWorkbenchTransport');
+                },
+                success: function (aInputs) {
+                    const oInput = aInputs[0];
+                    Opa5.assert.equal(
+                        oInput.getEditable(),
+                        bEditable,
+                        "Default Workbench Transport editable is '" + bEditable + "'.",
+                    );
+                    // open value help when editable
+                    if (oInput && bEditable) {
+                        if (typeof oInput.fireValueHelpRequest === 'function') {
+                            oInput.fireValueHelpRequest();
+                            Opa5.assert.ok(true, 'Open value help for Default Workbench Transport');
+                        } else {
+                            Opa5.assert.ok(
+                                false,
+                                'Input control does not support fireValueHelpRequest for Default Workbench Transport',
+                            );
+                        }
+                    }
+                },
+                errorMessage: 'Could not check Default Workbench Transport edit mode.',
+            });
+        },
+        iCheckDefaultRetrofitCustomizingTransportInEditMode: function (bEditable: boolean) {
+            return this.waitFor({
+                controlType: 'sap.m.Input',
+                visible: false,
+                matchers: function (oControl) {
+                    return oControl.getId().includes('defaultCustomizingTransport');
+                },
+                success: function (aInputs) {
+                    const oInput = aInputs[0];
+                    Opa5.assert.equal(
+                        oInput.getEditable(),
+                        bEditable,
+                        "Default Customizing Transport editable is '" + bEditable + "'.",
+                    );
+                    // open value help when editable
+                    if (oInput && bEditable) {
+                        oInput.fireValueHelpRequest();
+                        Opa5.assert.ok(true, 'Open value help for Default Customizing Transport');
+                    } else {
+                        Opa5.assert.ok(
+                            false,
+                            'Input control not found for Default Customizing Transport value help',
+                        );
+                    }
+                },
+                errorMessage: 'Could not check Default Customizing Transport edit mode.',
+            });
+        },
+        iCancelOpenValueHelp: function () {
+            return this.waitFor({
+                controlType: 'sap.m.Button',
+                viewName: 'sap.fe.templates.ObjectPage.ObjectPage',
+                viewId: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage',
+                properties: {
+                    text: 'Cancel',
+                },
+                searchOpenDialogs: true,
+                success: function (oElements) {
+                    if (oElements && oElements.length > 0) {
+                        // If Cancel button is found, click it
+                        new Press().executeOn(oElements[0]);
+                        Opa5.assert.ok(true, "Press 'Cancel' button to close value help");
+                    } else {
+                        // If not found, just continue
+                        Opa5.assert.ok(true, "No 'Cancel' button found, continue OPA");
+                    }
+                },
+            });
+        },
+
+        iCheckTargetTransportEditableStatusInHeaderTable: function (
+            sourceTransportId: string,
+            controlType: string,
+            expectedEditable: boolean,
+        ) {
+            return this.waitFor({
+                // controlType: 'sap.ui.mdc.field.FieldInput', for Edit MODE
+                //  controlType: 'sap.fe.macros.controls.FieldWrapper', for Display MODE
+
+                controlType: controlType, // Depending on the actual rendering control, adjust this type if necessary
+                success: function (oElements) {
+                    const regex = new RegExp(`sourceTransportId='${sourceTransportId}'`);
+                    const found = oElements.find(oElement => {
+                        // Traverse up the parent chain to find the ColumnListItem and check whether its binding context path contains sourceTransportId
+                        let parent = oElement.getParent && oElement.getParent();
+                        while (parent) {
+                            const metaName =
+                                parent.getMetadata &&
+                                parent.getMetadata().getName &&
+                                parent.getMetadata().getName();
+                            if (metaName === 'sap.m.ColumnListItem') {
+                                const ctx = parent.getBindingContext && parent.getBindingContext();
+                                return !!(ctx && regex.test(ctx.getPath()));
+                            }
+                            parent = parent.getParent && parent.getParent();
+                        }
+                        return false;
+                    });
+
+                    Opa5.assert.ok(
+                        found,
+                        `Found target transport FieldInput in header row with sourceTransportId='${sourceTransportId}'`,
+                    );
+
+                    const actualEditable =
+                        found && typeof found.getEditable === 'function'
+                            ? found.getEditable()
+                            : false;
+
+                    Opa5.assert.equal(
+                        actualEditable,
+                        expectedEditable,
+                        `Target Transport in row with sourceTransportId='${sourceTransportId}' editable expected='${expectedEditable}' actual='${actualEditable}'`,
+                    );
+                },
+                errorMessage: `TargetTransport FieldInput not found for sourceTransportId='${sourceTransportId}'`,
+            });
+        },
+        iCheckTargetTransportValueHelpIconExistInHeaderTableSpecificRow: function (
+            sourceTransportId: string,
+        ) {
+            return this.waitFor({
+                controlType: 'sap.ui.core.Icon',
+                viewName: 'sap.fe.templates.ObjectPage.ObjectPage',
+                viewId: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage',
+                success: function (oElements) {
+                    const ctxRegex = new RegExp(`sourceTransportId='${sourceTransportId}'`);
+                    const found = oElements.find(oElement => {
+                        // only consider icons whose src contains "value-help"
+                        const src = oElement.getSrc?.();
+                        if (!src || !/value-help/.test(src)) {
+                            return false;
+                        }
+
+                        // traverse up to find the ColumnListItem and check its binding context path
+                        let parent = oElement.getParent?.();
+                        while (parent) {
+                            const metaName = parent.getMetadata?.()?.getName?.();
+                            if (metaName === 'sap.m.ColumnListItem') {
+                                const ctxPath = parent.getBindingContext?.()?.getPath?.();
+                                return !!(ctxPath && ctxRegex.test(ctxPath));
+                            }
+                            parent = parent.getParent?.();
+                        }
+                        return false;
+                    });
+
+                    Opa5.assert.ok(
+                        found,
+                        `Found value-help icon in target-transport column for sourceTransportId='${sourceTransportId}'`,
+                    );
+                },
+                errorMessage: `Value-help icon not found for sourceTransportId='${sourceTransportId}'`,
             });
         },
     },

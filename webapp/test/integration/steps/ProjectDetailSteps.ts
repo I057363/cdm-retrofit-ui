@@ -266,6 +266,15 @@ export default class ProjectDetailSteps {
         steps.register(/^I click create button$/, function (Given) {
             Given.onProjectDetailPage.iClickCreateButton();
         });
+        steps.register(/^I press Edit button in project detail page$/, function (Given) {
+            Given.onProjectDetailPage.iClickEditButton();
+        });
+        steps.register(/^I press Save button in project detail page$/, function (Given) {
+            Given.onProjectDetailPage.iClickSaveButton();
+        });
+        steps.register(/^I press Cancel button in project detail page$/, function (Given) {
+            Given.onProjectDetailPage.iClickCancelButton();
+        });
 
         steps.register(/^I should see transport is disabled$/, function (_Given, _When, Then) {
             Then.onProjectDetailPage.iSeeTransportDisabled();
@@ -351,6 +360,78 @@ export default class ProjectDetailSteps {
                     '34039b10-c97d-5c5e-b0c3-3a811a2dc3e8',
                 );
                 Then.onProjectDetailPage.iSeeThisPage();
+            },
+        );
+        steps.register(
+            /^I should see the Default Retrofit feature with edit mode and I check the value help dialog for Default Feature$/,
+            function (_Given, _When, Then) {
+                Then.onProjectDetailPage.iCheckDefaultRetrofitTargetFeatureInEditMode(true);
+                Then.onProjectDetailPage.iCancelOpenValueHelp();
+            },
+        );
+        steps.register(
+            /^I should see the Default workbench transport with edit mode and I check the value help dialog for Default Workbench Transport$/,
+            function (_Given, _When, Then) {
+                Then.onProjectDetailPage.iCheckDefaultRetrofitWorkbenchTransportInEditMode(true);
+                Then.onProjectDetailPage.iCancelOpenValueHelp();
+            },
+        );
+        steps.register(
+            /^I should see the Default customizing transport with edit mode and I check the value help dialog for Default Customizing Transport$/,
+            function (_Given, _When, Then) {
+                Then.onProjectDetailPage.iCheckDefaultRetrofitCustomizingTransportInEditMode(true);
+                Then.onProjectDetailPage.iCancelOpenValueHelp();
+            },
+        );
+        steps.register(
+            /^I set not existing value '(.*)' for the Default customizing transport$/,
+            function (value: string, _Given, When) {
+                When.onProjectDetailPage.iSetValueToDefaultCustomizingTransport(value);
+            },
+        );
+
+        steps.register(
+            /^I set valid value '(.*)' for the Default customizing transport$/,
+            function (value: string, _Given, When) {
+                When.onProjectDetailPage.iSetValueToDefaultCustomizingTransport(value);
+            },
+        );
+
+        steps.register(
+            /^I check Default customizing transport state '(.*)'$/,
+            function (state: string, _Given, _When, Then) {
+                Then.onProjectDetailPage.iCheckTheValueStateErrorForDefaultCustomizingTransport(
+                    state,
+                );
+            },
+        );
+
+        steps.register(
+            /^I should see the target transport for source transport '(.*)' in header is with edit mode$/,
+            function (sourceTransportId: string, _Given, _When, Then) {
+                Then.onProjectDetailPage.iCheckTargetTransportEditableStatusInHeaderTable(
+                    sourceTransportId,
+                    'sap.ui.mdc.field.FieldInput',
+                    true,
+                );
+            },
+        );
+        steps.register(
+            /^I should see the target transport for source transport '(.*)' in header is with display mode$/,
+            function (sourceTransportId: string, _Given, _When, Then) {
+                Then.onProjectDetailPage.iCheckTargetTransportEditableStatusInHeaderTable(
+                    sourceTransportId,
+                    'sap.fe.macros.controls.FieldWrapper',
+                    false,
+                );
+            },
+        );
+        steps.register(
+            /^I should see the target transport for source transport '(.*)' in header is editable with value help icon$/,
+            function (sourceTransportId: string, _Given, _When, Then) {
+                Then.onProjectDetailPage.iCheckTargetTransportValueHelpIconExistInHeaderTableSpecificRow(
+                    sourceTransportId,
+                );
             },
         );
     }

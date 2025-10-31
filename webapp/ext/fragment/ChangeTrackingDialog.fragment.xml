@@ -1,10 +1,10 @@
-<core:FragmentDefinition id="changeTrackingDialogFragment" xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns:macros="sap.fe.macros" xmlns:macrosTable="sap.fe.macros.table">
+<core:FragmentDefinition id="changeTrackingDialogFragment" xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns:macros="sap.fe.macros">
     <Dialog id="idChangeTrackingDialogFragment" title="{i18n>changeTrackingDialogHeader}" contentWidth="90%" resizable="true">
         <VBox id="_IDGenVBox" class="sapUiSmallMargin">
 
         <macros:VariantManagement id="changeTrackingVariantManagement" for="changeTracking" showSetAsDefault="true" headerLevel="H2" />
 
-        <macrosTable:Table
+        <macros:Table
                 id="changeTracking"
                 metaPath="toChanges/@com.sap.vocabularies.UI.v1.PresentationVariant"
                 readOnly="true"
@@ -15,7 +15,7 @@
                 personalization="true"
                 modeForNoDataMessage="illustratedMessage-Auto"
                 ignoredFields="up__uuid">
-            </macrosTable:Table>  
+            </macros:Table>  
         </VBox>
 
         <endButton>

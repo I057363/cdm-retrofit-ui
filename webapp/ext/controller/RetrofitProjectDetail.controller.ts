@@ -96,6 +96,8 @@ export default class RetrofitProjectDetail extends ControllerExtension {
                         oDataModel.defaultTargetFeatureTitle,
                         oDataModel.defaultWorkbenchTransportId,
                         oDataModel.defaultCustomizingTransportId,
+                        oDataModel.defaultWorkbenchTempTransportId,
+                        oDataModel.defaultCustomizingTempTransportId,
                     )
                 ) {
                     const oInfoMessage = new Message({

@@ -50,9 +50,13 @@ export default class ModelHelper {
         defaultTargetFeatureTitle: string,
         defaultTargetWorkbenchTr: string,
         defaultTargetCustomizingTr: string,
+        defaultTargetWorkbenchTempTr: string,
+        defaultTargetCustomizingTempTr: string,
     ): boolean {
         return (
-            !defaultTargetFeatureTitle || !defaultTargetWorkbenchTr || !defaultTargetCustomizingTr
+            !defaultTargetFeatureTitle ||
+            (!defaultTargetWorkbenchTr && !defaultTargetWorkbenchTempTr) ||
+            (!defaultTargetCustomizingTr && !defaultTargetCustomizingTempTr)
         );
     }
 }

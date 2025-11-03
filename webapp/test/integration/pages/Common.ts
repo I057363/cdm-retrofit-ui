@@ -6,6 +6,10 @@ export default class Common extends Opa5 {
     iStartMyApp(): void {
         this.iStartMyAppInAFrame('flpSandbox.html#retrofit-tile');
     }
+
+    iCloseMyApp(): void {
+        this.iTeardownMyAppFrame();
+    }
     selectMultiComboBoxItems(selectId: string, selectedKeys: string[]): this {
         OpaBuilder.create(this)
             .hasType('sap.m.MultiComboBox')
@@ -33,8 +37,8 @@ export default class Common extends Opa5 {
                 ) {
                     throw new Error(
                         `MultiComboBox selected keys mismatch. Expected: ${JSON.stringify(
-                            expectedKeys
-                        )}, Actual: ${JSON.stringify(selectedKeys)}`
+                            expectedKeys,
+                        )}, Actual: ${JSON.stringify(selectedKeys)}`,
                     );
                 }
             })

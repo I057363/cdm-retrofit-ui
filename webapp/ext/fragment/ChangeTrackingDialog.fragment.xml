@@ -20,7 +20,7 @@
                 modeForNoDataMessage="illustratedMessage-Auto"
                 filterBar="changeTrackingFilterBar"
                 ignoredFields="up__uuid">
-            </macros:Table>  
+            </macros:Table>
         </VBox>
 
         <endButton>

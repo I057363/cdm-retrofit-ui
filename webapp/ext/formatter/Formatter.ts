@@ -147,6 +147,9 @@ export default {
         if (tempTransportId === TransportRequestStatus.CREATION_FAILED) {
             return ValueState.Error;
         }
+        if (tempTransportId) {
+            return ValueState.None;
+        }
         return ValueState.Information;
     },
 

@@ -99,12 +99,19 @@ QUnit.test('return false if two are matched', function (assert) {
 });
 
 QUnit.test('return true if none are matched', function (assert) {
-    const result = ModelHelper.isDefaultTargetStatusNotOk(
-        'NOT_CONFIRMED',
-        'NOT_RELEASED',
-        'NOT_RELEASED',
-    );
-    assert.strictEqual(result, false, 'Return true when none are matched');
+    const validFeatureStatuses = [
+        FeatureStatus.CREATED,
+        FeatureStatus.IN_REALIZATION,
+        FeatureStatus.IN_TESTING,
+    ];
+    for (const status of validFeatureStatuses) {
+        const result = ModelHelper.isDefaultTargetStatusNotOk(
+            status,
+            'NOT_RELEASED',
+            'NOT_RELEASED',
+        );
+        assert.strictEqual(result, false, `Return true when feature is ${status}`);
+    }
 });
 
 QUnit.test('return true if all are null', function (assert) {

@@ -38,12 +38,19 @@ export default class ModelHelper {
         defaultWorkbenchTrStatus: string,
         defaultCustomizingTrStatus: string,
     ): boolean {
-        const isFeatureConfirmed = FeatureStatus.CONFIRMED === defaultFeatureStatus;
+        //if defaultFeatureStatus  defaultWorkbenchTrStatus and defaultCustomizingTrStatus are all null, return false
+        if (!defaultFeatureStatus && !defaultWorkbenchTrStatus && !defaultCustomizingTrStatus) {
+            return false;
+        }
+        const isFeatureStatusNotOk =
+            defaultFeatureStatus !== FeatureStatus.CREATED &&
+            defaultFeatureStatus !== FeatureStatus.IN_REALIZATION &&
+            defaultFeatureStatus !== FeatureStatus.IN_TESTING;
         const isWorkbenchReleased = TransportRequestStatus.RELEASED === defaultWorkbenchTrStatus;
         const isCustomizingReleased =
             TransportRequestStatus.RELEASED === defaultCustomizingTrStatus;
 
-        return isFeatureConfirmed || isWorkbenchReleased || isCustomizingReleased;
+        return isFeatureStatusNotOk || isWorkbenchReleased || isCustomizingReleased;
     }
 
     public static isDefaultTargetNotMaintained(

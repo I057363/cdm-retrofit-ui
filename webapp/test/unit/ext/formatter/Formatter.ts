@@ -134,6 +134,11 @@ QUnit.test(
             'Returns Error for CREATION_FAILED',
         );
         assert.equal(
+            formatter.formatTransportValueState(null, '0165bb92-7c80-461e-acfe-831624400'),
+            ValueState.None,
+            'Returns None for tempTransportId',
+        );
+        assert.equal(
             formatter.formatTransportValueState(
                 TransportRequestStatus.MODIFIABLE,
                 TransportRequestStatus.CREATION_FAILED,

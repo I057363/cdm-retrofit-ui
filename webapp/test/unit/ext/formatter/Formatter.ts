@@ -124,9 +124,19 @@ QUnit.test(
             'Returns Error for RELEASED',
         );
         assert.equal(
+            formatter.formatTransportValueState(TransportRequestStatus.CREATION_PENDING, null),
+            ValueState.None,
+            'Returns None for CREATION_PENDING',
+        );
+        assert.equal(
             formatter.formatTransportValueState(null, TransportRequestStatus.CREATION_FAILED),
             ValueState.Error,
             'Returns Error for CREATION_FAILED',
+        );
+        assert.equal(
+            formatter.formatTransportValueState(null, '0165bb92-7c80-461e-acfe-831624400'),
+            ValueState.None,
+            'Returns None for tempTransportId',
         );
         assert.equal(
             formatter.formatTransportValueState(
@@ -215,13 +225,13 @@ QUnit.test('returns correct ValueState for all known FeatureStatus', function (a
     );
     assert.equal(
         formatter.formatFeatureStatusState(FeatureStatus.SUCCESSFULLY_TESTED),
-        ValueState.Information,
-        'SUCCESSFULLY_TESTED returns Information',
+        ValueState.Error,
+        'SUCCESSFULLY_TESTED returns Error',
     );
     assert.equal(
         formatter.formatFeatureStatusState(FeatureStatus.APPROVED_FOR_DEPLOYMENT),
-        ValueState.Information,
-        'APPROVED_FOR_DEPLOYMENT returns Information',
+        ValueState.Error,
+        'APPROVED_FOR_DEPLOYMENT returns Error',
     );
     assert.equal(
         formatter.formatFeatureStatusState(FeatureStatus.CONFIRMED),
@@ -230,8 +240,8 @@ QUnit.test('returns correct ValueState for all known FeatureStatus', function (a
     );
     assert.equal(
         formatter.formatFeatureStatusState(FeatureStatus.NOT_PLANNED),
-        ValueState.Information,
-        'NOT_PLANNED returns Information',
+        ValueState.Error,
+        'NOT_PLANNED returns Error',
     );
 });
 

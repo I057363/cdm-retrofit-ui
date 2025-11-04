@@ -99,12 +99,19 @@ QUnit.test('return false if two are matched', function (assert) {
 });
 
 QUnit.test('return true if none are matched', function (assert) {
-    const result = ModelHelper.isDefaultTargetStatusNotOk(
-        'NOT_CONFIRMED',
-        'NOT_RELEASED',
-        'NOT_RELEASED',
-    );
-    assert.strictEqual(result, false, 'Return true when none are matched');
+    const validFeatureStatuses = [
+        FeatureStatus.CREATED,
+        FeatureStatus.IN_REALIZATION,
+        FeatureStatus.IN_TESTING,
+    ];
+    for (const status of validFeatureStatuses) {
+        const result = ModelHelper.isDefaultTargetStatusNotOk(
+            status,
+            'NOT_RELEASED',
+            'NOT_RELEASED',
+        );
+        assert.strictEqual(result, false, `Return true when feature is ${status}`);
+    }
 });
 
 QUnit.test('return true if all are null', function (assert) {
@@ -118,24 +125,98 @@ QUnit.test('return true if all are undefined', function (assert) {
 });
 
 QUnit.test('return true if default feature title is undefined', function (assert) {
-    const result = ModelHelper.isDefaultTargetNotMaintained(undefined, 'TR001', 'TR002');
+    const result = ModelHelper.isDefaultTargetNotMaintained(
+        undefined,
+        'TR001',
+        'TR002',
+        undefined,
+        undefined,
+    );
     assert.strictEqual(result, true, 'Return true when default feature title is undefined');
 });
 
 QUnit.test('return true if default workbench TR is undefined', function (assert) {
-    const result = ModelHelper.isDefaultTargetNotMaintained('FT001', undefined, 'TR002');
+    const result = ModelHelper.isDefaultTargetNotMaintained(
+        'FT001',
+        undefined,
+        'TR002',
+        undefined,
+        undefined,
+    );
     assert.strictEqual(result, true, 'Return true when default workbench TR is undefined');
 });
 
 QUnit.test('return true if default customizing TR is undefined', function (assert) {
-    const result = ModelHelper.isDefaultTargetNotMaintained('FT001', 'TR001', undefined);
+    const result = ModelHelper.isDefaultTargetNotMaintained(
+        'FT001',
+        'TR001',
+        undefined,
+        undefined,
+        undefined,
+    );
     assert.strictEqual(result, true, 'Return true when default customizing TR is undefined');
 });
 
 QUnit.test(
     'return false if default feature, default workbench TR, and default customizing TR are defined',
     function (assert) {
-        const result = ModelHelper.isDefaultTargetNotMaintained('FT001', 'TR001', 'TR002');
+        const result = ModelHelper.isDefaultTargetNotMaintained(
+            'FT001',
+            'TR001',
+            'TR002',
+            undefined,
+            undefined,
+        );
         assert.strictEqual(result, false, 'Return false when all default values are defined');
+    },
+);
+
+QUnit.test(
+    'return false if default feature, default workbench temp TR, and default customizing temp TR are defined',
+    function (assert) {
+        const result = ModelHelper.isDefaultTargetNotMaintained(
+            'FT001',
+            undefined,
+            undefined,
+            'TR001',
+            'TR002',
+        );
+        assert.strictEqual(result, false, 'Return false when all default values are defined');
+    },
+);
+
+QUnit.test(
+    'return true if default feature, default workbench TR, and default workbench temp TR are not defined',
+    function (assert) {
+        const result = ModelHelper.isDefaultTargetNotMaintained(
+            'FT001',
+            undefined,
+            'TR001',
+            undefined,
+            'TR002',
+        );
+        assert.strictEqual(
+            result,
+            true,
+            'Return true when default workbench TR values are not defined',
+        );
+    },
+);
+
+QUnit.test(
+    'return true if default feature,  default customizing TR, and default customizing temp TR are not defined',
+    function (assert) {
+        const result = ModelHelper.isDefaultTargetNotMaintained(
+            'FT001',
+            'TR001',
+            undefined,
+            'TR002',
+            undefined,
+        );
+        assert.strictEqual(
+            result,
+            true,
+            'Return true when default customizing TR values are not defined',
+        );
     },
 );

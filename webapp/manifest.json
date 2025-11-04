@@ -297,8 +297,7 @@
                                                 }
                                             ],
                                             "showCounts": true
-                                        },
-                                        "beforeRebindTable": ".extension.com.sap.calm.imp.cdm.retrofit.ui.ext.controller.RetrofitProjectDetail.onBeforeRebindRetrofitItemsTable"
+                                        }
                                     },
                                     "columns": {
                                         "sourceTransportId": {

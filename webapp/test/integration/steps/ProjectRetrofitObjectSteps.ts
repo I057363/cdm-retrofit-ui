@@ -44,6 +44,12 @@ export default class ProjectRetrofitObjectSteps {
         });
 
         steps.register(
+            /^I click the Full Screen button on the Retrofit Object page$/,
+            (_Given, _When) => {
+                _When.onProjectRetrofitObjectPage.iClickFullScreenButton();
+            },
+        );
+        steps.register(
             /^I should see the Retrofit Object page with header data$/,
             (tableContents, _Given, When, Then) => {
                 When.onProjectRetrofitObjectPage.iClickFullScreenButton();
@@ -250,6 +256,43 @@ export default class ProjectRetrofitObjectSteps {
             function (available: string, _Given, _When, Then) {
                 _When.onProjectRetrofitObjectPage.iClickFullScreenButton();
                 Then.onProjectRetrofitObjectPage.iSeeRejectButton(available);
+            },
+        );
+
+        steps.register(/^I press Edit button in Object Page$/, function (_Given) {
+            _Given.onProjectRetrofitObjectPage.iClickEditButton();
+        });
+        steps.register(/^I press Save button in Object Page$/, function (_Given) {
+            _Given.onProjectRetrofitObjectPage.iClickSaveButton();
+        });
+        steps.register(/^I press Cancel button in Object Page$/, function (_Given) {
+            _Given.onProjectRetrofitObjectPage.iClickCancelButton();
+        });
+
+        steps.register(
+            /^I check implementation status of Object Page in Manual table is in edit mode$/,
+            function (_Given, _When, Then) {
+                Then.onProjectRetrofitObjectPage.iCheckImplementationStatusIsEditable(true);
+            },
+        );
+        steps.register(
+            /^I check implementation status in Automatic table of Object Page is Not editable$/,
+            function (_Given, _When, Then) {
+                Then.onProjectRetrofitObjectPage.iAssertImplementationStatusInAutomaticTableNotEditable();
+            },
+        );
+        steps.register(
+            /^I check target transport in Automatic table of Object Page is Not editable$/,
+            function (_Given, _When, Then) {
+                Then.onProjectRetrofitObjectPage.iAssertTargetTransportInAutomaticTableNotEditable();
+            },
+        );
+        steps.register(
+            /^I check target transport for ObjectID (.*) with OPEN implementation status in Manual table has value help icon and clickable$/,
+            function (objectId: string, _Given, _When, Then) {
+                Then.onProjectRetrofitObjectPage.iCheckTargetTransportValueHelpIconClickableByObjectId(
+                    objectId,
+                );
             },
         );
     }

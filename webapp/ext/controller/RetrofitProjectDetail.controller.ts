@@ -24,7 +24,6 @@ export default class RetrofitProjectDetail extends ControllerExtension {
     private _createFeatureDialog?: Dialog;
     private _createTransportDialog?: Dialog;
     private _rejectDialog?: Dialog;
-    private _defaultStatusApplied = false;
     private _defaultStatusFilter?: Filter;
     private _showChangeTrackingDialog?: Dialog;
     private static readonly DEFAULT_STATUS_VALUES = [
@@ -98,6 +97,8 @@ export default class RetrofitProjectDetail extends ControllerExtension {
                         oDataModel.defaultTargetFeatureTitle,
                         oDataModel.defaultWorkbenchTransportId,
                         oDataModel.defaultCustomizingTransportId,
+                        oDataModel.defaultWorkbenchTempTransportId,
+                        oDataModel.defaultCustomizingTempTransportId,
                     )
                 ) {
                     const oInfoMessage = new Message({
@@ -137,6 +138,7 @@ export default class RetrofitProjectDetail extends ControllerExtension {
                 contexts: oBindingContext,
             });
         this._createFeatureDialog.close();
+        this.hideMessage();
     }
 
     public async onCreateFeatureCancelBtnPress(): Promise<void> {
@@ -198,6 +200,7 @@ export default class RetrofitProjectDetail extends ControllerExtension {
                 contexts: oBindingContext,
             });
         this._createTransportDialog.close();
+        this.hideMessage();
     }
 
     public async onCreateTransportCancelBtnPress(): Promise<void> {
@@ -267,19 +270,19 @@ export default class RetrofitProjectDetail extends ControllerExtension {
     public onBeforeRebindRetrofitItemsTable(oEvent: {
         getParameter?: (name: string) => unknown;
     }): void {
-        if (this._defaultStatusApplied) {
-            return;
-        }
         const collectionBindingInfo = oEvent.getParameter('collectionBindingInfo');
         if (!collectionBindingInfo) {
             return; // Can't proceed without binding info API
         }
         const api = collectionBindingInfo as CollectionBindingInfo;
         if (api.getFilters() !== undefined) {
-            this._defaultStatusApplied = true;
             return;
         }
         api.addFilter(this._buildDefaultStatusFilter());
-        this._defaultStatusApplied = true;
+    }
+    private hideMessage(): void {
+        // @ts-expect-error Fiori Elements runtime injects base
+        const oExtensionAPI = this.base.getExtensionAPI();
+        oExtensionAPI.hideMessage();
     }
 }

@@ -47,4 +47,4 @@ steps:
         pipelineId: '14e26a57-d66b-4c92-8283-5aaccb5aab26'
 
     whitesourceExecuteScan:
-        dockerImage: 'node:22@sha256:afff6d8c97964a438d2e6a9c96509367e45d8bf93f790ad561a1eaea926303d9'
+        dockerImage: 'node:22@sha256:23c24e85395992be118734a39903e08c8f7d1abc73978c46b6bda90060091a49'

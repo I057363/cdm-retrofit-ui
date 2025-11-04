@@ -124,9 +124,19 @@ QUnit.test(
             'Returns Error for RELEASED',
         );
         assert.equal(
+            formatter.formatTransportValueState(TransportRequestStatus.CREATION_PENDING, null),
+            ValueState.None,
+            'Returns None for CREATION_PENDING',
+        );
+        assert.equal(
             formatter.formatTransportValueState(null, TransportRequestStatus.CREATION_FAILED),
             ValueState.Error,
             'Returns Error for CREATION_FAILED',
+        );
+        assert.equal(
+            formatter.formatTransportValueState(null, '0165bb92-7c80-461e-acfe-831624400'),
+            ValueState.None,
+            'Returns None for tempTransportId',
         );
         assert.equal(
             formatter.formatTransportValueState(
@@ -215,13 +225,13 @@ QUnit.test('returns correct ValueState for all known FeatureStatus', function (a
     );
     assert.equal(
         formatter.formatFeatureStatusState(FeatureStatus.SUCCESSFULLY_TESTED),
-        ValueState.Information,
-        'SUCCESSFULLY_TESTED returns Information',
+        ValueState.Error,
+        'SUCCESSFULLY_TESTED returns Error',
     );
     assert.equal(
         formatter.formatFeatureStatusState(FeatureStatus.APPROVED_FOR_DEPLOYMENT),
-        ValueState.Information,
-        'APPROVED_FOR_DEPLOYMENT returns Information',
+        ValueState.Error,
+        'APPROVED_FOR_DEPLOYMENT returns Error',
     );
     assert.equal(
         formatter.formatFeatureStatusState(FeatureStatus.CONFIRMED),
@@ -230,8 +240,8 @@ QUnit.test('returns correct ValueState for all known FeatureStatus', function (a
     );
     assert.equal(
         formatter.formatFeatureStatusState(FeatureStatus.NOT_PLANNED),
-        ValueState.Information,
-        'NOT_PLANNED returns Information',
+        ValueState.Error,
+        'NOT_PLANNED returns Error',
     );
 });
 
@@ -479,5 +489,65 @@ QUnit.test('formatImplementationStatusState returns correct ValueState', functio
         formatter.formatImplementationStatusState('UNKNOWN_STATUS' as ImplementationStatus),
         ValueState.None,
         'Returns None for unknown status',
+    );
+});
+
+QUnit.test(
+    'featureNoAuthVisible returns true only when id exists and title is null/undefined',
+    function (assert) {
+        assert.equal(
+            formatter.featureNoAuthVisible('123e4567-e89b-12d3-a456-426614174000', null),
+            true,
+            'True when id exists and title is null',
+        );
+        assert.equal(
+            formatter.featureNoAuthVisible('123e4567-e89b-12d3-a456-426614174000', undefined),
+            true,
+            'True when id exists and title is undefined',
+        );
+        assert.equal(
+            formatter.featureNoAuthVisible(null, null),
+            false,
+            'False when id is null (title null)',
+        );
+        assert.equal(
+            formatter.featureNoAuthVisible('123e4567-e89b-12d3-a456-426614174000', ''),
+            false,
+            'False when id exists and title empty string',
+        );
+        assert.equal(
+            formatter.featureNoAuthVisible('123e4567-e89b-12d3-a456-426614174000', 'Feature A'),
+            false,
+            'False when id exists and title exists',
+        );
+    },
+);
+
+QUnit.test('featureLinkVisible returns true only when id and title both exist', function (assert) {
+    assert.equal(
+        formatter.featureLinkVisible('123e4567-e89b-12d3-a456-426614174000', 'Title A'),
+        true,
+        'True when id and title both exist',
+    );
+    assert.equal(formatter.featureLinkVisible(null, 'Title A'), false, 'False when id is null');
+    assert.equal(
+        formatter.featureLinkVisible(undefined, 'Title A'),
+        false,
+        'False when id is undefined',
+    );
+    assert.equal(
+        formatter.featureLinkVisible('123e4567-e89b-12d3-a456-426614174000', null),
+        false,
+        'False when title is null',
+    );
+    assert.equal(
+        formatter.featureLinkVisible('123e4567-e89b-12d3-a456-426614174000', undefined),
+        false,
+        'False when title is undefined',
+    );
+    assert.equal(
+        formatter.featureLinkVisible('123e4567-e89b-12d3-a456-426614174000', ''),
+        true,
+        'True when title is empty string (empty string counts as existing, only null/undefined treated missing)',
     );
 });

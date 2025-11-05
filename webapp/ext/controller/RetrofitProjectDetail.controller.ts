@@ -51,7 +51,7 @@ export default class RetrofitProjectDetail extends ControllerExtension {
         return this._defaultStatusFilter;
     }
 
-    public static readonly overrides = {
+    static overrides = {
         routing: {
             async onAfterBinding(oBindingContext: Context): Promise<void> {
                 // Since the field 'retrofitTargetProjectId' is not part of keys or visible field on object page, FE will not load it automatically when odata query is executed.

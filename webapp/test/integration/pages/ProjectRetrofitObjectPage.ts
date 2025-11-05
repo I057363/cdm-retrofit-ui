@@ -1,4 +1,5 @@
 import ObjectPage from 'sap/fe/test/ObjectPage';
+import Control from 'sap/ui/core/Control';
 import Opa5 from 'sap/ui/test/Opa5';
 import Press from 'sap/ui/test/actions/Press';
 
@@ -27,7 +28,6 @@ const customPageDefinitions = {
                     const oButton = oElements[0];
                     if (oButton.getEnabled()) {
                         new Press().executeOn(oButton);
-
                         this.waitFor({
                             controlType: 'sap.m.Button',
                             properties: {
@@ -46,6 +46,41 @@ const customPageDefinitions = {
                     }
                 },
                 errorMessage: 'Reset Columns button not found or not clickable',
+            });
+        },
+
+        iClickEditButton: function () {
+            return this.waitFor({
+                controlType: 'sap.m.Button',
+                id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectSubPage--fe::StandardAction::Edit',
+                viewName: 'sap.fe.templates.ObjectPage.ObjectPage',
+                viewId: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectSubPage',
+                visible: false,
+                actions: new Press(),
+                errorMessage: 'Edit button in Object Page not found or not clickable',
+            });
+        },
+        iClickSaveButton: function () {
+            return this.waitFor({
+                controlType: 'sap.m.Button',
+                id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectSubPage--fe::FooterBar::StandardAction::Save',
+                viewName: 'sap.fe.templates.ObjectPage.ObjectPage',
+                viewId: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectSubPage',
+                visible: false,
+                success: function (oButton) {
+                    new Press().executeOn(oButton);
+                    Opa5.assert.ok(true, 'Save button in Object Page pressed successfully');
+                },
+
+                errorMessage: 'Save button in Object Page not found or not clickable',
+            });
+        },
+        iClickCancelButton: function () {
+            return this.waitFor({
+                controlType: 'sap.m.Button',
+                id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectSubPage--fe::FooterBar::StandardAction::Cancel',
+                actions: new Press(),
+                errorMessage: 'Cancel button in Object Page not found or not clickable',
             });
         },
     },
@@ -153,6 +188,109 @@ const customPageDefinitions = {
                     }
                 },
                 errorMessage: 'Reject Button not found or not clickable',
+            });
+        },
+        iCheckImplementationStatusIsEditable: function (bExpectedEditable: boolean) {
+            return this.waitFor({
+                controlType: 'sap.fe.macros.controls.FieldWrapper', // for Manual table
+                viewName: 'sap.fe.templates.ObjectPage.ObjectPage',
+                viewId: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectSubPage',
+                bindingPath: {
+                    path: '/',
+                    propertyPath: 'isEditable',
+                    modelName: 'ui',
+                },
+                descendant: {
+                    controlType: 'sap.ui.mdc.Field',
+                    bindingPath: {
+                        propertyPath: 'implementationStatus',
+                    },
+                },
+                visible: false,
+                success: (aWrappers: Control[]) => {
+                    Opa5.assert.ok(
+                        aWrappers.length > 0,
+                        'Found FieldWrapper(s) for implementationStatus column',
+                    );
+                    // For each wrapper found, ensure there is a FieldInput descendant and that it's editable
+                    const aChecks = aWrappers.map(oWrapper => {
+                        return this.waitFor({
+                            controlType: 'sap.ui.mdc.field.FieldInput',
+                            ancestor: oWrapper,
+                            visible: false,
+                            success: (aInputs: Control[]) => {
+                                Opa5.assert.ok(
+                                    aInputs.length > 0,
+                                    'Found FieldInput inside FieldWrapper for implementationStatus',
+                                );
+                                aInputs.forEach(oInput => {
+                                    const hasGetEditable = (
+                                        input: unknown,
+                                    ): input is { getEditable: () => boolean } =>
+                                        typeof (input as unknown as { getEditable?: () => boolean })
+                                            .getEditable === 'function';
+                                    const editable = hasGetEditable(oInput)
+                                        ? oInput.getEditable()
+                                        : false;
+                                    Opa5.assert.equal(
+                                        editable,
+                                        bExpectedEditable,
+                                        `implementationStatus editable expected='${bExpectedEditable}' actual='${editable}'`,
+                                    );
+                                });
+                            },
+                            errorMessage:
+                                'FieldInput for implementationStatus not found under FieldWrapper',
+                        });
+                    });
+                    return Promise.all(aChecks);
+                },
+                errorMessage: 'FieldWrapper with implementationStatus descendant not found',
+            });
+        },
+
+        iAssertImplementationStatusInAutomaticTableNotEditable: function () {
+            // If implementationStatus is rendered as sap.m.ObjectStatus, it is display mode (not editable)
+            this.waitFor({
+                controlType: 'sap.m.ObjectStatus',
+                viewName: 'sap.fe.templates.ObjectPage.ObjectPage',
+                viewId: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectSubPage',
+                visible: false,
+                matchers: function (oControl) {
+                    // Only match ObjectStatus controls related to implementationStatus field
+                    return oControl.getId && oControl.getId().includes('implementationStatus');
+                },
+                success: function (aControls) {
+                    // If found, all are display mode (not editable)
+                    Opa5.assert.ok(
+                        aControls.length > 0,
+                        'Implementation Status in Automatic Table is rendered as sap.m.ObjectStatus (display mode, not editable).',
+                    );
+                },
+                errorMessage:
+                    'Unable to find implementation Status with ObjectStatus control in Automatic Table',
+            });
+        },
+        iAssertTargetTransportInAutomaticTableNotEditable: function () {
+            this.waitFor({
+                controlType: 'sap.m.Text',
+                viewName: 'sap.fe.templates.ObjectPage.ObjectPage',
+                viewId: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectSubPage',
+                bindingPath: {
+                    propertyPath: 'targetTransportId',
+                },
+                success: function (aTexts) {
+                    Opa5.assert.ok(
+                        aTexts.length > 0,
+                        'Target Transport column is not editable (rendered as sap.m.Text)',
+                    );
+                },
+                error: function () {
+                    Opa5.assert.ok(
+                        false,
+                        'Target Transport column is not rendered as sap.m.Text. Not sure editable or not',
+                    );
+                },
             });
         },
         iShouldNotSeeButton: function (buttonName: string) {

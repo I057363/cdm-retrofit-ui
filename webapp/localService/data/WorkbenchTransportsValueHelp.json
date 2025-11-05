@@ -1,0 +1,47 @@
+[
+    {
+        "ID": "WT0001",
+        "createdAt": "2025-10-20T08:00:00Z",
+        "createdBy": "user1",
+        "modifiedAt": "2025-10-21T09:00:00Z",
+        "modifiedBy": "user2",
+        "featureId": "34039b10-c97d-5c5e-b0c3-333333333335",
+        "tenant": "II20.300",
+        "description": "Workbench Transport 1 for Feature-Start Retrofit Test Default Target Feature",
+        "status": "Modifiable",
+        "type": "abap",
+        "transportType": "Workbench",
+        "releasedTime": "2025-10-22T10:00:00Z",
+        "featureTitle": "Start Retrofit Test Default Target Feature"
+    },
+    {
+        "ID": "WT0002",
+        "createdAt": "2025-10-23T08:00:00Z",
+        "createdBy": "user3",
+        "modifiedAt": "2025-10-24T09:00:00Z",
+        "modifiedBy": "user4",
+        "featureId": "34039b10-c97d-5c5e-b0c3-333333333335",
+        "tenant": "II20.300",
+        "description": "Workbench Transport 2 for Feature-Start Retrofit Test Default Target Feature",
+        "status": "Modifiable",
+        "type": "abap",
+        "transportType": "Workbench",
+        "releasedTime": "2025-10-25T10:00:00Z",
+        "featureTitle": "Start Retrofit Test Default Target Feature"
+    },
+    {
+        "ID": "WT0003",
+        "createdAt": "2025-10-26T08:00:00Z",
+        "createdBy": "user5",
+        "modifiedAt": "2025-10-27T09:00:00Z",
+        "modifiedBy": "user6",
+        "featureId": "34039b10-c97d-5c5e-b0c3-333333333335",
+        "tenant": "II20.300",
+        "description": "Workbench Transport 3 for Feature-Start Retrofit Test Default Target Feature",
+        "status": "Modifiable",
+        "type": "abap",
+        "transportType": "Workbench",
+        "releasedTime": "2025-10-28T10:00:00Z",
+        "featureTitle": "Start Retrofit Test Default Target Feature"
+    }
+]

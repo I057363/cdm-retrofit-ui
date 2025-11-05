@@ -96,6 +96,8 @@ export default class RetrofitProjectDetail extends ControllerExtension {
                         oDataModel.defaultTargetFeatureTitle,
                         oDataModel.defaultWorkbenchTransportId,
                         oDataModel.defaultCustomizingTransportId,
+                        oDataModel.defaultWorkbenchTempTransportId,
+                        oDataModel.defaultCustomizingTempTransportId,
                     )
                 ) {
                     const oInfoMessage = new Message({
@@ -135,6 +137,7 @@ export default class RetrofitProjectDetail extends ControllerExtension {
                 contexts: oBindingContext,
             });
         this._createFeatureDialog.close();
+        this.hideMessage();
     }
 
     public async onCreateFeatureCancelBtnPress(): Promise<void> {
@@ -196,6 +199,7 @@ export default class RetrofitProjectDetail extends ControllerExtension {
                 contexts: oBindingContext,
             });
         this._createTransportDialog.close();
+        this.hideMessage();
     }
 
     public async onCreateTransportCancelBtnPress(): Promise<void> {
@@ -258,5 +262,10 @@ export default class RetrofitProjectDetail extends ControllerExtension {
             return;
         }
         api.addFilter(this._buildDefaultStatusFilter());
+    }
+    private hideMessage(): void {
+        // @ts-expect-error Fiori Elements runtime injects base
+        const oExtensionAPI = this.base.getExtensionAPI();
+        oExtensionAPI.hideMessage();
     }
 }

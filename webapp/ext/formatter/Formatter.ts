@@ -22,10 +22,10 @@ const FEATURE_STATUS_ID_2_STATE: Map<string, ValueState> = new Map([
     [FeatureStatus.CREATED, ValueState.Information],
     [FeatureStatus.IN_REALIZATION, ValueState.Information],
     [FeatureStatus.IN_TESTING, ValueState.Information],
-    [FeatureStatus.SUCCESSFULLY_TESTED, ValueState.Information],
-    [FeatureStatus.APPROVED_FOR_DEPLOYMENT, ValueState.Information],
+    [FeatureStatus.SUCCESSFULLY_TESTED, ValueState.Error],
+    [FeatureStatus.APPROVED_FOR_DEPLOYMENT, ValueState.Error],
     [FeatureStatus.CONFIRMED, ValueState.Error],
-    [FeatureStatus.NOT_PLANNED, ValueState.Information],
+    [FeatureStatus.NOT_PLANNED, ValueState.Error],
 ]);
 
 const TRANSPORT_STATUS_I18N_MAPPING = new Map([
@@ -39,6 +39,7 @@ const TRANSPORT_INVERTED_STATUS_STATE_MAPPING = new Map([
     [TransportRequestStatus.MODIFIABLE, ValueState.Information],
     [TransportRequestStatus.RELEASED, ValueState.Error],
     [TransportRequestStatus.CREATION_FAILED, ValueState.Error],
+    [TransportRequestStatus.CREATION_PENDING, ValueState.None],
 ]);
 
 const RETROFIT_CATEGORY_TEXT_MAPPING = new Map([
@@ -145,6 +146,9 @@ export default {
 
         if (tempTransportId === TransportRequestStatus.CREATION_FAILED) {
             return ValueState.Error;
+        }
+        if (tempTransportId) {
+            return ValueState.None;
         }
         return ValueState.Information;
     },

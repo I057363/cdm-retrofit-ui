@@ -284,7 +284,20 @@
                                         },
                                         "selectionMode": "Multi",
                                         "selectAll": true,
-                                        "beforeRebindTable": ".extension.com.sap.calm.imp.cdm.retrofit.ui.ext.controller.RetrofitProjectDetail.onBeforeRebindRetrofitItemsTable"
+                                        "quickVariantSelection": {
+                                            "paths": [
+                                                {
+                                                    "annotationPath": "com.sap.vocabularies.UI.v1.SelectionVariant#All"
+                                                },
+                                                {
+                                                    "annotationPath": "com.sap.vocabularies.UI.v1.SelectionVariant#ToBeProcessed"
+                                                },
+                                                {
+                                                    "annotationPath": "com.sap.vocabularies.UI.v1.SelectionVariant#Finished"
+                                                }
+                                            ],
+                                            "showCounts": true
+                                        }
                                     },
                                     "columns": {
                                         "sourceTransportId": {

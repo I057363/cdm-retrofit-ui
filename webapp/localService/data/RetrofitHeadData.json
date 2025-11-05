@@ -22,7 +22,8 @@
                 "predecessorTransportId": ""
             }
         ],
-        "isOpenAutoObjectExist": false
+        "isOpenAutoObjectExist": false,
+        "isEditAllowed": true
     },
     {
         "sourceTransportId": "SRC0000002",
@@ -47,7 +48,8 @@
                 "predecessorTransportId": ""
             }
         ],
-        "isOpenAutoObjectExist": false
+        "isOpenAutoObjectExist": false,
+        "isEditAllowed": true
     },
     {
         "sourceTransportId": "SRC0000003",
@@ -72,7 +74,8 @@
                 "predecessorTransportId": ""
             }
         ],
-        "isOpenAutoObjectExist": false
+        "isOpenAutoObjectExist": false,
+        "isEditAllowed": true
     },
     {
         "sourceTransportId": "SRC0000004",
@@ -97,7 +100,8 @@
                 "predecessorTransportId": ""
             }
         ],
-        "isOpenAutoObjectExist": false
+        "isOpenAutoObjectExist": false,
+        "isEditAllowed": true
     },
     {
         "sourceTransportId": "SRC0000005",
@@ -122,7 +126,8 @@
                 "predecessorTransportId": ""
             }
         ],
-        "isOpenAutoObjectExist": false
+        "isOpenAutoObjectExist": false,
+        "isEditAllowed": true
     },
     {
         "sourceTransportId": "SRC0000006",
@@ -147,7 +152,8 @@
                 "predecessorTransportId": ""
             }
         ],
-        "isOpenAutoObjectExist": false
+        "isOpenAutoObjectExist": false,
+        "isEditAllowed": true
     },
     {
         "sourceTransportId": "SRC0000007",
@@ -172,7 +178,8 @@
                 "predecessorTransportId": ""
             }
         ],
-        "isOpenAutoObjectExist": false
+        "isOpenAutoObjectExist": false,
+        "isEditAllowed": true
     },
     {
         "sourceTransportId": "SRC0000008",
@@ -197,7 +204,8 @@
                 "predecessorTransportId": ""
             }
         ],
-        "isOpenAutoObjectExist": false
+        "isOpenAutoObjectExist": false,
+        "isEditAllowed": true
     },
     {
         "sourceTransportId": "SRC0000009",
@@ -222,7 +230,8 @@
                 "predecessorTransportId": ""
             }
         ],
-        "isOpenAutoObjectExist": false
+        "isOpenAutoObjectExist": false,
+        "isEditAllowed": true
     },
     {
         "sourceTransportId": "SRC0000010",
@@ -247,7 +256,8 @@
                 "predecessorTransportId": ""
             }
         ],
-        "isOpenAutoObjectExist": false
+        "isOpenAutoObjectExist": false,
+        "isEditAllowed": true
     },
     {
         "sourceTransportId": "SRC0000011",
@@ -272,7 +282,8 @@
                 "predecessorTransportId": ""
             }
         ],
-        "isOpenAutoObjectExist": false
+        "isOpenAutoObjectExist": false,
+        "isEditAllowed": true
     },
     {
         "sourceTransportId": "SRC0000012",
@@ -297,7 +308,8 @@
                 "predecessorTransportId": ""
             }
         ],
-        "isOpenAutoObjectExist": false
+        "isOpenAutoObjectExist": false,
+        "isEditAllowed": true
     },
     {
         "sourceTransportId": "SRC0000013",
@@ -322,7 +334,8 @@
                 "predecessorTransportId": ""
             }
         ],
-        "isOpenAutoObjectExist": false
+        "isOpenAutoObjectExist": false,
+        "isEditAllowed": true
     },
     {
         "sourceTransportId": "SRC0000014",
@@ -347,7 +360,8 @@
                 "predecessorTransportId": ""
             }
         ],
-        "isOpenAutoObjectExist": false
+        "isOpenAutoObjectExist": false,
+        "isEditAllowed": true
     },
     {
         "sourceTransportId": "SRC0000015",
@@ -372,7 +386,8 @@
                 "predecessorTransportId": ""
             }
         ],
-        "isOpenAutoObjectExist": false
+        "isOpenAutoObjectExist": false,
+        "isEditAllowed": true
     },
     {
         "sourceTransportId": "SRC0000016",
@@ -397,7 +412,8 @@
                 "predecessorTransportId": ""
             }
         ],
-        "isOpenAutoObjectExist": false
+        "isOpenAutoObjectExist": false,
+        "isEditAllowed": true
     },
     {
         "sourceTransportId": "SRC0000017",
@@ -422,7 +438,8 @@
                 "predecessorTransportId": ""
             }
         ],
-        "isOpenAutoObjectExist": false
+        "isOpenAutoObjectExist": false,
+        "isEditAllowed": true
     },
     {
         "sourceTransportId": "SRC0000018",
@@ -447,7 +464,8 @@
                 "predecessorTransportId": ""
             }
         ],
-        "isOpenAutoObjectExist": false
+        "isOpenAutoObjectExist": false,
+        "isEditAllowed": true
     },
     {
         "sourceTransportId": "SRC0000019",
@@ -472,7 +490,8 @@
                 "predecessorTransportId": ""
             }
         ],
-        "isOpenAutoObjectExist": false
+        "isOpenAutoObjectExist": false,
+        "isEditAllowed": true
     },
     {
         "sourceTransportId": "SRC0000020",
@@ -497,7 +516,8 @@
                 "predecessorTransportId": ""
             }
         ],
-        "isOpenAutoObjectExist": false
+        "isOpenAutoObjectExist": false,
+        "isEditAllowed": true
     },
     {
         "sourceTransportId": "SRC0000021",
@@ -522,7 +542,8 @@
                 "predecessorTransportId": ""
             }
         ],
-        "isOpenAutoObjectExist": false
+        "isOpenAutoObjectExist": false,
+        "isEditAllowed": true
     },
     {
         "sourceTransportId": "SRC0000022",
@@ -547,7 +568,8 @@
                 "predecessorTransportId": ""
             }
         ],
-        "isOpenAutoObjectExist": false
+        "isOpenAutoObjectExist": false,
+        "isEditAllowed": true
     },
     {
         "sourceTransportId": "SRC0000023",
@@ -572,7 +594,8 @@
                 "predecessorTransportId": ""
             }
         ],
-        "isOpenAutoObjectExist": false
+        "isOpenAutoObjectExist": false,
+        "isEditAllowed": true
     },
     {
         "sourceTransportId": "SRC0000024",
@@ -597,7 +620,8 @@
                 "predecessorTransportId": ""
             }
         ],
-        "isOpenAutoObjectExist": false
+        "isOpenAutoObjectExist": false,
+        "isEditAllowed": true
     },
     {
         "sourceTransportId": "SRC0000025",
@@ -622,7 +646,8 @@
                 "predecessorTransportId": "SRC0000024"
             }
         ],
-        "isOpenAutoObjectExist": true
+        "isOpenAutoObjectExist": true,
+        "isEditAllowed": true
     },
     {
         "sourceTransportId": "SRC0000026",
@@ -647,7 +672,8 @@
                 "predecessorTransportId": ""
             }
         ],
-        "isOpenAutoObjectExist": true
+        "isOpenAutoObjectExist": true,
+        "isEditAllowed": true
     },
     {
         "sourceTransportId": "SRC0000027",
@@ -674,6 +700,7 @@
             }
         ],
         "IsActiveEntity": true,
+        "isEditAllowed": true,
         "isOpenAutoObjectExist": true,
         "isSequenceDependencyExist": false
     },
@@ -702,6 +729,7 @@
             }
         ],
         "IsActiveEntity": true,
+        "isEditAllowed": true,
         "isOpenAutoObjectExist": true,
         "isSequenceDependencyExist": false
     },
@@ -729,6 +757,7 @@
             }
         ],
         "IsActiveEntity": true,
+        "isEditAllowed": true,
         "isOpenAutoObjectExist": true,
         "isSequenceDependencyExist": false
     },
@@ -756,6 +785,7 @@
             }
         ],
         "IsActiveEntity": true,
+        "isEditAllowed": true,
         "isOpenAutoObjectExist": true,
         "isSequenceDependencyExist": false
     },
@@ -784,6 +814,7 @@
             }
         ],
         "IsActiveEntity": false,
+        "isEditAllowed": true,
         "isOpenAutoObjectExist": true,
         "isSequenceDependencyExist": false
     },
@@ -812,6 +843,7 @@
             }
         ],
         "IsActiveEntity": true,
+        "isEditAllowed": true,
         "isOpenAutoObjectExist": false,
         "isSequenceDependencyExist": false
     },
@@ -840,6 +872,7 @@
             }
         ],
         "IsActiveEntity": true,
+        "isEditAllowed": true,
         "isOpenAutoObjectExist": true,
         "isSequenceDependencyExist": true
     },
@@ -868,6 +901,7 @@
             }
         ],
         "IsActiveEntity": true,
+        "isEditAllowed": true,
         "isOpenAutoObjectExist": true,
         "isSequenceDependencyExist": false
     },
@@ -896,6 +930,7 @@
             }
         ],
         "IsActiveEntity": true,
+        "isEditAllowed": true,
         "isOpenAutoObjectExist": true,
         "isSequenceDependencyExist": false
     },
@@ -923,6 +958,7 @@
             }
         ],
         "IsActiveEntity": true,
+        "isEditAllowed": true,
         "isOpenAutoObjectExist": false,
         "isSequenceDependencyExist": false
     },
@@ -950,6 +986,7 @@
             }
         ],
         "IsActiveEntity": true,
+        "isEditAllowed": true,
         "isOpenAutoObjectExist": true,
         "isSequenceDependencyExist": false
     },
@@ -977,6 +1014,7 @@
             }
         ],
         "IsActiveEntity": true,
+        "isEditAllowed": true,
         "isOpenAutoObjectExist": false,
         "isSequenceDependencyExist": false
     },
@@ -1004,6 +1042,7 @@
             }
         ],
         "IsActiveEntity": true,
+        "isEditAllowed": true,
         "isOpenAutoObjectExist": true,
         "isSequenceDependencyExist": false
     },
@@ -1031,6 +1070,7 @@
             }
         ],
         "IsActiveEntity": true,
+        "isEditAllowed": true,
         "isOpenAutoObjectExist": true,
         "isSequenceDependencyExist": false
     },
@@ -1058,6 +1098,7 @@
             }
         ],
         "IsActiveEntity": true,
+        "isEditAllowed": true,
         "isOpenAutoObjectExist": true,
         "isSequenceDependencyExist": false
     },
@@ -1085,6 +1126,7 @@
             }
         ],
         "IsActiveEntity": true,
+        "isEditAllowed": true,
         "isOpenAutoObjectExist": true,
         "isSequenceDependencyExist": false
     },
@@ -1112,6 +1154,7 @@
             }
         ],
         "IsActiveEntity": true,
+        "isEditAllowed": true,
         "isOpenAutoObjectExist": true,
         "isSequenceDependencyExist": false
     },
@@ -1139,6 +1182,7 @@
             }
         ],
         "IsActiveEntity": true,
+        "isEditAllowed": false,
         "isOpenAutoObjectExist": true,
         "isSequenceDependencyExist": false
     },
@@ -1166,6 +1210,7 @@
             }
         ],
         "IsActiveEntity": true,
+        "isEditAllowed": false,
         "isOpenAutoObjectExist": true,
         "isSequenceDependencyExist": false
     },
@@ -1193,6 +1238,7 @@
             }
         ],
         "IsActiveEntity": true,
+        "isEditAllowed": false,
         "isOpenAutoObjectExist": true,
         "isSequenceDependencyExist": false
     },
@@ -1220,6 +1266,7 @@
             }
         ],
         "IsActiveEntity": true,
+        "isEditAllowed": false,
         "isOpenAutoObjectExist": true,
         "isSequenceDependencyExist": false
     },
@@ -1247,6 +1294,7 @@
             }
         ],
         "IsActiveEntity": true,
+        "isEditAllowed": false,
         "isOpenAutoObjectExist": true,
         "isSequenceDependencyExist": false
     },
@@ -1274,6 +1322,7 @@
             }
         ],
         "IsActiveEntity": true,
+        "isEditAllowed": false,
         "isOpenAutoObjectExist": true,
         "isSequenceDependencyExist": false
     }

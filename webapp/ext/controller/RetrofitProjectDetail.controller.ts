@@ -15,7 +15,6 @@ import Filter from 'sap/ui/model/Filter';
 import FilterOperator from 'sap/ui/model/FilterOperator';
 import RetrofitStatus from '../enum/RetrofitStatus';
 import CollectionBindingInfo from 'sap/fe/macros/CollectionBindingInfo';
-import Button from 'sap/m/Button';
 
 /**
  * @namespace com.sap.calm.imp.cdm.retrofit.ui.ext.controller
@@ -26,10 +25,6 @@ export default class RetrofitProjectDetail extends ControllerExtension {
     private _createTransportDialog?: Dialog;
     private _rejectDialog?: Dialog;
     private _defaultStatusFilter?: Filter;
-    // @ts-expect-error Fiori Elements runtime injects base
-    // this value is used in static context methods
-    private _isEditAllowed?: boolean;
-
     private static readonly DEFAULT_STATUS_VALUES = [
         RetrofitStatus.OPEN,
         RetrofitStatus.WAIT_FOR_CATEGORIZATION,
@@ -71,18 +66,15 @@ export default class RetrofitProjectDetail extends ControllerExtension {
                     'defaultCustomizingCreationErrorMessage',
                     'defaultWorkbenchTransportId',
                     'defaultCustomizingTransportId',
-                    'isEditAllowed',
                 ]);
                 const oExtensionAPI = this.base.getExtensionAPI();
                 oExtensionAPI.hideMessage();
                 const sCanonicalPath = oBindingContext.getCanonicalPath();
-
                 if (sCanonicalPath.startsWith('/RetrofitHeadData')) {
                     // This is for retrofit head data detail page
                     return;
                 }
                 const oDataModel = await oBindingContext.requestObject(oBindingContext.getPath());
-                this._isEditAllowed = oDataModel.isEditAllowed;
                 if (
                     ModelHelper.isDefaultTargetStatusNotOk(
                         oDataModel.defaultTargetFeatureStatus,
@@ -117,56 +109,7 @@ export default class RetrofitProjectDetail extends ControllerExtension {
                 }
             },
         },
-
-        onPageReady: async function (): Promise<void> {
-            // Perform any necessary actions before rendering the view
-            const ctx = this.base.getView().getBindingContext();
-            if (!ctx) {
-                return;
-            }
-            if (ctx.getCanonicalPath().startsWith('/RetrofitProjects')) {
-                if (!this._isEditAllowed) {
-                    this.hideAllActionButtons();
-                }
-                return;
-            }
-
-            const fullPath = ctx.getPath();
-            const navIdx = fullPath.indexOf('/toRetrofitHeadData');
-            if (navIdx === -1) {
-                return; // Not in retrofit head data navigation
-            }
-
-            const parentPath = fullPath.substring(0, navIdx);
-            const parentCtxBinding = ctx.getModel().bindContext(parentPath);
-            const parentCtx = parentCtxBinding.getBoundContext() as Context | null;
-            if (!parentCtx) {
-                return;
-            }
-            const parentObj = (await parentCtx.requestObject()) as { isEditAllowed?: boolean };
-            if (!parentObj.isEditAllowed) {
-                this.hideAllActionButtons();
-            }
-        },
     };
-
-    public hideAllActionButtons(): void {
-        const aActionButtonIds: string[] = [
-            'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::StandardAction::Edit',
-            'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::CustomAction::MenuActions-internalBtn',
-            'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::table::toRetrofitHeadData::LineItem::RetrofitHeadData::DataFieldForAction::RetrofitService.regenerateRetrofit',
-            'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::table::toRetrofitHeadData::LineItem::RetrofitHeadData::DataFieldForAction::RetrofitService.startRetrofit',
-            'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectSubPage--fe::table::toRetrofitObjects::LineItem::Auto::CustomAction::reject',
-            'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectSubPage--fe::StandardAction::Edit',
-        ];
-        const oView = this.getView();
-        for (const sId of aActionButtonIds) {
-            const oCtrl = oView.byId(sId);
-            if (oCtrl instanceof Button) {
-                oCtrl.setVisible(false);
-            }
-        }
-    }
 
     public onProjectLinkPress(projectID): void {
         const params = { guid: projectID };

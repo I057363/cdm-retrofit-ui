@@ -449,8 +449,8 @@ export default class ProjectDetailSteps {
         });
         steps.register(
             /^I filter retrofit status '(.*)' via table settings$/,
-            function (status: string, Given, When, Then) {
-                Given.onProjectDetailPage
+            function (status: string, _Given, When, Then) {
+                When.onProjectDetailPage
                     .onTable({ property: 'toRetrofitHeadData', qualifier: 'RetrofitHeadData' })
                     .iOpenFilterDialog();
                 When.onProjectDetailPage
@@ -463,13 +463,11 @@ export default class ProjectDetailSteps {
         );
         steps.register(
             /^I clear filter retrofit status via table settings$/,
-            function (Given, When, Then) {
-                Given.onProjectDetailPage
-                    .onTable({ property: 'toRetrofitHeadData', qualifier: 'RetrofitHeadData' })
-                    .iOpenFilterDialog();
+            function (_Given, When, Then) {
                 When.onProjectDetailPage
                     .onTable({ property: 'toRetrofitHeadData', qualifier: 'RetrofitHeadData' })
-                    .iClearFilterField('Status');
+                    .iOpenFilterDialog();
+                When.onProjectDetailPage.iResetColumns();
                 Then.onProjectDetailPage
                     .onTable({ property: 'toRetrofitHeadData', qualifier: 'RetrofitHeadData' })
                     .iConfirmFilterDialog();

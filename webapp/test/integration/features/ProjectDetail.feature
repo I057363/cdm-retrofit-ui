@@ -326,28 +326,28 @@ Feature: Retrofit Project Detail feature
         When I click the line with title 'CN Test project 1' and target system 'I19.100' from list table in the project list page
         Then I should see the project detail page
         Then I should see three Segmented Buttons with counts in the retrofit head data section
-            | All(3)             |
-            | To Be Processed(3) |
-            | Finished(0)        |
-        Then I should see the Button 'All(3)' is selected
+            | All (3)             |
+            | To Be Processed (3) |
+            | Finished (0)        |
+        Then I should see the Button 'All (3)' is selected
         Then I should see the Items table with data
             | sourceTransportId | sourceTransportFeatureTitle    | targetTransportId | targetTransportFeatureTitle    | category  | sequenceDependency | status           |
             | SRC0000024        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Manual    |                    | Open             |
             | SRC0000025        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic | SRC0000024         | Open             |
             | SRC0000026        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Manual    |                    | Retrofit Started |
             | SRC0000026        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic |                    | Retrofit Started |
-        When I click the Button 'To Be Processed(3)'
-        Then I should see the Button 'To Be Processed(3)' is selected
+        When I click the Button 'To Be Processed (3)'
+        Then I should see the Button 'To Be Processed (3)' is selected
         Then I should see the Items table with data
             | sourceTransportId | sourceTransportFeatureTitle    | targetTransportId | targetTransportFeatureTitle    | category  | sequenceDependency | status           |
             | SRC0000024        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Manual    |                    | Open             |
             | SRC0000025        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic | SRC0000024         | Open             |
             | SRC0000026        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Manual    |                    | Retrofit Started |
             | SRC0000026        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic |                    | Retrofit Started |
-        When I click the Button 'Finished(0)'
-        Then I should see the Button 'Finished(0)' is selected
+        When I click the Button 'Finished (0)'
+        Then I should see the Button 'Finished (0)' is selected
         Then I should see the Items table with '0' lines
-        When I click the Button 'All(3)'
+        When I click the Button 'All (3)'
         And I filter retrofit status 'Open' via table settings
         Then I should see the Items table with data
             | sourceTransportId | sourceTransportFeatureTitle    | targetTransportId | targetTransportFeatureTitle    | category  | sequenceDependency | status |

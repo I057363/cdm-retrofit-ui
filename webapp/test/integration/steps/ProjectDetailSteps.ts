@@ -434,6 +434,7 @@ export default class ProjectDetailSteps {
                 );
             },
         );
+
         steps.register(
             /^I should see three Segmented Buttons with counts in the retrofit head data section$/,
             function (segmentedButtons, _Given, _When, Then) {
@@ -443,27 +444,36 @@ export default class ProjectDetailSteps {
                 );
             },
         );
-        steps.register(
-            /^I should see the Button '(.*)' is selected$/,
-            function (buttonName: string, Given) {
-                Given.onProjectDetailPage.iCheckSegmentedButtonIsSelected(buttonName);
-            },
-        );
         steps.register(/^I click the Button '(.*)'$/, function (buttonName: string, Given) {
             Given.onProjectDetailPage.iClickSegmentedButtonInRetrofitHeadDataSection(buttonName);
         });
         steps.register(
-            /^I filter retrofit status '(.*) via table settings$/,
-            function (status: string, Given) {
+            /^I filter retrofit status '(.*)' via table settings$/,
+            function (status: string, Given, When, Then) {
                 Given.onProjectDetailPage
                     .onTable({ property: 'toRetrofitHeadData', qualifier: 'RetrofitHeadData' })
-                    .iFilterRetrofitStatusViaTableSettings(status);
+                    .iOpenFilterDialog();
+                When.onProjectDetailPage
+                    .onTable({ property: 'toRetrofitHeadData', qualifier: 'RetrofitHeadData' })
+                    .iChangeFilterField('Status', status);
+                Then.onProjectDetailPage
+                    .onTable({ property: 'toRetrofitHeadData', qualifier: 'RetrofitHeadData' })
+                    .iConfirmFilterDialog();
             },
         );
-        steps.register(/^I clear retrofit status filter via table settings$/, function (Given) {
-            Given.onProjectDetailPage
-                .onTable({ property: 'toRetrofitHeadData', qualifier: 'RetrofitHeadData' })
-                .iClearRetrofitStatusFilterViaTableSettings();
-        });
+        steps.register(
+            /^I clear retrofit status filter via table settings$/,
+            function (Given, When, Then) {
+                Given.onProjectDetailPage
+                    .onTable({ property: 'toRetrofitHeadData', qualifier: 'RetrofitHeadData' })
+                    .iOpenFilterDialog();
+                When.onProjectDetailPage
+                    .onTable({ property: 'toRetrofitHeadData', qualifier: 'RetrofitHeadData' })
+                    .iClearFilterField('Status');
+                Then.onProjectDetailPage
+                    .onTable({ property: 'toRetrofitHeadData', qualifier: 'RetrofitHeadData' })
+                    .iConfirmFilterDialog();
+            },
+        );
     }
 }

@@ -295,5 +295,42 @@ export default class ProjectRetrofitObjectSteps {
                 );
             },
         );
+        steps.register(/^I should see the Mass Edit button$/, function (_Given, _When, Then) {
+            Then.onProjectRetrofitObjectPage.iSeeMassEditButton();
+        });
+        steps.register(
+            /^I check all the line items in the object page$/,
+            function (_Given, _When, Then) {
+                Then.onProjectRetrofitObjectPage.iCheckAllLineItems();
+            },
+        );
+        steps.register(/^I press the Mass Edit button$/, function (_Given, _When, Then) {
+            Then.onProjectRetrofitObjectPage.iClickMassEditButton();
+        });
+        steps.register(
+            /^I should see the Mass Edit dialog with fields$/,
+            function (massEditFields, _Given, _When, Then) {
+                const expectedFields: string[] = massEditFields;
+                Then.onProjectRetrofitObjectPage.iCheckMassEditDialogFields(expectedFields);
+            },
+        );
+        steps.register(
+            /^I check the Implementation Status field is editable with options$/,
+            function (implementationStatusOptions, _Given, _When, Then) {
+                const expectedOptions: string[] = implementationStatusOptions;
+                Then.onProjectRetrofitObjectPage.iCheckImplementationStatusFieldIsEditableWithOptions(
+                    expectedOptions,
+                );
+            },
+        );
+        steps.register(
+            /^I check the Target Transport field is editable$/,
+            function (_Given, _When, Then) {
+                Then.onProjectRetrofitObjectPage.iCheckTargetTransportFieldIsEditable();
+            },
+        );
+        steps.register(/^I close the Mass Edit dialog$/, function (_Given, _When, Then) {
+            Then.onProjectRetrofitObjectPage.iCloseMassEditDialog();
+        });
     }
 }

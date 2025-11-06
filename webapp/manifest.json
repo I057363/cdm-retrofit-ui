@@ -220,7 +220,7 @@
                                     "actions": {
                                         "MenuActions": {
                                             "text": "{i18n>defaultRetrofitTarget.Create}",
-                                            "visible": "{= !${ui>/isEditable} }",
+                                            "visible": "{= !${ui>/isEditable} && ${isEditAllowed}}",
                                             "enabled": true,
                                             "menu": [
                                                 "DataFieldForAction::RetrofitService.createDefaultTargetFeature::RetrofitService.RetrofitProjects",
@@ -555,7 +555,7 @@
                                         "reject": {
                                             "press": ".extension.com.sap.calm.imp.cdm.retrofit.ui.ext.controller.RetrofitProjectDetail.openRejectDialog",
                                             "text": "{i18n>retrofitObject.button.reject}",
-                                            "visible": "{= !${ui>/isEditable} }",
+                                            "visible": "{= !${ui>/isEditable} && ${isEditAllowed}}",
                                             "enabled": "{= %{isOpenAutoObjectExist} === true && %{status} !== 'RetrofitStarted' }"
                                         }
                                     },

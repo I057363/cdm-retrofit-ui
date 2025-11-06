@@ -61,14 +61,15 @@ Feature: Retrofit Project Detail feature
             | CN Test project 2                       | I19.200      | 100               |
             | Start Retrofit Test Source Project      | II20.300     | 9                 |
             | Regenerate Retrofit Test Source Project | O11.300      | 8                 |
+            | Test Edit not allowed Project           | I18.101      | 6                 |
         When I click the line with title 'Start Retrofit Test Source Project' and target system 'II20.300' from list table in the project list page
         Then I should see the message strip with error message 'Select a default feature and transports to fill out the retrofit targets automatically.'
-        
+
 
     @CALMBUILDPRODUCTBACKLOG-89411
     @CALMBUILDPRODUCTBACKLOG-87034
     Scenario: Check the edit mode: the elements editable or not in Project Detail page
-        Given I open the application        
+        Given I open the application
         When I click the line with title 'Start Retrofit Test Source Project' and target system 'II20.300' from list table in the project list page
         Given I press Edit button in project detail page
         Then I should see the Default Retrofit feature with edit mode and I check the value help dialog for Default Feature
@@ -83,29 +84,29 @@ Feature: Retrofit Project Detail feature
         Then I should see the target transport for source transport 'SRC0000027' in header is with display mode
         Then I should see the target transport for source transport 'SRC0000028' in header is with display mode
         Then I should see the target transport for source transport 'SRC0000031' in header is with display mode
-    
+
 
     @CALMBUILDPRODUCTBACKLOG-89411
     @CALMBUILDPRODUCTBACKLOG-87034
     Scenario: Check the edit mode: the correct value is set in value help list in Project Detail page
-        Given I open the application        
+        Given I open the application
         When I click the line with title 'Start Retrofit Test Source Project' and target system 'II20.300' from list table in the project list page
         Given I press Edit button in project detail page
         Then I set valid value 'CT0001' for the Default customizing transport
         Then I check Default customizing transport state 'None'
-        Given I press Save button in project detail page    
+        Given I press Save button in project detail page
 
 
     @CALMBUILDPRODUCTBACKLOG-89411
     @CALMBUILDPRODUCTBACKLOG-87034
     Scenario: Check the edit mode: the non-existing value (not in scope of value help) is set with Error State in Project Detail page
-        Given I open the application        
+        Given I open the application
         When I click the line with title 'Start Retrofit Test Source Project' and target system 'II20.300' from list table in the project list page
         Given I press Edit button in project detail page
         When I set not existing value 'NoExistCT999' for the Default customizing transport
-        Then I check Default customizing transport state 'Error'                
-        Given I press Cancel button in project detail page        
-  
+        Then I check Default customizing transport state 'Error'
+        Given I press Cancel button in project detail page
+
 
     @CALMBUILDPRODUCTBACKLOG-87724
     @CALMBUILDPRODUCTBACKLOG-83122

@@ -434,5 +434,36 @@ export default class ProjectDetailSteps {
                 );
             },
         );
+        steps.register(
+            /^I should see three Segmented Buttons with counts in the retrofit head data section$/,
+            function (segmentedButtons, _Given, _When, Then) {
+                const expectedButtons: string[] = segmentedButtons;
+                Then.onProjectDetailPage.iCheckSegmentedButtonWithCountsInRetrofitHeadDataSection(
+                    expectedButtons,
+                );
+            },
+        );
+        steps.register(
+            /^I should see the Button '(.*)' is selected$/,
+            function (buttonName: string, Given) {
+                Given.onProjectDetailPage.iCheckSegmentedButtonIsSelected(buttonName);
+            },
+        );
+        steps.register(/^I click the Button '(.*)'$/, function (buttonName: string, Given) {
+            Given.onProjectDetailPage.iClickSegmentedButtonInRetrofitHeadDataSection(buttonName);
+        });
+        steps.register(
+            /^I filter retrofit status '(.*) via table settings$/,
+            function (status: string, Given) {
+                Given.onProjectDetailPage
+                    .onTable({ property: 'toRetrofitHeadData', qualifier: 'RetrofitHeadData' })
+                    .iFilterRetrofitStatusViaTableSettings(status);
+            },
+        );
+        steps.register(/^I clear retrofit status filter via table settings$/, function (Given) {
+            Given.onProjectDetailPage
+                .onTable({ property: 'toRetrofitHeadData', qualifier: 'RetrofitHeadData' })
+                .iClearRetrofitStatusFilterViaTableSettings();
+        });
     }
 }

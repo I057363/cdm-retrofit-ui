@@ -462,7 +462,7 @@ export default class ProjectDetailSteps {
             },
         );
         steps.register(
-            /^I clear retrofit status filter via table settings$/,
+            /^I clear filter retrofit status via table settings$/,
             function (Given, When, Then) {
                 Given.onProjectDetailPage
                     .onTable({ property: 'toRetrofitHeadData', qualifier: 'RetrofitHeadData' })

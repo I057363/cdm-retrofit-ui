@@ -351,6 +351,21 @@ const customPageDefinitions = {
                 errorMessage: 'Could not set value for defaultCustomizingTransportId input.',
             });
         },
+        iClickSegmentedButtonInRetrofitHeadDataSection: function (buttonText: string) {
+            return this.waitFor({
+                controlType: 'sap.m.Button',
+                viewName: 'sap.fe.templates.ObjectPage.ObjectPage',
+                viewId: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage',
+                ancestor: {
+                    id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::table::toRetrofitHeadData::LineItem::RetrofitHeadData::QuickFilterContainer-content',
+                },
+                properties: {
+                    text: buttonText,
+                },
+                actions: new Press(),
+                errorMessage: `Quick filter button with text '${buttonText}' not found or not clickable`,
+            });
+        },
     },
     assertions: {
         iCheckTheValueStateErrorForDefaultCustomizingTransport: function (state: string) {

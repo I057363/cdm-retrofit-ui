@@ -147,6 +147,7 @@
         <Property Name="sequenceDependency" Type="Edm.String"/>
         <Property Name="isOpenAutoObjectExist" Type="Edm.Boolean"/>
         <Property Name="isSequenceDependencyExist" Type="Edm.Boolean"/>
+        <Property Name="isEditAllowed" Type="Edm.Boolean"/>
         <Property Name="retrofitStatusText" Type="Edm.String"/>
         <Property Name="IsActiveEntity" Type="Edm.Boolean" Nullable="false" DefaultValue="true"/>
         <Property Name="HasActiveEntity" Type="Edm.Boolean" Nullable="false" DefaultValue="false"/>
@@ -452,6 +453,12 @@
             </Record>
           </Collection>
         </Annotation>
+        <Annotation Term="UI.UpdateHidden">
+          <Eq>
+            <Path>isEditAllowed</Path>
+            <Bool>false</Bool>
+          </Eq>
+        </Annotation>
         <Annotation Term="UI.FieldGroup" Qualifier="DefaultFeatureGroup">
           <Record Type="UI.FieldGroupType">
             <PropertyValue Property="Data">
@@ -652,6 +659,12 @@
           <Record Type="Capabilities.DeleteRestrictionsType">
             <PropertyValue Property="Deletable" Bool="false"/>
           </Record>
+        </Annotation>
+        <Annotation Term="UI.UpdateHidden">
+          <Eq>
+            <Path>isEditAllowed</Path>
+            <Bool>false</Bool>
+          </Eq>
         </Annotation>
         <Annotation Term="UI.PresentationVariant">
           <Record Type="UI.PresentationVariantType">
@@ -1071,6 +1084,7 @@
                 <PropertyPath>toRetrofitObjects/objectCategory</PropertyPath>
                 <PropertyPath>toRetrofitObjects/implementationStatus</PropertyPath>
                 <PropertyPath>sourceProjectId</PropertyPath>
+                <PropertyPath>isEditAllowed</PropertyPath>
               </Collection>
             </PropertyValue>
             <PropertyValue Property="Visualizations">
@@ -1207,13 +1221,29 @@
               <PropertyValue Property="Value" Path="isSequenceDependencyExist"/>
               <Annotation Term="UI.Hidden" Bool="true"/>
             </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="isEditAllowed"/>
+              <Annotation Term="UI.Hidden" Bool="true"/>
+            </Record>
             <Record Type="UI.DataFieldForAction">
               <PropertyValue Property="Action" String="RetrofitService.startRetrofit"/>
               <PropertyValue Property="Label" String="Start Retrofit"/>
+              <Annotation Term="UI.Hidden">
+                <Eq>
+                  <Path>isEditAllowed</Path>
+                  <Bool>false</Bool>
+                </Eq>
+              </Annotation>
             </Record>
             <Record Type="UI.DataFieldForAction">
               <PropertyValue Property="Action" String="RetrofitService.regenerateRetrofit"/>
               <PropertyValue Property="Label" String="Regenerate Retrofit"/>
+              <Annotation Term="UI.Hidden">
+                <Eq>
+                  <Path>isEditAllowed</Path>
+                  <Bool>false</Bool>
+                </Eq>
+              </Annotation>
             </Record>
             <Record Type="UI.DataField">
               <PropertyValue Property="Value" Path="targetTransportStatus"/>
@@ -1360,6 +1390,7 @@
                 <PropertyPath>toRetrofitObjects/objectCategory</PropertyPath>
                 <PropertyPath>toRetrofitObjects/implementationStatus</PropertyPath>
                 <PropertyPath>sourceProjectId</PropertyPath>
+                <PropertyPath>isEditAllowed</PropertyPath>
               </Collection>
             </PropertyValue>
             <PropertyValue Property="Visualizations">
@@ -1686,6 +1717,9 @@
         <Annotation Term="Core.Computed" Bool="true"/>
       </Annotations>
       <Annotations Target="RetrofitService.RetrofitHeadData/isSequenceDependencyExist">
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="RetrofitService.RetrofitHeadData/isEditAllowed">
         <Annotation Term="Core.Computed" Bool="true"/>
       </Annotations>
       <Annotations Target="RetrofitService.RetrofitHeadData/retrofitStatusText">

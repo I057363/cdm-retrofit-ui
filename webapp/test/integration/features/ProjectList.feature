@@ -12,6 +12,7 @@ Feature: Retrofit Project List feature
             | CN Test project 2                       | I19.200      | 100               |
             | Start Retrofit Test Source Project      | II20.300     | 9                 |
             | Regenerate Retrofit Test Source Project | O11.300      | 8                 |
+            | Test Edit not allowed Project           | I18.101      | 6                 |
         And I select the filter 'openRetrofitCountFilterMultiComboBox' with below items
             | yes |
             | no  |
@@ -23,6 +24,7 @@ Feature: Retrofit Project List feature
             | CN Test project 2                       | I19.200      | 100               |
             | Start Retrofit Test Source Project      | II20.300     | 9                 |
             | Regenerate Retrofit Test Source Project | O11.300      | 8                 |
+            | Test Edit not allowed Project           | I18.101      | 6                 |
         And I select the filter 'openRetrofitCountFilterMultiComboBox' with below items
             | no |
         Then I should see the project list page with the table contents
@@ -37,7 +39,7 @@ Feature: Retrofit Project List feature
             | CN Test project 2                       | I19.200      | 100               |
             | Start Retrofit Test Source Project      | II20.300     | 9                 |
             | Regenerate Retrofit Test Source Project | O11.300      | 8                 |
-
+            | Test Edit not allowed Project           | I18.101      | 6                 |
 
     @CALMBUILDPRODUCTBACKLOG-83094
     Scenario: Check Target System filter in project list page

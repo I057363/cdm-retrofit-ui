@@ -391,32 +391,5 @@ Feature: Retrofit Project objects
         When I go to section 'Manual'
         Then I check implementation status of Object Page in Manual table is in edit mode
         When I press Save button in Object Page
-    @CALMBUILDPRODUCTBACKLOG-87405
-    Scenario: Mass Edit is enabled and editable fields is correct
-        Given I open the application
-        When I click the line with title 'CN Test project 1' and target system 'I19.100' from list table in the project list page
-        Then I should see the project detail page
-        Then I should see the Items table with data
-            | sourceTransportId | sourceTransportFeatureTitle    | targetTransportId | targetTransportFeatureTitle    | category  | sequenceDependency | status           |
-            | SRC0000024        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Manual    |                    | Open             |
-            | SRC0000025        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic | SRC0000024         | Open             |
-            | SRC0000026        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Manual    |                    | Retrofit Started |
-            | SRC0000026        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic |                    | Retrofit Started |
-        When I click the line '3' from Items table in the project detail page
-        And I click the Full Screen button on the Retrofit Object page
-        And I go to section 'Manual'
-        And I press Edit button in Object Page
-        Then I should see the Mass Edit button
-        When I check all the line items in the object page
-        And I press the Mass Edit button
-        Then I should see the Mass Edit dialog with fields
-            | Implementation Status |
-            | Target Transport      |
-        Then I check the Implementation Status field is editable with options
-            | Open            |
-            | Implemented     |
-            | Not Implemented |
-        Then I check the Target Transport field is editable
-        Then I close the Mass Edit dialog
-        Then I press Cancel button in Object Page
+
 

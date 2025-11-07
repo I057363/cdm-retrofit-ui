@@ -353,6 +353,13 @@ export default class ProjectDetailSteps {
         );
 
         steps.register(
+            /^I should not see the '(.*)' button$/,
+            function (buttonName: string, _Give, _When, Then) {
+                Then.onProjectDetailPage.iShouldNotSeeButton(buttonName);
+            },
+        );
+
+        steps.register(
             /^I navigate to retrofit with project with single tenant$/,
             (Given, _When, Then) => {
                 navigateToRetrofitAppFromOtherApp.call(

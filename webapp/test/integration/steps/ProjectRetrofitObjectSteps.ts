@@ -295,6 +295,17 @@ export default class ProjectRetrofitObjectSteps {
                 );
             },
         );
+
+        steps.register(/^I click the full screen button$/, (_Given, When) => {
+            When.onProjectRetrofitObjectPage.iClickFullScreenButton();
+        });
+
+        steps.register(
+            /^I should not see the '(.*)' button in object page$/,
+            function (buttonName: string, _Given, _When, Then) {
+                Then.onProjectRetrofitObjectPage.iShouldNotSeeButton(buttonName);
+            },
+        );
         steps.register(/^I should see the Mass Edit button$/, function (_Given, _When, Then) {
             Then.onProjectRetrofitObjectPage.iSeeMassEditButton();
         });

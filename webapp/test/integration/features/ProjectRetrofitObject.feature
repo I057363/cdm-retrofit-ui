@@ -433,15 +433,15 @@ Feature: Retrofit Project objects
         And I go to section 'Manual'
         And I press Edit button in Object Page
         Then I should see the Mass Edit button
-        When I check all the line items in the object page
+        When I select all the line items in the object page
         And I press the Mass Edit button
-        Then I should see the Mass Edit dialog with fields
-            | Implementation Status |
-            | Target Transport      |
-        Then I check the Implementation Status field is editable with options
-            | Open            |
-            | Implemented     |
-            | Not Implemented |
-        Then I check the Target Transport field is editable
-        Then I close the Mass Edit dialog
-        Then I press Cancel button in Object Page
+        Then I should see the Mass Edit dialog with two editable fields
+        When I select 'TAR000999' for Target Transport field in Mass Edit dialog
+        When I select 'Implemented' for Implementation Status field in Mass Edit dialog
+        When I confirm and close Mass Edit dialog
+        Then I should see the 'Manual' table with data in edit mode
+            | programId | objectNameType | masterNameType | view      | tableKey | implementationStatus | implementationStatusState | targetTransport | sequenceDependency | categorizationReason | changedBy   |
+            | R3TR      | TEST2\nCLASS   | T009A\nTABU    | T009AView | 100901   | Implemented          | None                      | TAR000999       |                    | CSOL conflicts found | mockUser111 |
+            | R3TR      | TEST2\nCLASS   | T009A\nTABU    | T009AView | 100901   | Implemented          | None                      | TAR000999       |                    | PFCG role objects    | mockUser111 |
+            | R3TR      | TEST2\nCLASS   | T009A\nTABU    | T009AView | 100901   | Implemented          | None                      | TAR000999       |                    | BW objects           | mockUser111 |
+        Then I exit Object Page without saving

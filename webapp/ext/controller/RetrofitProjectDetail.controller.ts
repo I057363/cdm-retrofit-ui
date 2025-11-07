@@ -132,13 +132,13 @@ export default class RetrofitProjectDetail extends ControllerExtension {
                 }
 
                 const oDataModel = await oBindingContext.requestObject();
-                const currentWorkbench = oDataModel.defaultWorkbenchTransportId;
-                const currentCustomizing = oDataModel.defaultCustomizingTransportId;
-                const changed =
-                    this._initialWorkbenchTransportId !== (currentWorkbench ?? null) ||
-                    this._initialCustomizingTransportId !== (currentCustomizing ?? null);
 
-                if (!changed) {
+                if (
+                    !this.isChanged(
+                        oDataModel.defaultWorkbenchTransportId,
+                        oDataModel.defaultCustomizingTransportId,
+                    )
+                ) {
                     return; // no change -> allow save
                 }
                 const i18nModel = view.getModel('i18n') as ResourceModel;
@@ -163,6 +163,17 @@ export default class RetrofitProjectDetail extends ControllerExtension {
             },
         },
     };
+
+    public isChanged(currentWorkbench: string, currentCustomizing: string): boolean {
+        const wChanged = this._initialWorkbenchTransportId !== (currentWorkbench ?? null);
+        const cChanged = this._initialCustomizingTransportId !== (currentCustomizing ?? null);
+        const wChangedToNull =
+            currentWorkbench === null && this._initialWorkbenchTransportId !== null;
+        const cChangedToNull =
+            currentCustomizing === null && this._initialCustomizingTransportId !== null;
+
+        return (wChanged && !wChangedToNull) || (cChanged && !cChangedToNull);
+    }
 
     public onProjectLinkPress(projectID): void {
         const params = { guid: projectID };

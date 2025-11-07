@@ -324,6 +324,7 @@ Feature: Retrofit Project Detail feature
         Given I navigate to retrofit with project with single tenant
         Then I should see the project detail page
 
+
     @CALMBUILDPRODUCTBACKLOG-83661
     Scenario: Check content switch and filter of retrofit head data
         Given I open the application
@@ -334,6 +335,7 @@ Feature: Retrofit Project Detail feature
             | CN Test project 2                       | I19.200      | 100               |
             | Start Retrofit Test Source Project      | II20.300     | 9                 |
             | Regenerate Retrofit Test Source Project | O11.300      | 8                 |
+            | Test Edit not allowed Project           | I18.101      | 6                 |
         When I click the line with title 'CN Test project 1' and target system 'I19.100' from list table in the project list page
         Then I should see the project detail page
         Then I should see three Segmented Buttons with counts in the retrofit head data section

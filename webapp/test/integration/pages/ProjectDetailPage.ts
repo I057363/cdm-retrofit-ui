@@ -28,7 +28,7 @@ function checkControlInTable({
             Opa5.assert.ok(
                 found && (!expectedValue || valueGetter(found) === expectedValue),
                 assertionMessage ||
-                    `Checking ${controlType} in row with sourceTransportId='${sourceTransportId}'`,
+                `Checking ${controlType} in row with sourceTransportId='${sourceTransportId}'`,
             );
         },
         errorMessage: `${controlType} is not clickable or not found`,
@@ -59,7 +59,7 @@ function checkCategoryInTable({
             Opa5.assert.ok(
                 found && (!expectedValue || valueGetter(found) === expectedValue),
                 assertionMessage ||
-                    `Checking ${controlType} in row with sourceTransportId='${sourceTransportId}'`,
+                `Checking ${controlType} in row with sourceTransportId='${sourceTransportId}'`,
             );
         },
         errorMessage: `${controlType} is not clickable or not found`,
@@ -93,7 +93,7 @@ function checkCategoryTextInTable({
             Opa5.assert.ok(
                 found && (!expectedValue || valueGetter(found) === expectedValue),
                 assertionMessage ||
-                    `Checking ${controlType} in row with sourceTransportId='${sourceTransportId}'`,
+                `Checking ${controlType} in row with sourceTransportId='${sourceTransportId}'`,
             );
         },
         errorMessage: `${controlType} is not clickable or not found`,
@@ -344,13 +344,14 @@ const customPageDefinitions = {
                     Opa5.assert.ok(
                         true,
                         'Trying to set value ' +
-                            value +
-                            ' for defaultCustomizingTransportId input.',
+                        value +
+                        ' for defaultCustomizingTransportId input.',
                     );
                 },
                 errorMessage: 'Could not set value for defaultCustomizingTransportId input.',
             });
         },
+
         iClickSegmentedButtonInRetrofitHeadDataSection: function (buttonText: string) {
             return this.waitFor({
                 controlType: 'sap.m.Button',
@@ -796,6 +797,7 @@ const customPageDefinitions = {
                 errorMessage: 'Button "' + buttonName + '" is visible',
             });
         },
+
         iCheckSegmentedButtonWithCountsInRetrofitHeadDataSection: function (
             expectedTexts: string[],
         ) {

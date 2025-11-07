@@ -409,6 +409,14 @@
                             },
                             "content": {
                                 "header": {
+                                    "actions": {
+                                        "showChangeTracking": {
+                                            "press": ".extension.com.sap.calm.imp.cdm.retrofit.ui.ext.controller.RetrofitProjectDetail.showChangeTracking",
+                                            "visible": "{= ${ui>/editMode} === 'Display'}",
+                                            "icon": "",
+                                            "text": "{i18n>changeTracking}"
+                                        }
+                                    },
                                     "anchorBarVisible": false,
                                     "visible": true
                                 },

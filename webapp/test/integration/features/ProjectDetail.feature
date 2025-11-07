@@ -339,12 +339,14 @@ Feature: Retrofit Project Detail feature
         When I click the Button 'Finished (0)'
         Then I should see the Items table with '0' lines
         When I click the Button 'All (3)'
-        And I filter retrofit status 'Open' via table settings
+        And I filter retrofit status 'Open'
+        And I confirm filter retrofit status
+        Then I should see the Items table with '2' lines
         Then I should see the Items table with data
             | sourceTransportId | sourceTransportFeatureTitle    | targetTransportId | targetTransportFeatureTitle    | category  | sequenceDependency | status |
             | SRC0000024        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Manual    |                    | Open   |
             | SRC0000025        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic | SRC0000024         | Open   |
-        When I clear filter retrofit status via table settings
+        When I clear filter retrofit status
         Then I should see the Items table with data
             | sourceTransportId | sourceTransportFeatureTitle    | targetTransportId | targetTransportFeatureTitle    | category  | sequenceDependency | status           |
             | SRC0000024        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Manual    |                    | Open             |

@@ -14,4 +14,8 @@ export default class DialogFragment {
         id: 'rejectDialogFragment',
         name: 'com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.RejectDialog',
     };
+    public static readonly CHANGE_TRACKING = {
+        id: 'changeTrackingDialogFragment',
+        name: 'com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.ChangeTrackingDialog',
+    };
 }

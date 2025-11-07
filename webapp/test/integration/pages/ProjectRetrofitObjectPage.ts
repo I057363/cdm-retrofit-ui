@@ -248,7 +248,64 @@ const customPageDefinitions = {
                 errorMessage: 'FieldWrapper with implementationStatus descendant not found',
             });
         },
-
+        iCheckTargetTransportInManualTableIsEditable: function () {
+            return this.waitFor({
+                controlType: 'sap.fe.macros.controls.FieldWrapper',
+                success: function (aWrappers) {
+                    // Only check FieldWrappers with metaPath equal to targetTransportId
+                    const targetWrappers = aWrappers.filter(function (wrapper) {
+                        // The contentEdit of FieldWrapper should contain macros:Field with metaPath targetTransportId
+                        if (
+                            wrapper.getContentEdit &&
+                            typeof wrapper.getContentEdit === 'function'
+                        ) {
+                            const contentEdit = wrapper.getContentEdit();
+                            if (Array.isArray(contentEdit)) {
+                                return contentEdit.some(function (field) {
+                                    return (
+                                        field.getMetaPath &&
+                                        field.getMetaPath() === 'targetTransportId'
+                                    );
+                                });
+                            } else if (contentEdit && contentEdit.getMetaPath) {
+                                return contentEdit.getMetaPath() === 'targetTransportId';
+                            }
+                        }
+                        return false;
+                    });
+                    Opa5.assert.ok(
+                        targetWrappers.length > 0,
+                        'Found FieldWrapper(s) for targetTransportId column',
+                    );
+                    for (const oWrapper of targetWrappers) {
+                        this.waitFor({
+                            controlType: 'sap.ui.mdc.field.FieldInput',
+                            ancestor: oWrapper,
+                            success: function (aInputs) {
+                                Opa5.assert.ok(
+                                    aInputs.length > 0,
+                                    'Found FieldInput inside FieldWrapper for targetTransportId',
+                                );
+                                for (const oInput of aInputs) {
+                                    const editable =
+                                        typeof oInput.getEditable === 'function'
+                                            ? oInput.getEditable()
+                                            : false;
+                                    Opa5.assert.equal(
+                                        editable,
+                                        true,
+                                        `targetTransportId editable expected='true' actual='${editable}'`,
+                                    );
+                                }
+                            },
+                            errorMessage:
+                                'FieldInput for targetTransportId not found under FieldWrapper',
+                        });
+                    }
+                }.bind(this),
+                errorMessage: 'FieldWrapper for targetTransportId not found',
+            });
+        },
         iAssertImplementationStatusInAutomaticTableNotEditable: function () {
             // If implementationStatus is rendered as sap.m.ObjectStatus, it is display mode (not editable)
             this.waitFor({
@@ -291,6 +348,23 @@ const customPageDefinitions = {
                         'Target Transport column is not rendered as sap.m.Text. Not sure editable or not',
                     );
                 },
+            });
+        },
+        iShouldNotSeeButton: function (buttonName: string) {
+            return this.waitFor({
+                controlType: 'sap.m.Button',
+                visible: false,
+                success: function (aButtons) {
+                    const oTarget = aButtons.find(
+                        oBtn => typeof oBtn.getText === 'function' && oBtn.getText() === buttonName,
+                    );
+
+                    Opa5.assert.ok(
+                        oTarget && !oTarget.getVisible(),
+                        ` ${oTarget ? oTarget.getText() : 'null'} button  is not visible`,
+                    );
+                },
+                errorMessage: 'Button "' + buttonName + '" is visible',
             });
         },
     },

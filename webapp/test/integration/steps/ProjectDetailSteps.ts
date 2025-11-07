@@ -353,6 +353,13 @@ export default class ProjectDetailSteps {
         );
 
         steps.register(
+            /^I should not see the '(.*)' button$/,
+            function (buttonName: string, _Give, _When, Then) {
+                Then.onProjectDetailPage.iShouldNotSeeButton(buttonName);
+            },
+        );
+
+        steps.register(
             /^I navigate to retrofit with project with single tenant$/,
             (Given, _When, Then) => {
                 navigateToRetrofitAppFromOtherApp.call(
@@ -434,5 +441,38 @@ export default class ProjectDetailSteps {
                 );
             },
         );
+
+        steps.register(
+            /^I should see three Segmented Buttons with counts in the retrofit head data section$/,
+            function (segmentedButtons, _Given, _When, Then) {
+                const expectedButtons: string[] = segmentedButtons;
+                Then.onProjectDetailPage.iCheckSegmentedButtonWithCountsInRetrofitHeadDataSection(
+                    expectedButtons,
+                );
+            },
+        );
+        steps.register(/^I click the Button '(.*)'$/, function (buttonName: string, Given) {
+            Given.onProjectDetailPage.iClickSegmentedButtonInRetrofitHeadDataSection(buttonName);
+        });
+        steps.register(
+            /^I filter retrofit status '(.*)'$/,
+            function (status: string, _Given, When) {
+                When.onProjectDetailPage
+                    .onTable({ property: 'toRetrofitHeadData', qualifier: 'RetrofitHeadData' })
+                    .iChangeFilterField('Status', status);
+            },
+        );
+        steps.register(/^I confirm filter retrofit status$/, function (_Given, When) {
+            When.onProjectDetailPage.iConfirmFilterDialog();
+        });
+        steps.register(/^I clear filter retrofit status$/, function (Given) {
+            Given.onProjectDetailPage
+                .onTable({ property: 'toRetrofitHeadData', qualifier: 'RetrofitHeadData' })
+                .iOpenFilterDialog();
+            Given.onProjectDetailPage.iResetColumns();
+            Given.onProjectDetailPage
+                .onTable({ property: 'toRetrofitHeadData', qualifier: 'RetrofitHeadData' })
+                .iConfirmFilterDialog();
+        });
     }
 }

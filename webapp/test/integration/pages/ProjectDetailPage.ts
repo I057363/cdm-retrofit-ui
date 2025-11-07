@@ -28,7 +28,7 @@ function checkControlInTable({
             Opa5.assert.ok(
                 found && (!expectedValue || valueGetter(found) === expectedValue),
                 assertionMessage ||
-                    `Checking ${controlType} in row with sourceTransportId='${sourceTransportId}'`,
+                `Checking ${controlType} in row with sourceTransportId='${sourceTransportId}'`,
             );
         },
         errorMessage: `${controlType} is not clickable or not found`,
@@ -59,7 +59,7 @@ function checkCategoryInTable({
             Opa5.assert.ok(
                 found && (!expectedValue || valueGetter(found) === expectedValue),
                 assertionMessage ||
-                    `Checking ${controlType} in row with sourceTransportId='${sourceTransportId}'`,
+                `Checking ${controlType} in row with sourceTransportId='${sourceTransportId}'`,
             );
         },
         errorMessage: `${controlType} is not clickable or not found`,
@@ -93,7 +93,7 @@ function checkCategoryTextInTable({
             Opa5.assert.ok(
                 found && (!expectedValue || valueGetter(found) === expectedValue),
                 assertionMessage ||
-                    `Checking ${controlType} in row with sourceTransportId='${sourceTransportId}'`,
+                `Checking ${controlType} in row with sourceTransportId='${sourceTransportId}'`,
             );
         },
         errorMessage: `${controlType} is not clickable or not found`,
@@ -344,11 +344,45 @@ const customPageDefinitions = {
                     Opa5.assert.ok(
                         true,
                         'Trying to set value ' +
-                            value +
-                            ' for defaultCustomizingTransportId input.',
+                        value +
+                        ' for defaultCustomizingTransportId input.',
                     );
                 },
                 errorMessage: 'Could not set value for defaultCustomizingTransportId input.',
+            });
+        },
+
+        iClickSegmentedButtonInRetrofitHeadDataSection: function (buttonText: string) {
+            return this.waitFor({
+                controlType: 'sap.m.Button',
+                viewName: 'sap.fe.templates.ObjectPage.ObjectPage',
+                viewId: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage',
+                ancestor: {
+                    id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::table::toRetrofitHeadData::LineItem::RetrofitHeadData::QuickFilterContainer-content',
+                },
+                properties: {
+                    text: buttonText,
+                },
+                actions: new Press(),
+                errorMessage: `Quick filter button with text '${buttonText}' not found or not clickable`,
+            });
+        },
+        iConfirmFilterDialog: function () {
+            return this.waitFor({
+                controlType: 'sap.m.Button',
+                viewName: 'sap.fe.templates.ObjectPage.ObjectPage',
+                viewId: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage',
+                bindingPath: {
+                    path: '',
+                    propertyPath: '/confirmText',
+                    modelName: '$p13nPopupLocalization',
+                },
+                searchOpenDialogs: true,
+                actions: new Press(),
+                success: function () {
+                    Opa5.assert.ok(true, 'Confirm Filter dialog button pressed');
+                },
+                errorMessage: 'Confirm Filter button not found or not clickable',
             });
         },
     },
@@ -743,6 +777,61 @@ const customPageDefinitions = {
                     );
                 },
                 errorMessage: `Value-help icon not found for sourceTransportId='${sourceTransportId}'`,
+            });
+        },
+
+        iShouldNotSeeButton: function (buttonName: string) {
+            return this.waitFor({
+                controlType: 'sap.m.Button',
+                visible: false,
+                success: function (aButtons) {
+                    const oTarget = aButtons.find(
+                        oBtn => typeof oBtn.getText === 'function' && oBtn.getText() === buttonName,
+                    );
+
+                    Opa5.assert.ok(
+                        oTarget && !oTarget.getVisible(),
+                        ` ${oTarget ? oTarget.getText() : 'null'} button  is not visible`,
+                    );
+                },
+                errorMessage: 'Button "' + buttonName + '" is visible',
+            });
+        },
+
+        iCheckSegmentedButtonWithCountsInRetrofitHeadDataSection: function (
+            expectedTexts: string[],
+        ) {
+            return this.waitFor({
+                controlType: 'sap.m.Button',
+                viewName: 'sap.fe.templates.ObjectPage.ObjectPage',
+                viewId: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage',
+                ancestor: {
+                    id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::table::toRetrofitHeadData::LineItem::RetrofitHeadData::QuickFilterContainer-content',
+                },
+                success: function (oButtons) {
+                    const actualTexts = oButtons.map(btn =>
+                        typeof btn.getText === 'function' ? btn.getText() : '',
+                    );
+                    Opa5.assert.equal(
+                        oButtons.length,
+                        3,
+                        `Expected 3 quick filter buttons, found ${oButtons.length}`,
+                    );
+                    if (Array.isArray(expectedTexts) && expectedTexts.length === 3) {
+                        Opa5.assert.deepEqual(
+                            actualTexts,
+                            expectedTexts,
+                            `Quick filter button texts match expected: ${expectedTexts.join(', ')}`,
+                        );
+                    } else {
+                        Opa5.assert.ok(
+                            false,
+                            'expectedTexts must be an array of exactly 3 strings',
+                        );
+                    }
+                },
+                errorMessage:
+                    'Quick filter buttons (segmented) not found under parent container or texts do not match',
             });
         },
     },

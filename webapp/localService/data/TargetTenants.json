@@ -8,7 +8,10 @@
     {
         "targetTenant": "O12.100"
     },
-     {
+    {
         "targetTenant": "I19.200"
+    },
+    {
+        "targetTenant": "I18.101"
     }
 ]

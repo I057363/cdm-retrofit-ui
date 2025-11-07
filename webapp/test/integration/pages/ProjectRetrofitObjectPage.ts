@@ -83,6 +83,119 @@ const customPageDefinitions = {
                 errorMessage: 'Cancel button in Object Page not found or not clickable',
             });
         },
+
+        iClickDiscardButton: function () {
+            return this.waitFor({
+                controlType: 'sap.m.Button',
+                viewName: 'sap.fe.templates.ObjectPage.ObjectPage',
+                viewId: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectSubPage',
+                properties: {
+                    text: 'Discard',
+                },
+                searchOpenDialogs: true,
+                actions: new Press(),
+                success: function () {
+                    Opa5.assert.ok(true, 'Discard button in discard changes dialog pressed successfully');
+                },
+                errorMessage: 'Discard button in discard changes dialog not found or not clickable',
+            });
+        },
+        iSelectAllLineItems: function () {
+            return this.waitFor({
+                id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectSubPage--fe::table::toRetrofitObjects::LineItem::Manual-innerTable-sa',
+                actions: new Press(),
+                errorMessage: 'Select All checkbox in Object Page table not found or not clickable',
+            });
+        },
+        iClickMassEditButton: function () {
+            return this.waitFor({
+                id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectSubPage--fe::table::toRetrofitObjects::LineItem::Manual::StandardAction::MassEdit',
+                actions: new Press(),
+                errorMessage: 'Mass Edit button in Object Page table not found or not clickable',
+            });
+        },
+        iSelectEnterNewValueForImplementationStatus: function () {
+            return this.waitFor({
+                id: 'MED_::DataField::implementationStatus',
+                searchOpenDialogs: true,
+                actions: function (oSelect) {
+                    oSelect.setSelectedIndex(1);
+                    oSelect.fireChange({ selectedItem: oSelect.getItems()[1] });
+                },
+                success: function () {
+                    Opa5.assert.ok(true, 'Implementation Status field in Mass Edit dialog selected <Enter New Value>');
+                },
+                errorMessage:
+                    'Implementation Status field in Mass Edit dialog not found or not clickable',
+            });
+        },
+        iSetImplementationStatusFieldWithOption: function (implementationStatusOption: string) {
+            return this.waitFor({
+                id: 'MED_::DataField::implementationStatus::_Field::Field-edit-inner',
+                controlType: 'sap.ui.mdc.field.FieldInput',
+                ancestor: {
+                    id: 'MED_::DataField::implementationStatus::_Field::Field-edit',
+                    searchOpenDialogs: true
+                },
+                searchOpenDialogs: true,
+                actions: function (oInput) {
+                    oInput.focus();
+                    oInput.setValue(implementationStatusOption);
+                    oInput.fireLiveChange({ value: implementationStatusOption });
+                    oInput.fireChange({ value: implementationStatusOption });
+                },
+                success: function () {
+                    Opa5.assert.ok(true, 'Implementation Status FieldInput in Mass Edit dialog set to ' + '\'' + implementationStatusOption + '\'');
+                },
+                errorMessage: 'Implementation Status FieldInput not found or not editable',
+            });
+        },
+        iSelectEnterNewValueForTargetTransport: function () {
+            return this.waitFor({
+                id: 'MED_::DataField::targetTransportId',
+                searchOpenDialogs: true,
+                actions: function (oSelect) {
+                    oSelect.setSelectedIndex(1);
+                    oSelect.fireChange({ selectedItem: oSelect.getItems()[1] });
+                },
+                success: function () {
+                    Opa5.assert.ok(true, 'Target Transport field in Mass Edit dialog selected <Enter New Value>');
+                },
+                errorMessage: 'Target Transport field in Mass Edit dialog not found or not clickable',
+            });
+        },
+        iSetTargetTransportFieldWithOption: function (targetTransportOption: string) {
+            return this.waitFor({
+                id: 'MED_::DataField::targetTransportId::_Field::Field-edit-inner',
+                controlType: 'sap.ui.mdc.field.FieldInput',
+                ancestor: {
+                    id: 'MED_::DataField::targetTransportId::_Field::Field-edit',
+                    searchOpenDialogs: true
+                },
+                searchOpenDialogs: true,
+                actions: function (oInput) {
+                    oInput.setValue(targetTransportOption);
+                    oInput.fireChange();
+                },
+                success: function () {
+                    Opa5.assert.ok(true, 'Target Transport FieldInput in Mass Edit dialog set to ' + '\'' + targetTransportOption + '\'');
+                },
+                errorMessage: 'Target Transport FieldInput not found or not editable',
+            });
+        },
+        iConfirmAndCloseMassEditDialog: function () {
+            return this.waitFor({
+                controlType: 'sap.m.Button',
+                viewName: 'sap.fe.templates.ObjectPage.ObjectPage',
+                viewId: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectSubPage',
+                properties: {
+                    text: 'OK'
+                },
+                searchOpenDialogs: true,
+                actions: new Press(),
+                errorMessage: 'OK button in Mass Edit Dialog not found or not clickable',
+            });
+        }
     },
     assertions: {
         iCheckTextById: function (sId: string, sValue: string) {
@@ -365,6 +478,58 @@ const customPageDefinitions = {
                     );
                 },
                 errorMessage: 'Button "' + buttonName + '" is visible',
+            });
+        },
+
+        iSeeMassEditButton: function () {
+            return this.waitFor({
+                id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectSubPage--fe::table::toRetrofitObjects::LineItem::Manual::StandardAction::MassEdit',
+                success: function (oButton) {
+                    Opa5.assert.ok(oButton.getText() === 'Edit', 'Mass Edit Button is visible');
+                },
+                errorMessage: 'Mass Edit Button not found or not enabled',
+            });
+        },
+        iCheckMassEditDialogFieldsTargetTransportLabel: function () {
+            return this.waitFor({
+                id: 'MED_::DataField::targetTransportId::Label',
+                searchOpenDialogs: true,
+                success: function (oLabel) {
+                    Opa5.assert.ok(oLabel.getText() === 'Target Transport', 'Target Transport label is visible');
+                },
+                errorMessage: 'Target Transport label not found',
+            });
+        },
+        iCheckMassEditDialogFieldsTargetTransport: function () {
+            return this.waitFor({
+                id: 'MED_::DataField::targetTransportId',
+                searchOpenDialogs: true,
+                success: function (oSelect) {
+                    Opa5.assert.ok(oSelect.getEnabled(), 'Target Transport select is enabled');
+                    Opa5.assert.ok(oSelect.getEditable(), 'Target Transport select is editable');
+                },
+                errorMessage: 'Target Transport select not found or not editable',
+            });
+        },
+        iCheckMassEditDialogFieldsImplementationStatusLabel: function () {
+            return this.waitFor({
+                id: 'MED_::DataField::implementationStatus::Label',
+                searchOpenDialogs: true,
+                success: function (oLabel) {
+                    Opa5.assert.ok(oLabel.getText() === 'Implementation Status', 'Implementation Status label is visible');
+                },
+                errorMessage: 'Implementation Status label not found',
+            });
+        },
+        iCheckMassEditDialogFieldsImplementationStatus: function () {
+            return this.waitFor({
+                id: 'MED_::DataField::implementationStatus',
+                searchOpenDialogs: true,
+                success: function (oSelect) {
+                    Opa5.assert.ok(oSelect.getEnabled(), 'Implementation Status select is enabled');
+                    Opa5.assert.ok(oSelect.getEditable(), 'Implementation Status select is editable');
+                },
+                errorMessage: 'Implementation Status select not found or not editable',
             });
         },
     },

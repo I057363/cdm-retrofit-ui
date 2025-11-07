@@ -392,4 +392,27 @@ Feature: Retrofit Project objects
         Then I check implementation status of Object Page in Manual table is in edit mode
         When I press Save button in Object Page
 
+    @CALMBUILDPRODUCTBACKLOG-87130
+    Scenario: Check buttons are not available in edit not allowed mode
+        Given I open the application
+        Then I should see the project list page with the table contents
+            | projectName                             | targetTenant | openRetrofitCount |
+            | CN Test project 1                       | O13.100      | 10                |
+            | CN Test project 1                       | I19.100      | 5                 |
+            | CN Test project 2                       | I19.200      | 100               |
+            | Start Retrofit Test Source Project      | II20.300     | 9                 |
+            | Regenerate Retrofit Test Source Project | O11.300      | 8                 |
+            | Test Edit not allowed Project           | I18.101      | 6                 |
+        When I click the line with title 'Test Edit not allowed Project' and target system 'I18.101' from list table in the project list page
+        Then I should see the project detail page
+        And I should not see the 'Edit' button
+        And I should not see the 'Create' button
+        And I should not see the 'Start Retrofit' button
+        And I should not see the 'Regenerate Retrofit' button
+        When I click the line '1' from Items table in the project detail page
+        When I click the full screen button
+        When I go to section 'Automatic'
+        Then I should not see the 'Edit' button in object page
+        And I should not see the 'Reject' button in object page
+
 

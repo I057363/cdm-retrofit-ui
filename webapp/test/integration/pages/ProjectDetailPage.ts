@@ -366,8 +366,6 @@ const customPageDefinitions = {
                 errorMessage: `Quick filter button with text '${buttonText}' not found or not clickable`,
             });
         },
-    },
-    assertions: {
         iConfirmFilterDialog: function () {
             return this.waitFor({
                 controlType: 'sap.m.Button',
@@ -386,6 +384,8 @@ const customPageDefinitions = {
                 errorMessage: 'Confirm Filter button not found or not clickable',
             });
         },
+    },
+    assertions: {
         iCheckTheValueStateErrorForDefaultCustomizingTransport: function (state: string) {
             return this.waitFor({
                 id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::FormContainer::defaultRetrofitTransports::defaultCustomizingTransportId--transportIdCustomizingSelect::Field-edit-inner',

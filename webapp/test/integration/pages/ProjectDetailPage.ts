@@ -368,6 +368,24 @@ const customPageDefinitions = {
         },
     },
     assertions: {
+        iConfirmFilterDialog: function () {
+            return this.waitFor({
+                controlType: 'sap.m.Button',
+                viewName: 'sap.fe.templates.ObjectPage.ObjectPage',
+                viewId: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage',
+                bindingPath: {
+                    path: '',
+                    propertyPath: '/confirmText',
+                    modelName: '$p13nPopupLocalization',
+                },
+                searchOpenDialogs: true,
+                actions: new Press(),
+                success: function () {
+                    Opa5.assert.ok(true, 'Confirm Filter dialog button pressed');
+                },
+                errorMessage: 'Confirm Filter button not found or not clickable',
+            });
+        },
         iCheckTheValueStateErrorForDefaultCustomizingTransport: function (state: string) {
             return this.waitFor({
                 id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::FormContainer::defaultRetrofitTransports::defaultCustomizingTransportId--transportIdCustomizingSelect::Field-edit-inner',

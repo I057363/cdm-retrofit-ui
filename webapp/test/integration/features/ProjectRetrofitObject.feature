@@ -390,6 +390,7 @@ Feature: Retrofit Project objects
         Then I check target transport in Automatic table of Object Page is Not editable
         When I go to section 'Manual'
         Then I check implementation status of Object Page in Manual table is in edit mode
+        Then I check target transport of Object Page in Manual table is in edit mode
         When I press Save button in Object Page
 
     @CALMBUILDPRODUCTBACKLOG-87130

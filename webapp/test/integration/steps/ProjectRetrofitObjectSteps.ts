@@ -276,6 +276,12 @@ export default class ProjectRetrofitObjectSteps {
             },
         );
         steps.register(
+            /^I check target transport of Object Page in Manual table is in edit mode$/,
+            function (_Given, _When, Then) {
+                Then.onProjectRetrofitObjectPage.iCheckTargetTransportInManualTableIsEditable(true);
+            },
+        );
+        steps.register(
             /^I check implementation status in Automatic table of Object Page is Not editable$/,
             function (_Given, _When, Then) {
                 Then.onProjectRetrofitObjectPage.iAssertImplementationStatusInAutomaticTableNotEditable();

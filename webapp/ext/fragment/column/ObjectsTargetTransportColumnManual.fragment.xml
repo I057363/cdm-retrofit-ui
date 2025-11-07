@@ -6,7 +6,7 @@
     xmlns:macros="sap.fe.macros"
 >
     <control:FieldWrapper
-        editMode="{= %{ui>/isEditable} &amp;&amp; !(%{implementationStatus} === 'Implemented' || %{implementationStatus} === 'NotImplemented') ? 'Editable' : 'Display'}"
+        editMode="{= %{ui>/isEditable} ? 'Editable' : 'Display'}"
     >
         <control:contentDisplay>
             <Text

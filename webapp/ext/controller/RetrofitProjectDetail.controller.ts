@@ -25,6 +25,7 @@ export default class RetrofitProjectDetail extends ControllerExtension {
     private _createTransportDialog?: Dialog;
     private _rejectDialog?: Dialog;
     private _defaultStatusFilter?: Filter;
+    private _showChangeTrackingDialog?: Dialog;
     private static readonly DEFAULT_STATUS_VALUES = [
         RetrofitStatus.OPEN,
         RetrofitStatus.WAIT_FOR_CATEGORIZATION,
@@ -248,6 +249,22 @@ export default class RetrofitProjectDetail extends ControllerExtension {
             );
         }
         this._rejectDialog.open();
+    }
+
+    public async showChangeTracking(): Promise<void> {
+        if (!this._showChangeTrackingDialog) {
+            // @ts-expect-error Fiori Elements runtime injects base
+            this._showChangeTrackingDialog = await this.base.getExtensionAPI().loadFragment({
+                id: DialogFragment.CHANGE_TRACKING.id,
+                name: DialogFragment.CHANGE_TRACKING.name,
+                controller: this,
+            });
+        }
+        this._showChangeTrackingDialog.open();
+    }
+
+    public async closeChangeTracking(): Promise<void> {
+        this._showChangeTrackingDialog.close();
     }
 
     public onBeforeRebindRetrofitItemsTable(oEvent: {

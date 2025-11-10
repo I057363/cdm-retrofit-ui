@@ -11,6 +11,7 @@ Feature: Retrofit Project Detail feature
             | CN Test project 2                       | I19.200      | 100               |
             | Start Retrofit Test Source Project      | II20.300     | 9                 |
             | Regenerate Retrofit Test Source Project | O11.300      | 8                 |
+            | Test Edit not allowed Project           | I18.101      | 6                 |
         When I click the line with title 'CN Test project 1' and target system 'O13.100' from list table in the project list page
         Then I should see the project detail page
         Then I should see the project detail page with header data
@@ -41,6 +42,7 @@ Feature: Retrofit Project Detail feature
             | CN Test project 2                       | I19.200      | 100               |
             | Start Retrofit Test Source Project      | II20.300     | 9                 |
             | Regenerate Retrofit Test Source Project | O11.300      | 8                 |
+            | Test Edit not allowed Project           | I18.101      | 6                 |
         When I click the line with title 'CN Test project 1' and target system 'I19.100' from list table in the project list page
         Then I should see the project detail page
         Then I should see the Default Retrofit Targets Section with data
@@ -59,6 +61,7 @@ Feature: Retrofit Project Detail feature
             | CN Test project 2                       | I19.200      | 100               |
             | Start Retrofit Test Source Project      | II20.300     | 9                 |
             | Regenerate Retrofit Test Source Project | O11.300      | 8                 |
+            | Test Edit not allowed Project           | I18.101      | 6                 |
         When I click the line with title 'Start Retrofit Test Source Project' and target system 'II20.300' from list table in the project list page
         Then I should see the message strip with error message 'Select a default feature and transports to fill out the retrofit targets automatically.'
 
@@ -116,6 +119,7 @@ Feature: Retrofit Project Detail feature
             | CN Test project 2                       | I19.200      | 100               |
             | Start Retrofit Test Source Project      | II20.300     | 9                 |
             | Regenerate Retrofit Test Source Project | O11.300      | 8                 |
+            | Test Edit not allowed Project           | I18.101      | 6                 |
         When I click the line with title 'CN Test project 1' and target system 'O13.100' from list table in the project list page
         Then I should see the project detail page
         When I reset columns settings
@@ -158,6 +162,7 @@ Feature: Retrofit Project Detail feature
             | CN Test project 2                       | I19.200      | 100               |
             | Start Retrofit Test Source Project      | II20.300     | 9                 |
             | Regenerate Retrofit Test Source Project | O11.300      | 8                 |
+            | Test Edit not allowed Project           | I18.101      | 6                 |
         When I click the line with title 'CN Test project 1' and target system 'O13.100' from list table in the project list page
         Then I should see the project detail page
         When I search 'Workbench' in the Items table
@@ -184,6 +189,7 @@ Feature: Retrofit Project Detail feature
             | CN Test project 2                       | I19.200      | 100               |
             | Start Retrofit Test Source Project      | II20.300     | 9                 |
             | Regenerate Retrofit Test Source Project | O11.300      | 8                 |
+            | Test Edit not allowed Project           | I18.101      | 6                 |
         When I click the line '3' from list table in the project list page
         Then I should see the project detail page
         Then I should see the Items table with '20' lines
@@ -198,6 +204,7 @@ Feature: Retrofit Project Detail feature
             | CN Test project 2                       | I19.200      | 100               |
             | Start Retrofit Test Source Project      | II20.300     | 9                 |
             | Regenerate Retrofit Test Source Project | O11.300      | 8                 |
+            | Test Edit not allowed Project           | I18.101      | 6                 |
         When I click the line with title 'CN Test project 1' and target system 'O13.100' from list table in the project list page
         Then I should see the project detail page
         When I click create button
@@ -214,6 +221,7 @@ Feature: Retrofit Project Detail feature
             | CN Test project 2                       | I19.200      | 100               |
             | Start Retrofit Test Source Project      | II20.300     | 9                 |
             | Regenerate Retrofit Test Source Project | O11.300      | 8                 |
+            | Test Edit not allowed Project           | I18.101      | 6                 |
         When I click the line with title 'CN Test project 1' and target system 'O13.100' from list table in the project list page
         Then I should see the project detail page
         When I click create button
@@ -230,6 +238,7 @@ Feature: Retrofit Project Detail feature
             | CN Test project 2                       | I19.200      | 100               |
             | Start Retrofit Test Source Project      | II20.300     | 9                 |
             | Regenerate Retrofit Test Source Project | O11.300      | 8                 |
+            | Test Edit not allowed Project           | I18.101      | 6                 |
         And I click the line '3' from list table in the project list page
         Then I should see the project detail page
         When I click create button
@@ -246,6 +255,7 @@ Feature: Retrofit Project Detail feature
             | CN Test project 2                       | I19.200      | 100               |
             | Start Retrofit Test Source Project      | II20.300     | 9                 |
             | Regenerate Retrofit Test Source Project | O11.300      | 8                 |
+            | Test Edit not allowed Project           | I18.101      | 6                 |
         When I click the line with title 'Start Retrofit Test Source Project' and target system 'II20.300' from list table in the project list page
         Then I should see the project detail page
         When I select the line '1' from Items table in the project detail page
@@ -282,6 +292,7 @@ Feature: Retrofit Project Detail feature
             | CN Test project 2                       | I19.200      | 100               |
             | Start Retrofit Test Source Project      | II20.300     | 9                 |
             | Regenerate Retrofit Test Source Project | O11.300      | 8                 |
+            | Test Edit not allowed Project           | I18.101      | 6                 |
         When I click the line with title 'Regenerate Retrofit Test Source Project' and target system 'O11.300' from list table in the project list page
         Then I should see the project detail page
         When I select the line '1' from Items table in the project detail page
@@ -373,3 +384,45 @@ Feature: Retrofit Project Detail feature
             | Edit             | Nov 5, 2025, 1:50:13 PM | test@sap.com | Retrofit Item     | SRC0000024       | Target Transport                     | MW5K925512           | MW5K925511       |
             | Edit             | Nov 5, 2025, 1:50:12 PM | test@sap.com | Retrofit Item     | SRC0000024       | Status                               | Manually Retrofitted | Open             |
 
+
+    @CALMBUILDPRODUCTBACKLOG-83661
+    Scenario: Check content switch and filter of retrofit head data
+        Given I open the application
+        Then I should see the project list page with the table contents
+            | projectName                             | targetTenant | openRetrofitCount |
+            | CN Test project 1                       | O13.100      | 10                |
+            | CN Test project 1                       | I19.100      | 5                 |
+            | CN Test project 2                       | I19.200      | 100               |
+            | Start Retrofit Test Source Project      | II20.300     | 9                 |
+            | Regenerate Retrofit Test Source Project | O11.300      | 8                 |
+            | Test Edit not allowed Project           | I18.101      | 6                 |
+        When I click the line with title 'CN Test project 1' and target system 'I19.100' from list table in the project list page
+        Then I should see the project detail page
+        Then I should see three Segmented Buttons with counts in the retrofit head data section
+            | All (3)             |
+            | To Be Processed (3) |
+            | Finished (0)        |
+        When I click the Button 'To Be Processed (3)'
+        Then I should see the Items table with data
+            | sourceTransportId | sourceTransportFeatureTitle    | targetTransportId | targetTransportFeatureTitle    | category  | sequenceDependency | status           |
+            | SRC0000024        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Manual    |                    | Open             |
+            | SRC0000025        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic | SRC0000024         | Open             |
+            | SRC0000026        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Manual    |                    | Retrofit Started |
+            | SRC0000026        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic |                    | Retrofit Started |
+        When I click the Button 'Finished (0)'
+        Then I should see the Items table with '0' lines
+        When I click the Button 'All (3)'
+        And I filter retrofit status 'Open'
+        And I confirm filter retrofit status
+        Then I should see the Items table with '2' lines
+        Then I should see the Items table with data
+            | sourceTransportId | sourceTransportFeatureTitle    | targetTransportId | targetTransportFeatureTitle    | category  | sequenceDependency | status |
+            | SRC0000024        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Manual    |                    | Open   |
+            | SRC0000025        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic | SRC0000024         | Open   |
+        When I clear filter retrofit status
+        Then I should see the Items table with data
+            | sourceTransportId | sourceTransportFeatureTitle    | targetTransportId | targetTransportFeatureTitle    | category  | sequenceDependency | status           |
+            | SRC0000024        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Manual    |                    | Open             |
+            | SRC0000025        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic | SRC0000024         | Open             |
+            | SRC0000026        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Manual    |                    | Retrofit Started |
+            | SRC0000026        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic |                    | Retrofit Started |

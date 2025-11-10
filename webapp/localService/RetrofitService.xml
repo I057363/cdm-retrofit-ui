@@ -31,6 +31,7 @@
       <EntityContainer Name="EntityContainer">
         <EntitySet Name="RetrofitProjects" EntityType="RetrofitService.RetrofitProjects">
           <NavigationPropertyBinding Path="toRetrofitHeadData" Target="RetrofitHeadData"/>
+          <NavigationPropertyBinding Path="toChanges" Target="RetrofitProjectChanges"/>
           <NavigationPropertyBinding Path="SiblingEntity" Target="RetrofitProjects"/>
         </EntitySet>
         <EntitySet Name="TargetTenants" EntityType="RetrofitService.TargetTenants"/>
@@ -39,6 +40,7 @@
           <NavigationPropertyBinding Path="toTargetTransport" Target="TargetTransportsValueHelp"/>
           <NavigationPropertyBinding Path="toRetrofitObjects" Target="RetrofitObjects"/>
           <NavigationPropertyBinding Path="toSequenceDependencies" Target="VRetrofitHeadDataWithSequenceDependencies"/>
+          <NavigationPropertyBinding Path="changes" Target="RetrofitHeadData_changes"/>
           <NavigationPropertyBinding Path="SiblingEntity" Target="RetrofitHeadData"/>
         </EntitySet>
         <EntitySet Name="FeaturesValueHelp" EntityType="RetrofitService.FeaturesValueHelp"/>
@@ -62,8 +64,38 @@
         </EntitySet>
         <EntitySet Name="ObjectImplementationStatusValueHelp" EntityType="RetrofitService.ObjectImplementationStatusValueHelp"/>
         <EntitySet Name="RetrofitStatusValueHelp" EntityType="RetrofitService.RetrofitStatusValueHelp"/>
+        <EntitySet Name="DefaultFeatureChanges" EntityType="RetrofitService.DefaultFeatureChanges">
+          <NavigationPropertyBinding Path="change" Target="Changes"/>
+        </EntitySet>
+        <EntitySet Name="DefaultTransportChanges" EntityType="RetrofitService.DefaultTransportChanges">
+          <NavigationPropertyBinding Path="change" Target="Changes"/>
+        </EntitySet>
+        <EntitySet Name="RetrofitHeadDataChanges" EntityType="RetrofitService.RetrofitHeadDataChanges">
+          <NavigationPropertyBinding Path="change" Target="Changes"/>
+        </EntitySet>
+        <EntitySet Name="RetrofitProjectChanges" EntityType="RetrofitService.RetrofitProjectChanges">
+          <NavigationPropertyBinding Path="change" Target="Changes"/>
+        </EntitySet>
         <EntitySet Name="VRetrofitHeadDataWithSequenceDependencies" EntityType="RetrofitService.VRetrofitHeadDataWithSequenceDependencies"/>
         <EntitySet Name="VRetrofitObjectsWithSequenceDependencies" EntityType="RetrofitService.VRetrofitObjectsWithSequenceDependencies"/>
+        <EntitySet Name="Changes" EntityType="RetrofitService.Changes">
+          <NavigationPropertyBinding Path="toCustomEntityText" Target="ChangeTrackingEntities"/>
+          <NavigationPropertyBinding Path="toCustomEntityFieldText" Target="ChangeTrackingFields"/>
+        </EntitySet>
+        <EntitySet Name="ChangeTrackingEntities" EntityType="RetrofitService.ChangeTrackingEntities">
+          <NavigationPropertyBinding Path="texts" Target="ChangeTrackingEntities_texts"/>
+          <NavigationPropertyBinding Path="localized" Target="ChangeTrackingEntities_texts"/>
+        </EntitySet>
+        <EntitySet Name="ChangeTrackingFields" EntityType="RetrofitService.ChangeTrackingFields">
+          <NavigationPropertyBinding Path="texts" Target="ChangeTrackingFields_texts"/>
+          <NavigationPropertyBinding Path="localized" Target="ChangeTrackingFields_texts"/>
+        </EntitySet>
+        <EntitySet Name="RetrofitHeadData_changes" EntityType="RetrofitService.RetrofitHeadData_changes">
+          <NavigationPropertyBinding Path="up_" Target="RetrofitHeadData"/>
+          <NavigationPropertyBinding Path="change" Target="Changes"/>
+        </EntitySet>
+        <EntitySet Name="ChangeTrackingEntities_texts" EntityType="RetrofitService.ChangeTrackingEntities_texts"/>
+        <EntitySet Name="ChangeTrackingFields_texts" EntityType="RetrofitService.ChangeTrackingFields_texts"/>
       </EntityContainer>
       <EntityType Name="RetrofitProjects">
         <Key>
@@ -92,6 +124,7 @@
         <Property Name="defaultCustomizingCreationErrorMessage" Type="Edm.String"/>
         <Property Name="defaultCustomizingTransportStatus" Type="Edm.String"/>
         <Property Name="isEditAllowed" Type="Edm.Boolean"/>
+        <NavigationProperty Name="toChanges" Type="Collection(RetrofitService.RetrofitProjectChanges)"/>
         <Property Name="IsActiveEntity" Type="Edm.Boolean" Nullable="false" DefaultValue="true"/>
         <Property Name="HasActiveEntity" Type="Edm.Boolean" Nullable="false" DefaultValue="false"/>
         <Property Name="HasDraftEntity" Type="Edm.Boolean" Nullable="false" DefaultValue="false"/>
@@ -133,6 +166,9 @@
           <OnDelete Action="Cascade"/>
         </NavigationProperty>
         <NavigationProperty Name="toSequenceDependencies" Type="Collection(RetrofitService.VRetrofitHeadDataWithSequenceDependencies)"/>
+        <NavigationProperty Name="changes" Type="Collection(RetrofitService.RetrofitHeadData_changes)" Partner="up_">
+          <OnDelete Action="Cascade"/>
+        </NavigationProperty>
         <Property Name="sourceTransportType" Type="Edm.String"/>
         <Property Name="sourceTransportDescription" Type="Edm.String"/>
         <Property Name="sourceTransportFeatureId" Type="Edm.Guid"/>
@@ -147,6 +183,7 @@
         <Property Name="sequenceDependency" Type="Edm.String"/>
         <Property Name="isOpenAutoObjectExist" Type="Edm.Boolean"/>
         <Property Name="isSequenceDependencyExist" Type="Edm.Boolean"/>
+        <Property Name="isEditAllowed" Type="Edm.Boolean"/>
         <Property Name="retrofitStatusText" Type="Edm.String"/>
         <Property Name="IsActiveEntity" Type="Edm.Boolean" Nullable="false" DefaultValue="true"/>
         <Property Name="HasActiveEntity" Type="Edm.Boolean" Nullable="false" DefaultValue="false"/>
@@ -320,6 +357,58 @@
         <Property Name="status" Type="Edm.String" Nullable="false"/>
         <Property Name="retrofitStatusText" Type="Edm.String"/>
       </EntityType>
+      <EntityType Name="DefaultFeatureChanges">
+        <Key>
+          <PropertyRef Name="projectId"/>
+          <PropertyRef Name="targetTenant"/>
+          <PropertyRef Name="change_ID"/>
+        </Key>
+        <Property Name="projectId" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="targetTenant" Type="Edm.String" Nullable="false"/>
+        <NavigationProperty Name="change" Type="RetrofitService.Changes">
+          <ReferentialConstraint Property="change_ID" ReferencedProperty="ID"/>
+        </NavigationProperty>
+        <Property Name="change_ID" Type="Edm.Guid" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="DefaultTransportChanges">
+        <Key>
+          <PropertyRef Name="projectId"/>
+          <PropertyRef Name="targetTenant"/>
+          <PropertyRef Name="change_ID"/>
+        </Key>
+        <Property Name="projectId" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="targetTenant" Type="Edm.String" Nullable="false"/>
+        <NavigationProperty Name="change" Type="RetrofitService.Changes">
+          <ReferentialConstraint Property="change_ID" ReferencedProperty="ID"/>
+        </NavigationProperty>
+        <Property Name="change_ID" Type="Edm.Guid" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="RetrofitHeadDataChanges">
+        <Key>
+          <PropertyRef Name="projectId"/>
+          <PropertyRef Name="targetTenant"/>
+          <PropertyRef Name="change_ID"/>
+        </Key>
+        <Property Name="projectId" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="targetTenant" Type="Edm.String" Nullable="false"/>
+        <NavigationProperty Name="change" Type="RetrofitService.Changes">
+          <ReferentialConstraint Property="change_ID" ReferencedProperty="ID"/>
+        </NavigationProperty>
+        <Property Name="change_ID" Type="Edm.Guid" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="RetrofitProjectChanges">
+        <Key>
+          <PropertyRef Name="projectId"/>
+          <PropertyRef Name="targetTenant"/>
+          <PropertyRef Name="change_ID"/>
+        </Key>
+        <Property Name="projectId" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="targetTenant" Type="Edm.String" Nullable="false"/>
+        <NavigationProperty Name="change" Type="RetrofitService.Changes">
+          <ReferentialConstraint Property="change_ID" ReferencedProperty="ID"/>
+        </NavigationProperty>
+        <Property Name="change_ID" Type="Edm.Guid" Nullable="false"/>
+      </EntityType>
       <EntityType Name="VRetrofitHeadDataWithSequenceDependencies">
         <Key>
           <PropertyRef Name="sourceTransportId"/>
@@ -345,6 +434,65 @@
         <Property Name="targetTenant" Type="Edm.String"/>
         <Property Name="predecessorTransportReleasedTime" Type="Edm.DateTimeOffset" Precision="7"/>
       </EntityType>
+      <EntityType Name="Changes">
+        <Key>
+          <PropertyRef Name="ID"/>
+        </Key>
+        <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+        <Property Name="changeLogID" Type="Edm.Guid"/>
+        <Property Name="rootEntity" Type="Edm.String"/>
+        <Property Name="rootIdentifier" Type="Edm.String"/>
+        <Property Name="attribute" Type="Edm.String"/>
+        <Property Name="valueChangedFrom" Type="Edm.String" MaxLength="5000"/>
+        <Property Name="valueChangedTo" Type="Edm.String" MaxLength="5000"/>
+        <Property Name="valueDataType" Type="Edm.String"/>
+        <Property Name="targetIdentifier" Type="Edm.String"/>
+        <Property Name="targetEntity" Type="Edm.String"/>
+        <Property Name="path" Type="Edm.String" MaxLength="5000"/>
+        <Property Name="modification" Type="Edm.String"/>
+        <Property Name="modificationText" Type="Edm.String"/>
+        <Property Name="attributeText" Type="Edm.String"/>
+        <Property Name="targetEntityText" Type="Edm.String"/>
+        <Property Name="rootEntityText" Type="Edm.String"/>
+        <NavigationProperty Name="toCustomEntityText" Type="RetrofitService.ChangeTrackingEntities">
+          <ReferentialConstraint Property="targetEntity" ReferencedProperty="entityName"/>
+        </NavigationProperty>
+        <NavigationProperty Name="toCustomEntityFieldText" Type="RetrofitService.ChangeTrackingFields">
+          <ReferentialConstraint Property="targetEntity" ReferencedProperty="entityName"/>
+          <ReferentialConstraint Property="attribute" ReferencedProperty="fieldName"/>
+        </NavigationProperty>
+      </EntityType>
+      <EntityType Name="ChangeTrackingEntities">
+        <Key>
+          <PropertyRef Name="entityName"/>
+        </Key>
+        <Property Name="entityName" Type="Edm.String" Nullable="false"/>
+        <Property Name="entityText" Type="Edm.String"/>
+        <NavigationProperty Name="texts" Type="Collection(RetrofitService.ChangeTrackingEntities_texts)">
+          <OnDelete Action="Cascade"/>
+        </NavigationProperty>
+        <NavigationProperty Name="localized" Type="RetrofitService.ChangeTrackingEntities_texts">
+          <ReferentialConstraint Property="entityName" ReferencedProperty="entityName"/>
+        </NavigationProperty>
+      </EntityType>
+      <EntityType Name="ChangeTrackingFields">
+        <Key>
+          <PropertyRef Name="entityName"/>
+          <PropertyRef Name="fieldName"/>
+        </Key>
+        <Property Name="entityName" Type="Edm.String" Nullable="false"/>
+        <Property Name="fieldName" Type="Edm.String" Nullable="false"/>
+        <Property Name="fieldText" Type="Edm.String"/>
+        <NavigationProperty Name="texts" Type="Collection(RetrofitService.ChangeTrackingFields_texts)">
+          <OnDelete Action="Cascade"/>
+        </NavigationProperty>
+        <NavigationProperty Name="localized" Type="RetrofitService.ChangeTrackingFields_texts">
+          <ReferentialConstraint Property="entityName" ReferencedProperty="entityName"/>
+          <ReferentialConstraint Property="fieldName" ReferencedProperty="fieldName"/>
+        </NavigationProperty>
+      </EntityType>
       <EntityType Name="DraftAdministrativeData">
         <Key>
           <PropertyRef Name="DraftUUID"/>
@@ -357,6 +505,40 @@
         <Property Name="LastChangedByUser" Type="Edm.String" MaxLength="256"/>
         <Property Name="InProcessByUser" Type="Edm.String" MaxLength="256"/>
         <Property Name="DraftIsProcessedByMe" Type="Edm.Boolean"/>
+      </EntityType>
+      <EntityType Name="RetrofitHeadData_changes">
+        <Key>
+          <PropertyRef Name="up__sourceTransportId"/>
+          <PropertyRef Name="change_ID"/>
+        </Key>
+        <NavigationProperty Name="up_" Type="RetrofitService.RetrofitHeadData" Nullable="false" Partner="changes">
+          <ReferentialConstraint Property="up__sourceTransportId" ReferencedProperty="sourceTransportId"/>
+        </NavigationProperty>
+        <Property Name="up__sourceTransportId" Type="Edm.String" Nullable="false"/>
+        <NavigationProperty Name="change" Type="RetrofitService.Changes">
+          <ReferentialConstraint Property="change_ID" ReferencedProperty="ID"/>
+        </NavigationProperty>
+        <Property Name="change_ID" Type="Edm.Guid" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="ChangeTrackingEntities_texts">
+        <Key>
+          <PropertyRef Name="locale"/>
+          <PropertyRef Name="entityName"/>
+        </Key>
+        <Property Name="locale" Type="Edm.String" MaxLength="14" Nullable="false"/>
+        <Property Name="entityName" Type="Edm.String" Nullable="false"/>
+        <Property Name="entityText" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="ChangeTrackingFields_texts">
+        <Key>
+          <PropertyRef Name="locale"/>
+          <PropertyRef Name="entityName"/>
+          <PropertyRef Name="fieldName"/>
+        </Key>
+        <Property Name="locale" Type="Edm.String" MaxLength="14" Nullable="false"/>
+        <Property Name="entityName" Type="Edm.String" Nullable="false"/>
+        <Property Name="fieldName" Type="Edm.String" Nullable="false"/>
+        <Property Name="fieldText" Type="Edm.String"/>
       </EntityType>
       <ComplexType Name="DRAFT_DraftAdministrativeData_DraftMessage">
         <Property Name="code" Type="Edm.String"/>
@@ -451,6 +633,12 @@
               <PropertyValue Property="Target" AnnotationPath="toRetrofitHeadData/@UI.PresentationVariant"/>
             </Record>
           </Collection>
+        </Annotation>
+        <Annotation Term="UI.UpdateHidden">
+          <Eq>
+            <Path>isEditAllowed</Path>
+            <Bool>false</Bool>
+          </Eq>
         </Annotation>
         <Annotation Term="UI.FieldGroup" Qualifier="DefaultFeatureGroup">
           <Record Type="UI.FieldGroupType">
@@ -652,6 +840,12 @@
           <Record Type="Capabilities.DeleteRestrictionsType">
             <PropertyValue Property="Deletable" Bool="false"/>
           </Record>
+        </Annotation>
+        <Annotation Term="UI.UpdateHidden">
+          <Eq>
+            <Path>isEditAllowed</Path>
+            <Bool>false</Bool>
+          </Eq>
         </Annotation>
         <Annotation Term="UI.PresentationVariant">
           <Record Type="UI.PresentationVariantType">
@@ -1071,6 +1265,7 @@
                 <PropertyPath>toRetrofitObjects/objectCategory</PropertyPath>
                 <PropertyPath>toRetrofitObjects/implementationStatus</PropertyPath>
                 <PropertyPath>sourceProjectId</PropertyPath>
+                <PropertyPath>isEditAllowed</PropertyPath>
               </Collection>
             </PropertyValue>
             <PropertyValue Property="Visualizations">
@@ -1207,13 +1402,29 @@
               <PropertyValue Property="Value" Path="isSequenceDependencyExist"/>
               <Annotation Term="UI.Hidden" Bool="true"/>
             </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="isEditAllowed"/>
+              <Annotation Term="UI.Hidden" Bool="true"/>
+            </Record>
             <Record Type="UI.DataFieldForAction">
               <PropertyValue Property="Action" String="RetrofitService.startRetrofit"/>
               <PropertyValue Property="Label" String="Start Retrofit"/>
+              <Annotation Term="UI.Hidden">
+                <Eq>
+                  <Path>isEditAllowed</Path>
+                  <Bool>false</Bool>
+                </Eq>
+              </Annotation>
             </Record>
             <Record Type="UI.DataFieldForAction">
               <PropertyValue Property="Action" String="RetrofitService.regenerateRetrofit"/>
               <PropertyValue Property="Label" String="Regenerate Retrofit"/>
+              <Annotation Term="UI.Hidden">
+                <Eq>
+                  <Path>isEditAllowed</Path>
+                  <Bool>false</Bool>
+                </Eq>
+              </Annotation>
             </Record>
             <Record Type="UI.DataField">
               <PropertyValue Property="Value" Path="targetTransportStatus"/>
@@ -1360,6 +1571,7 @@
                 <PropertyPath>toRetrofitObjects/objectCategory</PropertyPath>
                 <PropertyPath>toRetrofitObjects/implementationStatus</PropertyPath>
                 <PropertyPath>sourceProjectId</PropertyPath>
+                <PropertyPath>isEditAllowed</PropertyPath>
               </Collection>
             </PropertyValue>
             <PropertyValue Property="Visualizations">
@@ -1686,6 +1898,9 @@
         <Annotation Term="Core.Computed" Bool="true"/>
       </Annotations>
       <Annotations Target="RetrofitService.RetrofitHeadData/isSequenceDependencyExist">
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="RetrofitService.RetrofitHeadData/isEditAllowed">
         <Annotation Term="Core.Computed" Bool="true"/>
       </Annotations>
       <Annotations Target="RetrofitService.RetrofitHeadData/retrofitStatusText">
@@ -2991,11 +3206,914 @@
         </Annotation>
         <Annotation Term="Common.Label" String="Status"/>
       </Annotations>
+      <Annotations Target="RetrofitService.DefaultFeatureChanges">
+        <Annotation Term="UI.PresentationVariant">
+          <Record Type="UI.PresentationVariantType">
+            <PropertyValue Property="Visualizations">
+              <Collection>
+                <AnnotationPath>@UI.LineItem</AnnotationPath>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="RequestAtLeast">
+              <Collection>
+                <PropertyPath>change/targetEntity</PropertyPath>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="SortOrder">
+              <Collection>
+                <Record Type="Common.SortOrderType">
+                  <PropertyValue Property="Property" PropertyPath="change/createdAt"/>
+                  <PropertyValue Property="Descending" Bool="true"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.LineItem">
+          <Collection>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="change/modification"/>
+              <Annotation Term="HTML5.CssDefaults">
+                <Record Type="HTML5.CssDefaultsType">
+                  <PropertyValue Property="width" String="9%"/>
+                </Record>
+              </Annotation>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="change/createdAt"/>
+              <Annotation Term="HTML5.CssDefaults">
+                <Record Type="HTML5.CssDefaultsType">
+                  <PropertyValue Property="width" String="12%"/>
+                </Record>
+              </Annotation>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/Low"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="change/createdBy"/>
+              <Annotation Term="HTML5.CssDefaults">
+                <Record Type="HTML5.CssDefaultsType">
+                  <PropertyValue Property="width" String="9%"/>
+                </Record>
+              </Annotation>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="change/targetEntity"/>
+              <Annotation Term="HTML5.CssDefaults">
+                <Record Type="HTML5.CssDefaultsType">
+                  <PropertyValue Property="width" String="11%"/>
+                </Record>
+              </Annotation>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="change/targetIdentifier"/>
+              <Annotation Term="HTML5.CssDefaults">
+                <Record Type="HTML5.CssDefaultsType">
+                  <PropertyValue Property="width" String="14%"/>
+                </Record>
+              </Annotation>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/Medium"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="change/attribute"/>
+              <Annotation Term="HTML5.CssDefaults">
+                <Record Type="HTML5.CssDefaultsType">
+                  <PropertyValue Property="width" String="9%"/>
+                </Record>
+              </Annotation>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="change/valueChangedTo"/>
+              <Annotation Term="HTML5.CssDefaults">
+                <Record Type="HTML5.CssDefaultsType">
+                  <PropertyValue Property="width" String="11%"/>
+                </Record>
+              </Annotation>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="change/valueChangedFrom"/>
+              <Annotation Term="HTML5.CssDefaults">
+                <Record Type="HTML5.CssDefaultsType">
+                  <PropertyValue Property="width" String="11%"/>
+                </Record>
+              </Annotation>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/Medium"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="change/rootIdentifier"/>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/Low"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="change/rootEntity"/>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/Low"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="change/path"/>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/Low"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="change/valueDataType"/>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/Low"/>
+            </Record>
+          </Collection>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="RetrofitService.EntityContainer/DefaultFeatureChanges">
+        <Annotation Term="UI.PresentationVariant">
+          <Record Type="UI.PresentationVariantType">
+            <PropertyValue Property="Visualizations">
+              <Collection>
+                <AnnotationPath>@UI.LineItem</AnnotationPath>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="RequestAtLeast">
+              <Collection>
+                <PropertyPath>change/targetEntity</PropertyPath>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="SortOrder">
+              <Collection>
+                <Record Type="Common.SortOrderType">
+                  <PropertyValue Property="Property" PropertyPath="change/createdAt"/>
+                  <PropertyValue Property="Descending" Bool="true"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="Capabilities.DeleteRestrictions">
+          <Record Type="Capabilities.DeleteRestrictionsType">
+            <PropertyValue Property="Deletable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Capabilities.InsertRestrictions">
+          <Record Type="Capabilities.InsertRestrictionsType">
+            <PropertyValue Property="Insertable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Capabilities.UpdateRestrictions">
+          <Record Type="Capabilities.UpdateRestrictionsType">
+            <PropertyValue Property="Updatable" Bool="false"/>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="RetrofitService.DefaultFeatureChanges/projectId">
+        <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+      </Annotations>
+      <Annotations Target="RetrofitService.DefaultFeatureChanges/change">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+        <Annotation Term="Common.Label" String="Change ID"/>
+      </Annotations>
+      <Annotations Target="RetrofitService.DefaultFeatureChanges/change_ID">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+        <Annotation Term="Common.Label" String="Change ID"/>
+      </Annotations>
+      <Annotations Target="RetrofitService.DefaultTransportChanges">
+        <Annotation Term="UI.PresentationVariant">
+          <Record Type="UI.PresentationVariantType">
+            <PropertyValue Property="Visualizations">
+              <Collection>
+                <AnnotationPath>@UI.LineItem</AnnotationPath>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="RequestAtLeast">
+              <Collection>
+                <PropertyPath>change/targetEntity</PropertyPath>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="SortOrder">
+              <Collection>
+                <Record Type="Common.SortOrderType">
+                  <PropertyValue Property="Property" PropertyPath="change/createdAt"/>
+                  <PropertyValue Property="Descending" Bool="true"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.LineItem">
+          <Collection>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="change/modification"/>
+              <Annotation Term="HTML5.CssDefaults">
+                <Record Type="HTML5.CssDefaultsType">
+                  <PropertyValue Property="width" String="9%"/>
+                </Record>
+              </Annotation>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="change/createdAt"/>
+              <Annotation Term="HTML5.CssDefaults">
+                <Record Type="HTML5.CssDefaultsType">
+                  <PropertyValue Property="width" String="12%"/>
+                </Record>
+              </Annotation>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/Low"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="change/createdBy"/>
+              <Annotation Term="HTML5.CssDefaults">
+                <Record Type="HTML5.CssDefaultsType">
+                  <PropertyValue Property="width" String="9%"/>
+                </Record>
+              </Annotation>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="change/targetEntity"/>
+              <Annotation Term="HTML5.CssDefaults">
+                <Record Type="HTML5.CssDefaultsType">
+                  <PropertyValue Property="width" String="11%"/>
+                </Record>
+              </Annotation>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="change/targetIdentifier"/>
+              <Annotation Term="HTML5.CssDefaults">
+                <Record Type="HTML5.CssDefaultsType">
+                  <PropertyValue Property="width" String="14%"/>
+                </Record>
+              </Annotation>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/Medium"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="change/attribute"/>
+              <Annotation Term="HTML5.CssDefaults">
+                <Record Type="HTML5.CssDefaultsType">
+                  <PropertyValue Property="width" String="9%"/>
+                </Record>
+              </Annotation>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="change/valueChangedTo"/>
+              <Annotation Term="HTML5.CssDefaults">
+                <Record Type="HTML5.CssDefaultsType">
+                  <PropertyValue Property="width" String="11%"/>
+                </Record>
+              </Annotation>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="change/valueChangedFrom"/>
+              <Annotation Term="HTML5.CssDefaults">
+                <Record Type="HTML5.CssDefaultsType">
+                  <PropertyValue Property="width" String="11%"/>
+                </Record>
+              </Annotation>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/Medium"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="change/rootIdentifier"/>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/Low"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="change/rootEntity"/>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/Low"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="change/path"/>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/Low"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="change/valueDataType"/>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/Low"/>
+            </Record>
+          </Collection>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="RetrofitService.EntityContainer/DefaultTransportChanges">
+        <Annotation Term="UI.PresentationVariant">
+          <Record Type="UI.PresentationVariantType">
+            <PropertyValue Property="Visualizations">
+              <Collection>
+                <AnnotationPath>@UI.LineItem</AnnotationPath>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="RequestAtLeast">
+              <Collection>
+                <PropertyPath>change/targetEntity</PropertyPath>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="SortOrder">
+              <Collection>
+                <Record Type="Common.SortOrderType">
+                  <PropertyValue Property="Property" PropertyPath="change/createdAt"/>
+                  <PropertyValue Property="Descending" Bool="true"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="Capabilities.DeleteRestrictions">
+          <Record Type="Capabilities.DeleteRestrictionsType">
+            <PropertyValue Property="Deletable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Capabilities.InsertRestrictions">
+          <Record Type="Capabilities.InsertRestrictionsType">
+            <PropertyValue Property="Insertable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Capabilities.UpdateRestrictions">
+          <Record Type="Capabilities.UpdateRestrictionsType">
+            <PropertyValue Property="Updatable" Bool="false"/>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="RetrofitService.DefaultTransportChanges/projectId">
+        <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+      </Annotations>
+      <Annotations Target="RetrofitService.DefaultTransportChanges/change">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+        <Annotation Term="Common.Label" String="Change ID"/>
+      </Annotations>
+      <Annotations Target="RetrofitService.DefaultTransportChanges/change_ID">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+        <Annotation Term="Common.Label" String="Change ID"/>
+      </Annotations>
+      <Annotations Target="RetrofitService.RetrofitHeadDataChanges">
+        <Annotation Term="UI.PresentationVariant">
+          <Record Type="UI.PresentationVariantType">
+            <PropertyValue Property="Visualizations">
+              <Collection>
+                <AnnotationPath>@UI.LineItem</AnnotationPath>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="RequestAtLeast">
+              <Collection>
+                <PropertyPath>change/targetEntity</PropertyPath>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="SortOrder">
+              <Collection>
+                <Record Type="Common.SortOrderType">
+                  <PropertyValue Property="Property" PropertyPath="change/createdAt"/>
+                  <PropertyValue Property="Descending" Bool="true"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.LineItem">
+          <Collection>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="change/modification"/>
+              <Annotation Term="HTML5.CssDefaults">
+                <Record Type="HTML5.CssDefaultsType">
+                  <PropertyValue Property="width" String="9%"/>
+                </Record>
+              </Annotation>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="change/createdAt"/>
+              <Annotation Term="HTML5.CssDefaults">
+                <Record Type="HTML5.CssDefaultsType">
+                  <PropertyValue Property="width" String="12%"/>
+                </Record>
+              </Annotation>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/Low"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="change/createdBy"/>
+              <Annotation Term="HTML5.CssDefaults">
+                <Record Type="HTML5.CssDefaultsType">
+                  <PropertyValue Property="width" String="9%"/>
+                </Record>
+              </Annotation>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="change/targetEntity"/>
+              <Annotation Term="HTML5.CssDefaults">
+                <Record Type="HTML5.CssDefaultsType">
+                  <PropertyValue Property="width" String="11%"/>
+                </Record>
+              </Annotation>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="change/targetIdentifier"/>
+              <Annotation Term="HTML5.CssDefaults">
+                <Record Type="HTML5.CssDefaultsType">
+                  <PropertyValue Property="width" String="14%"/>
+                </Record>
+              </Annotation>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/Medium"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="change/attribute"/>
+              <Annotation Term="HTML5.CssDefaults">
+                <Record Type="HTML5.CssDefaultsType">
+                  <PropertyValue Property="width" String="9%"/>
+                </Record>
+              </Annotation>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="change/valueChangedTo"/>
+              <Annotation Term="HTML5.CssDefaults">
+                <Record Type="HTML5.CssDefaultsType">
+                  <PropertyValue Property="width" String="11%"/>
+                </Record>
+              </Annotation>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="change/valueChangedFrom"/>
+              <Annotation Term="HTML5.CssDefaults">
+                <Record Type="HTML5.CssDefaultsType">
+                  <PropertyValue Property="width" String="11%"/>
+                </Record>
+              </Annotation>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/Medium"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="change/rootIdentifier"/>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/Low"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="change/rootEntity"/>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/Low"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="change/path"/>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/Low"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="change/valueDataType"/>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/Low"/>
+            </Record>
+          </Collection>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="RetrofitService.EntityContainer/RetrofitHeadDataChanges">
+        <Annotation Term="UI.PresentationVariant">
+          <Record Type="UI.PresentationVariantType">
+            <PropertyValue Property="Visualizations">
+              <Collection>
+                <AnnotationPath>@UI.LineItem</AnnotationPath>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="RequestAtLeast">
+              <Collection>
+                <PropertyPath>change/targetEntity</PropertyPath>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="SortOrder">
+              <Collection>
+                <Record Type="Common.SortOrderType">
+                  <PropertyValue Property="Property" PropertyPath="change/createdAt"/>
+                  <PropertyValue Property="Descending" Bool="true"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="Capabilities.DeleteRestrictions">
+          <Record Type="Capabilities.DeleteRestrictionsType">
+            <PropertyValue Property="Deletable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Capabilities.InsertRestrictions">
+          <Record Type="Capabilities.InsertRestrictionsType">
+            <PropertyValue Property="Insertable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Capabilities.UpdateRestrictions">
+          <Record Type="Capabilities.UpdateRestrictionsType">
+            <PropertyValue Property="Updatable" Bool="false"/>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="RetrofitService.RetrofitHeadDataChanges/projectId">
+        <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+      </Annotations>
+      <Annotations Target="RetrofitService.RetrofitHeadDataChanges/change">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+        <Annotation Term="Common.Label" String="Change ID"/>
+      </Annotations>
+      <Annotations Target="RetrofitService.RetrofitHeadDataChanges/change_ID">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+        <Annotation Term="Common.Label" String="Change ID"/>
+      </Annotations>
+      <Annotations Target="RetrofitService.RetrofitProjectChanges">
+        <Annotation Term="UI.PresentationVariant">
+          <Record Type="UI.PresentationVariantType">
+            <PropertyValue Property="Visualizations">
+              <Collection>
+                <AnnotationPath>@UI.LineItem</AnnotationPath>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="RequestAtLeast">
+              <Collection>
+                <PropertyPath>change/modification</PropertyPath>
+                <PropertyPath>change/targetEntity</PropertyPath>
+                <PropertyPath>change/attribute</PropertyPath>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="SortOrder">
+              <Collection>
+                <Record Type="Common.SortOrderType">
+                  <PropertyValue Property="Property" PropertyPath="change/createdAt"/>
+                  <PropertyValue Property="Descending" Bool="true"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="GroupBy">
+              <Collection>
+                <PropertyPath>change/createdAt</PropertyPath>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.SelectionFields" Qualifier="ChangeTrackingFilter">
+          <Collection>
+            <PropertyPath>change/targetEntity</PropertyPath>
+            <PropertyPath>change/attribute</PropertyPath>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.LineItem">
+          <Collection>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="change/modification"/>
+              <Annotation Term="HTML5.CssDefaults">
+                <Record Type="HTML5.CssDefaultsType">
+                  <PropertyValue Property="width" String="10%"/>
+                </Record>
+              </Annotation>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="change/createdAt"/>
+              <Annotation Term="HTML5.CssDefaults">
+                <Record Type="HTML5.CssDefaultsType">
+                  <PropertyValue Property="width" String="15%"/>
+                </Record>
+              </Annotation>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="change/createdBy"/>
+              <Annotation Term="HTML5.CssDefaults">
+                <Record Type="HTML5.CssDefaultsType">
+                  <PropertyValue Property="width" String="15%"/>
+                </Record>
+              </Annotation>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="change/targetEntity"/>
+              <Annotation Term="HTML5.CssDefaults">
+                <Record Type="HTML5.CssDefaultsType">
+                  <PropertyValue Property="width" String="10%"/>
+                </Record>
+              </Annotation>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="change/targetIdentifier"/>
+              <Annotation Term="HTML5.CssDefaults">
+                <Record Type="HTML5.CssDefaultsType">
+                  <PropertyValue Property="width" String="10%"/>
+                </Record>
+              </Annotation>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="change/attribute"/>
+              <Annotation Term="HTML5.CssDefaults">
+                <Record Type="HTML5.CssDefaultsType">
+                  <PropertyValue Property="width" String="10%"/>
+                </Record>
+              </Annotation>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="change/valueChangedTo"/>
+              <Annotation Term="HTML5.CssDefaults">
+                <Record Type="HTML5.CssDefaultsType">
+                  <PropertyValue Property="width" String="15%"/>
+                </Record>
+              </Annotation>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="change/valueChangedFrom"/>
+              <Annotation Term="HTML5.CssDefaults">
+                <Record Type="HTML5.CssDefaultsType">
+                  <PropertyValue Property="width" String="15%"/>
+                </Record>
+              </Annotation>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="change/rootIdentifier"/>
+              <Annotation Term="UI.Hidden" Bool="true"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="change/path"/>
+              <Annotation Term="UI.Hidden" Bool="true"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="change/valueDataType"/>
+              <Annotation Term="UI.Hidden" Bool="true"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="projectId"/>
+              <Annotation Term="UI.Hidden" Bool="true"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="targetTenant"/>
+              <Annotation Term="UI.Hidden" Bool="true"/>
+            </Record>
+          </Collection>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="RetrofitService.EntityContainer/RetrofitProjectChanges">
+        <Annotation Term="UI.PresentationVariant">
+          <Record Type="UI.PresentationVariantType">
+            <PropertyValue Property="Visualizations">
+              <Collection>
+                <AnnotationPath>@UI.LineItem</AnnotationPath>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="RequestAtLeast">
+              <Collection>
+                <PropertyPath>change/modification</PropertyPath>
+                <PropertyPath>change/targetEntity</PropertyPath>
+                <PropertyPath>change/attribute</PropertyPath>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="SortOrder">
+              <Collection>
+                <Record Type="Common.SortOrderType">
+                  <PropertyValue Property="Property" PropertyPath="change/createdAt"/>
+                  <PropertyValue Property="Descending" Bool="true"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="GroupBy">
+              <Collection>
+                <PropertyPath>change/createdAt</PropertyPath>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="Capabilities.SortRestrictions">
+          <Record Type="Capabilities.SortRestrictionsType">
+            <PropertyValue Property="NonSortableProperties">
+              <Collection>
+                <PropertyPath>change/modificationText</PropertyPath>
+                <PropertyPath>change/targetEntityText</PropertyPath>
+                <PropertyPath>change/targetIdentifier</PropertyPath>
+                <PropertyPath>change/attributeText</PropertyPath>
+                <PropertyPath>change/valueChangedTo</PropertyPath>
+                <PropertyPath>change/valueChangedFrom</PropertyPath>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="Capabilities.FilterRestrictions">
+          <Record Type="Capabilities.FilterRestrictionsType">
+            <PropertyValue Property="NonFilterableProperties">
+              <Collection>
+                <PropertyPath>change/modificationText</PropertyPath>
+                <PropertyPath>projectId</PropertyPath>
+                <PropertyPath>targetTenant</PropertyPath>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="Capabilities.DeleteRestrictions">
+          <Record Type="Capabilities.DeleteRestrictionsType">
+            <PropertyValue Property="Deletable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Capabilities.InsertRestrictions">
+          <Record Type="Capabilities.InsertRestrictionsType">
+            <PropertyValue Property="Insertable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Capabilities.UpdateRestrictions">
+          <Record Type="Capabilities.UpdateRestrictionsType">
+            <PropertyValue Property="Updatable" Bool="false"/>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="RetrofitService.RetrofitProjectChanges/projectId">
+        <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+      </Annotations>
+      <Annotations Target="RetrofitService.RetrofitProjectChanges/change">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+        <Annotation Term="Common.Label" String="Change ID"/>
+      </Annotations>
+      <Annotations Target="RetrofitService.RetrofitProjectChanges/change_ID">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+        <Annotation Term="Common.Label" String="Change ID"/>
+      </Annotations>
       <Annotations Target="RetrofitService.VRetrofitHeadDataWithSequenceDependencies/sourceProjectId">
         <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
       </Annotations>
       <Annotations Target="RetrofitService.VRetrofitObjectsWithSequenceDependencies/sourceObjectId">
         <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+      </Annotations>
+      <Annotations Target="RetrofitService.Changes">
+        <Annotation Term="Common.Label" String="Change History"/>
+      </Annotations>
+      <Annotations Target="RetrofitService.EntityContainer/Changes">
+        <Annotation Term="Capabilities.DeleteRestrictions">
+          <Record Type="Capabilities.DeleteRestrictionsType">
+            <PropertyValue Property="Deletable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Capabilities.InsertRestrictions">
+          <Record Type="Capabilities.InsertRestrictionsType">
+            <PropertyValue Property="Insertable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Capabilities.UpdateRestrictions">
+          <Record Type="Capabilities.UpdateRestrictionsType">
+            <PropertyValue Property="Updatable" Bool="false"/>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="RetrofitService.Changes/ID">
+        <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+      </Annotations>
+      <Annotations Target="RetrofitService.Changes/createdAt">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Immutable" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Common.Label" String="Changed On"/>
+      </Annotations>
+      <Annotations Target="RetrofitService.Changes/createdBy">
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Immutable" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Core.Description" String="User's unique ID"/>
+        <Annotation Term="Common.Label" String="Changed By"/>
+      </Annotations>
+      <Annotations Target="RetrofitService.Changes/changeLogID">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+        <Annotation Term="Common.Label" String="Change Log ID"/>
+      </Annotations>
+      <Annotations Target="RetrofitService.Changes/rootEntity">
+        <Annotation Term="Common.Text" Path="rootEntityText">
+          <Annotation Term="UI.TextArrangement" EnumMember="UI.TextArrangementType/TextOnly"/>
+        </Annotation>
+        <Annotation Term="Common.Label" String="Parent Entity Type"/>
+      </Annotations>
+      <Annotations Target="RetrofitService.Changes/rootIdentifier">
+        <Annotation Term="Common.Label" String="Parent ID"/>
+      </Annotations>
+      <Annotations Target="RetrofitService.Changes/attribute">
+        <Annotation Term="Common.Text" Path="attributeText">
+          <Annotation Term="UI.TextArrangement" EnumMember="UI.TextArrangementType/TextOnly"/>
+        </Annotation>
+        <Annotation Term="Common.ValueListWithFixedValues" Bool="true"/>
+        <Annotation Term="Common.ValueList">
+          <Record Type="Common.ValueListType">
+            <PropertyValue Property="CollectionPath" String="ChangeTrackingFields"/>
+            <PropertyValue Property="Parameters">
+              <Collection>
+                <Record Type="Common.ValueListParameterInOut">
+                  <PropertyValue Property="LocalDataProperty" PropertyPath="attribute"/>
+                  <PropertyValue Property="ValueListProperty" String="fieldName"/>
+                </Record>
+                <Record Type="Common.ValueListParameterDisplayOnly">
+                  <PropertyValue Property="ValueListProperty" String="fieldText"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="Common.Label" String="Field"/>
+      </Annotations>
+      <Annotations Target="RetrofitService.Changes/valueChangedFrom">
+        <Annotation Term="Common.Label" String="Old Value"/>
+      </Annotations>
+      <Annotations Target="RetrofitService.Changes/valueChangedTo">
+        <Annotation Term="Common.Label" String="New Value"/>
+      </Annotations>
+      <Annotations Target="RetrofitService.Changes/valueDataType">
+        <Annotation Term="Common.Label" String="Value Data Type"/>
+      </Annotations>
+      <Annotations Target="RetrofitService.Changes/targetIdentifier">
+        <Annotation Term="Common.Label" String="ID"/>
+      </Annotations>
+      <Annotations Target="RetrofitService.Changes/targetEntity">
+        <Annotation Term="Common.Text" Path="targetEntityText">
+          <Annotation Term="UI.TextArrangement" EnumMember="UI.TextArrangementType/TextOnly"/>
+        </Annotation>
+        <Annotation Term="Common.ValueListWithFixedValues" Bool="true"/>
+        <Annotation Term="Common.ValueList">
+          <Record Type="Common.ValueListType">
+            <PropertyValue Property="CollectionPath" String="ChangeTrackingEntities"/>
+            <PropertyValue Property="Parameters">
+              <Collection>
+                <Record Type="Common.ValueListParameterInOut">
+                  <PropertyValue Property="LocalDataProperty" PropertyPath="targetEntity"/>
+                  <PropertyValue Property="ValueListProperty" String="entityName"/>
+                </Record>
+                <Record Type="Common.ValueListParameterDisplayOnly">
+                  <PropertyValue Property="ValueListProperty" String="entityText"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="Common.Label" String="Entity"/>
+      </Annotations>
+      <Annotations Target="RetrofitService.Changes/path">
+        <Annotation Term="Common.Label" String="Path"/>
+      </Annotations>
+      <Annotations Target="RetrofitService.Changes/modification">
+        <Annotation Term="Common.Text" Path="modificationText">
+          <Annotation Term="UI.TextArrangement" EnumMember="UI.TextArrangementType/TextOnly"/>
+        </Annotation>
+        <Annotation Term="Common.Label" String="Change Type"/>
+        <Annotation Term="Validation.AllowedValues">
+          <Collection>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="create"/>
+              <PropertyValue Property="Value" String="create"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="update"/>
+              <PropertyValue Property="Value" String="update"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="delete"/>
+              <PropertyValue Property="Value" String="delete"/>
+            </Record>
+          </Collection>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="RetrofitService.Changes/modificationText">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="RetrofitService.Changes/attributeText">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="RetrofitService.Changes/targetEntityText">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="RetrofitService.Changes/rootEntityText">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="RetrofitService.EntityContainer/ChangeTrackingEntities">
+        <Annotation Term="Capabilities.DeleteRestrictions">
+          <Record Type="Capabilities.DeleteRestrictionsType">
+            <PropertyValue Property="Deletable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Capabilities.InsertRestrictions">
+          <Record Type="Capabilities.InsertRestrictionsType">
+            <PropertyValue Property="Insertable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Capabilities.UpdateRestrictions">
+          <Record Type="Capabilities.UpdateRestrictionsType">
+            <PropertyValue Property="Updatable" Bool="false"/>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="RetrofitService.ChangeTrackingEntities/entityName">
+        <Annotation Term="Common.Text" Path="entityText">
+          <Annotation Term="UI.TextArrangement" EnumMember="UI.TextArrangementType/TextOnly"/>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="RetrofitService.EntityContainer/ChangeTrackingFields">
+        <Annotation Term="Capabilities.DeleteRestrictions">
+          <Record Type="Capabilities.DeleteRestrictionsType">
+            <PropertyValue Property="Deletable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Capabilities.InsertRestrictions">
+          <Record Type="Capabilities.InsertRestrictionsType">
+            <PropertyValue Property="Insertable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Capabilities.UpdateRestrictions">
+          <Record Type="Capabilities.UpdateRestrictionsType">
+            <PropertyValue Property="Updatable" Bool="false"/>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="RetrofitService.ChangeTrackingFields/entityName">
+        <Annotation Term="Common.Text" Path="fieldText">
+          <Annotation Term="UI.TextArrangement" EnumMember="UI.TextArrangementType/TextOnly"/>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="RetrofitService.ChangeTrackingFields/fieldName">
+        <Annotation Term="Common.Text" Path="fieldText">
+          <Annotation Term="UI.TextArrangement" EnumMember="UI.TextArrangementType/TextOnly"/>
+        </Annotation>
       </Annotations>
       <Annotations Target="RetrofitService.DraftAdministrativeData">
         <Annotation Term="Common.Label" String="Draft Administrative Data"/>
@@ -3027,6 +4145,190 @@
       <Annotations Target="RetrofitService.DraftAdministrativeData/DraftIsProcessedByMe">
         <Annotation Term="UI.Hidden" Bool="true"/>
         <Annotation Term="Common.Label" String="Draft In Process By Me"/>
+      </Annotations>
+      <Annotations Target="RetrofitService.RetrofitHeadData_changes">
+        <Annotation Term="UI.PresentationVariant">
+          <Record Type="UI.PresentationVariantType">
+            <PropertyValue Property="Visualizations">
+              <Collection>
+                <AnnotationPath>@UI.LineItem</AnnotationPath>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="RequestAtLeast">
+              <Collection>
+                <PropertyPath>change/targetEntity</PropertyPath>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="SortOrder">
+              <Collection>
+                <Record Type="Common.SortOrderType">
+                  <PropertyValue Property="Property" PropertyPath="change/createdAt"/>
+                  <PropertyValue Property="Descending" Bool="true"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.LineItem">
+          <Collection>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="change/modification"/>
+              <Annotation Term="HTML5.CssDefaults">
+                <Record Type="HTML5.CssDefaultsType">
+                  <PropertyValue Property="width" String="9%"/>
+                </Record>
+              </Annotation>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="change/createdAt"/>
+              <Annotation Term="HTML5.CssDefaults">
+                <Record Type="HTML5.CssDefaultsType">
+                  <PropertyValue Property="width" String="12%"/>
+                </Record>
+              </Annotation>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/Low"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="change/createdBy"/>
+              <Annotation Term="HTML5.CssDefaults">
+                <Record Type="HTML5.CssDefaultsType">
+                  <PropertyValue Property="width" String="9%"/>
+                </Record>
+              </Annotation>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="change/targetEntity"/>
+              <Annotation Term="HTML5.CssDefaults">
+                <Record Type="HTML5.CssDefaultsType">
+                  <PropertyValue Property="width" String="11%"/>
+                </Record>
+              </Annotation>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="change/targetIdentifier"/>
+              <Annotation Term="HTML5.CssDefaults">
+                <Record Type="HTML5.CssDefaultsType">
+                  <PropertyValue Property="width" String="14%"/>
+                </Record>
+              </Annotation>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/Medium"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="change/attribute"/>
+              <Annotation Term="HTML5.CssDefaults">
+                <Record Type="HTML5.CssDefaultsType">
+                  <PropertyValue Property="width" String="9%"/>
+                </Record>
+              </Annotation>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="change/valueChangedTo"/>
+              <Annotation Term="HTML5.CssDefaults">
+                <Record Type="HTML5.CssDefaultsType">
+                  <PropertyValue Property="width" String="11%"/>
+                </Record>
+              </Annotation>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="change/valueChangedFrom"/>
+              <Annotation Term="HTML5.CssDefaults">
+                <Record Type="HTML5.CssDefaultsType">
+                  <PropertyValue Property="width" String="11%"/>
+                </Record>
+              </Annotation>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/Medium"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="change/rootIdentifier"/>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/Low"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="change/rootEntity"/>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/Low"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="change/path"/>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/Low"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="change/valueDataType"/>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/Low"/>
+            </Record>
+          </Collection>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="RetrofitService.EntityContainer/RetrofitHeadData_changes">
+        <Annotation Term="UI.PresentationVariant">
+          <Record Type="UI.PresentationVariantType">
+            <PropertyValue Property="Visualizations">
+              <Collection>
+                <AnnotationPath>@UI.LineItem</AnnotationPath>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="RequestAtLeast">
+              <Collection>
+                <PropertyPath>change/targetEntity</PropertyPath>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="SortOrder">
+              <Collection>
+                <Record Type="Common.SortOrderType">
+                  <PropertyValue Property="Property" PropertyPath="change/createdAt"/>
+                  <PropertyValue Property="Descending" Bool="true"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="Capabilities.DeleteRestrictions">
+          <Record Type="Capabilities.DeleteRestrictionsType">
+            <PropertyValue Property="Deletable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Capabilities.InsertRestrictions">
+          <Record Type="Capabilities.InsertRestrictionsType">
+            <PropertyValue Property="Insertable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Capabilities.UpdateRestrictions">
+          <Record Type="Capabilities.UpdateRestrictionsType">
+            <PropertyValue Property="Updatable" Bool="false"/>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="RetrofitService.RetrofitHeadData_changes/change">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+        <Annotation Term="Common.Label" String="Change ID"/>
+      </Annotations>
+      <Annotations Target="RetrofitService.RetrofitHeadData_changes/change_ID">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+        <Annotation Term="Common.Label" String="Change ID"/>
+      </Annotations>
+      <Annotations Target="RetrofitService.ChangeTrackingEntities_texts/locale">
+        <Annotation Term="Common.Label" String="Language Code"/>
+      </Annotations>
+      <Annotations Target="RetrofitService.ChangeTrackingEntities_texts/entityName">
+        <Annotation Term="Common.Text" Path="entityText">
+          <Annotation Term="UI.TextArrangement" EnumMember="UI.TextArrangementType/TextOnly"/>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="RetrofitService.ChangeTrackingFields_texts/locale">
+        <Annotation Term="Common.Label" String="Language Code"/>
+      </Annotations>
+      <Annotations Target="RetrofitService.ChangeTrackingFields_texts/entityName">
+        <Annotation Term="Common.Text" Path="fieldText">
+          <Annotation Term="UI.TextArrangement" EnumMember="UI.TextArrangementType/TextOnly"/>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="RetrofitService.ChangeTrackingFields_texts/fieldName">
+        <Annotation Term="Common.Text" Path="fieldText">
+          <Annotation Term="UI.TextArrangement" EnumMember="UI.TextArrangementType/TextOnly"/>
+        </Annotation>
       </Annotations>
     </Schema>
   </edmx:DataServices>

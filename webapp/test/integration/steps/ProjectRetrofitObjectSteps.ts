@@ -328,10 +328,13 @@ export default class ProjectRetrofitObjectSteps {
         steps.register(
             /^I should see the Mass Edit dialog with two editable fields$/,
             function (_Given, _When, Then) {
-                Then.onProjectRetrofitObjectPage.iCheckMassEditDialogFieldLabel('targetTransportId', 'Target Transport');
-                Then.onProjectRetrofitObjectPage.iCheckMassEditDialogFieldEditable('targetTransportId', 'Target Transport');
-                Then.onProjectRetrofitObjectPage.iCheckMassEditDialogFieldLabel('implementationStatus', 'Implementation Status');
-                Then.onProjectRetrofitObjectPage.iCheckMassEditDialogFieldEditable('implementationStatus', 'Implementation Status');
+                [
+                    { key: 'targetTransportId', label: 'Target Transport' },
+                    { key: 'implementationStatus', label: 'Implementation Status' }
+                ].forEach(field => {
+                    Then.onProjectRetrofitObjectPage.iCheckMassEditDialogFieldLabel(field.key, field.label);
+                    Then.onProjectRetrofitObjectPage.iCheckMassEditDialogFieldEditable(field.key, field.label);
+                });
             },
         );
         steps.register(

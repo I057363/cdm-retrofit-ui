@@ -471,8 +471,8 @@ const customPageDefinitions = {
                 id: `MED_::DataField::${fieldKey}`,
                 searchOpenDialogs: true,
                 success: function (oSelect) {
-                    Opa5.assert.ok(oSelect.getEnabled(), 'Implementation Status select is enabled');
-                    Opa5.assert.ok(oSelect.getEditable(), 'Implementation Status select is editable');
+                    Opa5.assert.ok(oSelect.getEnabled(), `${description} select is enabled`);
+                    Opa5.assert.ok(oSelect.getEditable(), `${description} select is editable`);
                 },
                 errorMessage: `${description} field not found or not editable`,
             });

@@ -450,15 +450,12 @@ export default class ProjectDetailSteps {
                 );
             },
         );
-
         steps.register(/^I click history button$/, function (Given) {
             Given.onProjectDetailPage.iClickHistoryButton();
         });
-
         steps.register(/^I click adapt filters button$/, function (Given) {
             Given.onProjectDetailPage.iClickAdaptFiltersButton();
         });
-
         steps.register(
             /^I could see '(.*)' columns from button adapt filters$/,
             function (columnCount: number, _Given, _When, Then) {
@@ -467,7 +464,6 @@ export default class ProjectDetailSteps {
                 }
             },
         );
-
         steps.register(
             /^I should see the history table with columns$/,
             function (tableColumns, _Given, _When, Then) {
@@ -477,7 +473,6 @@ export default class ProjectDetailSteps {
                 });
             },
         );
-
         steps.register(
             /^I should see the history table with data$/,
             function (tableContents, _Given, _When, Then) {
@@ -496,7 +491,6 @@ export default class ProjectDetailSteps {
                 });
             },
         );
-
         steps.register(
             /^I should see three Segmented Buttons with counts in the retrofit head data section$/,
             function (segmentedButtons, _Given, _When, Then) {

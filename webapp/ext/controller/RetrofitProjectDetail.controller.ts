@@ -165,7 +165,7 @@ export default class RetrofitProjectDetail extends ControllerExtension {
         },
     };
 
-    public isChanged(currentWorkbench: string, currentCustomizing: string): boolean {
+    public isChanged(currentWorkbench: string | null, currentCustomizing: string | null): boolean {
         const wChanged = this._initialWorkbenchTransportId !== (currentWorkbench ?? null);
         const cChanged = this._initialCustomizingTransportId !== (currentCustomizing ?? null);
         const wChangedToNull =
@@ -176,7 +176,7 @@ export default class RetrofitProjectDetail extends ControllerExtension {
         return (wChanged && !wChangedToNull) || (cChanged && !cChangedToNull);
     }
 
-    public onProjectLinkPress(projectID): void {
+    public onProjectLinkPress(projectID: string): void {
         const params = { guid: projectID };
         CommonUtil.onInternalAppLinkPress(SemanticObjects.PROJECT, params);
     }

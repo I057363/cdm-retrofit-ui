@@ -114,73 +114,39 @@ const customPageDefinitions = {
                 errorMessage: 'Mass Edit button in Object Page table not found or not clickable',
             });
         },
-        iSelectEnterNewValueForImplementationStatus: function () {
+        iSelectEnterNewValueForField: function (fieldKey: string, description: string, selectIndex: number = 1) {
             return this.waitFor({
-                id: 'MED_::DataField::implementationStatus',
+                id: `MED_::DataField::${fieldKey}`,
                 searchOpenDialogs: true,
                 actions: function (oSelect) {
-                    oSelect.setSelectedIndex(1);
-                    oSelect.fireChange({ selectedItem: oSelect.getItems()[1] });
+                    oSelect.setSelectedIndex(selectIndex);
+                    oSelect.fireChange({ selectedItem: oSelect.getItems()[selectIndex] });
                 },
                 success: function () {
-                    Opa5.assert.ok(true, 'Implementation Status field in Mass Edit dialog selected <Enter New Value>');
+                    Opa5.assert.ok(true, `${description} field in Mass Edit dialog selected <Enter New Value>`);
                 },
-                errorMessage:
-                    'Implementation Status field in Mass Edit dialog not found or not clickable',
+                errorMessage: `${description} field in Mass Edit dialog not found or not clickable`,
             });
         },
-        iSetImplementationStatusFieldWithOption: function (implementationStatusOption: string) {
+        iSetFieldInputWithOption: function (fieldKey: string, value: string) {
             return this.waitFor({
-                id: 'MED_::DataField::implementationStatus::_Field::Field-edit-inner',
+                id: `MED_::DataField::${fieldKey}::_Field::Field-edit-inner`,
                 controlType: 'sap.ui.mdc.field.FieldInput',
                 ancestor: {
-                    id: 'MED_::DataField::implementationStatus::_Field::Field-edit',
+                    id: `MED_::DataField::${fieldKey}::_Field::Field-edit`,
                     searchOpenDialogs: true
                 },
                 searchOpenDialogs: true,
                 actions: function (oInput) {
                     oInput.focus();
-                    oInput.setValue(implementationStatusOption);
-                    oInput.fireLiveChange({ value: implementationStatusOption });
-                    oInput.fireChange({ value: implementationStatusOption });
+                    oInput.setValue(value);
+                    oInput.fireLiveChange({ value });
+                    oInput.fireChange({ value });
                 },
                 success: function () {
-                    Opa5.assert.ok(true, 'Implementation Status FieldInput in Mass Edit dialog set to ' + '\'' + implementationStatusOption + '\'');
+                    Opa5.assert.ok(true, `FieldInput '${fieldKey}' in Mass Edit dialog set to '${value}'`);
                 },
-                errorMessage: 'Implementation Status FieldInput not found or not editable',
-            });
-        },
-        iSelectEnterNewValueForTargetTransport: function () {
-            return this.waitFor({
-                id: 'MED_::DataField::targetTransportId',
-                searchOpenDialogs: true,
-                actions: function (oSelect) {
-                    oSelect.setSelectedIndex(1);
-                    oSelect.fireChange({ selectedItem: oSelect.getItems()[1] });
-                },
-                success: function () {
-                    Opa5.assert.ok(true, 'Target Transport field in Mass Edit dialog selected <Enter New Value>');
-                },
-                errorMessage: 'Target Transport field in Mass Edit dialog not found or not clickable',
-            });
-        },
-        iSetTargetTransportFieldWithOption: function (targetTransportOption: string) {
-            return this.waitFor({
-                id: 'MED_::DataField::targetTransportId::_Field::Field-edit-inner',
-                controlType: 'sap.ui.mdc.field.FieldInput',
-                ancestor: {
-                    id: 'MED_::DataField::targetTransportId::_Field::Field-edit',
-                    searchOpenDialogs: true
-                },
-                searchOpenDialogs: true,
-                actions: function (oInput) {
-                    oInput.setValue(targetTransportOption);
-                    oInput.fireChange();
-                },
-                success: function () {
-                    Opa5.assert.ok(true, 'Target Transport FieldInput in Mass Edit dialog set to ' + '\'' + targetTransportOption + '\'');
-                },
-                errorMessage: 'Target Transport FieldInput not found or not editable',
+                errorMessage: `FieldInput '${fieldKey}' not found or not editable`,
             });
         },
         iConfirmAndCloseMassEditDialog: function () {
@@ -490,46 +456,25 @@ const customPageDefinitions = {
                 errorMessage: 'Mass Edit Button not found or not enabled',
             });
         },
-        iCheckMassEditDialogFieldsTargetTransportLabel: function () {
+        iCheckMassEditDialogFieldLabel: function (fieldKey: string, expectedText: string) {
             return this.waitFor({
-                id: 'MED_::DataField::targetTransportId::Label',
+                id: `MED_::DataField::${fieldKey}::Label`,
                 searchOpenDialogs: true,
                 success: function (oLabel) {
-                    Opa5.assert.ok(oLabel.getText() === 'Target Transport', 'Target Transport label is visible');
+                    Opa5.assert.ok(oLabel.getText() === expectedText, `${expectedText} label is visible`);
                 },
-                errorMessage: 'Target Transport label not found',
+                errorMessage: `${expectedText} label not found`,
             });
         },
-        iCheckMassEditDialogFieldsTargetTransport: function () {
+        iCheckMassEditDialogFieldEditable: function (fieldKey: string, description: string) {
             return this.waitFor({
-                id: 'MED_::DataField::targetTransportId',
-                searchOpenDialogs: true,
-                success: function (oSelect) {
-                    Opa5.assert.ok(oSelect.getEnabled(), 'Target Transport select is enabled');
-                    Opa5.assert.ok(oSelect.getEditable(), 'Target Transport select is editable');
-                },
-                errorMessage: 'Target Transport select not found or not editable',
-            });
-        },
-        iCheckMassEditDialogFieldsImplementationStatusLabel: function () {
-            return this.waitFor({
-                id: 'MED_::DataField::implementationStatus::Label',
-                searchOpenDialogs: true,
-                success: function (oLabel) {
-                    Opa5.assert.ok(oLabel.getText() === 'Implementation Status', 'Implementation Status label is visible');
-                },
-                errorMessage: 'Implementation Status label not found',
-            });
-        },
-        iCheckMassEditDialogFieldsImplementationStatus: function () {
-            return this.waitFor({
-                id: 'MED_::DataField::implementationStatus',
+                id: `MED_::DataField::${fieldKey}`,
                 searchOpenDialogs: true,
                 success: function (oSelect) {
                     Opa5.assert.ok(oSelect.getEnabled(), 'Implementation Status select is enabled');
                     Opa5.assert.ok(oSelect.getEditable(), 'Implementation Status select is editable');
                 },
-                errorMessage: 'Implementation Status select not found or not editable',
+                errorMessage: `${description} field not found or not editable`,
             });
         },
     },

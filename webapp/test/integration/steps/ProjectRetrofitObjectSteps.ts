@@ -328,28 +328,24 @@ export default class ProjectRetrofitObjectSteps {
         steps.register(
             /^I should see the Mass Edit dialog with two editable fields$/,
             function (_Given, _When, Then) {
-                Then.onProjectRetrofitObjectPage.iCheckMassEditDialogFieldsTargetTransportLabel();
-                Then.onProjectRetrofitObjectPage.iCheckMassEditDialogFieldsTargetTransport();
-                Then.onProjectRetrofitObjectPage.iCheckMassEditDialogFieldsImplementationStatusLabel();
-                Then.onProjectRetrofitObjectPage.iCheckMassEditDialogFieldsImplementationStatus();
+                Then.onProjectRetrofitObjectPage.iCheckMassEditDialogFieldLabel('targetTransportId', 'Target Transport');
+                Then.onProjectRetrofitObjectPage.iCheckMassEditDialogFieldEditable('targetTransportId', 'Target Transport');
+                Then.onProjectRetrofitObjectPage.iCheckMassEditDialogFieldLabel('implementationStatus', 'Implementation Status');
+                Then.onProjectRetrofitObjectPage.iCheckMassEditDialogFieldEditable('implementationStatus', 'Implementation Status');
             },
         );
         steps.register(
             /^I select '(.*)' for Implementation Status field in Mass Edit dialog$/,
             function (implementationStatusOption: string, _Given, When) {
-                When.onProjectRetrofitObjectPage.iSelectEnterNewValueForImplementationStatus();
-                When.onProjectRetrofitObjectPage.iSetImplementationStatusFieldWithOption(
-                    implementationStatusOption,
-                );
+                When.onProjectRetrofitObjectPage.iSelectEnterNewValueForField('implementationStatus', 'Implementation Status');
+                When.onProjectRetrofitObjectPage.iSetFieldInputWithOption('implementationStatus', implementationStatusOption);
             },
         );
         steps.register(
             /^I select '(.*)' for Target Transport field in Mass Edit dialog$/,
             function (targetTransportOption: string, _Given, When) {
-                When.onProjectRetrofitObjectPage.iSelectEnterNewValueForTargetTransport();
-                When.onProjectRetrofitObjectPage.iSetTargetTransportFieldWithOption(
-                    targetTransportOption,
-                );
+                When.onProjectRetrofitObjectPage.iSelectEnterNewValueForField('targetTransportId', 'Target Transport');
+                When.onProjectRetrofitObjectPage.iSetFieldInputWithOption('targetTransportId', targetTransportOption);
             },
         );
         steps.register(/^I confirm and close Mass Edit dialog$/, function (_Given, When) {

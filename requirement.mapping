@@ -22,8 +22,7 @@
     },
     {
         "source_reference": "Feature: Retrofit Project objects",
-        "jira_keys": [
-            
+        "jira_keys": [    
             "CALMBUILDPRODUCTBACKLOG-88192",
             "CALMBUILDPRODUCTBACKLOG-89047",
             "CALMBUILDPRODUCTBACKLOG-87405"

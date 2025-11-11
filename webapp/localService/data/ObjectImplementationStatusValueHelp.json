@@ -1,0 +1,14 @@
+[
+    {
+        "implementationStatus": "Open",
+        "implementationStatusText": "Open"
+    },
+    {
+        "implementationStatus": "Implemented",
+        "implementationStatusText": "Implemented"
+    },
+    {
+        "implementationStatus": "NotImplemented",
+        "implementationStatusText": "Not Implemented"
+    }
+]

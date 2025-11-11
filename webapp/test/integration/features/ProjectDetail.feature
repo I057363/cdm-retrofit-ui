@@ -99,6 +99,7 @@ Feature: Retrofit Project Detail feature
         Then I should see the popup with title 'Information'
         And I click the OK button in popup
         Then I check Default customizing transport value 'CT0001'
+        Then I click the Button 'Finished (0)'
 
     @CALMBUILDPRODUCTBACKLOG-83661
     Scenario: Check Save button in different scenarios in Project Detail page

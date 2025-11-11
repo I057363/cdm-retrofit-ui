@@ -1,7 +1,6 @@
 import StepDefinitions from 'sap/ui/test/gherkin/StepDefinitions';
 import dataTableUtils from 'sap/ui/test/gherkin/dataTableUtils';
 import { navigateToRetrofitAppFromOtherApp } from '../pages/ProjectDetailPage';
-import DateTimeOffset from 'sap/ui/model/odata/type/DateTimeOffset';
 
 interface HeaderFields {
     pageTitle: string;
@@ -36,7 +35,6 @@ interface TableFields {
     statusState?: string; // Optional for backward compatibility
     isOpenAutoObjectExist?: boolean; // Optional for backward compatibility
     modificationText?: string;
-    createdAt?: DateTimeOffset;
     createdBy?: string;
     targetEntityText?: string;
     targetIdentifier?: string;

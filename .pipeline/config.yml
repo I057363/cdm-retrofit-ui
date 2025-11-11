@@ -15,6 +15,15 @@ stages:
     'Additional Unit Tests':
         dockerImage: 'cloud-alm.common.repositories.cloud.sap/cap-backend-starter:node-22-java-21'
         runScripts: ['ci-it-frontend']
+        junit:
+            active: true
+            allowEmptyResults: true
+        cobertura:
+            active: true
+            allowEmptyResults: true
+            pattern: 's4hana_pipeline/reports/coverage-reports/**/cobertura-coverage.xml'
+        stashExcludes:
+            stashBack: '**/node_modules/**'
 
 steps:
     executeBuild:

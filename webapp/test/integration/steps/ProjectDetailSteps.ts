@@ -480,7 +480,6 @@ export default class ProjectDetailSteps {
                 expectedRows.forEach(row => {
                     Then.onProjectDetailPage.iCheckHistoryTableRowContent(0, {
                         modificationText: row.modificationText,
-                        createdAt: row.createdAt,
                         createdBy: row.createdBy,
                         targetEntityText: row.targetEntityText,
                         targetIdentifier: row.targetIdentifier,

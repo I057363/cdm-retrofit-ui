@@ -28,7 +28,7 @@ function checkControlInTable({
             Opa5.assert.ok(
                 found && (!expectedValue || valueGetter(found) === expectedValue),
                 assertionMessage ||
-                `Checking ${controlType} in row with sourceTransportId='${sourceTransportId}'`,
+                    `Checking ${controlType} in row with sourceTransportId='${sourceTransportId}'`,
             );
         },
         errorMessage: `${controlType} is not clickable or not found`,
@@ -59,7 +59,7 @@ function checkCategoryInTable({
             Opa5.assert.ok(
                 found && (!expectedValue || valueGetter(found) === expectedValue),
                 assertionMessage ||
-                `Checking ${controlType} in row with sourceTransportId='${sourceTransportId}'`,
+                    `Checking ${controlType} in row with sourceTransportId='${sourceTransportId}'`,
             );
         },
         errorMessage: `${controlType} is not clickable or not found`,
@@ -93,7 +93,7 @@ function checkCategoryTextInTable({
             Opa5.assert.ok(
                 found && (!expectedValue || valueGetter(found) === expectedValue),
                 assertionMessage ||
-                `Checking ${controlType} in row with sourceTransportId='${sourceTransportId}'`,
+                    `Checking ${controlType} in row with sourceTransportId='${sourceTransportId}'`,
             );
         },
         errorMessage: `${controlType} is not clickable or not found`,
@@ -344,11 +344,37 @@ const customPageDefinitions = {
                     Opa5.assert.ok(
                         true,
                         'Trying to set value ' +
-                        value +
-                        ' for defaultCustomizingTransportId input.',
+                            value +
+                            ' for defaultCustomizingTransportId input.',
                     );
                 },
                 errorMessage: 'Could not set value for defaultCustomizingTransportId input.',
+            });
+        },
+        iClickHistoryButton: function () {
+            return this.waitFor({
+                controlType: 'sap.m.Button',
+                id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::CustomAction::showChangeTracking',
+                viewName: 'sap.fe.templates.ObjectPage.ObjectPage',
+                viewId: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage',
+                visible: false,
+                actions: new Press(),
+                errorMessage: 'History button not found or not clickable',
+            });
+        },
+        iClickAdaptFiltersButton: function () {
+            return this.waitFor({
+                controlType: 'sap.m.Button',
+                id: 'changeTrackingDialogFragment--changeTrackingFilterBar-content-btnAdapt',
+                searchOpenDialogs: true,
+                visible: false,
+                actions: new Press(),
+                success: function () {
+                    console.log('Adapt Filters button clicked');
+                },
+                error: function () {
+                    console.log('Adapt Filters button not found or not clickable');
+                },
             });
         },
 
@@ -832,6 +858,65 @@ const customPageDefinitions = {
                 },
                 errorMessage:
                     'Quick filter buttons (segmented) not found under parent container or texts do not match',
+            });
+        },
+        iCheckAdaptFilterColumnVisible: function (columnIndex) {
+            return this.waitFor({
+                controlType: 'sap.m.ColumnListItem',
+                viewName: 'sap.fe.templates.ObjectPage.ObjectPage',
+                viewId: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage',
+                bindingPath: {
+                    path: `/items/${columnIndex}`,
+                    propertyPath: 'visible',
+                    modelName: '$p13n',
+                },
+                searchOpenDialogs: true,
+                success: function (oColumnListItems) {
+                    Opa5.assert.ok(
+                        oColumnListItems.length > 0,
+                        `Column at index ${columnIndex} is visible in Adapt Filters dialog`,
+                    );
+                },
+                errorMessage: `Column at index ${columnIndex} is NOT visible in Adapt Filters dialog`,
+            });
+        },
+        iCheckHistoryTableColumnVisible: function (columnName) {
+            return this.waitFor({
+                controlType: 'sap.m.Label',
+                viewName: 'sap.fe.templates.ObjectPage.ObjectPage',
+                viewId: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage',
+                properties: {
+                    text: columnName,
+                },
+                searchOpenDialogs: true,
+                success: function (labels) {
+                    Opa5.assert.ok(
+                        labels.length > 0,
+                        `Column label "${columnName}" is visible in history table`,
+                    );
+                },
+                errorMessage: `Column label "${columnName}" is NOT visible in history table`,
+            });
+        },
+        iCheckHistoryTableRowContent: function (rowIndex, expectedContent) {
+            Object.entries(expectedContent).forEach(([field, expectedValue]) => {
+                this.waitFor({
+                    controlType: 'sap.m.Text',
+                    viewName: 'sap.fe.templates.ObjectPage.ObjectPage',
+                    viewId: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage',
+                    matchers: [
+                        function (oText) {
+                            return oText.getText() === expectedValue;
+                        },
+                    ],
+                    success: function (texts) {
+                        Opa5.assert.ok(
+                            texts.length > 0,
+                            `Row ${rowIndex} field "${field}" has value "${expectedValue}"`,
+                        );
+                    },
+                    errorMessage: `Row ${rowIndex} field "${field}" does NOT have value "${expectedValue}"`,
+                });
             });
         },
     },

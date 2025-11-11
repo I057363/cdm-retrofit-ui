@@ -83,6 +83,85 @@ const customPageDefinitions = {
                 errorMessage: 'Cancel button in Object Page not found or not clickable',
             });
         },
+
+        iClickDiscardButton: function () {
+            return this.waitFor({
+                controlType: 'sap.m.Button',
+                viewName: 'sap.fe.templates.ObjectPage.ObjectPage',
+                viewId: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectSubPage',
+                properties: {
+                    text: 'Discard',
+                },
+                searchOpenDialogs: true,
+                actions: new Press(),
+                success: function () {
+                    Opa5.assert.ok(true, 'Discard button in discard changes dialog pressed successfully');
+                },
+                errorMessage: 'Discard button in discard changes dialog not found or not clickable',
+            });
+        },
+        iSelectAllLineItems: function () {
+            return this.waitFor({
+                id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectSubPage--fe::table::toRetrofitObjects::LineItem::Manual-innerTable-sa',
+                actions: new Press(),
+                errorMessage: 'Select All checkbox in Object Page table not found or not clickable',
+            });
+        },
+        iClickMassEditButton: function () {
+            return this.waitFor({
+                id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectSubPage--fe::table::toRetrofitObjects::LineItem::Manual::StandardAction::MassEdit',
+                actions: new Press(),
+                errorMessage: 'Mass Edit button in Object Page table not found or not clickable',
+            });
+        },
+        iSelectEnterNewValueForField: function (fieldKey: string, description: string, selectIndex: number = 1) {
+            return this.waitFor({
+                id: `MED_::DataField::${fieldKey}`,
+                searchOpenDialogs: true,
+                actions: function (oSelect) {
+                    oSelect.setSelectedIndex(selectIndex);
+                    oSelect.fireChange({ selectedItem: oSelect.getItems()[selectIndex] });
+                },
+                success: function () {
+                    Opa5.assert.ok(true, `${description} field in Mass Edit dialog selected <Enter New Value>`);
+                },
+                errorMessage: `${description} field in Mass Edit dialog not found or not clickable`,
+            });
+        },
+        iSetFieldInputWithOption: function (fieldKey: string, value: string) {
+            return this.waitFor({
+                id: `MED_::DataField::${fieldKey}::_Field::Field-edit-inner`,
+                controlType: 'sap.ui.mdc.field.FieldInput',
+                ancestor: {
+                    id: `MED_::DataField::${fieldKey}::_Field::Field-edit`,
+                    searchOpenDialogs: true
+                },
+                searchOpenDialogs: true,
+                actions: function (oInput) {
+                    oInput.focus();
+                    oInput.setValue(value);
+                    oInput.fireLiveChange({ value });
+                    oInput.fireChange({ value });
+                },
+                success: function () {
+                    Opa5.assert.ok(true, `FieldInput '${fieldKey}' in Mass Edit dialog set to '${value}'`);
+                },
+                errorMessage: `FieldInput '${fieldKey}' not found or not editable`,
+            });
+        },
+        iConfirmAndCloseMassEditDialog: function () {
+            return this.waitFor({
+                controlType: 'sap.m.Button',
+                viewName: 'sap.fe.templates.ObjectPage.ObjectPage',
+                viewId: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectSubPage',
+                properties: {
+                    text: 'OK'
+                },
+                searchOpenDialogs: true,
+                actions: new Press(),
+                errorMessage: 'OK button in Mass Edit Dialog not found or not clickable',
+            });
+        }
     },
     assertions: {
         iCheckTextById: function (sId: string, sValue: string) {
@@ -365,6 +444,37 @@ const customPageDefinitions = {
                     );
                 },
                 errorMessage: 'Button "' + buttonName + '" is visible',
+            });
+        },
+
+        iSeeMassEditButton: function () {
+            return this.waitFor({
+                id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectSubPage--fe::table::toRetrofitObjects::LineItem::Manual::StandardAction::MassEdit',
+                success: function (oButton) {
+                    Opa5.assert.ok(oButton.getText() === 'Edit', 'Mass Edit Button is visible');
+                },
+                errorMessage: 'Mass Edit Button not found or not enabled',
+            });
+        },
+        iCheckMassEditDialogFieldLabel: function (fieldKey: string, expectedText: string) {
+            return this.waitFor({
+                id: `MED_::DataField::${fieldKey}::Label`,
+                searchOpenDialogs: true,
+                success: function (oLabel) {
+                    Opa5.assert.ok(oLabel.getText() === expectedText, `${expectedText} label is visible`);
+                },
+                errorMessage: `${expectedText} label not found`,
+            });
+        },
+        iCheckMassEditDialogFieldEditable: function (fieldKey: string, description: string) {
+            return this.waitFor({
+                id: `MED_::DataField::${fieldKey}`,
+                searchOpenDialogs: true,
+                success: function (oSelect) {
+                    Opa5.assert.ok(oSelect.getEnabled(), `${description} select is enabled`);
+                    Opa5.assert.ok(oSelect.getEditable(), `${description} select is editable`);
+                },
+                errorMessage: `${description} field not found or not editable`,
             });
         },
     },

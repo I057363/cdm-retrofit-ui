@@ -1,0 +1,9 @@
+[
+    {
+        "ID": "TAR000999",
+        "tenant": "I17.200",
+        "description": "CAM E2E test case Warning 'Different Version' in CS TR2",
+        "transportType": "Workbench",
+        "featureTitle": null
+    }
+]

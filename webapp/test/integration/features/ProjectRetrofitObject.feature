@@ -417,3 +417,31 @@ Feature: Retrofit Project objects
         And I should not see the 'Reject' button in object page
 
 
+    @CALMBUILDPRODUCTBACKLOG-87405
+    Scenario: Mass Edit is enabled and editable fields is correct
+        Given I open the application
+        When I click the line with title 'CN Test project 1' and target system 'I19.100' from list table in the project list page
+        Then I should see the project detail page
+        Then I should see the Items table with data
+            | sourceTransportId | sourceTransportFeatureTitle    | targetTransportId | targetTransportFeatureTitle    | category  | sequenceDependency | status           |
+            | SRC0000024        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Manual    |                    | Open             |
+            | SRC0000025        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic | SRC0000024         | Open             |
+            | SRC0000026        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Manual    |                    | Retrofit Started |
+            | SRC0000026        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic |                    | Retrofit Started |
+        When I click the line '3' from Items table in the project detail page
+        And I click the Full Screen button on the Retrofit Object page
+        And I go to section 'Manual'
+        And I press Edit button in Object Page
+        Then I should see the Mass Edit button
+        When I select all the line items in the object page
+        And I press the Mass Edit button
+        Then I should see the Mass Edit dialog with two editable fields
+        When I select 'TAR000999' for Target Transport field in Mass Edit dialog
+        When I select 'Implemented' for Implementation Status field in Mass Edit dialog
+        When I confirm and close Mass Edit dialog
+        Then I should see the 'Manual' table with data in edit mode
+            | programId | objectNameType | masterNameType | view      | tableKey | implementationStatus | implementationStatusState | targetTransport | sequenceDependency | categorizationReason | changedBy   |
+            | R3TR      | TEST2\nCLASS   | T009A\nTABU    | T009AView | 100901   | Implemented          | None                      | TAR000999       |                    | CSOL conflicts found | mockUser111 |
+            | R3TR      | TEST2\nCLASS   | T009A\nTABU    | T009AView | 100901   | Implemented          | None                      | TAR000999       |                    | PFCG role objects    | mockUser111 |
+            | R3TR      | TEST2\nCLASS   | T009A\nTABU    | T009AView | 100901   | Implemented          | None                      | TAR000999       |                    | BW objects           | mockUser111 |
+        Then I exit Object Page without saving

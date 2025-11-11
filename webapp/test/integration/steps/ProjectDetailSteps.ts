@@ -34,6 +34,13 @@ interface TableFields {
     categoryState?: string; // Optional for backward compatibility
     statusState?: string; // Optional for backward compatibility
     isOpenAutoObjectExist?: boolean; // Optional for backward compatibility
+    modificationText?: string;
+    createdBy?: string;
+    targetEntityText?: string;
+    targetIdentifier?: string;
+    attributeText?: string;
+    valueChangedTo?: string;
+    valueChangedFrom?: string;
 }
 
 export default class ProjectDetailSteps {
@@ -454,7 +461,46 @@ export default class ProjectDetailSteps {
                 );
             },
         );
-
+        steps.register(/^I click history button$/, function (Given) {
+            Given.onProjectDetailPage.iClickHistoryButton();
+        });
+        steps.register(/^I click adapt filters button$/, function (Given) {
+            Given.onProjectDetailPage.iClickAdaptFiltersButton();
+        });
+        steps.register(
+            /^I could see '(.*)' columns from button adapt filters$/,
+            function (columnCount: number, _Given, _When, Then) {
+                for (let i = 0; i < columnCount; i++) {
+                    Then.onProjectDetailPage.iCheckAdaptFilterColumnVisible(i);
+                }
+            },
+        );
+        steps.register(
+            /^I should see the history table with columns$/,
+            function (tableColumns, _Given, _When, Then) {
+                const columnNames: string[] = tableColumns;
+                columnNames.forEach(columnName => {
+                    Then.onProjectDetailPage.iCheckHistoryTableColumnVisible(columnName);
+                });
+            },
+        );
+        steps.register(
+            /^I should see the history table with data$/,
+            function (tableContents, _Given, _When, Then) {
+                const expectedRows = dataTableUtils.toTable(tableContents) as TableFields[];
+                expectedRows.forEach(row => {
+                    Then.onProjectDetailPage.iCheckHistoryTableRowContent(0, {
+                        modificationText: row.modificationText,
+                        createdBy: row.createdBy,
+                        targetEntityText: row.targetEntityText,
+                        targetIdentifier: row.targetIdentifier,
+                        attributeText: row.attributeText,
+                        valueChangedTo: row.valueChangedTo,
+                        valueChangedFrom: row.valueChangedFrom,
+                    });
+                });
+            },
+        );
         steps.register(
             /^I should see three Segmented Buttons with counts in the retrofit head data section$/,
             function (segmentedButtons, _Given, _When, Then) {

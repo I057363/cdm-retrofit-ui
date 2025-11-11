@@ -15,12 +15,16 @@
             "CALMBUILDPRODUCTBACKLOG-88987",
             "CALMBUILDPRODUCTBACKLOG-88997",
             "CALMBUILDPRODUCTBACKLOG-87034",
-            "CALMBUILDPRODUCTBACKLOG-89411"
+            "CALMBUILDPRODUCTBACKLOG-89411",
+            "CALMBUILDPRODUCTBACKLOG-87109"
         ]
     },
     {
         "source_reference": "Feature: Retrofit Project objects",
-        "jira_keys": ["CALMBUILDPRODUCTBACKLOG-88192"]
+        "jira_keys": [
+            "CALMBUILDPRODUCTBACKLOG-88192",
+            "CALMBUILDPRODUCTBACKLOG-89047"
+        ]
     },
     {
         "source_reference": "Formatter Unit Test",

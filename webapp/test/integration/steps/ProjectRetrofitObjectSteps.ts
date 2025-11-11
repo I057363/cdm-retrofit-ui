@@ -312,5 +312,82 @@ export default class ProjectRetrofitObjectSteps {
                 Then.onProjectRetrofitObjectPage.iShouldNotSeeButton(buttonName);
             },
         );
+
+        steps.register(/^I should see the Mass Edit button$/, function (_Given, _When, Then) {
+            Then.onProjectRetrofitObjectPage.iSeeMassEditButton();
+        });
+        steps.register(
+            /^I select all the line items in the object page$/,
+            function (_Given, When) {
+                When.onProjectRetrofitObjectPage.iSelectAllLineItems();
+            },
+        );
+        steps.register(/^I press the Mass Edit button$/, function (_Given, When) {
+            When.onProjectRetrofitObjectPage.iClickMassEditButton();
+        });
+        steps.register(
+            /^I should see the Mass Edit dialog with two editable fields$/,
+            function (_Given, _When, Then) {
+                [
+                    { key: 'targetTransportId', label: 'Target Transport' },
+                    { key: 'implementationStatus', label: 'Implementation Status' }
+                ].forEach(field => {
+                    Then.onProjectRetrofitObjectPage.iCheckMassEditDialogFieldLabel(field.key, field.label);
+                    Then.onProjectRetrofitObjectPage.iCheckMassEditDialogFieldEditable(field.key, field.label);
+                });
+            },
+        );
+        steps.register(
+            /^I select '(.*)' for Implementation Status field in Mass Edit dialog$/,
+            function (implementationStatusOption: string, _Given, When) {
+                When.onProjectRetrofitObjectPage.iSelectEnterNewValueForField('implementationStatus', 'Implementation Status');
+                When.onProjectRetrofitObjectPage.iSetFieldInputWithOption('implementationStatus', implementationStatusOption);
+            },
+        );
+        steps.register(
+            /^I select '(.*)' for Target Transport field in Mass Edit dialog$/,
+            function (targetTransportOption: string, _Given, When) {
+                When.onProjectRetrofitObjectPage.iSelectEnterNewValueForField('targetTransportId', 'Target Transport');
+                When.onProjectRetrofitObjectPage.iSetFieldInputWithOption('targetTransportId', targetTransportOption);
+            },
+        );
+        steps.register(/^I confirm and close Mass Edit dialog$/, function (_Given, When) {
+            When.onProjectRetrofitObjectPage.iConfirmAndCloseMassEditDialog();
+        });
+        steps.register(
+            /^I should see the '(.*)' table with data in edit mode$/,
+            (tableName, tableContents, _Given, _When, Then) => {
+                const expectedRows = dataTableUtils.toTable(tableContents) as TableFields[];
+                Then.onProjectRetrofitObjectPage
+                    .onTable({ property: 'toRetrofitObjects', qualifier: tableName })
+                    .iCheckRows(expectedRows.length);
+                expectedRows.forEach((item, index) => {
+                    const beCheckingRow = {
+                        ['Program ID']: item.programId,
+                        ['Object Name / Type']: item.objectNameType.replace(/\\n/g, '\n'),
+                        ['Master Name / Type']: item.masterNameType.replace(/\\n/g, '\n'),
+                        ['View']: item.view,
+                        ['Table Key']: item.tableKey,
+                        ['Categorization Reason']: item.categorizationReason,
+                        ['Changed By']: item.changedBy,
+                    };
+
+                    Then.onProjectRetrofitObjectPage
+                        .onTable({ property: 'toRetrofitObjects', qualifier: tableName })
+                        .iCheckRows(beCheckingRow);
+
+                    Then.onProjectRetrofitObjectPage
+                        .onTable({ property: 'toRetrofitObjects', qualifier: tableName })
+                        .iCheckCells(index, { 'Implementation Status': item.implementationStatus });
+                    Then.onProjectRetrofitObjectPage
+                        .onTable({ property: 'toRetrofitObjects', qualifier: tableName })
+                        .iCheckCells(index, { 'Target Transport': item.targetTransport });
+                });
+            },
+        );
+        steps.register(/^I exit Object Page without saving$/, function (_Given, When) {
+            When.onProjectRetrofitObjectPage.iClickCancelButton();
+            When.onProjectRetrofitObjectPage.iClickDiscardButton();
+        });
     }
 }

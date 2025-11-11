@@ -28,7 +28,7 @@ function checkControlInTable({
             Opa5.assert.ok(
                 found && (!expectedValue || valueGetter(found) === expectedValue),
                 assertionMessage ||
-                `Checking ${controlType} in row with sourceTransportId='${sourceTransportId}'`,
+                    `Checking ${controlType} in row with sourceTransportId='${sourceTransportId}'`,
             );
         },
         errorMessage: `${controlType} is not clickable or not found`,
@@ -59,7 +59,7 @@ function checkCategoryInTable({
             Opa5.assert.ok(
                 found && (!expectedValue || valueGetter(found) === expectedValue),
                 assertionMessage ||
-                `Checking ${controlType} in row with sourceTransportId='${sourceTransportId}'`,
+                    `Checking ${controlType} in row with sourceTransportId='${sourceTransportId}'`,
             );
         },
         errorMessage: `${controlType} is not clickable or not found`,
@@ -93,7 +93,7 @@ function checkCategoryTextInTable({
             Opa5.assert.ok(
                 found && (!expectedValue || valueGetter(found) === expectedValue),
                 assertionMessage ||
-                `Checking ${controlType} in row with sourceTransportId='${sourceTransportId}'`,
+                    `Checking ${controlType} in row with sourceTransportId='${sourceTransportId}'`,
             );
         },
         errorMessage: `${controlType} is not clickable or not found`,
@@ -153,6 +153,32 @@ const customPageDefinitions = {
                     }
                 },
                 errorMessage: 'Reset Columns button not found or not clickable',
+            });
+        },
+        iClickOkButtonInSavePopup: function () {
+            const okText = 'OK';
+            return this.waitFor({
+                controlType: 'sap.m.Button',
+                properties: { text: okText },
+                searchOpenDialogs: true,
+                actions: new Press(),
+                success: function () {
+                    Opa5.assert.ok(true, 'Pressed OK button in save MessageBox');
+                },
+                errorMessage: 'Save popup OK button not found or not clickable',
+            });
+        },
+        iClickCancelButtonInSavePopup: function () {
+            const cancelText = 'Cancel';
+            return this.waitFor({
+                controlType: 'sap.m.Button',
+                properties: { text: cancelText },
+                searchOpenDialogs: true,
+                actions: new Press(),
+                success: function () {
+                    Opa5.assert.ok(true, 'Pressed Cancel button in save MessageBox');
+                },
+                errorMessage: 'Save popup Cancel button not found or not clickable',
             });
         },
         iClickCreateButton: function () {
@@ -344,11 +370,28 @@ const customPageDefinitions = {
                     Opa5.assert.ok(
                         true,
                         'Trying to set value ' +
-                        value +
-                        ' for defaultCustomizingTransportId input.',
+                            value +
+                            ' for defaultCustomizingTransportId input.',
                     );
                 },
                 errorMessage: 'Could not set value for defaultCustomizingTransportId input.',
+            });
+        },
+
+        iSetValueToDefaultFeature: function (value: string) {
+            return this.waitFor({
+                id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::FormContainer::defaultRetrofitFeature::defaultTargetFeatureTitle--targetFeatureEdit::Field-edit-inner-inner',
+                actions: function (oInput) {
+                    oInput.setValue(value);
+                    oInput.fireChange({ value: value });
+                },
+                success: function () {
+                    Opa5.assert.ok(
+                        true,
+                        'Trying to set value ' + value + ' for defaultFeature input.',
+                    );
+                },
+                errorMessage: 'Could not set value for defaultFeature input.',
             });
         },
 
@@ -396,6 +439,14 @@ const customPageDefinitions = {
                         state,
                         "Default Customizing Transport value state is '" + state + "'.",
                     );
+                },
+            });
+        },
+        iCheckTheValueForDefaultCustomizingTransport: function (value: string) {
+            return this.waitFor({
+                id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::FormContainer::defaultRetrofitTransports::defaultCustomizingTransportId--transportIdCustomizingSelect::Field-edit-inner',
+                success: function (oInput) {
+                    Opa5.assert.equal(oInput.getValue(), value, 'Value OK');
                 },
             });
         },

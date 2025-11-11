@@ -150,6 +150,7 @@ export default class RetrofitProjectDetail extends ControllerExtension {
                 const text = bundle.getText('confirmSave');
                 await new Promise<void>((resolve, reject) => {
                     MessageBox.confirm(text, {
+                        id: 'confirmSaveDialog',
                         title,
                         actions: [MessageBox.Action.OK, MessageBox.Action.CANCEL],
                         onClose: action => {

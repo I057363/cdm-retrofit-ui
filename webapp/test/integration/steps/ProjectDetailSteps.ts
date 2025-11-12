@@ -399,14 +399,14 @@ export default class ProjectDetailSteps {
         );
 
         steps.register(
-            /^I set valid value '(.*)' for the Default customizing transport$/,
+            /^I set not existing value '(.*)' for the Default customizing transport$/,
             function (value: string, _Given, When) {
                 When.onProjectDetailPage.iSetValueToDefaultCustomizingTransport(value);
             },
         );
 
         steps.register(
-            /^I set not existing value '(.*)' for the Default customizing transport$/,
+            /^I set valid value '(.*)' for the Default customizing transport$/,
             function (value: string, _Given, When) {
                 When.onProjectDetailPage.iSetValueToDefaultCustomizingTransport(value);
             },
@@ -448,6 +448,16 @@ export default class ProjectDetailSteps {
                 );
             },
         );
+
+        steps.register(
+            /^I should see the target transport for source transport '(.*)' in header is editable with value help icon$/,
+            function (sourceTransportId: string, _Given, _When, Then) {
+                Then.onProjectDetailPage.iCheckTargetTransportValueHelpIconExistInHeaderTableSpecificRow(
+                    sourceTransportId,
+                );
+            },
+        );
+
         steps.register(/^I click history button$/, function (Given) {
             Given.onProjectDetailPage.iClickHistoryButton();
         });
@@ -486,14 +496,6 @@ export default class ProjectDetailSteps {
                         valueChangedFrom: row.valueChangedFrom,
                     });
                 });
-            },
-        );
-        steps.register(
-            /^I should see the target transport for source transport '(.*)' in header is editable with value help icon$/,
-            function (sourceTransportId: string, _Given, _When, Then) {
-                Then.onProjectDetailPage.iCheckTargetTransportValueHelpIconExistInHeaderTableSpecificRow(
-                    sourceTransportId,
-                );
             },
         );
 

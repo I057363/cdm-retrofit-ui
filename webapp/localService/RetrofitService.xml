@@ -2224,10 +2224,10 @@
             <PropertyValue Property="Data">
               <Collection>
                 <Record Type="UI.DataField">
-                  <PropertyValue Property="Value" Path="targetTransportId"/>
+                  <PropertyValue Property="Value" Path="implementationStatus"/>
                 </Record>
                 <Record Type="UI.DataField">
-                  <PropertyValue Property="Value" Path="implementationStatus"/>
+                  <PropertyValue Property="Value" Path="targetTransportId"/>
                 </Record>
               </Collection>
             </PropertyValue>

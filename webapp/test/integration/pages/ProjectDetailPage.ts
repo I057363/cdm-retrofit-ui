@@ -363,9 +363,6 @@ const customPageDefinitions = {
             return this.waitFor({
                 id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::FormContainer::defaultRetrofitTransports::defaultCustomizingTransportId--transportIdCustomizingSelect::Field-edit-inner',
                 controlType: 'sap.ui.mdc.field.FieldInput',
-                ancestor: {
-                    id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::FormContainer::defaultRetrofitTransports::defaultCustomizingTransportId--transportIdCustomizingSelect::Field-edit',
-                },
                 viewName: 'sap.fe.templates.ObjectPage.ObjectPage',
                 viewId: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage',
                 visible: false,
@@ -450,9 +447,9 @@ const customPageDefinitions = {
             return this.waitFor({
                 id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::FormContainer::defaultRetrofitTransports::defaultCustomizingTransportId--transportIdCustomizingSelect::Field-edit-inner',
                 controlType: 'sap.ui.mdc.field.FieldInput',
-                ancestor: {
-                    id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::FormContainer::defaultRetrofitTransports::defaultCustomizingTransportId--transportIdCustomizingSelect::Field-edit',
-                },
+                viewName: 'sap.fe.templates.ObjectPage.ObjectPage',
+                viewId: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage',
+                visible: false,
                 actions: function (oInput) {
                     Opa5.assert.equal(
                         oInput.getValueState(),
@@ -466,9 +463,9 @@ const customPageDefinitions = {
             return this.waitFor({
                 id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::FormContainer::defaultRetrofitTransports::defaultCustomizingTransportId--transportIdCustomizingSelect::Field-edit-inner',
                 controlType: 'sap.ui.mdc.field.FieldInput',
-                ancestor: {
-                    id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::FormContainer::defaultRetrofitTransports::defaultCustomizingTransportId--transportIdCustomizingSelect::Field-edit',
-                },
+                viewName: 'sap.fe.templates.ObjectPage.ObjectPage',
+                viewId: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage',
+                visible: false,
                 success: function (oInput) {
                     Opa5.assert.equal(oInput.getValue(), value, 'Value OK');
                 },

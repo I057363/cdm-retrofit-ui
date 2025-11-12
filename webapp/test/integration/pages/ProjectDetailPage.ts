@@ -404,23 +404,6 @@ const customPageDefinitions = {
             });
         },
 
-        iSetValueToDefaultFeature: function (value: string) {
-            return this.waitFor({
-                id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::FormContainer::defaultRetrofitFeature::defaultTargetFeatureTitle--targetFeatureEdit::Field-edit-inner-inner',
-                actions: function (oInput) {
-                    oInput.setValue(value);
-                    oInput.fireChange({ value: value });
-                },
-                success: function () {
-                    Opa5.assert.ok(
-                        true,
-                        'Trying to set value ' + value + ' for defaultFeature input.',
-                    );
-                },
-                errorMessage: 'Could not set value for defaultFeature input.',
-            });
-        },
-
         iClickSegmentedButtonInRetrofitHeadDataSection: function (buttonText: string) {
             return this.waitFor({
                 controlType: 'sap.m.Button',

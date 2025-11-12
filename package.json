@@ -36,7 +36,7 @@
         "@babel/eslint-parser": "^7.25.1",
         "babel-plugin-istanbul": "^7.0.0",
         "copyfiles": "^2.4.1",
-        "x-shared-ui-translations-lib": "1.0.0-20251015055928"
+        "x-shared-ui-translations-lib": "1.0.0-20251111130118"
     },
     "scripts": {
         "postinstall": "npm run copy-translations && npm run build",

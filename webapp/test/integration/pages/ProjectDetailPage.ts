@@ -362,6 +362,10 @@ const customPageDefinitions = {
         iSetValueToDefaultCustomizingTransport: function (value: string) {
             return this.waitFor({
                 id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::FormContainer::defaultRetrofitTransports::defaultCustomizingTransportId--transportIdCustomizingSelect::Field-edit-inner',
+                controlType: 'sap.ui.mdc.field.FieldInput',
+                ancestor: {
+                    id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::FormContainer::defaultRetrofitTransports::defaultCustomizingTransportId--transportIdCustomizingSelect-content',
+                },
                 actions: function (oInput) {
                     oInput.setValue(value);
                     oInput.fireChange({ value: value });
@@ -442,6 +446,10 @@ const customPageDefinitions = {
         iCheckTheValueStateErrorForDefaultCustomizingTransport: function (state: string) {
             return this.waitFor({
                 id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::FormContainer::defaultRetrofitTransports::defaultCustomizingTransportId--transportIdCustomizingSelect::Field-edit-inner',
+                controlType: 'sap.ui.mdc.field.FieldInput',
+                ancestor: {
+                    id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::FormContainer::defaultRetrofitTransports::defaultCustomizingTransportId--transportIdCustomizingSelect-content',
+                },
                 actions: function (oInput) {
                     Opa5.assert.equal(
                         oInput.getValueState(),
@@ -454,6 +462,10 @@ const customPageDefinitions = {
         iCheckTheValueForDefaultCustomizingTransport: function (value: string) {
             return this.waitFor({
                 id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::FormContainer::defaultRetrofitTransports::defaultCustomizingTransportId--transportIdCustomizingSelect::Field-edit-inner',
+                controlType: 'sap.ui.mdc.field.FieldInput',
+                ancestor: {
+                    id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::FormContainer::defaultRetrofitTransports::defaultCustomizingTransportId--transportIdCustomizingSelect-content',
+                },
                 success: function (oInput) {
                     Opa5.assert.equal(oInput.getValue(), value, 'Value OK');
                 },

@@ -26,7 +26,7 @@ export default class RetrofitProjectDetail extends ControllerExtension {
     private _rejectDialog?: Dialog;
     private _defaultStatusFilter?: Filter;
     private _showChangeTrackingDialog?: Dialog;
-    private _initialWorkbenchTransportId: string | null = null; // public to satisfy linter usage detection inside static overrides
+    private _initialWorkbenchTransportId: string | null = null;
     private _initialCustomizingTransportId: string | null = null;
 
     private static readonly DEFAULT_STATUS_VALUES = [
@@ -139,10 +139,10 @@ export default class RetrofitProjectDetail extends ControllerExtension {
                     return; // no change -> allow save
                 }
                 const i18nModel = this.getView().getModel('i18n') as ResourceModel;
-                const bundleOrPromise = i18nModel?.getResourceBundle?.();
+                const bundleOrPromise = i18nModel.getResourceBundle?.();
                 const bundle =
                     bundleOrPromise instanceof Promise ? await bundleOrPromise : bundleOrPromise;
-                const title = bundle?.getText('informationTitle');
+                const title = bundle.getText('informationTitle');
                 const text = bundle.getText('confirmSave');
                 await new Promise<void>((resolve, reject) => {
                     MessageBox.confirm(text, {
@@ -163,14 +163,20 @@ export default class RetrofitProjectDetail extends ControllerExtension {
     };
 
     public isChanged(currentWorkbench: string | null, currentCustomizing: string | null): boolean {
-        const wChanged = this._initialWorkbenchTransportId !== (currentWorkbench ?? null);
-        const cChanged = this._initialCustomizingTransportId !== (currentCustomizing ?? null);
-        const wChangedToNull =
-            currentWorkbench === null && this._initialWorkbenchTransportId !== null;
-        const cChangedToNull =
-            currentCustomizing === null && this._initialCustomizingTransportId !== null;
+        const normalizeValue = (value: string | null): string | null => value ?? null;
+        const currentWorkbenchNormalized = normalizeValue(currentWorkbench);
+        const currentCustomizingNormalized = normalizeValue(currentCustomizing);
 
-        return (wChanged && !wChangedToNull) || (cChanged && !cChangedToNull);
+        const workbenchChanged = this._initialWorkbenchTransportId !== currentWorkbenchNormalized;
+        const customizingChanged =
+            this._initialCustomizingTransportId !== currentCustomizingNormalized;
+
+        // Only consider it changed if the value changed to a non-null value
+        const workbenchChangedToNonNull = workbenchChanged && currentWorkbenchNormalized !== null;
+        const customizingChangedToNonNull =
+            customizingChanged && currentCustomizingNormalized !== null;
+
+        return workbenchChangedToNonNull || customizingChangedToNonNull;
     }
 
     public onProjectLinkPress(projectID: string): void {

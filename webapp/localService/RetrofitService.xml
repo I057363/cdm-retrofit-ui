@@ -822,6 +822,7 @@
                 <PropertyPath>defaultWorkbenchTransportId</PropertyPath>
                 <PropertyPath>defaultCustomizingTransportId</PropertyPath>
                 <PropertyPath>defaultTargetFeatureId</PropertyPath>
+                <PropertyPath>isEditAllowed</PropertyPath>
               </Collection>
             </PropertyValue>
           </Record>

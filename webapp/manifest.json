@@ -1,5 +1,5 @@
 {
-    "_version": "1.65.0",
+    "_version": "2.0.0",
     "sap.app": {
         "id": "com.sap.calm.imp.cdm.retrofit.ui",
         "type": "application",

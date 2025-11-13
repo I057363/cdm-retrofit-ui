@@ -26,8 +26,8 @@ export default class RetrofitProjectDetail extends ControllerExtension {
     private _rejectDialog?: Dialog;
     private _defaultStatusFilter?: Filter;
     private _showChangeTrackingDialog?: Dialog;
-    public _initialWorkbenchTransportId: string | null = null; // public to satisfy linter usage detection inside static overrides
-    public _initialCustomizingTransportId: string | null = null;
+    private _initialWorkbenchTransportId: string | null = null; // public to satisfy linter usage detection inside static overrides
+    private _initialCustomizingTransportId: string | null = null;
 
     private static readonly DEFAULT_STATUS_VALUES = [
         RetrofitStatus.OPEN,
@@ -81,10 +81,9 @@ export default class RetrofitProjectDetail extends ControllerExtension {
 
                 const oDataModel = await oBindingContext.requestObject(oBindingContext.getPath());
 
-                this._initialWorkbenchTransportId =
-                    (oDataModel.defaultWorkbenchTransportId as unknown as string) ?? null;
+                this._initialWorkbenchTransportId = oDataModel.defaultWorkbenchTransportId ?? null;
                 this._initialCustomizingTransportId =
-                    (oDataModel.defaultCustomizingTransportId as unknown as string) ?? null;
+                    oDataModel.defaultCustomizingTransportId ?? null;
                 if (
                     ModelHelper.isDefaultTargetStatusNotOk(
                         oDataModel.defaultTargetFeatureStatus,
@@ -124,10 +123,7 @@ export default class RetrofitProjectDetail extends ControllerExtension {
 
         editFlow: {
             async onBeforeSave(): Promise<void> {
-                const view = (this as unknown as { base: { getView(): View } }).base.getView();
-                const oBindingContext = this.base
-                    .getExtensionAPI()
-                    .getBindingContext() as import('sap/ui/model/odata/v4/Context').default;
+                const oBindingContext = this.base.getExtensionAPI().getBindingContext() as Context;
                 if (!oBindingContext) {
                     return;
                 }
@@ -142,11 +138,11 @@ export default class RetrofitProjectDetail extends ControllerExtension {
                 ) {
                     return; // no change -> allow save
                 }
-                const i18nModel = view.getModel('i18n') as ResourceModel;
+                const i18nModel = this.getView().getModel('i18n') as ResourceModel;
                 const bundleOrPromise = i18nModel?.getResourceBundle?.();
                 const bundle =
                     bundleOrPromise instanceof Promise ? await bundleOrPromise : bundleOrPromise;
-                const title = bundle?.getText('informationTitle') || 'Information';
+                const title = bundle?.getText('informationTitle');
                 const text = bundle.getText('confirmSave');
                 await new Promise<void>((resolve, reject) => {
                     MessageBox.confirm(text, {
@@ -157,7 +153,7 @@ export default class RetrofitProjectDetail extends ControllerExtension {
                             if (action === MessageBox.Action.OK) {
                                 resolve();
                             } else {
-                                reject(new Error('Save cancelled by user'));
+                                reject();
                             }
                         },
                     });

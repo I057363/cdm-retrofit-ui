@@ -15,7 +15,7 @@ sap.ui.define(
         Common,
         ProjectListPage,
         ProjectDetailPage,
-        ProjectRetrofitObjectPage
+        ProjectRetrofitObjectPage,
     ) {
         'use strict';
 
@@ -42,5 +42,5 @@ sap.ui.define(
                 generateMissingSteps: true,
             });
         });
-    }
+    },
 );

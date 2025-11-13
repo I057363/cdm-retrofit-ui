@@ -24,33 +24,7 @@ export default class RetrofitProjectDetail extends ControllerExtension {
     private _createFeatureDialog?: Dialog;
     private _createTransportDialog?: Dialog;
     private _rejectDialog?: Dialog;
-    private _defaultStatusFilter?: Filter;
     private _showChangeTrackingDialog?: Dialog;
-    private static readonly DEFAULT_STATUS_VALUES = [
-        RetrofitStatus.OPEN,
-        RetrofitStatus.WAIT_FOR_CATEGORIZATION,
-        RetrofitStatus.RETROFIT_ERROR,
-        RetrofitStatus.CATEGORIZATION_ERROR,
-        RetrofitStatus.PARTIALLY_RETROFITTED,
-        RetrofitStatus.RETROFIT_STARTED,
-    ];
-
-    private _buildDefaultStatusFilter(): Filter {
-        if (!this._defaultStatusFilter) {
-            this._defaultStatusFilter = new Filter({
-                filters: RetrofitProjectDetail.DEFAULT_STATUS_VALUES.map(
-                    status =>
-                        new Filter({
-                            path: 'status',
-                            operator: FilterOperator.EQ,
-                            value1: status,
-                        }),
-                ),
-                and: false,
-            });
-        }
-        return this._defaultStatusFilter;
-    }
 
     static overrides = {
         routing: {
@@ -267,19 +241,6 @@ export default class RetrofitProjectDetail extends ControllerExtension {
         this._showChangeTrackingDialog.close();
     }
 
-    public onBeforeRebindRetrofitItemsTable(oEvent: {
-        getParameter?: (name: string) => unknown;
-    }): void {
-        const collectionBindingInfo = oEvent.getParameter('collectionBindingInfo');
-        if (!collectionBindingInfo) {
-            return; // Can't proceed without binding info API
-        }
-        const api = collectionBindingInfo as CollectionBindingInfo;
-        if (api.getFilters() !== undefined) {
-            return;
-        }
-        api.addFilter(this._buildDefaultStatusFilter());
-    }
     private hideMessage(): void {
         // @ts-expect-error Fiori Elements runtime injects base
         const oExtensionAPI = this.base.getExtensionAPI();

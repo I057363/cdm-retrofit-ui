@@ -1,34 +1,50 @@
 [
     {
         "status": "WaitForCategorization",
-        "retrofitStatusText": "Wait For Categorization"
+        "retrofitStatusText": "Wait For Categorization",
+        "statusId": "WaitForCategorization",
+        "statusText": "Wait For Categorization"
     },
     {
         "status": "Open",
-        "retrofitStatusText": "Open"
+        "retrofitStatusText": "Open",
+        "statusId": "Open",
+        "statusText": "Open"
     },
     {
         "status": "CategorizationError",
-        "retrofitStatusText": "Categorization Error"
+        "retrofitStatusText": "Categorization Error",
+        "statusId": "CategorizationError",
+        "statusText": "Categorization Error"
     },
     {
         "status": "RetrofitStarted",
-        "retrofitStatusText": "Retrofit Started"
+        "retrofitStatusText": "Retrofit Started",
+        "statusId": "RetrofitStarted",
+        "statusText": "Retrofit Started"
     },
     {
         "status": "RetrofitError",
-        "retrofitStatusText": "Retrofit Error"
+        "retrofitStatusText": "Retrofit Error",
+        "statusId": "RetrofitError",
+        "statusText": "Retrofit Error"
     },
     {
         "status": "Retrofitted",
-        "retrofitStatusText": "Retrofitted"
+        "retrofitStatusText": "Retrofitted",
+        "statusId": "Retrofitted",
+        "statusText": "Retrofitted"
     },
     {
         "status": "ManuallyRetrofitted",
-        "retrofitStatusText": "Manually Retrofitted"
+        "retrofitStatusText": "Manually Retrofitted",
+        "statusId": "ManuallyRetrofitted",
+        "statusText": "Manually Retrofitted"
     },
     {
         "status": "PartiallyRetrofitted",
-        "retrofitStatusText": "Partially Retrofitted"
+        "retrofitStatusText": "Partially Retrofitted",
+        "statusId": "PartiallyRetrofitted",
+        "statusText": "Partially Retrofitted"
     }
 ]

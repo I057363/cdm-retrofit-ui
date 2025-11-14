@@ -25,6 +25,9 @@ export default class RetrofitProjectDetail extends ControllerExtension {
     private _createTransportDialog?: Dialog;
     private _rejectDialog?: Dialog;
     private _showChangeTrackingDialog?: Dialog;
+    private _initialWorkbenchTransportId: string | null = null;
+    private _initialCustomizingTransportId: string | null = null;
+
 
     static overrides = {
         routing: {
@@ -49,7 +52,12 @@ export default class RetrofitProjectDetail extends ControllerExtension {
                     // This is for retrofit head data detail page
                     return;
                 }
+
                 const oDataModel = await oBindingContext.requestObject(oBindingContext.getPath());
+
+                this._initialWorkbenchTransportId = oDataModel.defaultWorkbenchTransportId ?? null;
+                this._initialCustomizingTransportId =
+                    oDataModel.defaultCustomizingTransportId ?? null;
                 if (
                     ModelHelper.isDefaultTargetStatusNotOk(
                         oDataModel.defaultTargetFeatureStatus,
@@ -86,9 +94,66 @@ export default class RetrofitProjectDetail extends ControllerExtension {
                 }
             },
         },
+
+        editFlow: {
+            async onBeforeSave(): Promise<void> {
+                const oBindingContext = this.base.getExtensionAPI().getBindingContext() as Context;
+                if (!oBindingContext) {
+                    return;
+                }
+
+                const oDataModel = await oBindingContext.requestObject();
+
+                if (
+                    !this.isChanged(
+                        oDataModel.defaultWorkbenchTransportId,
+                        oDataModel.defaultCustomizingTransportId,
+                    )
+                ) {
+                    return; // no change -> allow save
+                }
+                const i18nModel = this.getView().getModel('i18n') as ResourceModel;
+                const bundleOrPromise = i18nModel.getResourceBundle?.();
+                const bundle =
+                    bundleOrPromise instanceof Promise ? await bundleOrPromise : bundleOrPromise;
+                const title = bundle.getText('informationTitle');
+                const text = bundle.getText('confirmSave');
+                await new Promise<void>((resolve, reject) => {
+                    MessageBox.confirm(text, {
+                        id: 'confirmSaveDialog',
+                        title,
+                        actions: [MessageBox.Action.OK, MessageBox.Action.CANCEL],
+                        onClose: action => {
+                            if (action === MessageBox.Action.OK) {
+                                resolve();
+                            } else {
+                                reject();
+                            }
+                        },
+                    });
+                });
+            },
+        },
     };
 
-    public onProjectLinkPress(projectID): void {
+    public isChanged(currentWorkbench: string | null, currentCustomizing: string | null): boolean {
+        const normalizeValue = (value: string | null): string | null => value ?? null;
+        const currentWorkbenchNormalized = normalizeValue(currentWorkbench);
+        const currentCustomizingNormalized = normalizeValue(currentCustomizing);
+
+        const workbenchChanged = this._initialWorkbenchTransportId !== currentWorkbenchNormalized;
+        const customizingChanged =
+            this._initialCustomizingTransportId !== currentCustomizingNormalized;
+
+        // Only consider it changed if the value changed to a non-null value
+        const workbenchChangedToNonNull = workbenchChanged && currentWorkbenchNormalized !== null;
+        const customizingChangedToNonNull =
+            customizingChanged && currentCustomizingNormalized !== null;
+
+        return workbenchChangedToNonNull || customizingChangedToNonNull;
+    }
+
+    public onProjectLinkPress(projectID: string): void {
         const params = { guid: projectID };
         CommonUtil.onInternalAppLinkPress(SemanticObjects.PROJECT, params);
     }

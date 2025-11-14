@@ -397,6 +397,7 @@ export default class ProjectDetailSteps {
                 Then.onProjectDetailPage.iCancelOpenValueHelp();
             },
         );
+
         steps.register(
             /^I set not existing value '(.*)' for the Default customizing transport$/,
             function (value: string, _Given, When) {
@@ -421,6 +422,13 @@ export default class ProjectDetailSteps {
         );
 
         steps.register(
+            /^I check Default customizing transport value '(.*)'$/,
+            function (value: string, _Given, _When, Then) {
+                Then.onProjectDetailPage.iCheckTheValueForDefaultCustomizingTransport(value);
+            },
+        );
+
+        steps.register(
             /^I should see the target transport for source transport '(.*)' in header is with edit mode$/,
             function (sourceTransportId: string, _Given, _When, Then) {
                 Then.onProjectDetailPage.iCheckTargetTransportEditableStatusInHeaderTable(
@@ -440,6 +448,7 @@ export default class ProjectDetailSteps {
                 );
             },
         );
+
         steps.register(
             /^I should see the target transport for source transport '(.*)' in header is editable with value help icon$/,
             function (sourceTransportId: string, _Given, _When, Then) {
@@ -448,6 +457,7 @@ export default class ProjectDetailSteps {
                 );
             },
         );
+
         steps.register(/^I click history button$/, function (Given) {
             Given.onProjectDetailPage.iClickHistoryButton();
         });
@@ -488,6 +498,7 @@ export default class ProjectDetailSteps {
                 });
             },
         );
+
         steps.register(
             /^I should see three Segmented Buttons with counts in the retrofit head data section$/,
             function (segmentedButtons, _Given, _When, Then) {
@@ -519,6 +530,14 @@ export default class ProjectDetailSteps {
             Given.onProjectDetailPage
                 .onTable({ property: 'toRetrofitHeadData', qualifier: 'RetrofitHeadData' })
                 .iConfirmFilterDialog();
+        });
+
+        steps.register(/^I click the OK button in popup$/, function (_Given, When) {
+            When.onProjectDetailPage.iClickOkButtonInSavePopup();
+        });
+
+        steps.register(/^I click the Cancel button in popup$/, function (_Given, When) {
+            When.onProjectDetailPage.iClickCancelButtonInSavePopup();
         });
     }
 }

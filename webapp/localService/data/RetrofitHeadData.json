@@ -23,7 +23,10 @@
             }
         ],
         "isOpenAutoObjectExist": false,
-        "isEditAllowed": true
+        "isEditAllowed": true,
+        "toTransportType": {
+            "transportTypeText": "Workbench"
+        }
     },
     {
         "sourceTransportId": "SRC0000002",
@@ -49,7 +52,10 @@
             }
         ],
         "isOpenAutoObjectExist": false,
-        "isEditAllowed": true
+        "isEditAllowed": true,
+        "toTransportType": {
+            "transportTypeText": "Customizing"
+        }
     },
     {
         "sourceTransportId": "SRC0000003",
@@ -75,7 +81,10 @@
             }
         ],
         "isOpenAutoObjectExist": false,
-        "isEditAllowed": true
+        "isEditAllowed": true,
+        "toTransportType": {
+            "transportTypeText": "Workbench"
+        }
     },
     {
         "sourceTransportId": "SRC0000004",
@@ -101,7 +110,10 @@
             }
         ],
         "isOpenAutoObjectExist": false,
-        "isEditAllowed": true
+        "isEditAllowed": true,
+        "toTransportType": {
+            "transportTypeText": "Workbench"
+        }
     },
     {
         "sourceTransportId": "SRC0000005",
@@ -127,7 +139,10 @@
             }
         ],
         "isOpenAutoObjectExist": false,
-        "isEditAllowed": true
+        "isEditAllowed": true,
+        "toTransportType": {
+            "transportTypeText": "Workbench"
+        }
     },
     {
         "sourceTransportId": "SRC0000006",
@@ -153,7 +168,10 @@
             }
         ],
         "isOpenAutoObjectExist": false,
-        "isEditAllowed": true
+        "isEditAllowed": true,
+        "toTransportType": {
+            "transportTypeText": "Workbench"
+        }
     },
     {
         "sourceTransportId": "SRC0000007",
@@ -179,7 +197,10 @@
             }
         ],
         "isOpenAutoObjectExist": false,
-        "isEditAllowed": true
+        "isEditAllowed": true,
+        "toTransportType": {
+            "transportTypeText": "Workbench"
+        }
     },
     {
         "sourceTransportId": "SRC0000008",
@@ -205,7 +226,10 @@
             }
         ],
         "isOpenAutoObjectExist": false,
-        "isEditAllowed": true
+        "isEditAllowed": true,
+        "toTransportType": {
+            "transportTypeText": "Workbench"
+        }
     },
     {
         "sourceTransportId": "SRC0000009",
@@ -231,7 +255,10 @@
             }
         ],
         "isOpenAutoObjectExist": false,
-        "isEditAllowed": true
+        "isEditAllowed": true,
+        "toTransportType": {
+            "transportTypeText": "Workbench"
+        }
     },
     {
         "sourceTransportId": "SRC0000010",
@@ -257,7 +284,10 @@
             }
         ],
         "isOpenAutoObjectExist": false,
-        "isEditAllowed": true
+        "isEditAllowed": true,
+        "toTransportType": {
+            "transportTypeText": "Workbench"
+        }
     },
     {
         "sourceTransportId": "SRC0000011",
@@ -283,7 +313,10 @@
             }
         ],
         "isOpenAutoObjectExist": false,
-        "isEditAllowed": true
+        "isEditAllowed": true,
+        "toTransportType": {
+            "transportTypeText": "Workbench"
+        }
     },
     {
         "sourceTransportId": "SRC0000012",
@@ -309,7 +342,10 @@
             }
         ],
         "isOpenAutoObjectExist": false,
-        "isEditAllowed": true
+        "isEditAllowed": true,
+        "toTransportType": {
+            "transportTypeText": "Workbench"
+        }
     },
     {
         "sourceTransportId": "SRC0000013",
@@ -335,7 +371,10 @@
             }
         ],
         "isOpenAutoObjectExist": false,
-        "isEditAllowed": true
+        "isEditAllowed": true,
+        "toTransportType": {
+            "transportTypeText": "Workbench"
+        }
     },
     {
         "sourceTransportId": "SRC0000014",
@@ -361,7 +400,10 @@
             }
         ],
         "isOpenAutoObjectExist": false,
-        "isEditAllowed": true
+        "isEditAllowed": true,
+        "toTransportType": {
+            "transportTypeText": "Workbench"
+        }
     },
     {
         "sourceTransportId": "SRC0000015",
@@ -387,7 +429,10 @@
             }
         ],
         "isOpenAutoObjectExist": false,
-        "isEditAllowed": true
+        "isEditAllowed": true,
+        "toTransportType": {
+            "transportTypeText": "Workbench"
+        }
     },
     {
         "sourceTransportId": "SRC0000016",
@@ -413,7 +458,10 @@
             }
         ],
         "isOpenAutoObjectExist": false,
-        "isEditAllowed": true
+        "isEditAllowed": true,
+        "toTransportType": {
+            "transportTypeText": "Workbench"
+        }
     },
     {
         "sourceTransportId": "SRC0000017",
@@ -439,7 +487,10 @@
             }
         ],
         "isOpenAutoObjectExist": false,
-        "isEditAllowed": true
+        "isEditAllowed": true,
+        "toTransportType": {
+            "transportTypeText": "Workbench"
+        }
     },
     {
         "sourceTransportId": "SRC0000018",
@@ -465,7 +516,10 @@
             }
         ],
         "isOpenAutoObjectExist": false,
-        "isEditAllowed": true
+        "isEditAllowed": true,
+        "toTransportType": {
+            "transportTypeText": "Workbench"
+        }
     },
     {
         "sourceTransportId": "SRC0000019",
@@ -491,7 +545,10 @@
             }
         ],
         "isOpenAutoObjectExist": false,
-        "isEditAllowed": true
+        "isEditAllowed": true,
+        "toTransportType": {
+            "transportTypeText": "Workbench"
+        }
     },
     {
         "sourceTransportId": "SRC0000020",
@@ -517,7 +574,10 @@
             }
         ],
         "isOpenAutoObjectExist": false,
-        "isEditAllowed": true
+        "isEditAllowed": true,
+        "toTransportType": {
+            "transportTypeText": "Workbench"
+        }
     },
     {
         "sourceTransportId": "SRC0000021",
@@ -543,7 +603,10 @@
             }
         ],
         "isOpenAutoObjectExist": false,
-        "isEditAllowed": true
+        "isEditAllowed": true,
+        "toTransportType": {
+            "transportTypeText": "Workbench"
+        }
     },
     {
         "sourceTransportId": "SRC0000022",
@@ -569,7 +632,10 @@
             }
         ],
         "isOpenAutoObjectExist": false,
-        "isEditAllowed": true
+        "isEditAllowed": true,
+        "toTransportType": {
+            "transportTypeText": "Workbench"
+        }
     },
     {
         "sourceTransportId": "SRC0000023",
@@ -595,7 +661,10 @@
             }
         ],
         "isOpenAutoObjectExist": false,
-        "isEditAllowed": true
+        "isEditAllowed": true,
+        "toTransportType": {
+            "transportTypeText": "Workbench"
+        }
     },
     {
         "sourceTransportId": "SRC0000024",
@@ -621,7 +690,10 @@
             }
         ],
         "isOpenAutoObjectExist": false,
-        "isEditAllowed": true
+        "isEditAllowed": true,
+        "toTransportType": {
+            "transportTypeText": "Workbench"
+        }
     },
     {
         "sourceTransportId": "SRC0000025",
@@ -647,7 +719,10 @@
             }
         ],
         "isOpenAutoObjectExist": true,
-        "isEditAllowed": true
+        "isEditAllowed": true,
+        "toTransportType": {
+            "transportTypeText": "Workbench"
+        }
     },
     {
         "sourceTransportId": "SRC0000026",
@@ -673,7 +748,10 @@
             }
         ],
         "isOpenAutoObjectExist": true,
-        "isEditAllowed": true
+        "isEditAllowed": true,
+        "toTransportType": {
+            "transportTypeText": "Workbench"
+        }
     },
     {
         "sourceTransportId": "SRC0000027",
@@ -702,7 +780,10 @@
         "IsActiveEntity": true,
         "isEditAllowed": true,
         "isOpenAutoObjectExist": true,
-        "isSequenceDependencyExist": false
+        "isSequenceDependencyExist": false,
+        "toTransportType": {
+            "transportTypeText": "Workbench"
+        }
     },
     {
         "sourceTransportId": "SRC0000028",
@@ -731,7 +812,10 @@
         "IsActiveEntity": true,
         "isEditAllowed": true,
         "isOpenAutoObjectExist": true,
-        "isSequenceDependencyExist": false
+        "isSequenceDependencyExist": false,
+        "toTransportType": {
+            "transportTypeText": "Workbench"
+        }
     },
     {
         "sourceTransportId": "SRC0000029",
@@ -759,7 +843,10 @@
         "IsActiveEntity": true,
         "isEditAllowed": true,
         "isOpenAutoObjectExist": true,
-        "isSequenceDependencyExist": false
+        "isSequenceDependencyExist": false,
+        "toTransportType": {
+            "transportTypeText": "Workbench"
+        }
     },
     {
         "sourceTransportId": "SRC0000030",
@@ -787,7 +874,10 @@
         "IsActiveEntity": true,
         "isEditAllowed": true,
         "isOpenAutoObjectExist": true,
-        "isSequenceDependencyExist": false
+        "isSequenceDependencyExist": false,
+        "toTransportType": {
+            "transportTypeText": "Workbench"
+        }
     },
     {
         "sourceTransportId": "SRC0000031",
@@ -816,7 +906,10 @@
         "IsActiveEntity": false,
         "isEditAllowed": true,
         "isOpenAutoObjectExist": true,
-        "isSequenceDependencyExist": false
+        "isSequenceDependencyExist": false,
+        "toTransportType": {
+            "transportTypeText": "Workbench"
+        }
     },
     {
         "sourceTransportId": "SRC0000032",
@@ -845,7 +938,10 @@
         "IsActiveEntity": true,
         "isEditAllowed": true,
         "isOpenAutoObjectExist": false,
-        "isSequenceDependencyExist": false
+        "isSequenceDependencyExist": false,
+        "toTransportType": {
+            "transportTypeText": "Workbench"
+        }
     },
     {
         "sourceTransportId": "SRC0000033",
@@ -874,7 +970,10 @@
         "IsActiveEntity": true,
         "isEditAllowed": true,
         "isOpenAutoObjectExist": true,
-        "isSequenceDependencyExist": true
+        "isSequenceDependencyExist": true,
+        "toTransportType": {
+            "transportTypeText": "Workbench"
+        }
     },
     {
         "sourceTransportId": "SRC0000034",
@@ -903,7 +1002,10 @@
         "IsActiveEntity": true,
         "isEditAllowed": true,
         "isOpenAutoObjectExist": true,
-        "isSequenceDependencyExist": false
+        "isSequenceDependencyExist": false,
+        "toTransportType": {
+            "transportTypeText": "Workbench"
+        }
     },
     {
         "sourceTransportId": "SRC0000035",
@@ -932,7 +1034,10 @@
         "IsActiveEntity": true,
         "isEditAllowed": true,
         "isOpenAutoObjectExist": true,
-        "isSequenceDependencyExist": false
+        "isSequenceDependencyExist": false,
+        "toTransportType": {
+            "transportTypeText": "Workbench"
+        }
     },
     {
         "sourceTransportId": "SRC0000036",
@@ -960,7 +1065,10 @@
         "IsActiveEntity": true,
         "isEditAllowed": true,
         "isOpenAutoObjectExist": false,
-        "isSequenceDependencyExist": false
+        "isSequenceDependencyExist": false,
+        "toTransportType": {
+            "transportTypeText": "Workbench"
+        }
     },
     {
         "sourceTransportId": "SRC0000037",
@@ -988,7 +1096,10 @@
         "IsActiveEntity": true,
         "isEditAllowed": true,
         "isOpenAutoObjectExist": true,
-        "isSequenceDependencyExist": false
+        "isSequenceDependencyExist": false,
+        "toTransportType": {
+            "transportTypeText": "Workbench"
+        }
     },
     {
         "sourceTransportId": "SRC0000038",
@@ -1016,7 +1127,10 @@
         "IsActiveEntity": true,
         "isEditAllowed": true,
         "isOpenAutoObjectExist": false,
-        "isSequenceDependencyExist": false
+        "isSequenceDependencyExist": false,
+        "toTransportType": {
+            "transportTypeText": "Workbench"
+        }
     },
     {
         "sourceTransportId": "SRC0000039",
@@ -1044,7 +1158,10 @@
         "IsActiveEntity": true,
         "isEditAllowed": true,
         "isOpenAutoObjectExist": true,
-        "isSequenceDependencyExist": false
+        "isSequenceDependencyExist": false,
+        "toTransportType": {
+            "transportTypeText": "Workbench"
+        }
     },
     {
         "sourceTransportId": "SRC0000040",
@@ -1072,7 +1189,10 @@
         "IsActiveEntity": true,
         "isEditAllowed": true,
         "isOpenAutoObjectExist": true,
-        "isSequenceDependencyExist": false
+        "isSequenceDependencyExist": false,
+        "toTransportType": {
+            "transportTypeText": "Workbench"
+        }
     },
     {
         "sourceTransportId": "SRC0000041",
@@ -1100,7 +1220,10 @@
         "IsActiveEntity": true,
         "isEditAllowed": true,
         "isOpenAutoObjectExist": true,
-        "isSequenceDependencyExist": false
+        "isSequenceDependencyExist": false,
+        "toTransportType": {
+            "transportTypeText": "Workbench"
+        }
     },
     {
         "sourceTransportId": "SRC0000042",
@@ -1128,7 +1251,10 @@
         "IsActiveEntity": true,
         "isEditAllowed": true,
         "isOpenAutoObjectExist": true,
-        "isSequenceDependencyExist": false
+        "isSequenceDependencyExist": false,
+        "toTransportType": {
+            "transportTypeText": "Workbench"
+        }
     },
     {
         "sourceTransportId": "SRC0000043",
@@ -1156,7 +1282,10 @@
         "IsActiveEntity": true,
         "isEditAllowed": true,
         "isOpenAutoObjectExist": true,
-        "isSequenceDependencyExist": false
+        "isSequenceDependencyExist": false,
+        "toTransportType": {
+            "transportTypeText": "Workbench"
+        }
     },
     {
         "sourceTransportId": "SRC0000066",
@@ -1184,7 +1313,10 @@
         "IsActiveEntity": true,
         "isEditAllowed": false,
         "isOpenAutoObjectExist": true,
-        "isSequenceDependencyExist": false
+        "isSequenceDependencyExist": false,
+        "toTransportType": {
+            "transportTypeText": "Workbench"
+        }
     },
     {
         "sourceTransportId": "SRC0000067",
@@ -1212,7 +1344,10 @@
         "IsActiveEntity": true,
         "isEditAllowed": false,
         "isOpenAutoObjectExist": true,
-        "isSequenceDependencyExist": false
+        "isSequenceDependencyExist": false,
+        "toTransportType": {
+            "transportTypeText": "Workbench"
+        }
     },
     {
         "sourceTransportId": "SRC0000068",
@@ -1240,7 +1375,10 @@
         "IsActiveEntity": true,
         "isEditAllowed": false,
         "isOpenAutoObjectExist": true,
-        "isSequenceDependencyExist": false
+        "isSequenceDependencyExist": false,
+        "toTransportType": {
+            "transportTypeText": "Workbench"
+        }
     },
     {
         "sourceTransportId": "SRC0000069",
@@ -1268,7 +1406,10 @@
         "IsActiveEntity": true,
         "isEditAllowed": false,
         "isOpenAutoObjectExist": true,
-        "isSequenceDependencyExist": false
+        "isSequenceDependencyExist": false,
+        "toTransportType": {
+            "transportTypeText": "Workbench"
+        }
     },
     {
         "sourceTransportId": "SRC0000070",
@@ -1296,7 +1437,10 @@
         "IsActiveEntity": true,
         "isEditAllowed": false,
         "isOpenAutoObjectExist": true,
-        "isSequenceDependencyExist": false
+        "isSequenceDependencyExist": false,
+        "toTransportType": {
+            "transportTypeText": "Workbench"
+        }
     },
     {
         "sourceTransportId": "SRC0000071",
@@ -1324,6 +1468,9 @@
         "IsActiveEntity": true,
         "isEditAllowed": false,
         "isOpenAutoObjectExist": true,
-        "isSequenceDependencyExist": false
+        "isSequenceDependencyExist": false,
+        "toTransportType": {
+            "transportTypeText": "Workbench"
+        }
     }
 ]

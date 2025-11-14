@@ -65,7 +65,6 @@ Feature: Retrofit Project Detail feature
         When I click the line with title 'Start Retrofit Test Source Project' and target system 'II20.300' from list table in the project list page
         Then I should see the message strip with error message 'Select a default feature and transports to fill out the retrofit targets automatically.'
 
-
     @CALMBUILDPRODUCTBACKLOG-89411
     @CALMBUILDPRODUCTBACKLOG-87034
     Scenario: Check the edit mode: the elements editable or not in Project Detail page
@@ -88,6 +87,7 @@ Feature: Retrofit Project Detail feature
 
     @CALMBUILDPRODUCTBACKLOG-89411
     @CALMBUILDPRODUCTBACKLOG-87034
+    @CALMBUILDPRODUCTBACKLOG-83661
     Scenario: Check the edit mode: the correct value is set in value help list in Project Detail page
         Given I open the application
         When I click the line with title 'Start Retrofit Test Source Project' and target system 'II20.300' from list table in the project list page
@@ -95,7 +95,31 @@ Feature: Retrofit Project Detail feature
         Then I set valid value 'CT0001' for the Default customizing transport
         Then I check Default customizing transport state 'None'
         Given I press Save button in project detail page
+        Then I should see the popup with title 'Information'
+        And I click the OK button in popup
+        Then I check Default customizing transport value 'CT0001'
+        Then I click the Button 'Finished (0)'
 
+    @CALMBUILDPRODUCTBACKLOG-83661
+    Scenario: Check Save button in different scenarios in Project Detail page
+        Given I open the application
+        When I click the line with title 'Start Retrofit Test Source Project' and target system 'II20.300' from list table in the project list page
+        Given I press Edit button in project detail page
+        Then I set valid value 'CT0002' for the Default customizing transport
+        And I press Save button in project detail page
+        Then I should see the popup with title 'Information'
+        And I click the OK button in popup
+        Then I check Default customizing transport value 'CT0002'
+        Given I press Edit button in project detail page
+        And I set valid value 'CT0003' for the Default customizing transport
+        And I press Save button in project detail page
+        Then I should see the popup with title 'Information'
+        And I click the OK button in popup
+        Then I check Default customizing transport value 'CT0003'
+        Given I press Edit button in project detail page
+        And I set valid value '' for the Default customizing transport
+        And I press Save button in project detail page
+        Then I check Default customizing transport value ''
 
     @CALMBUILDPRODUCTBACKLOG-89411
     @CALMBUILDPRODUCTBACKLOG-87034

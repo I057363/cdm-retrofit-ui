@@ -365,6 +365,11 @@ QUnit.test(
             'Partially Retrofitted',
             'Returns correct text for PARTIALLY_RETROFITTED',
         );
+        assert.equal(
+            formatter.formatRetrofitStatusText('UNKNOWN_STATUS' as RetrofitStatus),
+            '',
+            'Returns empty string for unknown status',
+        );
     },
 );
 

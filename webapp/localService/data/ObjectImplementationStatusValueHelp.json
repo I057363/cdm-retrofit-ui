@@ -1,14 +1,20 @@
 [
     {
         "implementationStatus": "Open",
-        "implementationStatusText": "Open"
+        "implementationStatusText": "Open",
+        "statusId": "Open",
+        "statusText": "Open"
     },
     {
         "implementationStatus": "Implemented",
-        "implementationStatusText": "Implemented"
+        "implementationStatusText": "Implemented",
+        "statusId": "Implemented",
+        "statusText": "Implemented"
     },
     {
         "implementationStatus": "NotImplemented",
-        "implementationStatusText": "Not Implemented"
+        "implementationStatusText": "Not Implemented",
+        "statusId": "NotImplemented",
+        "statusText": "Not Implemented"
     }
 ]

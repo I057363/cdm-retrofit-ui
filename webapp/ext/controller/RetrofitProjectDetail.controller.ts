@@ -11,10 +11,6 @@ import DialogFragment from '../../constant/DialogFragment';
 import View from 'sap/ui/core/mvc/View';
 import ProjectDetailContent from '../../type/ProjectDetailContent';
 import ResourceModel from 'sap/ui/model/resource/ResourceModel';
-import Filter from 'sap/ui/model/Filter';
-import FilterOperator from 'sap/ui/model/FilterOperator';
-import RetrofitStatus from '../enum/RetrofitStatus';
-import CollectionBindingInfo from 'sap/fe/macros/CollectionBindingInfo';
 
 /**
  * @namespace com.sap.calm.imp.cdm.retrofit.ui.ext.controller

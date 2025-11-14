@@ -662,7 +662,7 @@
         </Annotation>
         <Annotation Term="UI.HeaderInfo">
           <Record Type="UI.HeaderInfoType">
-            <PropertyValue Property="TypeName" String="Project"/>
+            <PropertyValue Property="TypeName" String="Retrofit"/>
             <PropertyValue Property="TypeNamePlural" String="Projects"/>
             <PropertyValue Property="Title">
               <Record Type="UI.DataField">

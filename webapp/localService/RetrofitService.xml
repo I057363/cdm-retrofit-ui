@@ -40,30 +40,48 @@
           <NavigationPropertyBinding Path="toTargetTransport" Target="TargetTransportsValueHelp"/>
           <NavigationPropertyBinding Path="toRetrofitObjects" Target="RetrofitObjects"/>
           <NavigationPropertyBinding Path="toSequenceDependencies" Target="VRetrofitHeadDataWithSequenceDependencies"/>
+          <NavigationPropertyBinding Path="toStatus" Target="RetrofitStatusValueHelp"/>
           <NavigationPropertyBinding Path="changes" Target="RetrofitHeadData_changes"/>
+          <NavigationPropertyBinding Path="toTransportType" Target="RetrofitTransportType"/>
           <NavigationPropertyBinding Path="SiblingEntity" Target="RetrofitHeadData"/>
         </EntitySet>
-        <EntitySet Name="FeaturesValueHelp" EntityType="RetrofitService.FeaturesValueHelp"/>
-        <EntitySet Name="FeatureStatusValueHelp" EntityType="RetrofitService.FeatureStatusValueHelp"/>
+        <EntitySet Name="FeaturesValueHelp" EntityType="RetrofitService.FeaturesValueHelp">
+          <NavigationPropertyBinding Path="toStatus" Target="FeatureStatusValueHelp"/>
+        </EntitySet>
+        <EntitySet Name="FeatureStatusValueHelp" EntityType="RetrofitService.FeatureStatusValueHelp">
+          <NavigationPropertyBinding Path="texts" Target="FeatureStatusValueHelp_texts"/>
+          <NavigationPropertyBinding Path="localized" Target="FeatureStatusValueHelp_texts"/>
+        </EntitySet>
         <EntitySet Name="RetrofitObjects" EntityType="RetrofitService.RetrofitObjects">
           <NavigationPropertyBinding Path="toSourceTransport" Target="TargetTransportsValueHelp"/>
+          <NavigationPropertyBinding Path="toStatus" Target="ObjectImplementationStatusValueHelp"/>
           <NavigationPropertyBinding Path="toSequenceDependencies" Target="VRetrofitObjectsWithSequenceDependencies"/>
           <NavigationPropertyBinding Path="SiblingEntity" Target="RetrofitObjects"/>
         </EntitySet>
         <EntitySet Name="TargetTransportsValueHelp" EntityType="RetrofitService.TargetTransportsValueHelp">
           <NavigationPropertyBinding Path="toFeature" Target="FeaturesValueHelp"/>
+          <NavigationPropertyBinding Path="toTransportType" Target="RetrofitTransportType"/>
         </EntitySet>
         <EntitySet Name="WorkbenchTransportsValueHelp" EntityType="RetrofitService.WorkbenchTransportsValueHelp">
           <NavigationPropertyBinding Path="toFeature" Target="FeaturesValueHelp"/>
+          <NavigationPropertyBinding Path="toTransportType" Target="RetrofitTransportType"/>
         </EntitySet>
         <EntitySet Name="CustomizingTransportsValueHelp" EntityType="RetrofitService.CustomizingTransportsValueHelp">
           <NavigationPropertyBinding Path="toFeature" Target="FeaturesValueHelp"/>
+          <NavigationPropertyBinding Path="toTransportType" Target="RetrofitTransportType"/>
         </EntitySet>
         <EntitySet Name="ObjectTargetTransportValueHelp" EntityType="RetrofitService.ObjectTargetTransportValueHelp">
           <NavigationPropertyBinding Path="toFeature" Target="FeaturesValueHelp"/>
+          <NavigationPropertyBinding Path="toTransportType" Target="RetrofitTransportType"/>
         </EntitySet>
-        <EntitySet Name="ObjectImplementationStatusValueHelp" EntityType="RetrofitService.ObjectImplementationStatusValueHelp"/>
-        <EntitySet Name="RetrofitStatusValueHelp" EntityType="RetrofitService.RetrofitStatusValueHelp"/>
+        <EntitySet Name="ObjectImplementationStatusValueHelp" EntityType="RetrofitService.ObjectImplementationStatusValueHelp">
+          <NavigationPropertyBinding Path="texts" Target="ObjectImplementationStatusValueHelp_texts"/>
+          <NavigationPropertyBinding Path="localized" Target="ObjectImplementationStatusValueHelp_texts"/>
+        </EntitySet>
+        <EntitySet Name="RetrofitStatusValueHelp" EntityType="RetrofitService.RetrofitStatusValueHelp">
+          <NavigationPropertyBinding Path="texts" Target="RetrofitStatusValueHelp_texts"/>
+          <NavigationPropertyBinding Path="localized" Target="RetrofitStatusValueHelp_texts"/>
+        </EntitySet>
         <EntitySet Name="DefaultFeatureChanges" EntityType="RetrofitService.DefaultFeatureChanges">
           <NavigationPropertyBinding Path="change" Target="Changes"/>
         </EntitySet>
@@ -77,10 +95,16 @@
           <NavigationPropertyBinding Path="change" Target="Changes"/>
         </EntitySet>
         <EntitySet Name="VRetrofitHeadDataWithSequenceDependencies" EntityType="RetrofitService.VRetrofitHeadDataWithSequenceDependencies"/>
+        <EntitySet Name="RetrofitTransportType" EntityType="RetrofitService.RetrofitTransportType">
+          <NavigationPropertyBinding Path="texts" Target="RetrofitTransportType_texts"/>
+          <NavigationPropertyBinding Path="localized" Target="RetrofitTransportType_texts"/>
+        </EntitySet>
         <EntitySet Name="VRetrofitObjectsWithSequenceDependencies" EntityType="RetrofitService.VRetrofitObjectsWithSequenceDependencies"/>
         <EntitySet Name="Changes" EntityType="RetrofitService.Changes">
           <NavigationPropertyBinding Path="toCustomEntityText" Target="ChangeTrackingEntities"/>
           <NavigationPropertyBinding Path="toCustomEntityFieldText" Target="ChangeTrackingFields"/>
+          <NavigationPropertyBinding Path="toValueChangedFromText" Target="RetrofitStatusValueHelp"/>
+          <NavigationPropertyBinding Path="toValueChangedToText" Target="RetrofitStatusValueHelp"/>
         </EntitySet>
         <EntitySet Name="ChangeTrackingEntities" EntityType="RetrofitService.ChangeTrackingEntities">
           <NavigationPropertyBinding Path="texts" Target="ChangeTrackingEntities_texts"/>
@@ -94,6 +118,10 @@
           <NavigationPropertyBinding Path="up_" Target="RetrofitHeadData"/>
           <NavigationPropertyBinding Path="change" Target="Changes"/>
         </EntitySet>
+        <EntitySet Name="FeatureStatusValueHelp_texts" EntityType="RetrofitService.FeatureStatusValueHelp_texts"/>
+        <EntitySet Name="ObjectImplementationStatusValueHelp_texts" EntityType="RetrofitService.ObjectImplementationStatusValueHelp_texts"/>
+        <EntitySet Name="RetrofitStatusValueHelp_texts" EntityType="RetrofitService.RetrofitStatusValueHelp_texts"/>
+        <EntitySet Name="RetrofitTransportType_texts" EntityType="RetrofitService.RetrofitTransportType_texts"/>
         <EntitySet Name="ChangeTrackingEntities_texts" EntityType="RetrofitService.ChangeTrackingEntities_texts"/>
         <EntitySet Name="ChangeTrackingFields_texts" EntityType="RetrofitService.ChangeTrackingFields_texts"/>
       </EntityContainer>
@@ -166,6 +194,9 @@
           <OnDelete Action="Cascade"/>
         </NavigationProperty>
         <NavigationProperty Name="toSequenceDependencies" Type="Collection(RetrofitService.VRetrofitHeadDataWithSequenceDependencies)"/>
+        <NavigationProperty Name="toStatus" Type="RetrofitService.RetrofitStatusValueHelp">
+          <ReferentialConstraint Property="status" ReferencedProperty="statusId"/>
+        </NavigationProperty>
         <NavigationProperty Name="changes" Type="Collection(RetrofitService.RetrofitHeadData_changes)" Partner="up_">
           <OnDelete Action="Cascade"/>
         </NavigationProperty>
@@ -185,6 +216,9 @@
         <Property Name="isSequenceDependencyExist" Type="Edm.Boolean"/>
         <Property Name="isEditAllowed" Type="Edm.Boolean"/>
         <Property Name="retrofitStatusText" Type="Edm.String"/>
+        <NavigationProperty Name="toTransportType" Type="RetrofitService.RetrofitTransportType">
+          <ReferentialConstraint Property="sourceTransportType" ReferencedProperty="transportTypeId"/>
+        </NavigationProperty>
         <Property Name="IsActiveEntity" Type="Edm.Boolean" Nullable="false" DefaultValue="true"/>
         <Property Name="HasActiveEntity" Type="Edm.Boolean" Nullable="false" DefaultValue="false"/>
         <Property Name="HasDraftEntity" Type="Edm.Boolean" Nullable="false" DefaultValue="false"/>
@@ -203,14 +237,23 @@
         <Property Name="title" Type="Edm.String" MaxLength="600"/>
         <Property Name="projectId" Type="Edm.Guid"/>
         <Property Name="status" Type="Edm.String"/>
+        <NavigationProperty Name="toStatus" Type="RetrofitService.FeatureStatusValueHelp">
+          <ReferentialConstraint Property="status" ReferencedProperty="statusId"/>
+        </NavigationProperty>
         <Property Name="statusText" Type="Edm.String"/>
       </EntityType>
       <EntityType Name="FeatureStatusValueHelp">
         <Key>
-          <PropertyRef Name="status"/>
+          <PropertyRef Name="statusId"/>
         </Key>
-        <Property Name="status" Type="Edm.String" Nullable="false"/>
+        <Property Name="statusId" Type="Edm.String" Nullable="false"/>
         <Property Name="statusText" Type="Edm.String"/>
+        <NavigationProperty Name="texts" Type="Collection(RetrofitService.FeatureStatusValueHelp_texts)">
+          <OnDelete Action="Cascade"/>
+        </NavigationProperty>
+        <NavigationProperty Name="localized" Type="RetrofitService.FeatureStatusValueHelp_texts">
+          <ReferentialConstraint Property="statusId" ReferencedProperty="statusId"/>
+        </NavigationProperty>
       </EntityType>
       <EntityType Name="RetrofitObjects">
         <Key>
@@ -248,6 +291,9 @@
         <NavigationProperty Name="toSourceTransport" Type="RetrofitService.TargetTransportsValueHelp">
           <ReferentialConstraint Property="sourceTransportId" ReferencedProperty="ID"/>
         </NavigationProperty>
+        <NavigationProperty Name="toStatus" Type="RetrofitService.ObjectImplementationStatusValueHelp">
+          <ReferentialConstraint Property="implementationStatus" ReferencedProperty="statusId"/>
+        </NavigationProperty>
         <Property Name="sequenceDependency" Type="Edm.String"/>
         <NavigationProperty Name="toSequenceDependencies" Type="Collection(RetrofitService.VRetrofitObjectsWithSequenceDependencies)"/>
         <Property Name="sourceTransportType" Type="Edm.String"/>
@@ -278,7 +324,11 @@
         <NavigationProperty Name="toFeature" Type="RetrofitService.FeaturesValueHelp">
           <ReferentialConstraint Property="featureId" ReferencedProperty="ID"/>
         </NavigationProperty>
+        <NavigationProperty Name="toTransportType" Type="RetrofitService.RetrofitTransportType">
+          <ReferentialConstraint Property="transportType" ReferencedProperty="transportTypeId"/>
+        </NavigationProperty>
         <Property Name="featureTitle" Type="Edm.String" MaxLength="600"/>
+        <Property Name="transportTypeText" Type="Edm.String"/>
       </EntityType>
       <EntityType Name="WorkbenchTransportsValueHelp">
         <Key>
@@ -299,7 +349,11 @@
         <NavigationProperty Name="toFeature" Type="RetrofitService.FeaturesValueHelp">
           <ReferentialConstraint Property="featureId" ReferencedProperty="ID"/>
         </NavigationProperty>
+        <NavigationProperty Name="toTransportType" Type="RetrofitService.RetrofitTransportType">
+          <ReferentialConstraint Property="transportType" ReferencedProperty="transportTypeId"/>
+        </NavigationProperty>
         <Property Name="featureTitle" Type="Edm.String" MaxLength="600"/>
+        <Property Name="transportTypeText" Type="Edm.String"/>
       </EntityType>
       <EntityType Name="CustomizingTransportsValueHelp">
         <Key>
@@ -320,7 +374,11 @@
         <NavigationProperty Name="toFeature" Type="RetrofitService.FeaturesValueHelp">
           <ReferentialConstraint Property="featureId" ReferencedProperty="ID"/>
         </NavigationProperty>
+        <NavigationProperty Name="toTransportType" Type="RetrofitService.RetrofitTransportType">
+          <ReferentialConstraint Property="transportType" ReferencedProperty="transportTypeId"/>
+        </NavigationProperty>
         <Property Name="featureTitle" Type="Edm.String" MaxLength="600"/>
+        <Property Name="transportTypeText" Type="Edm.String"/>
       </EntityType>
       <EntityType Name="ObjectTargetTransportValueHelp">
         <Key>
@@ -341,21 +399,37 @@
         <NavigationProperty Name="toFeature" Type="RetrofitService.FeaturesValueHelp">
           <ReferentialConstraint Property="featureId" ReferencedProperty="ID"/>
         </NavigationProperty>
+        <NavigationProperty Name="toTransportType" Type="RetrofitService.RetrofitTransportType">
+          <ReferentialConstraint Property="transportType" ReferencedProperty="transportTypeId"/>
+        </NavigationProperty>
         <Property Name="featureTitle" Type="Edm.String" MaxLength="600"/>
+        <Property Name="transportTypeText" Type="Edm.String"/>
       </EntityType>
       <EntityType Name="ObjectImplementationStatusValueHelp">
         <Key>
-          <PropertyRef Name="implementationStatus"/>
+          <PropertyRef Name="statusId"/>
         </Key>
-        <Property Name="implementationStatus" Type="Edm.String" Nullable="false"/>
-        <Property Name="implementationStatusText" Type="Edm.String"/>
+        <Property Name="statusId" Type="Edm.String" Nullable="false"/>
+        <Property Name="statusText" Type="Edm.String"/>
+        <NavigationProperty Name="texts" Type="Collection(RetrofitService.ObjectImplementationStatusValueHelp_texts)">
+          <OnDelete Action="Cascade"/>
+        </NavigationProperty>
+        <NavigationProperty Name="localized" Type="RetrofitService.ObjectImplementationStatusValueHelp_texts">
+          <ReferentialConstraint Property="statusId" ReferencedProperty="statusId"/>
+        </NavigationProperty>
       </EntityType>
       <EntityType Name="RetrofitStatusValueHelp">
         <Key>
-          <PropertyRef Name="status"/>
+          <PropertyRef Name="statusId"/>
         </Key>
-        <Property Name="status" Type="Edm.String" Nullable="false"/>
-        <Property Name="retrofitStatusText" Type="Edm.String"/>
+        <Property Name="statusId" Type="Edm.String" Nullable="false"/>
+        <Property Name="statusText" Type="Edm.String"/>
+        <NavigationProperty Name="texts" Type="Collection(RetrofitService.RetrofitStatusValueHelp_texts)">
+          <OnDelete Action="Cascade"/>
+        </NavigationProperty>
+        <NavigationProperty Name="localized" Type="RetrofitService.RetrofitStatusValueHelp_texts">
+          <ReferentialConstraint Property="statusId" ReferencedProperty="statusId"/>
+        </NavigationProperty>
       </EntityType>
       <EntityType Name="DefaultFeatureChanges">
         <Key>
@@ -422,6 +496,19 @@
         <Property Name="targetTenant" Type="Edm.String" Nullable="false"/>
         <Property Name="predecessorTransportReleasedTime" Type="Edm.DateTimeOffset" Precision="7"/>
       </EntityType>
+      <EntityType Name="RetrofitTransportType">
+        <Key>
+          <PropertyRef Name="transportTypeId"/>
+        </Key>
+        <Property Name="transportTypeId" Type="Edm.String" Nullable="false"/>
+        <Property Name="transportTypeText" Type="Edm.String"/>
+        <NavigationProperty Name="texts" Type="Collection(RetrofitService.RetrofitTransportType_texts)">
+          <OnDelete Action="Cascade"/>
+        </NavigationProperty>
+        <NavigationProperty Name="localized" Type="RetrofitService.RetrofitTransportType_texts">
+          <ReferentialConstraint Property="transportTypeId" ReferencedProperty="transportTypeId"/>
+        </NavigationProperty>
+      </EntityType>
       <EntityType Name="VRetrofitObjectsWithSequenceDependencies">
         <Key>
           <PropertyRef Name="sourceObjectId"/>
@@ -462,6 +549,12 @@
         <NavigationProperty Name="toCustomEntityFieldText" Type="RetrofitService.ChangeTrackingFields">
           <ReferentialConstraint Property="targetEntity" ReferencedProperty="entityName"/>
           <ReferentialConstraint Property="attribute" ReferencedProperty="fieldName"/>
+        </NavigationProperty>
+        <NavigationProperty Name="toValueChangedFromText" Type="RetrofitService.RetrofitStatusValueHelp">
+          <ReferentialConstraint Property="valueChangedFrom" ReferencedProperty="statusId"/>
+        </NavigationProperty>
+        <NavigationProperty Name="toValueChangedToText" Type="RetrofitService.RetrofitStatusValueHelp">
+          <ReferentialConstraint Property="valueChangedTo" ReferencedProperty="statusId"/>
         </NavigationProperty>
       </EntityType>
       <EntityType Name="ChangeTrackingEntities">
@@ -519,6 +612,42 @@
           <ReferentialConstraint Property="change_ID" ReferencedProperty="ID"/>
         </NavigationProperty>
         <Property Name="change_ID" Type="Edm.Guid" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="FeatureStatusValueHelp_texts">
+        <Key>
+          <PropertyRef Name="locale"/>
+          <PropertyRef Name="statusId"/>
+        </Key>
+        <Property Name="locale" Type="Edm.String" MaxLength="14" Nullable="false"/>
+        <Property Name="statusId" Type="Edm.String" Nullable="false"/>
+        <Property Name="statusText" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="ObjectImplementationStatusValueHelp_texts">
+        <Key>
+          <PropertyRef Name="locale"/>
+          <PropertyRef Name="statusId"/>
+        </Key>
+        <Property Name="locale" Type="Edm.String" MaxLength="14" Nullable="false"/>
+        <Property Name="statusId" Type="Edm.String" Nullable="false"/>
+        <Property Name="statusText" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="RetrofitStatusValueHelp_texts">
+        <Key>
+          <PropertyRef Name="locale"/>
+          <PropertyRef Name="statusId"/>
+        </Key>
+        <Property Name="locale" Type="Edm.String" MaxLength="14" Nullable="false"/>
+        <Property Name="statusId" Type="Edm.String" Nullable="false"/>
+        <Property Name="statusText" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="RetrofitTransportType_texts">
+        <Key>
+          <PropertyRef Name="locale"/>
+          <PropertyRef Name="transportTypeId"/>
+        </Key>
+        <Property Name="locale" Type="Edm.String" MaxLength="14" Nullable="false"/>
+        <Property Name="transportTypeId" Type="Edm.String" Nullable="false"/>
+        <Property Name="transportTypeText" Type="Edm.String"/>
       </EntityType>
       <EntityType Name="ChangeTrackingEntities_texts">
         <Key>
@@ -1073,7 +1202,7 @@
                   <PropertyValue Property="ValueListProperty" String="description"/>
                 </Record>
                 <Record Type="Common.ValueListParameterDisplayOnly">
-                  <PropertyValue Property="ValueListProperty" String="transportType"/>
+                  <PropertyValue Property="ValueListProperty" String="transportTypeText"/>
                 </Record>
                 <Record Type="Common.ValueListParameterDisplayOnly">
                   <PropertyValue Property="ValueListProperty" String="featureTitle"/>
@@ -1136,7 +1265,7 @@
                   <PropertyValue Property="ValueListProperty" String="description"/>
                 </Record>
                 <Record Type="Common.ValueListParameterDisplayOnly">
-                  <PropertyValue Property="ValueListProperty" String="transportType"/>
+                  <PropertyValue Property="ValueListProperty" String="transportTypeText"/>
                 </Record>
                 <Record Type="Common.ValueListParameterDisplayOnly">
                   <PropertyValue Property="ValueListProperty" String="featureTitle"/>
@@ -1267,6 +1396,7 @@
                 <PropertyPath>toRetrofitObjects/implementationStatus</PropertyPath>
                 <PropertyPath>sourceProjectId</PropertyPath>
                 <PropertyPath>isEditAllowed</PropertyPath>
+                <PropertyPath>toTransportType/transportTypeText</PropertyPath>
               </Collection>
             </PropertyValue>
             <PropertyValue Property="Visualizations">
@@ -1456,7 +1586,7 @@
             </PropertyValue>
             <PropertyValue Property="Description">
               <Record Type="UI.DataField">
-                <PropertyValue Property="Value" Path="sourceTransportType"/>
+                <PropertyValue Property="Value" Path="toTransportType/transportTypeText"/>
               </Record>
             </PropertyValue>
           </Record>
@@ -1573,6 +1703,7 @@
                 <PropertyPath>toRetrofitObjects/implementationStatus</PropertyPath>
                 <PropertyPath>sourceProjectId</PropertyPath>
                 <PropertyPath>isEditAllowed</PropertyPath>
+                <PropertyPath>toTransportType/transportTypeText</PropertyPath>
               </Collection>
             </PropertyValue>
             <PropertyValue Property="Visualizations">
@@ -1760,7 +1891,7 @@
                   <PropertyValue Property="ValueListProperty" String="description"/>
                 </Record>
                 <Record Type="Common.ValueListParameterDisplayOnly">
-                  <PropertyValue Property="ValueListProperty" String="transportType"/>
+                  <PropertyValue Property="ValueListProperty" String="transportTypeText"/>
                 </Record>
                 <Record Type="Common.ValueListParameterDisplayOnly">
                   <PropertyValue Property="ValueListProperty" String="featureTitle"/>
@@ -1796,7 +1927,7 @@
         </Annotation>
       </Annotations>
       <Annotations Target="RetrofitService.RetrofitHeadData/status">
-        <Annotation Term="Common.Text" Path="retrofitStatusText">
+        <Annotation Term="Common.Text" Path="toStatus/statusText">
           <Annotation Term="UI.TextArrangement" EnumMember="UI.TextArrangementType/TextOnly"/>
         </Annotation>
         <Annotation Term="Common.Label" String="Status"/>
@@ -1808,7 +1939,7 @@
               <Collection>
                 <Record Type="Common.ValueListParameterOut">
                   <PropertyValue Property="LocalDataProperty" PropertyPath="status"/>
-                  <PropertyValue Property="ValueListProperty" String="status"/>
+                  <PropertyValue Property="ValueListProperty" String="statusId"/>
                 </Record>
               </Collection>
             </PropertyValue>
@@ -2085,7 +2216,7 @@
               <Collection>
                 <Record Type="Common.ValueListParameterInOut">
                   <PropertyValue Property="LocalDataProperty" PropertyPath="status"/>
-                  <PropertyValue Property="ValueListProperty" String="status"/>
+                  <PropertyValue Property="ValueListProperty" String="statusId"/>
                 </Record>
               </Collection>
             </PropertyValue>
@@ -2125,9 +2256,6 @@
           </Collection>
         </Annotation>
       </Annotations>
-      <Annotations Target="RetrofitService.FeaturesValueHelp/statusText">
-        <Annotation Term="Core.Computed" Bool="true"/>
-      </Annotations>
       <Annotations Target="RetrofitService.EntityContainer/FeatureStatusValueHelp">
         <Annotation Term="Capabilities.DeleteRestrictions">
           <Record Type="Capabilities.DeleteRestrictionsType">
@@ -2145,7 +2273,7 @@
           </Record>
         </Annotation>
       </Annotations>
-      <Annotations Target="RetrofitService.FeatureStatusValueHelp/status">
+      <Annotations Target="RetrofitService.FeatureStatusValueHelp/statusId">
         <Annotation Term="Common.Text" Path="statusText">
           <Annotation Term="UI.TextArrangement" EnumMember="UI.TextArrangementType/TextOnly"/>
         </Annotation>
@@ -2783,7 +2911,7 @@
       <Annotations Target="RetrofitService.RetrofitObjects/implementationStatus">
         <Annotation Term="Common.Label" String="Implementation Status"/>
         <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Editable"/>
-        <Annotation Term="Common.Text" Path="implementationStatusText">
+        <Annotation Term="Common.Text" Path="toStatus/statusText">
           <Annotation Term="UI.TextArrangement" EnumMember="UI.TextArrangementType/TextOnly"/>
         </Annotation>
         <Annotation Term="Common.ValueListWithFixedValues" Bool="true"/>
@@ -2794,7 +2922,7 @@
               <Collection>
                 <Record Type="Common.ValueListParameterOut">
                   <PropertyValue Property="LocalDataProperty" PropertyPath="implementationStatus"/>
-                  <PropertyValue Property="ValueListProperty" String="implementationStatus"/>
+                  <PropertyValue Property="ValueListProperty" String="statusId"/>
                 </Record>
               </Collection>
             </PropertyValue>
@@ -2843,7 +2971,7 @@
                   <PropertyValue Property="ValueListProperty" String="description"/>
                 </Record>
                 <Record Type="Common.ValueListParameterDisplayOnly">
-                  <PropertyValue Property="ValueListProperty" String="transportType"/>
+                  <PropertyValue Property="ValueListProperty" String="transportTypeText"/>
                 </Record>
                 <Record Type="Common.ValueListParameterDisplayOnly">
                   <PropertyValue Property="ValueListProperty" String="featureTitle"/>
@@ -2854,9 +2982,6 @@
         </Annotation>
       </Annotations>
       <Annotations Target="RetrofitService.RetrofitObjects/sequenceDependency">
-        <Annotation Term="Core.Computed" Bool="true"/>
-      </Annotations>
-      <Annotations Target="RetrofitService.RetrofitObjects/implementationStatusText">
         <Annotation Term="Core.Computed" Bool="true"/>
       </Annotations>
       <Annotations Target="RetrofitService.RetrofitObjects/IsActiveEntity">
@@ -2944,11 +3069,11 @@
           </Collection>
         </Annotation>
       </Annotations>
-      <Annotations Target="RetrofitService.TargetTransportsValueHelp/transportType">
-        <Annotation Term="Common.Label" String="Type"/>
-      </Annotations>
       <Annotations Target="RetrofitService.TargetTransportsValueHelp/featureTitle">
         <Annotation Term="Common.Label" String="Feature"/>
+      </Annotations>
+      <Annotations Target="RetrofitService.TargetTransportsValueHelp/transportTypeText">
+        <Annotation Term="Common.Label" String="Type"/>
       </Annotations>
       <Annotations Target="RetrofitService.WorkbenchTransportsValueHelp">
         <Annotation Term="UI.SelectionFields">
@@ -3020,11 +3145,11 @@
           </Collection>
         </Annotation>
       </Annotations>
-      <Annotations Target="RetrofitService.WorkbenchTransportsValueHelp/transportType">
-        <Annotation Term="Common.Label" String="Type"/>
-      </Annotations>
       <Annotations Target="RetrofitService.WorkbenchTransportsValueHelp/featureTitle">
         <Annotation Term="Common.Label" String="Feature"/>
+      </Annotations>
+      <Annotations Target="RetrofitService.WorkbenchTransportsValueHelp/transportTypeText">
+        <Annotation Term="Common.Label" String="Type"/>
       </Annotations>
       <Annotations Target="RetrofitService.CustomizingTransportsValueHelp">
         <Annotation Term="UI.SelectionFields">
@@ -3096,11 +3221,11 @@
           </Collection>
         </Annotation>
       </Annotations>
-      <Annotations Target="RetrofitService.CustomizingTransportsValueHelp/transportType">
-        <Annotation Term="Common.Label" String="Type"/>
-      </Annotations>
       <Annotations Target="RetrofitService.CustomizingTransportsValueHelp/featureTitle">
         <Annotation Term="Common.Label" String="Feature"/>
+      </Annotations>
+      <Annotations Target="RetrofitService.CustomizingTransportsValueHelp/transportTypeText">
+        <Annotation Term="Common.Label" String="Type"/>
       </Annotations>
       <Annotations Target="RetrofitService.ObjectTargetTransportValueHelp">
         <Annotation Term="UI.SelectionFields">
@@ -3172,11 +3297,11 @@
           </Collection>
         </Annotation>
       </Annotations>
-      <Annotations Target="RetrofitService.ObjectTargetTransportValueHelp/transportType">
-        <Annotation Term="Common.Label" String="Type"/>
-      </Annotations>
       <Annotations Target="RetrofitService.ObjectTargetTransportValueHelp/featureTitle">
         <Annotation Term="Common.Label" String="Feature"/>
+      </Annotations>
+      <Annotations Target="RetrofitService.ObjectTargetTransportValueHelp/transportTypeText">
+        <Annotation Term="Common.Label" String="Type"/>
       </Annotations>
       <Annotations Target="RetrofitService.EntityContainer/ObjectImplementationStatusValueHelp">
         <Annotation Term="Capabilities.DeleteRestrictions">
@@ -3195,8 +3320,8 @@
           </Record>
         </Annotation>
       </Annotations>
-      <Annotations Target="RetrofitService.ObjectImplementationStatusValueHelp/implementationStatus">
-        <Annotation Term="Common.Text" Path="implementationStatusText">
+      <Annotations Target="RetrofitService.ObjectImplementationStatusValueHelp/statusId">
+        <Annotation Term="Common.Text" Path="statusText">
           <Annotation Term="UI.TextArrangement" EnumMember="UI.TextArrangementType/TextOnly"/>
         </Annotation>
       </Annotations>
@@ -3217,8 +3342,8 @@
           </Record>
         </Annotation>
       </Annotations>
-      <Annotations Target="RetrofitService.RetrofitStatusValueHelp/status">
-        <Annotation Term="Common.Text" Path="retrofitStatusText">
+      <Annotations Target="RetrofitService.RetrofitStatusValueHelp/statusId">
+        <Annotation Term="Common.Text" Path="statusText">
           <Annotation Term="UI.TextArrangement" EnumMember="UI.TextArrangementType/TextOnly"/>
         </Annotation>
         <Annotation Term="Common.Label" String="Status"/>
@@ -4325,6 +4450,18 @@
       <Annotations Target="RetrofitService.RetrofitHeadData_changes/change_ID">
         <Annotation Term="UI.Hidden" Bool="true"/>
         <Annotation Term="Common.Label" String="Change ID"/>
+      </Annotations>
+      <Annotations Target="RetrofitService.FeatureStatusValueHelp_texts/locale">
+        <Annotation Term="Common.Label" String="Language Code"/>
+      </Annotations>
+      <Annotations Target="RetrofitService.ObjectImplementationStatusValueHelp_texts/locale">
+        <Annotation Term="Common.Label" String="Language Code"/>
+      </Annotations>
+      <Annotations Target="RetrofitService.RetrofitStatusValueHelp_texts/locale">
+        <Annotation Term="Common.Label" String="Language Code"/>
+      </Annotations>
+      <Annotations Target="RetrofitService.RetrofitTransportType_texts/locale">
+        <Annotation Term="Common.Label" String="Language Code"/>
       </Annotations>
       <Annotations Target="RetrofitService.ChangeTrackingEntities_texts/locale">
         <Annotation Term="Common.Label" String="Language Code"/>

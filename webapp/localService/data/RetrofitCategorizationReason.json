@@ -1,0 +1,42 @@
+[
+    {
+        "objectCategoryReason": "NoLockEntries",
+        "reasonText": "No Lock Entries"
+    },
+    {
+        "objectCategoryReason": "HasCsolConflicts",
+        "reasonText": "Has Csol Conflicts"
+    },
+    {
+        "objectCategoryReason": "SapNoteInside",
+        "reasonText": "SAP Note Inside"
+    },
+    {
+        "objectCategoryReason": "PfcgRoleObjects",
+        "reasonText": "Pfcg Role Objects"
+    },
+    {
+        "objectCategoryReason": "BwObjects",
+        "reasonText": "BW Objects"
+    },
+    {
+        "objectCategoryReason": "ReCategorizationFailed",
+        "reasonText": "ReCategorization Failed"
+    },
+    {
+        "objectCategoryReason": "CategorizationResultChanged",
+        "reasonText": "Categorization Result Changed"
+    },
+    {
+        "objectCategoryReason": "ImportTocFailed",
+        "reasonText": "Import Toc Failed"
+    },
+    {
+        "objectCategoryReason": "AdjustOriginalSystemForObjectFailed",
+        "reasonText": "Adjust Original System For Object Failed"
+    },
+    {
+        "objectCategoryReason": "CopyObjectToTargetTrFailed",
+        "reasonText": "Copy Object To Target Transport Failed"
+    }
+]

@@ -541,16 +541,16 @@ export default class ProjectDetailSteps {
         });
 
         steps.register(
-            /^I click Cancel button and close the feature popup$/,
-            function (_Given, When) {
-                When.onProjectDetailPage.iClickCancelButtonInFeaturePopup();
+            /^I click '(.*)' button and close the feature popup$/,
+            function (buttonName: string, _Given, When) {
+                When.onProjectDetailPage.iClickButtonInFeaturePopup(buttonName);
             },
         );
 
         steps.register(
-            /^I click Cancel button and close the transport popup$/,
-            function (_Given, When) {
-                When.onProjectDetailPage.iClickCancelButtonInTransportPopup();
+            /^I click '(.*)' button and close the transport popup$/,
+            function (buttonName: string, _Given, When) {
+                When.onProjectDetailPage.iClickButtonInTransportPopup(buttonName);
             },
         );
 

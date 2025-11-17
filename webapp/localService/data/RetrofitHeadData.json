@@ -26,6 +26,9 @@
         "isEditAllowed": true,
         "toTransportType": {
             "transportTypeText": "Workbench"
+        },
+        "toStatus": {
+            "statusText": "Waiting for Categorization"
         }
     },
     {
@@ -55,6 +58,9 @@
         "isEditAllowed": true,
         "toTransportType": {
             "transportTypeText": "Customizing"
+        },
+        "toStatus": {
+            "statusText": "Waiting for Categorization"
         }
     },
     {
@@ -84,6 +90,9 @@
         "isEditAllowed": true,
         "toTransportType": {
             "transportTypeText": "Workbench"
+        },
+        "toStatus": {
+            "statusText": "Waiting for Categorization"
         }
     },
     {
@@ -113,6 +122,9 @@
         "isEditAllowed": true,
         "toTransportType": {
             "transportTypeText": "Workbench"
+        },
+        "toStatus": {
+            "statusText": "Waiting for Categorization"
         }
     },
     {
@@ -142,6 +154,9 @@
         "isEditAllowed": true,
         "toTransportType": {
             "transportTypeText": "Workbench"
+        },
+        "toStatus": {
+            "statusText": "Waiting for Categorization"
         }
     },
     {
@@ -171,6 +186,9 @@
         "isEditAllowed": true,
         "toTransportType": {
             "transportTypeText": "Workbench"
+        },
+        "toStatus": {
+            "statusText": "Waiting for Categorization"
         }
     },
     {
@@ -200,6 +218,9 @@
         "isEditAllowed": true,
         "toTransportType": {
             "transportTypeText": "Workbench"
+        },
+        "toStatus": {
+            "statusText": "Waiting for Categorization"
         }
     },
     {
@@ -229,6 +250,9 @@
         "isEditAllowed": true,
         "toTransportType": {
             "transportTypeText": "Workbench"
+        },
+        "toStatus": {
+            "statusText": "Waiting for Categorization"
         }
     },
     {
@@ -258,6 +282,9 @@
         "isEditAllowed": true,
         "toTransportType": {
             "transportTypeText": "Workbench"
+        },
+        "toStatus": {
+            "statusText": "Waiting for Categorization"
         }
     },
     {
@@ -287,6 +314,9 @@
         "isEditAllowed": true,
         "toTransportType": {
             "transportTypeText": "Workbench"
+        },
+        "toStatus": {
+            "statusText": "Waiting for Categorization"
         }
     },
     {
@@ -316,6 +346,9 @@
         "isEditAllowed": true,
         "toTransportType": {
             "transportTypeText": "Workbench"
+        },
+        "toStatus": {
+            "statusText": "Waiting for Categorization"
         }
     },
     {
@@ -345,6 +378,9 @@
         "isEditAllowed": true,
         "toTransportType": {
             "transportTypeText": "Workbench"
+        },
+        "toStatus": {
+            "statusText": "Waiting for Categorization"
         }
     },
     {
@@ -374,6 +410,9 @@
         "isEditAllowed": true,
         "toTransportType": {
             "transportTypeText": "Workbench"
+        },
+        "toStatus": {
+            "statusText": "Waiting for Categorization"
         }
     },
     {
@@ -403,6 +442,9 @@
         "isEditAllowed": true,
         "toTransportType": {
             "transportTypeText": "Workbench"
+        },
+        "toStatus": {
+            "statusText": "Waiting for Categorization"
         }
     },
     {
@@ -432,6 +474,9 @@
         "isEditAllowed": true,
         "toTransportType": {
             "transportTypeText": "Workbench"
+        },
+        "toStatus": {
+            "statusText": "Waiting for Categorization"
         }
     },
     {
@@ -461,6 +506,9 @@
         "isEditAllowed": true,
         "toTransportType": {
             "transportTypeText": "Workbench"
+        },
+        "toStatus": {
+            "statusText": "Waiting for Categorization"
         }
     },
     {
@@ -490,6 +538,9 @@
         "isEditAllowed": true,
         "toTransportType": {
             "transportTypeText": "Workbench"
+        },
+        "toStatus": {
+            "statusText": "Waiting for Categorization"
         }
     },
     {
@@ -519,6 +570,9 @@
         "isEditAllowed": true,
         "toTransportType": {
             "transportTypeText": "Workbench"
+        },
+        "toStatus": {
+            "statusText": "Waiting for Categorization"
         }
     },
     {
@@ -548,6 +602,9 @@
         "isEditAllowed": true,
         "toTransportType": {
             "transportTypeText": "Workbench"
+        },
+        "toStatus": {
+            "statusText": "Waiting for Categorization"
         }
     },
     {
@@ -577,6 +634,9 @@
         "isEditAllowed": true,
         "toTransportType": {
             "transportTypeText": "Workbench"
+        },
+        "toStatus": {
+            "statusText": "Waiting for Categorization"
         }
     },
     {
@@ -606,6 +666,9 @@
         "isEditAllowed": true,
         "toTransportType": {
             "transportTypeText": "Workbench"
+        },
+        "toStatus": {
+            "statusText": "Waiting for Categorization"
         }
     },
     {
@@ -635,6 +698,9 @@
         "isEditAllowed": true,
         "toTransportType": {
             "transportTypeText": "Workbench"
+        },
+        "toStatus": {
+            "statusText": "Waiting for Categorization"
         }
     },
     {
@@ -664,6 +730,9 @@
         "isEditAllowed": true,
         "toTransportType": {
             "transportTypeText": "Workbench"
+        },
+        "toStatus": {
+            "statusText": "Waiting for Categorization"
         }
     },
     {
@@ -693,6 +762,9 @@
         "isEditAllowed": true,
         "toTransportType": {
             "transportTypeText": "Workbench"
+        },
+        "toStatus": {
+            "statusText": "Open"
         }
     },
     {
@@ -722,6 +794,9 @@
         "isEditAllowed": true,
         "toTransportType": {
             "transportTypeText": "Workbench"
+        },
+        "toStatus": {
+            "statusText": "Open"
         }
     },
     {
@@ -751,6 +826,9 @@
         "isEditAllowed": true,
         "toTransportType": {
             "transportTypeText": "Workbench"
+        },
+        "toStatus": {
+            "statusText": "Retrofit Started"
         }
     },
     {
@@ -783,6 +861,9 @@
         "isSequenceDependencyExist": false,
         "toTransportType": {
             "transportTypeText": "Workbench"
+        },
+        "toStatus": {
+            "statusText": "Open"
         }
     },
     {
@@ -815,6 +896,9 @@
         "isSequenceDependencyExist": false,
         "toTransportType": {
             "transportTypeText": "Workbench"
+        },
+        "toStatus": {
+            "statusText": "Partially Retrofitted"
         }
     },
     {
@@ -846,6 +930,9 @@
         "isSequenceDependencyExist": false,
         "toTransportType": {
             "transportTypeText": "Workbench"
+        },
+        "toStatus": {
+            "statusText": "Open"
         }
     },
     {
@@ -877,6 +964,9 @@
         "isSequenceDependencyExist": false,
         "toTransportType": {
             "transportTypeText": "Workbench"
+        },
+        "toStatus": {
+            "statusText": "Open"
         }
     },
     {
@@ -909,6 +999,9 @@
         "isSequenceDependencyExist": false,
         "toTransportType": {
             "transportTypeText": "Workbench"
+        },
+        "toStatus": {
+            "statusText": "Open"
         }
     },
     {
@@ -941,6 +1034,9 @@
         "isSequenceDependencyExist": false,
         "toTransportType": {
             "transportTypeText": "Workbench"
+        },
+        "toStatus": {
+            "statusText": "Open"
         }
     },
     {
@@ -973,6 +1069,9 @@
         "isSequenceDependencyExist": true,
         "toTransportType": {
             "transportTypeText": "Workbench"
+        },
+        "toStatus": {
+            "statusText": "Open"
         }
     },
     {
@@ -1005,6 +1104,9 @@
         "isSequenceDependencyExist": false,
         "toTransportType": {
             "transportTypeText": "Workbench"
+        },
+        "toStatus": {
+            "statusText": "Waiting for Categorization"
         }
     },
     {
@@ -1037,6 +1139,9 @@
         "isSequenceDependencyExist": false,
         "toTransportType": {
             "transportTypeText": "Workbench"
+        },
+        "toStatus": {
+            "statusText": "Partially Retrofitted"
         }
     },
     {
@@ -1068,6 +1173,9 @@
         "isSequenceDependencyExist": false,
         "toTransportType": {
             "transportTypeText": "Workbench"
+        },
+        "toStatus": {
+            "statusText": "Waiting for Categorization"
         }
     },
     {
@@ -1099,6 +1207,9 @@
         "isSequenceDependencyExist": false,
         "toTransportType": {
             "transportTypeText": "Workbench"
+        },
+        "toStatus": {
+            "statusText": "Open"
         }
     },
     {
@@ -1130,6 +1241,9 @@
         "isSequenceDependencyExist": false,
         "toTransportType": {
             "transportTypeText": "Workbench"
+        },
+        "toStatus": {
+            "statusText": "Categorization Error"
         }
     },
     {
@@ -1161,6 +1275,9 @@
         "isSequenceDependencyExist": false,
         "toTransportType": {
             "transportTypeText": "Workbench"
+        },
+        "toStatus": {
+            "statusText": "Retrofit Started"
         }
     },
     {
@@ -1192,6 +1309,9 @@
         "isSequenceDependencyExist": false,
         "toTransportType": {
             "transportTypeText": "Workbench"
+        },
+        "toStatus": {
+            "statusText": "Retrofit Error"
         }
     },
     {
@@ -1223,6 +1343,9 @@
         "isSequenceDependencyExist": false,
         "toTransportType": {
             "transportTypeText": "Workbench"
+        },
+        "toStatus": {
+            "statusText": "Partially Retrofitted"
         }
     },
     {
@@ -1254,6 +1377,9 @@
         "isSequenceDependencyExist": false,
         "toTransportType": {
             "transportTypeText": "Workbench"
+        },
+        "toStatus": {
+            "statusText": "Manually Retrofitted"
         }
     },
     {
@@ -1285,6 +1411,9 @@
         "isSequenceDependencyExist": false,
         "toTransportType": {
             "transportTypeText": "Workbench"
+        },
+        "toStatus": {
+            "statusText": "Retrofitted"
         }
     },
     {
@@ -1316,6 +1445,9 @@
         "isSequenceDependencyExist": false,
         "toTransportType": {
             "transportTypeText": "Workbench"
+        },
+        "toStatus": {
+            "statusText": "Open"
         }
     },
     {
@@ -1347,6 +1479,9 @@
         "isSequenceDependencyExist": false,
         "toTransportType": {
             "transportTypeText": "Workbench"
+        },
+        "toStatus": {
+            "statusText": "Retrofit Started"
         }
     },
     {
@@ -1378,6 +1513,9 @@
         "isSequenceDependencyExist": false,
         "toTransportType": {
             "transportTypeText": "Workbench"
+        },
+        "toStatus": {
+            "statusText": "Open"
         }
     },
     {
@@ -1409,6 +1547,9 @@
         "isSequenceDependencyExist": false,
         "toTransportType": {
             "transportTypeText": "Workbench"
+        },
+        "toStatus": {
+            "statusText": "Partially Retrofitted"
         }
     },
     {
@@ -1440,6 +1581,9 @@
         "isSequenceDependencyExist": false,
         "toTransportType": {
             "transportTypeText": "Workbench"
+        },
+        "toStatus": {
+            "statusText": "Open"
         }
     },
     {
@@ -1471,6 +1615,9 @@
         "isSequenceDependencyExist": false,
         "toTransportType": {
             "transportTypeText": "Workbench"
+        },
+        "toStatus": {
+            "statusText": "Waiting for Categorization"
         }
     }
 ]

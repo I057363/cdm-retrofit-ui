@@ -441,6 +441,15 @@ const customPageDefinitions = {
                 errorMessage: 'Confirm Filter button not found or not clickable',
             });
         },
+        iClickCancelButtonInCreatePopup: function () {
+            return this.waitFor({
+                controlType: 'sap.m.Button',
+                id: 'createFeatureDialogFragment--createFeatureCancelBtn',
+                searchOpenDialogs: true,
+                actions: new Press(),
+                errorMessage: 'Cancel button not found or not clickable',
+            });
+        },
     },
     assertions: {
         iCheckTheValueStateErrorForDefaultCustomizingTransport: function (state: string) {

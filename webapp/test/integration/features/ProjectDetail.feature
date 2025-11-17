@@ -234,6 +234,7 @@ Feature: Retrofit Project Detail feature
         When I click create button
         And Select 'Feature' to do creation
         Then I should see the popup with title 'Feature'
+        Then I click Cancel button and close the popup
 
     @CALMBUILDPRODUCTBACKLOG-83425
     Scenario: Check create transport

@@ -323,60 +323,6 @@ QUnit.test('formatRetrofitCategoryReasonText returns i18n key for known reason',
 });
 
 QUnit.test(
-    'formatRetrofitStatusText returns correct text for all known statuses',
-    function (assert) {
-        assert.equal(
-            formatter.formatRetrofitStatusText(RetrofitStatus.WAIT_FOR_CATEGORIZATION),
-            'Waiting for Categorization',
-            'Returns correct text for WAIT_FOR_CATEGORIZATION',
-        );
-        assert.equal(
-            formatter.formatRetrofitStatusText(RetrofitStatus.OPEN),
-            'Open',
-            'Returns correct text for OPEN',
-        );
-        assert.equal(
-            formatter.formatRetrofitStatusText(RetrofitStatus.CATEGORIZATION_ERROR),
-            'Categorization Error',
-            'Returns correct text for CATEGORIZATION_ERROR',
-        );
-        assert.equal(
-            formatter.formatRetrofitStatusText(RetrofitStatus.RETROFIT_STARTED),
-            'Retrofit Started',
-            'Returns correct text for RETROFIT_STATED',
-        );
-        assert.equal(
-            formatter.formatRetrofitStatusText(RetrofitStatus.RETROFIT_ERROR),
-            'Retrofit Error',
-            'Returns correct text for RETROFIT_ERROR',
-        );
-        assert.equal(
-            formatter.formatRetrofitStatusText(RetrofitStatus.RETROFITTED),
-            'Retrofitted',
-            'Returns correct text for RETROFITTED',
-        );
-        assert.equal(
-            formatter.formatRetrofitStatusText(RetrofitStatus.MANUALLY_RETROFITTED),
-            'Manually Retrofitted',
-            'Returns correct text for MANUALLY_RETROFITTED',
-        );
-        assert.equal(
-            formatter.formatRetrofitStatusText(RetrofitStatus.PARTIALLY_RETROFITTED),
-            'Partially Retrofitted',
-            'Returns correct text for PARTIALLY_RETROFITTED',
-        );
-    },
-);
-
-QUnit.test('formatRetrofitStatusText returns empty string for unknown status', function (assert) {
-    assert.equal(
-        formatter.formatRetrofitStatusText('UNKNOWN_STATUS' as RetrofitStatus),
-        '',
-        'Returns empty string for unknown status',
-    );
-});
-
-QUnit.test(
     'formatRetrofitStatusState returns correct ValueState for all known statuses',
     function (assert) {
         assert.equal(

@@ -7,7 +7,7 @@
         inverted="true"
         id="itemsRetrofitStatus"
         class="sapMObjectStatusLongText"
-        text="{path: 'status', formatter: 'formatter.formatRetrofitStatusText'}"
+        text="{toStatus/statusText}"
         stateAnnouncementText=""
         state="{path:'status', formatter: 'formatter.formatRetrofitStatusState'}"
     />

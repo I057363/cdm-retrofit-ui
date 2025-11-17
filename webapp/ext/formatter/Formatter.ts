@@ -68,17 +68,6 @@ const RETROFIT_CATEGORY_REASON_TEXT_MAPPING = new Map([
     [RetrofitCategoryReason.COPY_OBJECT_TO_TARGET_TR_FAILED, 'retrofit.categoryReason.009'],
 ]);
 
-const RETROFIT_STATUS_MAPPING = new Map([
-    [RetrofitStatus.WAIT_FOR_CATEGORIZATION, 'retrofit.status.waitForCategorization'],
-    [RetrofitStatus.OPEN, 'retrofit.status.open'],
-    [RetrofitStatus.CATEGORIZATION_ERROR, 'retrofit.status.categorizationError'],
-    [RetrofitStatus.RETROFIT_STARTED, 'retrofit.status.retrofitStarted'],
-    [RetrofitStatus.RETROFIT_ERROR, 'retrofit.status.retrofitError'],
-    [RetrofitStatus.RETROFITTED, 'retrofit.status.retrofitted'],
-    [RetrofitStatus.MANUALLY_RETROFITTED, 'retrofit.status.manuallyRetrofitted'],
-    [RetrofitStatus.PARTIALLY_RETROFITTED, 'retrofit.status.partiallyRetrofitted'],
-]);
-
 const RETROFIT_STATUS_STATE_MAPPING = new Map([
     [RetrofitStatus.OPEN, ValueState.None],
     [RetrofitStatus.WAIT_FOR_CATEGORIZATION, ValueState.None],
@@ -191,14 +180,6 @@ export default {
         );
         if (reasonText) {
             return this.oBundle.getText(reasonText);
-        }
-        return '';
-    },
-
-    formatRetrofitStatusText(status: RetrofitStatus): string {
-        const statusI18n = RETROFIT_STATUS_MAPPING.get(status);
-        if (statusI18n) {
-            return this.oBundle.getText(statusI18n);
         }
         return '';
     },

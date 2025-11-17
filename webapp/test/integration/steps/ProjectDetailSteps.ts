@@ -543,5 +543,9 @@ export default class ProjectDetailSteps {
         steps.register(/^I click Cancel button and close the popup$/, function (_Given, When) {
             When.onProjectDetailPage.iClickCancelButtonInCreatePopup();
         });
+
+        steps.register(/^I close the history popup$/, function (_Given, When) {
+            When.onProjectDetailPage.iCloseHistoryPopup();
+        });
     }
 }

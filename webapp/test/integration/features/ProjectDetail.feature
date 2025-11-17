@@ -411,6 +411,7 @@ Feature: Retrofit Project Detail feature
             | Edit             | test@sap.com | Default Feature   |                  | Default Target Feature               | 9-788                | 9-789            |
             | Edit             | test@sap.com | Retrofit Item     | SRC0000024       | Target Transport                     | MW5K925512           | MW5K925511       |
             | Edit             | test@sap.com | Retrofit Item     | SRC0000024       | Status                               | Manually Retrofitted | Open             |
+        Then I close the history popup
 
     @CALMBUILDPRODUCTBACKLOG-83661
     Scenario: Check content switch and filter of retrofit head data

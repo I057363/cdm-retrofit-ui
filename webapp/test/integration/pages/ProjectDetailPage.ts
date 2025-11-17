@@ -450,6 +450,15 @@ const customPageDefinitions = {
                 errorMessage: 'Cancel button not found or not clickable',
             });
         },
+        iCloseHistoryPopup: function () {
+            return this.waitFor({
+                controlType: 'sap.m.Button',
+                id: 'changeTrackingDialogFragment--btnClose',
+                searchOpenDialogs: true,
+                actions: new Press(),
+                errorMessage: 'Close button not found or not clickable',
+            });
+        },
     },
     assertions: {
         iCheckTheValueStateErrorForDefaultCustomizingTransport: function (state: string) {

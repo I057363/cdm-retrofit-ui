@@ -164,6 +164,7 @@ const customPageDefinitions = {
         },
         iConfirmAndCancelRejection: function () {
             return this.waitFor({
+                controlType: 'sap.m.Button',
                 id: 'rejectDialogFragment--rejectCancelBtn',
                 searchOpenDialogs: true,
                 actions: new Press(),

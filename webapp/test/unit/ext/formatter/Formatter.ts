@@ -320,6 +320,11 @@ QUnit.test('formatRetrofitCategoryReasonText returns i18n key for known reason',
         'Categorization result changed',
         'Returns correct i18n key for CATEGORIZATION_RESULT_CHANGED',
     );
+    assert.equal(
+        formatter.formatRetrofitCategoryReasonText('UNKNOWN_REASON' as RetrofitCategoryReason),
+        '',
+        'Returns empty string for unknown reason',
+    );
 });
 
 QUnit.test(

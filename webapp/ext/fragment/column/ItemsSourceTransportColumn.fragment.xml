@@ -6,7 +6,7 @@
         <ObjectIdentifier
             id="itemsSourceTransport"
             title="{sourceTransportId}"
-            text="{sourceTransportType}"
+            text="{toTransportType/transportTypeText}"
             titleActive="true"
             titlePress=".extension.com.sap.calm.imp.cdm.retrofit.ui.ext.controller.RetrofitProjectDetail.onTransportLinkPress(${sourceTransportId})"
         />

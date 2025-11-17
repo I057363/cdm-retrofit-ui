@@ -192,7 +192,7 @@ const customPageDefinitions = {
         iClickEditButton: function () {
             // 1. Try with id+viewId
             return this.waitFor({
-                controlType: 'sap.m.Button',
+                // controlType: 'sap.m.Button',
                 id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::StandardAction::Edit',
                 viewName: 'sap.fe.templates.ObjectPage.ObjectPage',
                 viewId: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage',

@@ -3,7 +3,6 @@ import TransportRequestStatus from '../enum/TransportRequestStatus';
 import { ValueState } from 'sap/ui/core/library';
 import UnifiedResourceBundle from '../../model/UnifiedResourceBundle';
 import RetrofitCategory from '../enum/RetrofitCategory';
-import RetrofitCategoryReason from '../enum/RetrofitCategoryReason';
 import RetrofitStatus from '../enum/RetrofitStatus';
 import ImplementationStatus from '../enum/ImplementationStatus';
 import CommonUtil from '../../util/CommonUtil';
@@ -52,22 +51,6 @@ const RETROFIT_CATEGORY_STATE_MAPPING = new Map([
     [RetrofitCategory.AUTOMATIC, ValueState.Success],
 ]);
 
-const RETROFIT_CATEGORY_REASON_TEXT_MAPPING = new Map([
-    [RetrofitCategoryReason.NO_LOCK_ENTRIES, 'retrofit.categoryReason.000'],
-    [RetrofitCategoryReason.HAS_CSOL_CONFLICTS, 'retrofit.categoryReason.001'],
-    [RetrofitCategoryReason.SAP_NOTE_INSIDE, 'retrofit.categoryReason.002'],
-    [RetrofitCategoryReason.PFCG_ROLE_OBJECTS, 'retrofit.categoryReason.003'],
-    [RetrofitCategoryReason.BW_OBJECTS, 'retrofit.categoryReason.004'],
-    [RetrofitCategoryReason.RECATEGORIZATION_FAILED, 'retrofit.categoryReason.005'],
-    [RetrofitCategoryReason.CATEGORIZATION_RESULT_CHANGED, 'retrofit.categoryReason.006'],
-    [RetrofitCategoryReason.IMPORT_TOC_FAILED, 'retrofit.categoryReason.007'],
-    [
-        RetrofitCategoryReason.ADJUST_ORIGINAL_SYSTEM_FOR_OBJECT_FAILED,
-        'retrofit.categoryReason.008',
-    ],
-    [RetrofitCategoryReason.COPY_OBJECT_TO_TARGET_TR_FAILED, 'retrofit.categoryReason.009'],
-]);
-
 const RETROFIT_STATUS_STATE_MAPPING = new Map([
     [RetrofitStatus.OPEN, ValueState.None],
     [RetrofitStatus.WAIT_FOR_CATEGORIZATION, ValueState.None],
@@ -77,12 +60,6 @@ const RETROFIT_STATUS_STATE_MAPPING = new Map([
     [RetrofitStatus.RETROFITTED, ValueState.Success],
     [RetrofitStatus.MANUALLY_RETROFITTED, ValueState.Success],
     [RetrofitStatus.PARTIALLY_RETROFITTED, ValueState.Information],
-]);
-
-const IMPLEMENTATION_STATUS_MAPPING = new Map([
-    [ImplementationStatus.OPEN, 'retrofitObject.ImplementationStatus.Open'],
-    [ImplementationStatus.IMPLEMENTED, 'retrofitObject.ImplementationStatus.Implemented'],
-    [ImplementationStatus.NOT_IMPLEMENTED, 'retrofitObject.ImplementationStatus.NotImplemented'],
 ]);
 
 const IMPLEMENTATION_STATUS_STATE_MAPPING = new Map([
@@ -174,16 +151,6 @@ export default {
         return valueState ?? ValueState.Information;
     },
 
-    formatRetrofitCategoryReasonText(reason: string): string {
-        const reasonText = RETROFIT_CATEGORY_REASON_TEXT_MAPPING.get(
-            reason as RetrofitCategoryReason,
-        );
-        if (reasonText) {
-            return this.oBundle.getText(reasonText);
-        }
-        return '';
-    },
-
     formatRetrofitStatusState(status: RetrofitStatus): ValueState {
         const valueState = RETROFIT_STATUS_STATE_MAPPING.get(status);
         return valueState ?? ValueState.Information;
@@ -191,14 +158,6 @@ export default {
 
     wrappingTexts(text1: string, text2: string): string {
         return `${text1}\n${text2}`;
-    },
-
-    formatImplementationStatusText(status: ImplementationStatus): string {
-        const statusI18n = IMPLEMENTATION_STATUS_MAPPING.get(status);
-        if (statusI18n) {
-            return this.oBundle.getText(statusI18n);
-        }
-        return '';
     },
 
     formatImplementationStatusState(status: ImplementationStatus): ValueState {

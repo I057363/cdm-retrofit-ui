@@ -5,7 +5,6 @@ import FeatureStatus from 'com/sap/calm/imp/cdm/retrofit/ui/ext/enum/FeatureStat
 import RetrofitCategory from 'com/sap/calm/imp/cdm/retrofit/ui/ext/enum/RetrofitCategory';
 import RetrofitStatus from 'com/sap/calm/imp/cdm/retrofit/ui/ext/enum/RetrofitStatus';
 import ImplementationStatus from 'com/sap/calm/imp/cdm/retrofit/ui/ext/enum/ImplementationStatus';
-import RetrofitCategoryReason from 'com/sap/calm/imp/cdm/retrofit/ui/ext/enum/RetrofitCategoryReason';
 
 QUnit.module('Formatter Unit Test', {
     before: () => {},
@@ -302,26 +301,6 @@ QUnit.test('formatRetrofitCategoryState returns correct ValueState', function (a
     );
 });
 
-QUnit.test('formatRetrofitCategoryReasonText returns i18n key for known reason', function (assert) {
-    assert.equal(
-        formatter.formatRetrofitCategoryReasonText(RetrofitCategoryReason.NO_LOCK_ENTRIES),
-        'No lock entries found',
-        'Returns correct i18n key for NO_LOCK_ENTRIES',
-    );
-    assert.equal(
-        formatter.formatRetrofitCategoryReasonText(RetrofitCategoryReason.HAS_CSOL_CONFLICTS),
-        'CSOL conflicts found',
-        'Returns correct i18n key for HAS_CSOL_CONFLICTS',
-    );
-    assert.equal(
-        formatter.formatRetrofitCategoryReasonText(
-            RetrofitCategoryReason.CATEGORIZATION_RESULT_CHANGED,
-        ),
-        'Categorization result changed',
-        'Returns correct i18n key for CATEGORIZATION_RESULT_CHANGED',
-    );
-});
-
 QUnit.test(
     'formatRetrofitStatusState returns correct ValueState for all known statuses',
     function (assert) {
@@ -389,29 +368,6 @@ QUnit.test('wrappingTexts concatenates two strings with a line break', function 
         formatter.wrappingTexts(undefined, undefined),
         'undefined\nundefined',
         'Handles undefined values',
-    );
-});
-
-QUnit.test('formatImplementationStatusText returns correct i18n text', function (assert) {
-    assert.equal(
-        formatter.formatImplementationStatusText(ImplementationStatus.OPEN),
-        'Open',
-        'Returns correct text for OPEN',
-    );
-    assert.equal(
-        formatter.formatImplementationStatusText(ImplementationStatus.IMPLEMENTED),
-        'Implemented',
-        'Returns correct text for IMPLEMENTED',
-    );
-    assert.equal(
-        formatter.formatImplementationStatusText(ImplementationStatus.NOT_IMPLEMENTED),
-        'Not Implemented',
-        'Returns correct text for NOT_IMPLEMENTED',
-    );
-    assert.equal(
-        formatter.formatImplementationStatusText('UNKNOWN_STATUS' as ImplementationStatus),
-        '',
-        'Returns empty string for unknown status',
     );
 });
 

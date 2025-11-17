@@ -441,10 +441,19 @@ const customPageDefinitions = {
                 errorMessage: 'Confirm Filter button not found or not clickable',
             });
         },
-        iClickCancelButtonInCreatePopup: function () {
+        iClickCancelButtonInFeaturePopup: function () {
             return this.waitFor({
                 controlType: 'sap.m.Button',
                 id: 'createFeatureDialogFragment--createFeatureCancelBtn',
+                searchOpenDialogs: true,
+                actions: new Press(),
+                errorMessage: 'Cancel button not found or not clickable',
+            });
+        },
+        iClickCancelButtonInTransportPopup: function () {
+            return this.waitFor({
+                controlType: 'sap.m.Button',
+                id: 'createTransportDialogFragment--createTransportCancelBtn',
                 searchOpenDialogs: true,
                 actions: new Press(),
                 errorMessage: 'Cancel button not found or not clickable',

@@ -540,9 +540,19 @@ export default class ProjectDetailSteps {
             When.onProjectDetailPage.iClickCancelButtonInSavePopup();
         });
 
-        steps.register(/^I click Cancel button and close the popup$/, function (_Given, When) {
-            When.onProjectDetailPage.iClickCancelButtonInCreatePopup();
-        });
+        steps.register(
+            /^I click Cancel button and close the feature popup$/,
+            function (_Given, When) {
+                When.onProjectDetailPage.iClickCancelButtonInFeaturePopup();
+            },
+        );
+
+        steps.register(
+            /^I click Cancel button and close the transport popup$/,
+            function (_Given, When) {
+                When.onProjectDetailPage.iClickCancelButtonInTransportPopup();
+            },
+        );
 
         steps.register(/^I close the history popup$/, function (_Given, When) {
             When.onProjectDetailPage.iCloseHistoryPopup();

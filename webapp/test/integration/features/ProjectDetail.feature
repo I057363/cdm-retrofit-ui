@@ -234,7 +234,7 @@ Feature: Retrofit Project Detail feature
         When I click create button
         And Select 'Feature' to do creation
         Then I should see the popup with title 'Feature'
-        Then I click Cancel button and close the popup
+        Then I click Cancel button and close the feature popup
 
     @CALMBUILDPRODUCTBACKLOG-83425
     Scenario: Check create transport
@@ -252,6 +252,7 @@ Feature: Retrofit Project Detail feature
         When I click create button
         And Select 'Transport' to do creation
         Then I should see the popup with title 'Transport'
+        Then I click Cancel button and close the transport popup
 
     @CALMBUILDPRODUCTBACKLOG-88987
     Scenario: Check create transport when createPending status exists

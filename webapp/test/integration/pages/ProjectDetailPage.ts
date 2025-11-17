@@ -197,7 +197,6 @@ const customPageDefinitions = {
                 viewName: 'sap.fe.templates.ObjectPage.ObjectPage',
                 viewId: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage',
                 visible: false,
-                timeout: 30,
                 actions: new Press(),
                 success: function () {
                     Opa5.assert.ok(true, 'Edit button found and clicked (with viewId)');
@@ -208,7 +207,6 @@ const customPageDefinitions = {
                         controlType: 'sap.m.Button',
                         id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::StandardAction::Edit',
                         visible: false,
-                        timeout: 30,
                         actions: new Press(),
                         success: function () {
                             Opa5.assert.ok(true, 'Edit button found and clicked (global)');

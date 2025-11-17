@@ -69,8 +69,7 @@ Feature: Retrofit Project Detail feature
     @CALMBUILDPRODUCTBACKLOG-87034
     Scenario: Check the edit mode: the elements editable or not in Project Detail page
         Given I open the application
-        When I click the line with title 'Start Retrofit Test Source Project' and target system 'II20.300' from list table in the project list page
-        When I wait for 3 seconds in current page
+        When I click the line with title 'Start Retrofit Test Source Project' and target system 'II20.300' from list table in the project list page       
         Given I press Edit button in project detail page
         Then I should see the Default Retrofit feature with edit mode and I check the value help dialog for Default Feature
         Then I should see the Default workbench transport with edit mode and I check the value help dialog for Default Workbench Transport

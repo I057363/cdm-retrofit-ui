@@ -196,7 +196,7 @@ const customPageDefinitions = {
                 id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::StandardAction::Edit',
                 viewName: 'sap.fe.templates.ObjectPage.ObjectPage',
                 viewId: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage',
-                // visible: false,
+                visible: false,
                 actions: new Press(),
                 success: function () {
                     Opa5.assert.ok(true, 'Edit button found and clicked (with viewId)');
@@ -439,17 +439,6 @@ const customPageDefinitions = {
                     Opa5.assert.ok(true, 'Confirm Filter dialog button pressed');
                 },
                 errorMessage: 'Confirm Filter button not found or not clickable',
-            });
-        },
-        waitForDelay3000ms: function () {
-            return this.waitFor({
-                check: function () {
-                    return true;
-                },
-                timeout: 3, // timeout in seconds
-                success: function () {
-                    Opa5.assert.ok(true, 'Waited 3000ms on the current page');
-                },
             });
         },
     },

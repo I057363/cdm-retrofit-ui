@@ -539,9 +539,5 @@ export default class ProjectDetailSteps {
         steps.register(/^I click the Cancel button in popup$/, function (_Given, When) {
             When.onProjectDetailPage.iClickCancelButtonInSavePopup();
         });
-
-        steps.register(/^I wait for 3 seconds in current page$/, function (_Given, When) {
-            When.onProjectDetailPage.waitForDelay3000ms();
-        });
     }
 }

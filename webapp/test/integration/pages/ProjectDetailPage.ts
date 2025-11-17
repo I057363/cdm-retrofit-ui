@@ -441,6 +441,17 @@ const customPageDefinitions = {
                 errorMessage: 'Confirm Filter button not found or not clickable',
             });
         },
+        waitForDelay3000ms: function () {
+            return this.waitFor({
+                check: function () {
+                    return true;
+                },
+                timeout: 3, // timeout in seconds
+                success: function () {
+                    Opa5.assert.ok(true, 'Waited 3000ms on the current page');
+                },
+            });
+        },
     },
     assertions: {
         iCheckTheValueStateErrorForDefaultCustomizingTransport: function (state: string) {

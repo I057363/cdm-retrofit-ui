@@ -389,5 +389,8 @@ export default class ProjectRetrofitObjectSteps {
             When.onProjectRetrofitObjectPage.iClickCancelButton();
             When.onProjectRetrofitObjectPage.iClickDiscardButton();
         });
+        steps.register(/^I confirm and cancel the rejection$/, function (_Given, When) {
+            When.onProjectRetrofitObjectPage.iConfirmAndCancelRejection();
+        });
     }
 }

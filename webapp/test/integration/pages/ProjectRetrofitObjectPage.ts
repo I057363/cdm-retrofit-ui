@@ -161,6 +161,14 @@ const customPageDefinitions = {
                 actions: new Press(),
                 errorMessage: 'OK button in Mass Edit Dialog not found or not clickable',
             });
+        },
+        iConfirmAndCancelRejection: function () {
+            return this.waitFor({
+                id: 'rejectDialogFragment--rejectCancelBtn',
+                searchOpenDialogs: true,
+                actions: new Press(),
+                errorMessage: 'Cancel button in Reject Dialog not found or not clickable',
+            });
         }
     },
     assertions: {

@@ -234,6 +234,11 @@ Feature: Retrofit Project Detail feature
         When I click create button
         And Select 'Feature' to do creation
         Then I should see the popup with title 'Feature'
+        Then I click 'Cancel' button and close the feature popup
+        When I click create button
+        And Select 'Feature' to do creation
+        Then I should see the popup with title 'Feature'
+        When I click 'OK' button and close the feature popup
 
     @CALMBUILDPRODUCTBACKLOG-83425
     Scenario: Check create transport
@@ -251,6 +256,11 @@ Feature: Retrofit Project Detail feature
         When I click create button
         And Select 'Transport' to do creation
         Then I should see the popup with title 'Transport'
+        Then I click 'Cancel' button and close the transport popup
+        When I click create button
+        And Select 'Transport' to do creation
+        Then I should see the popup with title 'Transport'
+        When I click 'OK' button and close the transport popup
 
     @CALMBUILDPRODUCTBACKLOG-88987
     Scenario: Check create transport when createPending status exists
@@ -410,6 +420,7 @@ Feature: Retrofit Project Detail feature
             | Edit             | test@sap.com | Default Feature   |                  | Default Target Feature               | 9-788                | 9-789            |
             | Edit             | test@sap.com | Retrofit Item     | SRC0000024       | Target Transport                     | MW5K925512           | MW5K925511       |
             | Edit             | test@sap.com | Retrofit Item     | SRC0000024       | Status                               | Manually Retrofitted | Open             |
+        Then I close the history popup
 
     @CALMBUILDPRODUCTBACKLOG-83661
     Scenario: Check content switch and filter of retrofit head data

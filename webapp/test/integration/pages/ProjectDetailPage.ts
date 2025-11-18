@@ -441,6 +441,41 @@ const customPageDefinitions = {
                 errorMessage: 'Confirm Filter button not found or not clickable',
             });
         },
+        iClickButtonInFeaturePopup: function (buttonLabel: string) {
+            const id =
+                buttonLabel === 'OK'
+                    ? 'createFeatureDialogFragment--createFeatureOKBtn'
+                    : 'createFeatureDialogFragment--createFeatureCancelBtn';
+            return this.waitFor({
+                controlType: 'sap.m.Button',
+                id: id,
+                searchOpenDialogs: true,
+                actions: new Press(),
+                errorMessage: 'Cancel button not found or not clickable',
+            });
+        },
+        iClickButtonInTransportPopup: function (buttonLabel: string) {
+            const id =
+                buttonLabel === 'OK'
+                    ? 'createTransportDialogFragment--createTransportOKBtn'
+                    : 'createTransportDialogFragment--createTransportCancelBtn';
+            return this.waitFor({
+                controlType: 'sap.m.Button',
+                id: id,
+                searchOpenDialogs: true,
+                actions: new Press(),
+                errorMessage: 'Cancel button not found or not clickable',
+            });
+        },
+        iCloseHistoryPopup: function () {
+            return this.waitFor({
+                controlType: 'sap.m.Button',
+                id: 'changeTrackingDialogFragment--btnClose',
+                searchOpenDialogs: true,
+                actions: new Press(),
+                errorMessage: 'Close button not found or not clickable',
+            });
+        },
     },
     assertions: {
         iCheckTheValueStateErrorForDefaultCustomizingTransport: function (state: string) {

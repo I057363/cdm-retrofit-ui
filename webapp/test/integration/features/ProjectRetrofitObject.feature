@@ -343,6 +343,9 @@ Feature: Retrofit Project objects
         When I click the line '2' from Items table in the project detail page
         When I go to section 'Automatic'
         Then I could see reject button is 'Available'
+        And I click 'Cancel' on reject popup
+        Then I could see reject button is 'Available'
+        And I click 'OK' on reject popup
 
     @CALMBUILDPRODUCTBACKLOG-89047
     Scenario: Check Reject button is not available in Automatic table

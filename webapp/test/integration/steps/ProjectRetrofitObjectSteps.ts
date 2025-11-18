@@ -389,5 +389,11 @@ export default class ProjectRetrofitObjectSteps {
             When.onProjectRetrofitObjectPage.iClickCancelButton();
             When.onProjectRetrofitObjectPage.iClickDiscardButton();
         });
+        steps.register(
+            /^I click '(.*)' on reject popup$/,
+            function (buttonLabel: string, _Given, When) {
+                When.onProjectRetrofitObjectPage.iClickButtonOnRejectPopup(buttonLabel);
+            },
+        );
     }
 }

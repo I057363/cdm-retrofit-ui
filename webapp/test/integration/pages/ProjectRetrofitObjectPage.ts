@@ -161,7 +161,26 @@ const customPageDefinitions = {
                 actions: new Press(),
                 errorMessage: 'OK button in Mass Edit Dialog not found or not clickable',
             });
-        }
+        },
+        iClickButtonOnRejectPopup: function (buttonLabel: string) {
+            const id =
+                buttonLabel === 'OK'
+                    ? 'rejectDialogFragment--rejectOKBtn'
+                    : 'rejectDialogFragment--rejectCancelBtn';
+            return this.waitFor({
+                controlType: 'sap.m.Button',
+                id,
+                searchOpenDialogs: true,
+                actions: new Press(),
+                success: function () {
+                    Opa5.assert.ok(
+                        true,
+                        `${buttonLabel} button in Reject Dialog pressed successfully`,
+                    );
+                },
+                errorMessage: `${buttonLabel} button in Reject Dialog not found or not clickable`,
+            });
+        },
     },
     assertions: {
         iCheckTextById: function (sId: string, sValue: string) {

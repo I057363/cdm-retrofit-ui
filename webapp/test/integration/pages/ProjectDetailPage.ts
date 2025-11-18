@@ -613,7 +613,7 @@ const customPageDefinitions = {
             return checkControlInTable.call(this, {
                 controlType: 'sap.m.ObjectStatus',
                 sourceTransportId,
-                propertyPath: 'status',
+                propertyPath: 'toStatus/statusText',
                 valueGetter: oElement => oElement.getState(),
                 expectedValue: expectedStatusState,
                 assertionMessage: `Checking ObjectStatus in row with sourceTransportId='${sourceTransportId}' has state '${expectedStatusState}'`,

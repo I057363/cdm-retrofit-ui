@@ -54,6 +54,7 @@
         </EntitySet>
         <EntitySet Name="RetrofitObjects" EntityType="RetrofitService.RetrofitObjects">
           <NavigationPropertyBinding Path="toSourceTransport" Target="TargetTransportsValueHelp"/>
+          <NavigationPropertyBinding Path="toCategoryReason" Target="RetrofitCategorizationReason"/>
           <NavigationPropertyBinding Path="toStatus" Target="ObjectImplementationStatusValueHelp"/>
           <NavigationPropertyBinding Path="toSequenceDependencies" Target="VRetrofitObjectsWithSequenceDependencies"/>
           <NavigationPropertyBinding Path="SiblingEntity" Target="RetrofitObjects"/>
@@ -99,6 +100,10 @@
           <NavigationPropertyBinding Path="texts" Target="RetrofitTransportType_texts"/>
           <NavigationPropertyBinding Path="localized" Target="RetrofitTransportType_texts"/>
         </EntitySet>
+        <EntitySet Name="RetrofitCategorizationReason" EntityType="RetrofitService.RetrofitCategorizationReason">
+          <NavigationPropertyBinding Path="texts" Target="RetrofitCategorizationReason_texts"/>
+          <NavigationPropertyBinding Path="localized" Target="RetrofitCategorizationReason_texts"/>
+        </EntitySet>
         <EntitySet Name="VRetrofitObjectsWithSequenceDependencies" EntityType="RetrofitService.VRetrofitObjectsWithSequenceDependencies"/>
         <EntitySet Name="Changes" EntityType="RetrofitService.Changes">
           <NavigationPropertyBinding Path="toCustomEntityText" Target="ChangeTrackingEntities"/>
@@ -122,6 +127,7 @@
         <EntitySet Name="ObjectImplementationStatusValueHelp_texts" EntityType="RetrofitService.ObjectImplementationStatusValueHelp_texts"/>
         <EntitySet Name="RetrofitStatusValueHelp_texts" EntityType="RetrofitService.RetrofitStatusValueHelp_texts"/>
         <EntitySet Name="RetrofitTransportType_texts" EntityType="RetrofitService.RetrofitTransportType_texts"/>
+        <EntitySet Name="RetrofitCategorizationReason_texts" EntityType="RetrofitService.RetrofitCategorizationReason_texts"/>
         <EntitySet Name="ChangeTrackingEntities_texts" EntityType="RetrofitService.ChangeTrackingEntities_texts"/>
         <EntitySet Name="ChangeTrackingFields_texts" EntityType="RetrofitService.ChangeTrackingFields_texts"/>
       </EntityContainer>
@@ -290,6 +296,9 @@
         <Property Name="sourceTransportReleasedTime" Type="Edm.DateTimeOffset" Precision="7"/>
         <NavigationProperty Name="toSourceTransport" Type="RetrofitService.TargetTransportsValueHelp">
           <ReferentialConstraint Property="sourceTransportId" ReferencedProperty="ID"/>
+        </NavigationProperty>
+        <NavigationProperty Name="toCategoryReason" Type="RetrofitService.RetrofitCategorizationReason">
+          <ReferentialConstraint Property="objectCategoryReason" ReferencedProperty="objectCategoryReason"/>
         </NavigationProperty>
         <NavigationProperty Name="toStatus" Type="RetrofitService.ObjectImplementationStatusValueHelp">
           <ReferentialConstraint Property="implementationStatus" ReferencedProperty="statusId"/>
@@ -509,6 +518,19 @@
           <ReferentialConstraint Property="transportTypeId" ReferencedProperty="transportTypeId"/>
         </NavigationProperty>
       </EntityType>
+      <EntityType Name="RetrofitCategorizationReason">
+        <Key>
+          <PropertyRef Name="objectCategoryReason"/>
+        </Key>
+        <Property Name="objectCategoryReason" Type="Edm.String" Nullable="false"/>
+        <Property Name="reasonText" Type="Edm.String"/>
+        <NavigationProperty Name="texts" Type="Collection(RetrofitService.RetrofitCategorizationReason_texts)">
+          <OnDelete Action="Cascade"/>
+        </NavigationProperty>
+        <NavigationProperty Name="localized" Type="RetrofitService.RetrofitCategorizationReason_texts">
+          <ReferentialConstraint Property="objectCategoryReason" ReferencedProperty="objectCategoryReason"/>
+        </NavigationProperty>
+      </EntityType>
       <EntityType Name="VRetrofitObjectsWithSequenceDependencies">
         <Key>
           <PropertyRef Name="sourceObjectId"/>
@@ -648,6 +670,15 @@
         <Property Name="locale" Type="Edm.String" MaxLength="14" Nullable="false"/>
         <Property Name="transportTypeId" Type="Edm.String" Nullable="false"/>
         <Property Name="transportTypeText" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="RetrofitCategorizationReason_texts">
+        <Key>
+          <PropertyRef Name="locale"/>
+          <PropertyRef Name="objectCategoryReason"/>
+        </Key>
+        <Property Name="locale" Type="Edm.String" MaxLength="14" Nullable="false"/>
+        <Property Name="objectCategoryReason" Type="Edm.String" Nullable="false"/>
+        <Property Name="reasonText" Type="Edm.String"/>
       </EntityType>
       <EntityType Name="ChangeTrackingEntities_texts">
         <Key>
@@ -2362,6 +2393,15 @@
             </PropertyValue>
           </Record>
         </Annotation>
+        <Annotation Term="UI.PresentationVariant">
+          <Record Type="UI.PresentationVariantType">
+            <PropertyValue Property="RequestAtLeast">
+              <Collection>
+                <PropertyPath>toCategoryReason/reasonText</PropertyPath>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
         <Annotation Term="UI.LineItem" Qualifier="Manual">
           <Collection>
             <Record Type="UI.DataField">
@@ -2772,6 +2812,15 @@
                   </Collection>
                 </PropertyValue>
               </Record>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.PresentationVariant">
+          <Record Type="UI.PresentationVariantType">
+            <PropertyValue Property="RequestAtLeast">
+              <Collection>
+                <PropertyPath>toCategoryReason/reasonText</PropertyPath>
+              </Collection>
             </PropertyValue>
           </Record>
         </Annotation>
@@ -4461,6 +4510,9 @@
         <Annotation Term="Common.Label" String="Language Code"/>
       </Annotations>
       <Annotations Target="RetrofitService.RetrofitTransportType_texts/locale">
+        <Annotation Term="Common.Label" String="Language Code"/>
+      </Annotations>
+      <Annotations Target="RetrofitService.RetrofitCategorizationReason_texts/locale">
         <Annotation Term="Common.Label" String="Language Code"/>
       </Annotations>
       <Annotations Target="RetrofitService.ChangeTrackingEntities_texts/locale">

@@ -26,7 +26,13 @@
             {
                 "predecessorTransportId": ""
             }
-        ]
+        ],
+        "toStatus": {
+            "statusText": "Open"
+        },
+        "toCategoryReason": {
+            "reasonText": "Has Csol Conflicts"
+        }
     },
     {
         "ID": "cf93f397-4feb-49f6-a56d-1e8102260002",
@@ -55,7 +61,13 @@
             {
                 "predecessorTransportId": ""
             }
-        ]
+        ],
+        "toStatus": {
+            "statusText": "Implemented"
+        },
+        "toCategoryReason": {
+            "reasonText": "SAP Note Inside"
+        }
     },
     {
         "ID": "cf93f397-4feb-49f6-a56d-1e8102260003",
@@ -84,7 +96,13 @@
             {
                 "predecessorTransportId": ""
             }
-        ]
+        ],
+        "toStatus": {
+            "statusText": "Not Implemented"
+        },
+        "toCategoryReason": {
+            "reasonText": "Pfcg Role Objects"
+        }
     },
     {
         "ID": "cf93f397-4feb-49f6-a56d-1e8102260004",
@@ -113,7 +131,13 @@
             {
                 "predecessorTransportId": ""
             }
-        ]
+        ],
+        "toStatus": {
+            "statusText": "Open"
+        },
+        "toCategoryReason": {
+            "reasonText": "No Lock Entries"
+        }
     },
     {
         "ID": "cf93f397-4feb-49f6-a56d-1e8102260005",
@@ -142,7 +166,13 @@
             {
                 "predecessorTransportId": ""
             }
-        ]
+        ],
+        "toStatus": {
+            "statusText": "Open"
+        },
+        "toCategoryReason": {
+            "reasonText": "No Lock Entries"
+        }
     },
     {
         "ID": "cf93f397-4feb-49f6-a56d-1e8102260006",
@@ -171,7 +201,13 @@
             {
                 "predecessorTransportId": "SRC0000024"
             }
-        ]
+        ],
+        "toStatus": {
+            "statusText": "Open"
+        },
+        "toCategoryReason": {
+            "reasonText": "Has Csol Conflicts"
+        }
     },
     {
         "ID": "cf93f397-4feb-49f6-a56d-1e8102260007",
@@ -200,7 +236,13 @@
             {
                 "predecessorTransportId": "SRC0000025"
             }
-        ]
+        ],
+        "toStatus": {
+            "statusText": "Implemented"
+        },
+        "toCategoryReason": {
+            "reasonText": "Pfcg Role Objects"
+        }
     },
     {
         "ID": "cf93f397-4feb-49f6-a56d-1e8102260008",
@@ -229,7 +271,13 @@
             {
                 "predecessorTransportId": ""
             }
-        ]
+        ],
+        "toStatus": {
+            "statusText": "Not Implemented"
+        },
+        "toCategoryReason": {
+            "reasonText": "BW Objects"
+        }
     },
     {
         "ID": "cf93f397-4feb-49f6-a56d-1e8102260009",
@@ -258,7 +306,13 @@
             {
                 "predecessorTransportId": ""
             }
-        ]
+        ],
+        "toStatus": {
+            "statusText": "Open"
+        },
+        "toCategoryReason": {
+            "reasonText": "No Lock Entries"
+        }
     },
     {
         "ID": "cf93f397-4feb-49f6-a56d-1e8102260010",
@@ -287,7 +341,13 @@
             {
                 "predecessorTransportId": ""
             }
-        ]
+        ],
+        "toStatus": {
+            "statusText": "Open"
+        },
+        "toCategoryReason": {
+            "reasonText": "No Lock Entries"
+        }
     },
     {
         "ID": "cf93f397-4feb-49f6-a56d-1e8102260066",
@@ -316,7 +376,13 @@
             {
                 "predecessorTransportId": ""
             }
-        ]
+        ],
+        "toStatus": {
+            "statusText": "Open"
+        },
+        "toCategoryReason": {
+            "reasonText": "No Lock Entries"
+        }
     },
     {
         "ID": "cf93f397-4feb-49f6-a56d-1e8102260067",
@@ -345,6 +411,12 @@
             {
                 "predecessorTransportId": ""
             }
-        ]
+        ],
+        "toStatus": {
+            "statusText": "Open"
+        },
+        "toCategoryReason": {
+            "reasonText": "No Lock Entries"
+        }
     }
 ]

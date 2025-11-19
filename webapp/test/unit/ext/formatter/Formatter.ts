@@ -5,7 +5,6 @@ import FeatureStatus from 'com/sap/calm/imp/cdm/retrofit/ui/ext/enum/FeatureStat
 import RetrofitCategory from 'com/sap/calm/imp/cdm/retrofit/ui/ext/enum/RetrofitCategory';
 import RetrofitStatus from 'com/sap/calm/imp/cdm/retrofit/ui/ext/enum/RetrofitStatus';
 import ImplementationStatus from 'com/sap/calm/imp/cdm/retrofit/ui/ext/enum/ImplementationStatus';
-import RetrofitCategoryReason from 'com/sap/calm/imp/cdm/retrofit/ui/ext/enum/RetrofitCategoryReason';
 
 QUnit.module('Formatter Unit Test', {
     before: () => {},
@@ -302,90 +301,6 @@ QUnit.test('formatRetrofitCategoryState returns correct ValueState', function (a
     );
 });
 
-QUnit.test('formatRetrofitCategoryReasonText returns i18n key for known reason', function (assert) {
-    assert.equal(
-        formatter.formatRetrofitCategoryReasonText(RetrofitCategoryReason.NO_LOCK_ENTRIES),
-        'No lock entries found',
-        'Returns correct i18n key for NO_LOCK_ENTRIES',
-    );
-    assert.equal(
-        formatter.formatRetrofitCategoryReasonText(RetrofitCategoryReason.HAS_CSOL_CONFLICTS),
-        'CSOL conflicts found',
-        'Returns correct i18n key for HAS_CSOL_CONFLICTS',
-    );
-    assert.equal(
-        formatter.formatRetrofitCategoryReasonText(
-            RetrofitCategoryReason.CATEGORIZATION_RESULT_CHANGED,
-        ),
-        'Categorization result changed',
-        'Returns correct i18n key for CATEGORIZATION_RESULT_CHANGED',
-    );
-    assert.equal(
-        formatter.formatRetrofitCategoryReasonText('UNKNOWN_REASON' as RetrofitCategoryReason),
-        '',
-        'Returns empty string for unknown reason',
-    );
-});
-
-QUnit.test(
-    'formatRetrofitStatusText returns correct text for all known statuses',
-    function (assert) {
-        assert.equal(
-            formatter.formatRetrofitStatusText(RetrofitStatus.WAIT_FOR_CATEGORIZATION),
-            'Waiting for Categorization',
-            'Returns correct text for WAIT_FOR_CATEGORIZATION',
-        );
-        assert.equal(
-            formatter.formatRetrofitStatusText(RetrofitStatus.OPEN),
-            'Open',
-            'Returns correct text for OPEN',
-        );
-        assert.equal(
-            formatter.formatRetrofitStatusText(RetrofitStatus.CATEGORIZATION_ERROR),
-            'Categorization Error',
-            'Returns correct text for CATEGORIZATION_ERROR',
-        );
-        assert.equal(
-            formatter.formatRetrofitStatusText(RetrofitStatus.RETROFIT_STARTED),
-            'Retrofit Started',
-            'Returns correct text for RETROFIT_STATED',
-        );
-        assert.equal(
-            formatter.formatRetrofitStatusText(RetrofitStatus.RETROFIT_ERROR),
-            'Retrofit Error',
-            'Returns correct text for RETROFIT_ERROR',
-        );
-        assert.equal(
-            formatter.formatRetrofitStatusText(RetrofitStatus.RETROFITTED),
-            'Retrofitted',
-            'Returns correct text for RETROFITTED',
-        );
-        assert.equal(
-            formatter.formatRetrofitStatusText(RetrofitStatus.MANUALLY_RETROFITTED),
-            'Manually Retrofitted',
-            'Returns correct text for MANUALLY_RETROFITTED',
-        );
-        assert.equal(
-            formatter.formatRetrofitStatusText(RetrofitStatus.PARTIALLY_RETROFITTED),
-            'Partially Retrofitted',
-            'Returns correct text for PARTIALLY_RETROFITTED',
-        );
-        assert.equal(
-            formatter.formatRetrofitStatusText('UNKNOWN_STATUS' as RetrofitStatus),
-            '',
-            'Returns empty string for unknown status',
-        );
-    },
-);
-
-QUnit.test('formatRetrofitStatusText returns empty string for unknown status', function (assert) {
-    assert.equal(
-        formatter.formatRetrofitStatusText('UNKNOWN_STATUS' as RetrofitStatus),
-        '',
-        'Returns empty string for unknown status',
-    );
-});
-
 QUnit.test(
     'formatRetrofitStatusState returns correct ValueState for all known statuses',
     function (assert) {
@@ -453,29 +368,6 @@ QUnit.test('wrappingTexts concatenates two strings with a line break', function 
         formatter.wrappingTexts(undefined, undefined),
         'undefined\nundefined',
         'Handles undefined values',
-    );
-});
-
-QUnit.test('formatImplementationStatusText returns correct i18n text', function (assert) {
-    assert.equal(
-        formatter.formatImplementationStatusText(ImplementationStatus.OPEN),
-        'Open',
-        'Returns correct text for OPEN',
-    );
-    assert.equal(
-        formatter.formatImplementationStatusText(ImplementationStatus.IMPLEMENTED),
-        'Implemented',
-        'Returns correct text for IMPLEMENTED',
-    );
-    assert.equal(
-        formatter.formatImplementationStatusText(ImplementationStatus.NOT_IMPLEMENTED),
-        'Not Implemented',
-        'Returns correct text for NOT_IMPLEMENTED',
-    );
-    assert.equal(
-        formatter.formatImplementationStatusText('UNKNOWN_STATUS' as ImplementationStatus),
-        '',
-        'Returns empty string for unknown status',
     );
 });
 

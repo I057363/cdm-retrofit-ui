@@ -5,6 +5,6 @@
     <Text
         core:require="{formatter: 'com/sap/calm/imp/cdm/retrofit/ui/ext/formatter/Formatter'}"
         class="sapMObjectStatusLongText"
-        text="{path: 'objectCategoryReason', formatter: 'formatter.formatRetrofitCategoryReasonText'}"
+        text="{toCategoryReason/reasonText}"
     />
 </core:FragmentDefinition>

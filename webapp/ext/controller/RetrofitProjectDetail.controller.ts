@@ -298,8 +298,9 @@ export default class RetrofitProjectDetail extends ControllerExtension {
     }
 
     public async closeChangeTracking(oEvent): Promise<void> {
-        oEvent.getSource().getParent().close();
-        oEvent.getSource().getParent().destroy();
+        const dialog = oEvent.getSource().getParent();
+        dialog.close();
+        dialog.destroy();
         this._showChangeTrackingDialog = null;
     }
 

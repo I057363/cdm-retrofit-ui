@@ -7,7 +7,7 @@
         inverted="true"
         id="autoObjectsImplementationStatus"
         class="sapMObjectStatusLongText"
-        text="{path: 'implementationStatus', formatter: 'formatter.formatImplementationStatusText'}"
+        text="{toStatus/statusText}"
         state="{path:'implementationStatus', formatter: 'formatter.formatImplementationStatusState'}"
     />
 </core:FragmentDefinition>

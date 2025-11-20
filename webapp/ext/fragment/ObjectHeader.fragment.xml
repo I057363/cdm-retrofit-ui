@@ -20,7 +20,7 @@
                 core:require="{formatter: 'com/sap/calm/imp/cdm/retrofit/ui/ext/formatter/Formatter'}"
                 inverted="true"
                 class="sapMObjectStatusLongText"
-                text="{path: 'status', formatter: 'formatter.formatRetrofitStatusText'}"
+                text="{toStatus/statusText}"
                 stateAnnouncementText=""
                 state="{path:'status', formatter: 'formatter.formatRetrofitStatusState'}"
             />

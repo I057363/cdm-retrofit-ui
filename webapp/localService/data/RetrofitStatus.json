@@ -1,0 +1,34 @@
+[
+    {
+        "statusId": "WaitForCategorization",
+        "statusText": "Wait For Categorization"
+    },
+    {
+        "statusId": "Open",
+        "statusText": "Open"
+    },
+    {
+        "statusId": "CategorizationError",
+        "statusText": "Categorization Error"
+    },
+    {
+        "statusId": "RetrofitStarted",
+        "statusText": "Retrofit Started"
+    },
+    {
+        "statusId": "RetrofitError",
+        "statusText": "Retrofit Error"
+    },
+    {
+        "statusId": "Retrofitted",
+        "statusText": "Retrofitted"
+    },
+    {
+        "statusId": "ManuallyRetrofitted",
+        "statusText": "Manually Retrofitted"
+    },
+    {
+        "statusId": "PartiallyRetrofitted",
+        "statusText": "Partially Retrofitted"
+    }
+]

@@ -1,7 +1,7 @@
 [
     {
         "statusId": "WaitForCategorization",
-        "statusText": "Wait For Categorization"
+        "statusText": "Waiting for Categorization"
     },
     {
         "statusId": "Open",

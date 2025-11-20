@@ -149,9 +149,9 @@ Feature: Retrofit Project objects
         When I go to section 'Manual'
         Then I should see the 'Manual' table with data
             | programId | objectNameType | masterNameType | view      | tableKey | implementationStatus | implementationStatusState | targetTransport | sequenceDependency | categorizationReason | changedBy   |
-            | R3TR      | TEST2\nCLASS   | T009A\nTABU    | T009AView | 100901   | Open                 | None                      | TAR000001       |                    | CSOL conflicts found | mockUser111 |
-            | R3TR      | TEST2\nCLASS   | T009A\nTABU    | T009AView | 100901   | Implemented          | Success                   | TAR000001       |                    | PFCG role objects    | mockUser111 |
-            | R3TR      | TEST2\nCLASS   | T009A\nTABU    | T009AView | 100901   | Not Implemented      | Success                   | TAR000001       |                    | BW objects           | mockUser111 |
+            | R3TR      | TEST2\nCLASS   | T009A\nTABU    | T009AView | 100901   | Open                 | None                      | TAR000001       |                    | Has Csol Conflicts   | mockUser111 |
+            | R3TR      | TEST2\nCLASS   | T009A\nTABU    | T009AView | 100901   | Implemented          | Success                   | TAR000001       |                    | Pfcg Role Objects    | mockUser111 |
+            | R3TR      | TEST2\nCLASS   | T009A\nTABU    | T009AView | 100901   | Not Implemented      | Success                   | TAR000001       |                    | BW Objects           | mockUser111 |
         Then I remove the columns of table 'Manual'
             | Program ID            |
             | Object Name / Type    |
@@ -197,9 +197,9 @@ Feature: Retrofit Project objects
         When I search 'R3TR' in the 'Manual' table
         Then I should see the 'Manual' table with data
             | programId | objectNameType | masterNameType | view      | tableKey | implementationStatus | implementationStatusState | targetTransport | sequenceDependency | categorizationReason | changedBy   |
-            | R3TR      | TEST2\nCLASS   | T009A\nTABU    | T009AView | 100901   | Open                 | None                      | TAR000001       |                    | CSOL conflicts found | mockUser111 |
-            | R3TR      | TEST2\nCLASS   | T009A\nTABU    | T009AView | 100901   | Implemented          | None                      | TAR000001       |                    | PFCG role objects    | mockUser111 |
-            | R3TR      | TEST2\nCLASS   | T009A\nTABU    | T009AView | 100901   | Not Implemented      | None                      | TAR000001       |                    | BW objects           | mockUser111 |
+            | R3TR      | TEST2\nCLASS   | T009A\nTABU    | T009AView | 100901   | Open                 | None                      | TAR000001       |                    | Has Csol Conflicts   | mockUser111 |
+            | R3TR      | TEST2\nCLASS   | T009A\nTABU    | T009AView | 100901   | Implemented          | None                      | TAR000001       |                    | Pfcg Role Objects    | mockUser111 |
+            | R3TR      | TEST2\nCLASS   | T009A\nTABU    | T009AView | 100901   | Not Implemented      | None                      | TAR000001       |                    | BW Objects           | mockUser111 |
         When I search 'TEST3' in the 'Manual' table
         Then I should see the 'Manual' table with '0' lines
 
@@ -275,8 +275,8 @@ Feature: Retrofit Project objects
         When I click the line '3' from Items table in the project detail page
         When I go to section 'Automatic'
         Then I should see the 'Auto' table with data
-            | programId | objectNameType | masterNameType | view      | tableKey | implementationStatus | implementationStatusState | targetTransport | sequenceDependency | categorizationReason  | changedBy   |
-            | R3TR      | TEST2\nCLASS   | T009A\nTABU    | T009AView | 100901   | Open                 | None                      | TAR000001       |                    | No lock entries found | mockUser111 |
+            | programId | objectNameType | masterNameType | view      | tableKey | implementationStatus | implementationStatusState | targetTransport | sequenceDependency | categorizationReason | changedBy   |
+            | R3TR      | TEST2\nCLASS   | T009A\nTABU    | T009AView | 100901   | Open                 | None                      | TAR000001       |                    | No Lock Entries      | mockUser111 |
         Then I remove the columns of table 'Auto'
             | Program ID            |
             | Object Name / Type    |
@@ -316,8 +316,8 @@ Feature: Retrofit Project objects
         When I go to section 'Automatic'
         When I search 'R3TR' in the 'Auto' table
         Then I should see the 'Auto' table with data
-            | programId | objectNameType | masterNameType | view      | tableKey | implementationStatus | implementationStatusState | targetTransport | sequenceDependency | categorizationReason  | changedBy   |
-            | R3TR      | TEST2\nCLASS   | T009A\nTABU    | T009AView | 100901   | Open                 | None                      | TAR000001       |                    | No lock entries found | mockUser111 |
+            | programId | objectNameType | masterNameType | view      | tableKey | implementationStatus | implementationStatusState | targetTransport | sequenceDependency | categorizationReason | changedBy   |
+            | R3TR      | TEST2\nCLASS   | T009A\nTABU    | T009AView | 100901   | Open                 | None                      | TAR000001       |                    | No Lock Entries      | mockUser111 |
         When I search 'Te' in the 'Auto' table
         Then I should see the 'Auto' table with '0' lines
 
@@ -386,8 +386,8 @@ Feature: Retrofit Project objects
         When I click the Full Screen button on the Retrofit Object page
         When I go to section 'Automatic'
         Then I should see the 'Auto' table with data
-            | programId | objectNameType | masterNameType | view      | tableKey | implementationStatus | implementationStatusState | targetTransport | sequenceDependency | categorizationReason  | changedBy   |
-            | R3TR      | TEST2\nCLASS   | T009A\nTABU    | T009AView | 100901   | Open                 | None                      | TAR000001       |                    | No lock entries found | mockUser111 |
+            | programId | objectNameType | masterNameType | view      | tableKey | implementationStatus | implementationStatusState | targetTransport | sequenceDependency | categorizationReason | changedBy   |
+            | R3TR      | TEST2\nCLASS   | T009A\nTABU    | T009AView | 100901   | Open                 | None                      | TAR000001       |                    | No Lock Entries      | mockUser111 |
         When I press Edit button in Object Page
         Then I check implementation status in Automatic table of Object Page is Not editable
         Then I check target transport in Automatic table of Object Page is Not editable
@@ -444,7 +444,7 @@ Feature: Retrofit Project objects
         When I confirm and close Mass Edit dialog
         Then I should see the 'Manual' table with data in edit mode
             | programId | objectNameType | masterNameType | view      | tableKey | implementationStatus | implementationStatusState | targetTransport | sequenceDependency | categorizationReason | changedBy   |
-            | R3TR      | TEST2\nCLASS   | T009A\nTABU    | T009AView | 100901   | Implemented          | None                      | TAR000999       |                    | CSOL conflicts found | mockUser111 |
-            | R3TR      | TEST2\nCLASS   | T009A\nTABU    | T009AView | 100901   | Implemented          | None                      | TAR000999       |                    | PFCG role objects    | mockUser111 |
-            | R3TR      | TEST2\nCLASS   | T009A\nTABU    | T009AView | 100901   | Implemented          | None                      | TAR000999       |                    | BW objects           | mockUser111 |
+            | R3TR      | TEST2\nCLASS   | T009A\nTABU    | T009AView | 100901   | Implemented          | None                      | TAR000999       |                    | Has Csol Conflicts   | mockUser111 |
+            | R3TR      | TEST2\nCLASS   | T009A\nTABU    | T009AView | 100901   | Implemented          | None                      | TAR000999       |                    | Pfcg Role Objects    | mockUser111 |
+            | R3TR      | TEST2\nCLASS   | T009A\nTABU    | T009AView | 100901   | Implemented          | None                      | TAR000999       |                    | BW Objects           | mockUser111 |
         Then I exit Object Page without saving

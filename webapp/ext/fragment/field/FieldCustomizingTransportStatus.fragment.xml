@@ -4,7 +4,7 @@
 >
     <ObjectStatus
         core:require="{formatter: 'com/sap/calm/imp/cdm/retrofit/ui/ext/formatter/Formatter'}"
-        inverted="{= %{defaultCustomizingTransportId} ?  true : false}"
+        inverted="{= !!(%{defaultCustomizingTransportId} || %{defaultCustomizingTempTransportId})}"
         emptyIndicatorMode="On"
         id="defaultCustomizingTransportStatus"
         class="sapMObjectStatusLongText"

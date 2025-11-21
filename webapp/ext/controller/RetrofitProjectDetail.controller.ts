@@ -24,7 +24,6 @@ export default class RetrofitProjectDetail extends ControllerExtension {
     private _initialWorkbenchTransportId: string | null = null;
     private _initialCustomizingTransportId: string | null = null;
 
-
     static overrides = {
         routing: {
             async onAfterBinding(oBindingContext: Context): Promise<void> {
@@ -298,8 +297,11 @@ export default class RetrofitProjectDetail extends ControllerExtension {
         this._showChangeTrackingDialog.open();
     }
 
-    public async closeChangeTracking(): Promise<void> {
-        this._showChangeTrackingDialog.close();
+    public async closeChangeTracking(oEvent): Promise<void> {
+        const dialog = oEvent.getSource().getParent();
+        dialog.close();
+        dialog.destroy();
+        this._showChangeTrackingDialog = null;
     }
 
     private hideMessage(): void {

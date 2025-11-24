@@ -418,5 +418,355 @@
         "toCategoryReason": {
             "reasonText": "No Lock Entries"
         }
+    },
+    {
+        "ID": "cf93f397-4feb-49f6-a56d-1e8102260068",
+        "sourceTransportId": "SRC0000026",
+        "programId": "R3TR",
+        "objectType": "CLASS",
+        "objectName": "TEST3",
+        "as4posk": "00",
+        "objFunc": "K",
+        "lockFlag": "lockFlag",
+        "genNum": "99",
+        "lang": "EN",
+        "activity": "activity",
+        "masterType": "TABU",
+        "masterName": "T009A",
+        "viewName": "T009AView",
+        "tableKey": "100901",
+        "sortFlag": "2",
+        "flag": "6",
+        "objectCategory": "Manual",
+        "objectCategoryReason": "HasCsolConflicts",
+        "implementationStatus": "Open",
+        "targetTransportId": "TAR000001",
+        "modifiedBy": "mockUser111",
+        "toSequenceDependencies": [
+            {
+                "predecessorTransportId": "SRC0000024"
+            }
+        ],
+        "toStatus": {
+            "statusText": "Open"
+        },
+        "toCategoryReason": {
+            "reasonText": "Has Csol Conflicts"
+        }
+    },
+    {
+        "ID": "cf93f397-4feb-49f6-a56d-1e8102260069",
+        "sourceTransportId": "SRC0000026",
+        "programId": "R3TR",
+        "objectType": "CLASS",
+        "objectName": "TEST4",
+        "as4posk": "00",
+        "objFunc": "K",
+        "lockFlag": "lockFlag",
+        "genNum": "99",
+        "lang": "EN",
+        "activity": "activity",
+        "masterType": "TABU",
+        "masterName": "T009A",
+        "viewName": "T009AView",
+        "tableKey": "100901",
+        "sortFlag": "2",
+        "flag": "6",
+        "objectCategory": "Manual",
+        "objectCategoryReason": "PfcgRoleObjects",
+        "implementationStatus": "Implemented",
+        "targetTransportId": "TAR000001",
+        "modifiedBy": "mockUser111",
+        "toSequenceDependencies": [
+            {
+                "predecessorTransportId": "SRC0000025"
+            }
+        ],
+        "toStatus": {
+            "statusText": "Implemented"
+        },
+        "toCategoryReason": {
+            "reasonText": "Pfcg Role Objects"
+        }
+    },
+    {
+        "ID": "cf93f397-4feb-49f6-a56d-1e8102260070",
+        "sourceTransportId": "SRC0000026",
+        "programId": "R3TR",
+        "objectType": "CLASS",
+        "objectName": "TEST5",
+        "as4posk": "00",
+        "objFunc": "K",
+        "lockFlag": "lockFlag",
+        "genNum": "99",
+        "lang": "EN",
+        "activity": "activity",
+        "masterType": "TABU",
+        "masterName": "T009A",
+        "viewName": "T009AView",
+        "tableKey": "100901",
+        "sortFlag": "2",
+        "flag": "6",
+        "objectCategory": "Manual",
+        "objectCategoryReason": "BwObjects",
+        "implementationStatus": "NotImplemented",
+        "targetTransportId": "TAR000001",
+        "modifiedBy": "mockUser111",
+        "toSequenceDependencies": [
+            {
+                "predecessorTransportId": ""
+            }
+        ],
+        "toStatus": {
+            "statusText": "Not Implemented"
+        },
+        "toCategoryReason": {
+            "reasonText": "BW Objects"
+        }
+    },
+    {
+        "ID": "cf93f397-4feb-49f6-a56d-1e8102260071",
+        "sourceTransportId": "SRC0000026",
+        "programId": "R3TR",
+        "objectType": "CLASS",
+        "objectName": "TEST6",
+        "as4posk": "00",
+        "objFunc": "K",
+        "lockFlag": "lockFlag",
+        "genNum": "99",
+        "lang": "EN",
+        "activity": "activity",
+        "masterType": "TABU",
+        "masterName": "T009A",
+        "viewName": "T009AView",
+        "tableKey": "100901",
+        "sortFlag": "2",
+        "flag": "6",
+        "objectCategory": "Auto",
+        "objectCategoryReason": "NoLockEntries",
+        "implementationStatus": "Open",
+        "targetTransportId": "TAR000001",
+        "modifiedBy": "mockUser111",
+        "toSequenceDependencies": [
+            {
+                "predecessorTransportId": ""
+            }
+        ],
+        "toStatus": {
+            "statusText": "Open"
+        },
+        "toCategoryReason": {
+            "reasonText": "No Lock Entries"
+        }
+    },
+    {
+        "ID": "cf93f397-4feb-49f6-a56d-1e8102260072",
+        "sourceTransportId": "SRC0000026",
+        "programId": "R3TR",
+        "objectType": "CLASS",
+        "objectName": "TEST7",
+        "as4posk": "00",
+        "objFunc": "K",
+        "lockFlag": "lockFlag",
+        "genNum": "99",
+        "lang": "EN",
+        "activity": "activity",
+        "masterType": "TABU",
+        "masterName": "T009A",
+        "viewName": "T009AView",
+        "tableKey": "100901",
+        "sortFlag": "2",
+        "flag": "6",
+        "objectCategory": "Manual",
+        "objectCategoryReason": "SapNoteInside",
+        "implementationStatus": "Implemented",
+        "targetTransportId": "TAR000001",
+        "modifiedBy": "mockUser111",
+        "toSequenceDependencies": [
+            {
+                "predecessorTransportId": ""
+            }
+        ],
+        "toStatus": {
+            "statusText": "Implemented"
+        },
+        "toCategoryReason": {
+            "reasonText": "SAP Note Inside"
+        }
+    },
+    {
+        "ID": "cf93f397-4feb-49f6-a56d-1e8102260073",
+        "sourceTransportId": "SRC0000026",
+        "programId": "R3TR",
+        "objectType": "CLASS",
+        "objectName": "TEST8",
+        "as4posk": "00",
+        "objFunc": "K",
+        "lockFlag": "lockFlag",
+        "genNum": "99",
+        "lang": "EN",
+        "activity": "activity",
+        "masterType": "TABU",
+        "masterName": "T009A",
+        "viewName": "T009AView",
+        "tableKey": "100901",
+        "sortFlag": "2",
+        "flag": "6",
+        "objectCategory": "Manual",
+        "objectCategoryReason": "HasCsolConflicts",
+        "implementationStatus": "Open",
+        "targetTransportId": "TAR000001",
+        "modifiedBy": "mockUser111",
+        "toSequenceDependencies": [
+            {
+                "predecessorTransportId": "SRC0000024"
+            }
+        ],
+        "toStatus": {
+            "statusText": "Open"
+        },
+        "toCategoryReason": {
+            "reasonText": "Has Csol Conflicts"
+        }
+    },
+    {
+        "ID": "cf93f397-4feb-49f6-a56d-1e8102260074",
+        "sourceTransportId": "SRC0000026",
+        "programId": "R3TR",
+        "objectType": "CLASS",
+        "objectName": "TEST9",
+        "as4posk": "00",
+        "objFunc": "K",
+        "lockFlag": "lockFlag",
+        "genNum": "99",
+        "lang": "EN",
+        "activity": "activity",
+        "masterType": "TABU",
+        "masterName": "T009A",
+        "viewName": "T009AView",
+        "tableKey": "100901",
+        "sortFlag": "2",
+        "flag": "6",
+        "objectCategory": "Manual",
+        "objectCategoryReason": "PfcgRoleObjects",
+        "implementationStatus": "NotImplemented",
+        "targetTransportId": "TAR000001",
+        "modifiedBy": "mockUser111",
+        "toSequenceDependencies": [
+            {
+                "predecessorTransportId": "SRC0000025"
+            }
+        ],
+        "toStatus": {
+            "statusText": "Not Implemented"
+        },
+        "toCategoryReason": {
+            "reasonText": "Pfcg Role Objects"
+        }
+    },
+    {
+        "ID": "cf93f397-4feb-49f6-a56d-1e8102260075",
+        "sourceTransportId": "SRC0000026",
+        "programId": "R3TR",
+        "objectType": "CLASS",
+        "objectName": "TEST10",
+        "as4posk": "00",
+        "objFunc": "K",
+        "lockFlag": "lockFlag",
+        "genNum": "99",
+        "lang": "EN",
+        "activity": "activity",
+        "masterType": "TABU",
+        "masterName": "T009A",
+        "viewName": "T009AView",
+        "tableKey": "100901",
+        "sortFlag": "2",
+        "flag": "6",
+        "objectCategory": "Auto",
+        "objectCategoryReason": "NoLockEntries",
+        "implementationStatus": "Open",
+        "targetTransportId": "TAR000001",
+        "modifiedBy": "mockUser111",
+        "toSequenceDependencies": [
+            {
+                "predecessorTransportId": ""
+            }
+        ],
+        "toStatus": {
+            "statusText": "Open"
+        },
+        "toCategoryReason": {
+            "reasonText": "No Lock Entries"
+        }
+    },
+    {
+        "ID": "cf93f397-4feb-49f6-a56d-1e8102260076",
+        "sourceTransportId": "SRC0000026",
+        "programId": "R3TR",
+        "objectType": "CLASS",
+        "objectName": "TEST11",
+        "as4posk": "00",
+        "objFunc": "K",
+        "lockFlag": "lockFlag",
+        "genNum": "99",
+        "lang": "EN",
+        "activity": "activity",
+        "masterType": "TABU",
+        "masterName": "T009A",
+        "viewName": "T009AView",
+        "tableKey": "100901",
+        "sortFlag": "2",
+        "flag": "6",
+        "objectCategory": "Manual",
+        "objectCategoryReason": "SapNoteInside",
+        "implementationStatus": "Open",
+        "targetTransportId": "TAR000001",
+        "modifiedBy": "mockUser111",
+        "toSequenceDependencies": [
+            {
+                "predecessorTransportId": ""
+            }
+        ],
+        "toStatus": {
+            "statusText": "Open"
+        },
+        "toCategoryReason": {
+            "reasonText": "SAP Note Inside"
+        }
+    },
+    {
+        "ID": "cf93f397-4feb-49f6-a56d-1e8102260077",
+        "sourceTransportId": "SRC0000026",
+        "programId": "R3TR",
+        "objectType": "CLASS",
+        "objectName": "TEST12",
+        "as4posk": "00",
+        "objFunc": "K",
+        "lockFlag": "lockFlag",
+        "genNum": "99",
+        "lang": "EN",
+        "activity": "activity",
+        "masterType": "TABU",
+        "masterName": "T009A",
+        "viewName": "T009AView",
+        "tableKey": "100901",
+        "sortFlag": "2",
+        "flag": "6",
+        "objectCategory": "Manual",
+        "objectCategoryReason": "BwObjects",
+        "implementationStatus": "Implemented",
+        "targetTransportId": "TAR000001",
+        "modifiedBy": "mockUser111",
+        "toSequenceDependencies": [
+            {
+                "predecessorTransportId": ""
+            }
+        ],
+        "toStatus": {
+            "statusText": "Implemented"
+        },
+        "toCategoryReason": {
+            "reasonText": "BW Objects"
+        }
     }
 ]

@@ -316,12 +316,9 @@ export default class ProjectRetrofitObjectSteps {
         steps.register(/^I should see the Mass Edit button$/, function (_Given, _When, Then) {
             Then.onProjectRetrofitObjectPage.iSeeMassEditButton();
         });
-        steps.register(
-            /^I select all the line items in the object page$/,
-            function (_Given, When) {
-                When.onProjectRetrofitObjectPage.iSelectAllLineItems();
-            },
-        );
+        steps.register(/^I select all the line items in the object page$/, function (_Given, When) {
+            When.onProjectRetrofitObjectPage.iSelectAllLineItems();
+        });
         steps.register(/^I press the Mass Edit button$/, function (_Given, When) {
             When.onProjectRetrofitObjectPage.iClickMassEditButton();
         });
@@ -330,25 +327,43 @@ export default class ProjectRetrofitObjectSteps {
             function (_Given, _When, Then) {
                 [
                     { key: 'targetTransportId', label: 'Target Transport' },
-                    { key: 'implementationStatus', label: 'Implementation Status' }
+                    { key: 'implementationStatus', label: 'Implementation Status' },
                 ].forEach(field => {
-                    Then.onProjectRetrofitObjectPage.iCheckMassEditDialogFieldLabel(field.key, field.label);
-                    Then.onProjectRetrofitObjectPage.iCheckMassEditDialogFieldEditable(field.key, field.label);
+                    Then.onProjectRetrofitObjectPage.iCheckMassEditDialogFieldLabel(
+                        field.key,
+                        field.label,
+                    );
+                    Then.onProjectRetrofitObjectPage.iCheckMassEditDialogFieldEditable(
+                        field.key,
+                        field.label,
+                    );
                 });
             },
         );
         steps.register(
             /^I select '(.*)' for Implementation Status field in Mass Edit dialog$/,
             function (implementationStatusOption: string, _Given, When) {
-                When.onProjectRetrofitObjectPage.iSelectEnterNewValueForField('implementationStatus', 'Implementation Status');
-                When.onProjectRetrofitObjectPage.iSetFieldInputWithOption('implementationStatus', implementationStatusOption);
+                When.onProjectRetrofitObjectPage.iSelectEnterNewValueForField(
+                    'implementationStatus',
+                    'Implementation Status',
+                );
+                When.onProjectRetrofitObjectPage.iSetFieldInputWithOption(
+                    'implementationStatus',
+                    implementationStatusOption,
+                );
             },
         );
         steps.register(
             /^I select '(.*)' for Target Transport field in Mass Edit dialog$/,
             function (targetTransportOption: string, _Given, When) {
-                When.onProjectRetrofitObjectPage.iSelectEnterNewValueForField('targetTransportId', 'Target Transport');
-                When.onProjectRetrofitObjectPage.iSetFieldInputWithOption('targetTransportId', targetTransportOption);
+                When.onProjectRetrofitObjectPage.iSelectEnterNewValueForField(
+                    'targetTransportId',
+                    'Target Transport',
+                );
+                When.onProjectRetrofitObjectPage.iSetFieldInputWithOption(
+                    'targetTransportId',
+                    targetTransportOption,
+                );
             },
         );
         steps.register(/^I confirm and close Mass Edit dialog$/, function (_Given, When) {
@@ -385,9 +400,10 @@ export default class ProjectRetrofitObjectSteps {
                 });
             },
         );
-        steps.register(/^I exit Object Page without saving$/, function (_Given, When) {
+        steps.register(/^I cancel without saving$/, function (_Given, When) {
+            // Starting from 1.136.8, if the change is made by mass edit only, there is no further confirmation popup, click cancel button will cancel the change directly. This
+            // looks like a SAPUI5 bug but not sure, let's wait new upgrade and see whether the behavior is changed or not.
             When.onProjectRetrofitObjectPage.iClickCancelButton();
-            When.onProjectRetrofitObjectPage.iClickDiscardButton();
         });
         steps.register(
             /^I click '(.*)' on reject popup$/,

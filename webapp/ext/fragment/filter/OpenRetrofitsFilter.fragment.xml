@@ -2,17 +2,14 @@
     xmlns="sap.m"
     xmlns:core="sap.ui.core">
 
+    <!-- ui5lint-disable no-globals -->
     <MultiComboBox
         id="openRetrofitCountFilterMultiComboBox"
-        items="{
-            path: 'openRetrofitCountFilterModel>/items'
-        }"
-        core:require="{ MultiValue: 'sap/fe/macros/filter/type/MultiValue' }"
-        selectedKeys="{path: 'filterValues>', type: 'MultiValue', formatOptions: { operator: 'com.sap.calm.imp.cdm.retrofit.ui.ext.formatter.OpenRetrofitsFilterFormatter.formatFilter' }}"
+        selectedKeys="{path: 'filterValues>', type: 'sap.fe.macros.filter.type.MultiValue'}"
     >
-        <core:Item
-            key="{openRetrofitCountFilterModel>key}"
-            text="{openRetrofitCountFilterModel>desc}"
-        />
+        <items>
+            <core:Item key="yes" text="{i18n>yesOption}" />
+            <core:Item key="no" text="{i18n>noOption}" />
+        </items>
     </MultiComboBox>
 </core:FragmentDefinition>

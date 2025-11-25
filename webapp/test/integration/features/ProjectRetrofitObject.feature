@@ -127,6 +127,7 @@ Feature: Retrofit Project objects
             | Changed On |
 
     @CALMBUILDPRODUCTBACKLOG-88192
+    @CALMBUILDPRODUCTBACKLOG-83651
     Scenario: Check the Manual table content
         Given I open the application
         Then I should see the project list page with the table contents
@@ -254,6 +255,7 @@ Feature: Retrofit Project objects
             | Changed On |
 
     @CALMBUILDPRODUCTBACKLOG-88192
+    @CALMBUILDPRODUCTBACKLOG-83651
     Scenario: Check the Automatic table content
         Given I open the application
         Then I should see the project list page with the table contents

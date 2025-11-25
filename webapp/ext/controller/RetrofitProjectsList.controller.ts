@@ -18,23 +18,19 @@ export default class RetrofitProjectsList extends ControllerExtension {
     private projectIdInStartupParams: string | undefined;
 
     static overrides = {
+        onAfterRendering: function (): void {
+            if (!this.projectIdInStartupParams) {
+                this.setDefaultFilterValues();
+            }
+        },
         onBeforeRendering: async function (): Promise<void> {
             const oStartupParameters = this.base
                 .getAppComponent()
                 .getComponentData().startupParameters;
-
-            if (!oStartupParameters?.projectId) {
-                // This is to make sure the resource of 'OpenRetrofitsFilterFormatter' must be loaded successfully first before setting default values.
-                // Otherwise, the operator of formatOptions defined in 'OpenRetrofitsFilter.fragment.xml' might be undefined due to delays in loading
-                sap.ui.require(
-                    ['com/sap/calm/imp/cdm/retrofit/ui/ext/formatter/OpenRetrofitsFilterFormatter'],
-                    () => this.setDefaultFilterValues(),
-                );
-
+            this.projectIdInStartupParams = oStartupParameters.projectId;
+            if (!this.projectIdInStartupParams) {
                 return;
             }
-
-            this.projectIdInStartupParams = oStartupParameters.projectId;
 
             const aFilters = [
                 new Filter({
@@ -71,12 +67,17 @@ export default class RetrofitProjectsList extends ControllerExtension {
     private setDefaultFilterValues(): void {
         const oFilterControl = this.getView().byId(ControlIds.OPEN_RETROFIT_COUNT_FILTER_ID);
 
-        if (!(oFilterControl instanceof MultiComboBox)) return;
+        if (!(oFilterControl instanceof MultiComboBox)) {
+            return;
+        }
 
         const selected = oFilterControl.getSelectedKeys();
-
         if (selected.length === 0) {
-            oFilterControl.setSelectedKeys([Constants.YES_OPTION]);
+            // No selected values stored in app state, give default value
+            // @ts-expect-error Fiori Elements runtime injects base
+            this.base
+                .getExtensionAPI()
+                .setFilterValues('hasOpenRetrofit', FilterOperator.EQ, Constants.YES_OPTION);
         }
     }
 

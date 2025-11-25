@@ -62,7 +62,7 @@
     "sap.ui5": {
         "flexEnabled": true,
         "dependencies": {
-            "minUI5Version": "1.136.2",
+            "minUI5Version": "1.136.8",
             "libs": {
                 "sap.m": {},
                 "sap.ui.core": {},
@@ -157,8 +157,8 @@
                             "controlConfiguration": {
                                 "@com.sap.vocabularies.UI.v1.SelectionFields": {
                                     "filterFields": {
-                                        "openRetrofitCount": {
-                                            "property": "openRetrofitCount",
+                                        "hasOpenRetrofit": {
+                                            "property": "hasOpenRetrofit",
                                             "template": "com.sap.calm.imp.cdm.retrofit.ui.ext.fragment.filter.OpenRetrofitsFilter",
                                             "availability": "Default",
                                             "required": false,

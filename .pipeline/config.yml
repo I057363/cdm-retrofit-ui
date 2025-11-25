@@ -9,11 +9,11 @@ general:
 
 stages:
     'Pull-Request Voting':
-        dockerImage: 'cloud-alm.common.repositories.cloud.sap/cap-backend-starter:node-22-java-21'
+        dockerImage: 'ppiper/node-browsers:24-bookworm@sha256:ab1faf7f5515dfbf5ed467b8a5c87d59dd7c3b17fffdd99992989db216593f22'
         npmExecuteLint: false
 
     'Additional Unit Tests':
-        dockerImage: 'cloud-alm.common.repositories.cloud.sap/cap-backend-starter:node-22-java-21'
+        dockerImage: 'ppiper/node-browsers:24-bookworm@sha256:ab1faf7f5515dfbf5ed467b8a5c87d59dd7c3b17fffdd99992989db216593f22'
         runScripts: ['ci-it-frontend']
         junit:
             active: true

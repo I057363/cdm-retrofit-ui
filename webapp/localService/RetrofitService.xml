@@ -158,6 +158,7 @@
         <Property Name="defaultCustomizingCreationErrorMessage" Type="Edm.String"/>
         <Property Name="defaultCustomizingTransportStatus" Type="Edm.String"/>
         <Property Name="isEditAllowed" Type="Edm.Boolean"/>
+        <Property Name="hasOpenRetrofit" Type="Edm.String"/>
         <NavigationProperty Name="toChanges" Type="Collection(RetrofitService.RetrofitProjectChanges)"/>
         <Property Name="IsActiveEntity" Type="Edm.Boolean" Nullable="false" DefaultValue="true"/>
         <Property Name="HasActiveEntity" Type="Edm.Boolean" Nullable="false" DefaultValue="false"/>
@@ -816,7 +817,7 @@
         </Annotation>
         <Annotation Term="UI.SelectionFields">
           <Collection>
-            <PropertyPath>openRetrofitCount</PropertyPath>
+            <PropertyPath>hasOpenRetrofit</PropertyPath>
             <PropertyPath>targetTenant</PropertyPath>
           </Collection>
         </Annotation>
@@ -872,6 +873,10 @@
             </Record>
             <Record Type="UI.DataField">
               <PropertyValue Property="Value" Path="isEditAllowed"/>
+              <Annotation Term="UI.Hidden" Bool="true"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="hasOpenRetrofit"/>
               <Annotation Term="UI.Hidden" Bool="true"/>
             </Record>
           </Collection>
@@ -983,6 +988,7 @@
                 <PropertyPath>defaultCustomizingTransportId</PropertyPath>
                 <PropertyPath>defaultTargetFeatureId</PropertyPath>
                 <PropertyPath>isEditAllowed</PropertyPath>
+                <PropertyPath>openRetrofitCount</PropertyPath>
               </Collection>
             </PropertyValue>
           </Record>
@@ -1336,6 +1342,11 @@
         </Annotation>
       </Annotations>
       <Annotations Target="RetrofitService.RetrofitProjects/isEditAllowed">
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="RetrofitService.RetrofitProjects/hasOpenRetrofit">
+        <Annotation Term="Common.Label" String="Open Retrofits"/>
+        <Annotation Term="UI.Hidden" Bool="true"/>
         <Annotation Term="Core.Computed" Bool="true"/>
       </Annotations>
       <Annotations Target="RetrofitService.RetrofitProjects/IsActiveEntity">

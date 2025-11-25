@@ -31,8 +31,8 @@ sap.ui.define(
         });
 
         const aFeatures = [
-            //'integration.features.ProjectList',
             'integration.features.ProjectDetail',
+            'integration.features.ProjectList',
             //'integration.features.ProjectRetrofitObject',
         ];
         aFeatures.forEach(f => {

@@ -1,8 +1,8 @@
 Feature: Retrofit Project Detail feature
 
     @CALMBUILDPRODUCTBACKLOG-87724
-    @CALMBUILDPRODUCTBACKLOG-83122
-    Scenario: Navigate from Project List then normal check
+    @CALMBUILDPRODUCTBACKLOG-83122    
+    Scenario: Project detail page display mode: check the columns in headTable hidden by default and display the hidden columns 
         Given I open the application
         Then I should see the project list page with the table contents
             | projectName                             | targetTenant | openRetrofitCount |
@@ -30,7 +30,34 @@ Feature: Retrofit Project Detail feature
             | SRC0000001        | TAR000001         | sap.m.VBox            | sap.m.Link                  | sap.fe.macros.controls.FieldWrapper | sap.m.VBox                  | sap.m.HBox |                    | sap.m.ObjectStatus | Error         | None        |
             | SRC0000002        | TAR000002         | sap.m.VBox            | sap.m.Link                  | sap.fe.macros.controls.FieldWrapper | sap.m.VBox                  | sap.m.HBox |                    | sap.m.ObjectStatus | Error         | None        |
             | SRC0000003        | TAR000003         | sap.m.VBox            | sap.m.Link                  | sap.fe.macros.controls.FieldWrapper | sap.m.VBox                  | sap.m.HBox |                    | sap.m.ObjectStatus | Error         | None        |
-
+        When I reset columns settings
+        Then I should see the Items table with columns
+            | Source Transport / Type |
+            | Source Feature          |
+            | Target Transport        |
+            | Target Feature          |
+            | Category                |
+            | Sequence Dependency     |
+            | Status                  |
+        When I add the columns
+            | Source Description |
+            | Source System      |
+            | Target Description |
+        Then I should see the Items table with columns
+            | Source Transport / Type |
+            | Source Feature          |
+            | Target Transport        |
+            | Target Feature          |
+            | Category                |
+            | Sequence Dependency     |
+            | Status                  |
+            | Source Description      |
+            | Source System           |
+            | Target Description      |
+        Then I remove the columns
+            | Source Description |
+            | Source System      |
+            | Target Description |
     @CALMBUILDPRODUCTBACKLOG-87724
     @CALMBUILDPRODUCTBACKLOG-83122
     Scenario: Check the error message when default target feature is deployed or transport is released
@@ -130,50 +157,7 @@ Feature: Retrofit Project Detail feature
         When I set not existing value 'NoExistCT999' for the Default customizing transport
         Then I check Default customizing transport state 'Error'
         Given I press Cancel button in project detail page
-
-
-    @CALMBUILDPRODUCTBACKLOG-87724
-    @CALMBUILDPRODUCTBACKLOG-83122
-    Scenario: Check the columns hidden by default and display the hidden columns after clicking the column setting
-        Given I open the application
-        Then I should see the project list page with the table contents
-            | projectName                             | targetTenant | openRetrofitCount |
-            | CN Test project 1                       | O13.100      | 10                |
-            | CN Test project 1                       | I19.100      | 5                 |
-            | CN Test project 2                       | I19.200      | 100               |
-            | Start Retrofit Test Source Project      | II20.300     | 9                 |
-            | Regenerate Retrofit Test Source Project | O11.300      | 8                 |
-            | Test Edit not allowed Project           | I18.101      | 6                 |
-        When I click the line with title 'CN Test project 1' and target system 'O13.100' from list table in the project list page
-        Then I should see the project detail page
-        When I reset columns settings
-        Then I should see the Items table with columns
-            | Source Transport / Type |
-            | Source Feature          |
-            | Target Transport        |
-            | Target Feature          |
-            | Category                |
-            | Sequence Dependency     |
-            | Status                  |
-        When I add the columns
-            | Source Description |
-            | Source System      |
-            | Target Description |
-        Then I should see the Items table with columns
-            | Source Transport / Type |
-            | Source Feature          |
-            | Target Transport        |
-            | Target Feature          |
-            | Category                |
-            | Sequence Dependency     |
-            | Status                  |
-            | Source Description      |
-            | Source System           |
-            | Target Description      |
-        Then I remove the columns
-            | Source Description |
-            | Source System      |
-            | Target Description |
+  
 
     @CALMBUILDPRODUCTBACKLOG-87724
     @CALMBUILDPRODUCTBACKLOG-83122

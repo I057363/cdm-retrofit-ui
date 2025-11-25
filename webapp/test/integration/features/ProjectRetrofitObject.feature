@@ -449,4 +449,4 @@ Feature: Retrofit Project objects
             | R3TR      | TEST2\nCLASS   | T009A\nTABU    | T009AView | 100901   | Implemented          | None                      | TAR000999       |                    | Has Csol Conflicts   | mockUser111 |
             | R3TR      | TEST2\nCLASS   | T009A\nTABU    | T009AView | 100901   | Implemented          | None                      | TAR000999       |                    | Pfcg Role Objects    | mockUser111 |
             | R3TR      | TEST2\nCLASS   | T009A\nTABU    | T009AView | 100901   | Implemented          | None                      | TAR000999       |                    | BW Objects           | mockUser111 |
-        Then I exit Object Page without saving
+        And I cancel without saving

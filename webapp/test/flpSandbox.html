@@ -71,14 +71,6 @@
     </script>
     <script id="locate-reuse-libs" src="./locate-reuse-libs.js" data-sap-ui-manifest-uri="../manifest.json">
     </script>
-    <script type="text/javascript">
-        /*
-        * Load the 'OpenRetrofitsFilterFormatter' module, this is needed for OPA run. 
-        * In OPA we start app in iframe: Opa5.iStartMyAppInAFrame('flpSandbox.html#retrofit-tile') (see 'Common.ts'), since we encountered problem when OPA starts with second page if we start app by: 'iStartMyUIComponent').
-        * However, operator of formatOptions defined in 'OpenRetrofitsFilter.fragment.xml' always delays to load below module when app runs in an iframe (sapui5 bug?), so force to load it first here.
-        */
-        sap.ui.require(["com/sap/calm/imp/cdm/retrofit/ui/ext/formatter/OpenRetrofitsFilterFormatter"]);
-    </script>
 </head>
 
 <!-- UI Content -->

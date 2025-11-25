@@ -1,7 +1,5 @@
 import BaseComponent from 'sap/fe/core/AppComponent';
 import UnifiedResourceBundle from './model/UnifiedResourceBundle';
-import ModelName from './constant/ModelName';
-import ModelHelper from './model/ModelHelper';
 
 /**
  * @namespace com.sap.calm.imp.cdm.retrofit.ui
@@ -23,17 +21,11 @@ export default class Component extends BaseComponent {
         sap.ui.loader.config({
             paths: {
                 'com/sap/calm/x/shared/ui': sap.ui.require.toUrl(
-                    'com/sap/calm/imp/cdm/retrofit/ui/resources/com/sap/calm/x/shared/ui/'
+                    'com/sap/calm/imp/cdm/retrofit/ui/resources/com/sap/calm/x/shared/ui/',
                 ),
             },
         });
         super.init();
         this.oBundle = new UnifiedResourceBundle();
-        this.prepareOpenRetrofitCountFilterModel();
-    }
-
-    private prepareOpenRetrofitCountFilterModel(): void {
-        const oModel = ModelHelper.getOpenRetrofitCountFilterData(this.oBundle);
-        this.setModel(oModel, ModelName.OPEN_RETROFIT_COUNT_FILTER_MODEL);
     }
 }

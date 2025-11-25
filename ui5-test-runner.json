@@ -6,6 +6,6 @@
     ],
     "url": "http://localhost:3000/test/testsuite.qunit.html",
     "no-screenshot": true,
-    "parallel": 1,
+    "parallel": 2,
     "coverage": true
 }

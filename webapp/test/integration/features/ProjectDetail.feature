@@ -204,7 +204,8 @@ Feature: Retrofit Project Detail feature
 
     @CALMBUILDPRODUCTBACKLOG-87724
     @CALMBUILDPRODUCTBACKLOG-83122
-    Scenario: Check Items table with more entries
+    @CALMBUILDPRODUCTBACKLOG-88987
+    Scenario: Check Items count in headData and create transport when createPending status exists
         Given I open the application
         Then I should see the project list page with the table contents
             | projectName                             | targetTenant | openRetrofitCount |
@@ -217,6 +218,9 @@ Feature: Retrofit Project Detail feature
         When I click the line '3' from list table in the project list page
         Then I should see the project detail page
         Then I should see the Items table with '20' lines
+        When I click create button
+        And Select 'Transport' to do creation
+        Then I should see the popup with title 'Information'
 
     @CALMBUILDPRODUCTBACKLOG-83415
     @CALMBUILDPRODUCTBACKLOG-83425
@@ -248,45 +252,8 @@ Feature: Retrofit Project Detail feature
         And Select 'Transport' to do creation
         Then I should see the popup with title 'Transport'
         When I click 'OK' button and close the transport popup
-
-    # @CALMBUILDPRODUCTBACKLOG-83425
-    # Scenario: Check create transport
-    #     Given I open the application
-    #     Then I should see the project list page with the table contents
-    #         | projectName                             | targetTenant | openRetrofitCount |
-    #         | CN Test project 1                       | O13.100      | 10                |
-    #         | CN Test project 1                       | I19.100      | 5                 |
-    #         | CN Test project 2                       | I19.200      | 100               |
-    #         | Start Retrofit Test Source Project      | II20.300     | 9                 |
-    #         | Regenerate Retrofit Test Source Project | O11.300      | 8                 |
-    #         | Test Edit not allowed Project           | I18.101      | 6                 |
-    #     When I click the line with title 'CN Test project 1' and target system 'O13.100' from list table in the project list page
-    #     Then I should see the project detail page
-    #     When I click create button
-    #     And Select 'Transport' to do creation
-    #     Then I should see the popup with title 'Transport'
-    #     Then I click 'Cancel' button and close the transport popup
-    #     When I click create button
-    #     And Select 'Transport' to do creation
-    #     Then I should see the popup with title 'Transport'
-    #     When I click 'OK' button and close the transport popup
-
-    @CALMBUILDPRODUCTBACKLOG-88987
-    Scenario: Check create transport when createPending status exists
-        Given I open the application
-        Then I should see the project list page with the table contents
-            | projectName                             | targetTenant | openRetrofitCount |
-            | CN Test project 1                       | O13.100      | 10                |
-            | CN Test project 1                       | I19.100      | 5                 |
-            | CN Test project 2                       | I19.200      | 100               |
-            | Start Retrofit Test Source Project      | II20.300     | 9                 |
-            | Regenerate Retrofit Test Source Project | O11.300      | 8                 |
-            | Test Edit not allowed Project           | I18.101      | 6                 |
-        And I click the line '3' from list table in the project list page
-        Then I should see the project detail page
-        When I click create button
-        And Select 'Transport' to do creation
-        Then I should see the popup with title 'Information'
+   
+    
 
     @CALMBUILDPRODUCTBACKLOG-83641
     Scenario: Check start retrofit action

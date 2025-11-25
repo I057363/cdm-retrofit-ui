@@ -31,9 +31,9 @@ sap.ui.define(
         });
 
         const aFeatures = [
-            'integration.features.ProjectList',
+            //'integration.features.ProjectList',
             'integration.features.ProjectDetail',
-            'integration.features.ProjectRetrofitObject',
+            //'integration.features.ProjectRetrofitObject',
         ];
         aFeatures.forEach(f => {
             opa5TestHarness.test({

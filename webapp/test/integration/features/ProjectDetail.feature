@@ -2,7 +2,7 @@ Feature: Retrofit Project Detail feature
 
     @CALMBUILDPRODUCTBACKLOG-87724
     @CALMBUILDPRODUCTBACKLOG-83122    
-    Scenario: Project detail page display mode: check the columns in headTable hidden by default and display the hidden columns 
+    Scenario: Display mode: check the whole page display, and check the columns in Retrofit Items table hidden by default and display the hidden columns, then search in items table
         Given I open the application
         Then I should see the project list page with the table contents
             | projectName                             | targetTenant | openRetrofitCount |
@@ -58,6 +58,22 @@ Feature: Retrofit Project Detail feature
             | Source Description |
             | Source System      |
             | Target Description |
+        When I search 'Workbench' in the Items table
+        Then I should see the Items table with data
+            | sourceTransportId | sourceTransportFeatureTitle    | targetTransportId | targetTransportFeatureTitle    | category | sequenceDependency | status                     |
+            | SRC0000001        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Manual   |                    | Waiting for Categorization |
+            | SRC0000003        | source tr feature test title 3 | TAR000003         | target tr feature test title 3 | Manual   |                    | Waiting for Categorization |
+
+        When I search 'TAR000002' in the Items table
+        Then I should see the Items table with data
+            | sourceTransportId | sourceTransportFeatureTitle    | targetTransportId | targetTransportFeatureTitle    | category | sequenceDependency | status                     |
+            | SRC0000002        | source tr feature test title 2 | TAR000002         | target tr feature test title 2 | Manual   |                    | Waiting for Categorization |
+        When I search 'TAR000004' in the Items table
+        Then I should see the Items table with '0' lines
+
+
+
+
     @CALMBUILDPRODUCTBACKLOG-87724
     @CALMBUILDPRODUCTBACKLOG-83122
     Scenario: Check the error message when default target feature is deployed or transport is released
@@ -158,33 +174,6 @@ Feature: Retrofit Project Detail feature
         Then I check Default customizing transport state 'Error'
         Given I press Cancel button in project detail page
   
-
-    @CALMBUILDPRODUCTBACKLOG-87724
-    @CALMBUILDPRODUCTBACKLOG-83122
-    Scenario: Check search in items table
-        Given I open the application
-        Then I should see the project list page with the table contents
-            | projectName                             | targetTenant | openRetrofitCount |
-            | CN Test project 1                       | O13.100      | 10                |
-            | CN Test project 1                       | I19.100      | 5                 |
-            | CN Test project 2                       | I19.200      | 100               |
-            | Start Retrofit Test Source Project      | II20.300     | 9                 |
-            | Regenerate Retrofit Test Source Project | O11.300      | 8                 |
-            | Test Edit not allowed Project           | I18.101      | 6                 |
-        When I click the line with title 'CN Test project 1' and target system 'O13.100' from list table in the project list page
-        Then I should see the project detail page
-        When I search 'Workbench' in the Items table
-        Then I should see the Items table with data
-            | sourceTransportId | sourceTransportFeatureTitle    | targetTransportId | targetTransportFeatureTitle    | category | sequenceDependency | status                     |
-            | SRC0000001        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Manual   |                    | Waiting for Categorization |
-            | SRC0000003        | source tr feature test title 3 | TAR000003         | target tr feature test title 3 | Manual   |                    | Waiting for Categorization |
-
-        When I search 'TAR000002' in the Items table
-        Then I should see the Items table with data
-            | sourceTransportId | sourceTransportFeatureTitle    | targetTransportId | targetTransportFeatureTitle    | category | sequenceDependency | status                     |
-            | SRC0000002        | source tr feature test title 2 | TAR000002         | target tr feature test title 2 | Manual   |                    | Waiting for Categorization |
-        When I search 'TAR000004' in the Items table
-        Then I should see the Items table with '0' lines
 
     @CALMBUILDPRODUCTBACKLOG-87724
     @CALMBUILDPRODUCTBACKLOG-83122

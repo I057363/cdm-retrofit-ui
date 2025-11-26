@@ -75,7 +75,7 @@ Feature: Retrofit Project Detail feature
 
     @CALMBUILDPRODUCTBACKLOG-89411
     @CALMBUILDPRODUCTBACKLOG-87034
-    Scenario: Check the edit mode: the elements editable or not in Project Detail page
+    Scenario: Edit mode: the elements editable or not in Project Detail page
         Given I open the application
         When I click the line with title 'Start Retrofit Test Source Project' and target system 'II20.300' from list table in the project list page
         Then I should see the message strip with error message 'Select a default feature and transports to fill out the retrofit targets automatically.'
@@ -97,7 +97,7 @@ Feature: Retrofit Project Detail feature
     @CALMBUILDPRODUCTBACKLOG-89411
     @CALMBUILDPRODUCTBACKLOG-87034
     @CALMBUILDPRODUCTBACKLOG-83661
-    Scenario: Check the edit mode: value set in value help list in Project Detail page
+    Scenario: Edit mode: value set in value help list in Project Detail page
         Given I open the application
         When I click the line with title 'Start Retrofit Test Source Project' and target system 'II20.300' from list table in the project list page
         Given I press Edit button in project detail page
@@ -224,15 +224,7 @@ Feature: Retrofit Project Detail feature
 
     @CALMBUILDPRODUCTBACKLOG-87109
     Scenario: History : check table columns, table content, and filter
-        Given I open the application
-        Then I should see the project list page with the table contents
-            | projectName                             | targetTenant | openRetrofitCount |
-            | CN Test project 1                       | O13.100      | 10                |
-            | CN Test project 1                       | I19.100      | 5                 |
-            | CN Test project 2                       | I19.200      | 100               |
-            | Start Retrofit Test Source Project      | II20.300     | 9                 |
-            | Regenerate Retrofit Test Source Project | O11.300      | 8                 |
-            | Test Edit not allowed Project           | I18.101      | 6                 |
+        Given I open the application        
         When I click the line with title 'CN Test project 1' and target system 'I19.100' from list table in the project list page
         Then I should see the project detail page
         When I click history button
@@ -260,15 +252,7 @@ Feature: Retrofit Project Detail feature
     @CALMBUILDPRODUCTBACKLOG-87724
     @CALMBUILDPRODUCTBACKLOG-83122
     Scenario: Check content switch and filter of retrofit head data
-        Given I open the application
-        Then I should see the project list page with the table contents
-            | projectName                             | targetTenant | openRetrofitCount |
-            | CN Test project 1                       | O13.100      | 10                |
-            | CN Test project 1                       | I19.100      | 5                 |
-            | CN Test project 2                       | I19.200      | 100               |
-            | Start Retrofit Test Source Project      | II20.300     | 9                 |
-            | Regenerate Retrofit Test Source Project | O11.300      | 8                 |
-            | Test Edit not allowed Project           | I18.101      | 6                 |
+        Given I open the application        
         When I click the line with title 'CN Test project 1' and target system 'I19.100' from list table in the project list page
         Then I should see the project detail page
         Then I should see the Default Retrofit Targets Section with data

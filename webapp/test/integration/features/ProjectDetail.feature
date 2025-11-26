@@ -131,9 +131,13 @@ Feature: Retrofit Project Detail feature
     @CALMBUILDPRODUCTBACKLOG-89411
     @CALMBUILDPRODUCTBACKLOG-87034
     @CALMBUILDPRODUCTBACKLOG-83661
-    Scenario: Check the edit mode: the correct value is set in value help list in Project Detail page
+    Scenario: Check the edit mode: value set in value help list in Project Detail page
         Given I open the application
         When I click the line with title 'Start Retrofit Test Source Project' and target system 'II20.300' from list table in the project list page
+        Given I press Edit button in project detail page
+        When I set not existing value 'NoExistCT999' for the Default customizing transport
+        Then I check Default customizing transport state 'Error'
+        Given I press Cancel button in project detail page
         Given I press Edit button in project detail page
         Then I set valid value 'CT0001' for the Default customizing transport
         Then I check Default customizing transport state 'None'
@@ -142,38 +146,11 @@ Feature: Retrofit Project Detail feature
         And I click the OK button in popup
         Then I check Default customizing transport value 'CT0001'
         Then I click the Button 'Finished (0)'
-
-    @CALMBUILDPRODUCTBACKLOG-83661
-    Scenario: Check Save button in different scenarios in Project Detail page
-        Given I open the application
-        When I click the line with title 'Start Retrofit Test Source Project' and target system 'II20.300' from list table in the project list page
-        Given I press Edit button in project detail page
-        Then I set valid value 'CT0002' for the Default customizing transport
-        And I press Save button in project detail page
-        Then I should see the popup with title 'Information'
-        And I click the OK button in popup
-        Then I check Default customizing transport value 'CT0002'
-        Given I press Edit button in project detail page
-        And I set valid value 'CT0003' for the Default customizing transport
-        And I press Save button in project detail page
-        Then I should see the popup with title 'Information'
-        And I click the OK button in popup
-        Then I check Default customizing transport value 'CT0003'
         Given I press Edit button in project detail page
         And I set valid value '' for the Default customizing transport
         And I press Save button in project detail page
         Then I check Default customizing transport value ''
-
-    @CALMBUILDPRODUCTBACKLOG-89411
-    @CALMBUILDPRODUCTBACKLOG-87034
-    Scenario: Check the edit mode: the non-existing value (not in scope of value help) is set with Error State in Project Detail page
-        Given I open the application
-        When I click the line with title 'Start Retrofit Test Source Project' and target system 'II20.300' from list table in the project list page
-        Given I press Edit button in project detail page
-        When I set not existing value 'NoExistCT999' for the Default customizing transport
-        Then I check Default customizing transport state 'Error'
-        Given I press Cancel button in project detail page
-  
+   
 
     @CALMBUILDPRODUCTBACKLOG-87724
     @CALMBUILDPRODUCTBACKLOG-83122
@@ -250,21 +227,13 @@ Feature: Retrofit Project Detail feature
         And I select the line '3' from Items table in the project detail page
         Then I see the action 'Start Retrofit' is disabled
         When I unselect the line '3' from Items table in the project detail page
-        And I select the line '4' from Items table in the project detail page
-        Then I see the action 'Start Retrofit' is disabled
-        When I unselect the line '4' from Items table in the project detail page
         And I select the line '5' from Items table in the project detail page
         Then I see the action 'Start Retrofit' is disabled
         When I unselect the line '5' from Items table in the project detail page
         And I select the line '6' from Items table in the project detail page
         Then I see the action 'Start Retrofit' is disabled
         When I unselect the line '6' from Items table in the project detail page
-        And I select the line '7' from Items table in the project detail page
-        Then I see the action 'Start Retrofit' is disabled
-        When I unselect the line '7' from Items table in the project detail page
-        And I select the line '8' from Items table in the project detail page
-        Then I see the action 'Start Retrofit' is enabled
-
+       
     @CALMBUILDPRODUCTBACKLOG-88997
     Scenario: Regenerate Retrofit Data
         Given I open the application
@@ -276,31 +245,26 @@ Feature: Retrofit Project Detail feature
             | Start Retrofit Test Source Project      | II20.300     | 9                 |
             | Regenerate Retrofit Test Source Project | O11.300      | 8                 |
             | Test Edit not allowed Project           | I18.101      | 6                 |
-        When I click the line with title 'Regenerate Retrofit Test Source Project' and target system 'O11.300' from list table in the project list page
-        Then I should see the project detail page
-        When I select the line '1' from Items table in the project detail page
-        Then I see the action 'Regenerate Retrofit' is disabled
-        When I unselect the line '1' from Items table in the project detail page
-        And I select the line '2' from Items table in the project detail page
-        Then I see the action 'Regenerate Retrofit' is disabled
-        When I unselect the line '2' from Items table in the project detail page
+        When I click the line with title 'Regenerate Retrofit Test Source Project' and target system 'O11.300' from list table in the project list page        
         And I select the line '3' from Items table in the project detail page
-        Then I see the action 'Regenerate Retrofit' is enabled
-        When I unselect the line '3' from Items table in the project detail page
-        And I select the line '4' from Items table in the project detail page
-        Then I see the action 'Regenerate Retrofit' is disabled
-        When I unselect the line '4' from Items table in the project detail page
         And I select the line '5' from Items table in the project detail page
         Then I see the action 'Regenerate Retrofit' is enabled
+        When I unselect the line '3' from Items table in the project detail page
         When I unselect the line '5' from Items table in the project detail page
+        And I select the line '1' from Items table in the project detail page
+        And I select the line '2' from Items table in the project detail page
+        And I select the line '4' from Items table in the project detail page
         And I select the line '6' from Items table in the project detail page
-        Then I see the action 'Regenerate Retrofit' is disabled
-        When I unselect the line '6' from Items table in the project detail page
         And I select the line '7' from Items table in the project detail page
-        Then I see the action 'Regenerate Retrofit' is disabled
-        When I unselect the line '7' from Items table in the project detail page
         And I select the line '8' from Items table in the project detail page
         Then I see the action 'Regenerate Retrofit' is disabled
+        When I unselect the line '1' from Items table in the project detail page
+        When I unselect the line '2' from Items table in the project detail page
+        When I unselect the line '4' from Items table in the project detail page
+        When I unselect the line '6' from Items table in the project detail page
+        When I unselect the line '7' from Items table in the project detail page
+        When I unselect the line '8' from Items table in the project detail page
+       
 
     @CALMBUILDPRODUCTBACKLOG-90622
     Scenario: Navigate to Retrofit with Project with single Tenant

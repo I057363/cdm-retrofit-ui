@@ -690,95 +690,41 @@ const customPageDefinitions = {
                 errorMessage: 'Transport button is not disabled as expected',
             });
         },
-        iCheckDefaultRetrofitTargetFeatureInEditMode: function (bEditable: boolean) {
+        iCheckDefaultRetrofitInputInEditMode: function (
+            idSubstring: string,
+            label: string,
+            bEditable: boolean,
+        ) {
             return this.waitFor({
                 controlType: 'sap.m.Input',
                 visible: false,
                 matchers: function (oControl) {
-                    return oControl.getId().includes('defaultTargetFeatureTitle');
+                    return oControl.getId().includes(idSubstring);
                 },
                 success: function (aInputs) {
                     const oInput = aInputs[0];
                     Opa5.assert.equal(
                         oInput.getEditable(),
                         bEditable,
-                        "Default Target Feature editable is '" + bEditable + "'.",
+                        `${label} editable is '${bEditable}'.`,
                     );
+                    // open value help when editable
+                    if (oInput && bEditable) {
+                        if (typeof oInput.fireValueHelpRequest === 'function') {
+                            oInput.fireValueHelpRequest();
+                            Opa5.assert.ok(true, `Open value help for ${label}`);
+                        } else {
+                            Opa5.assert.ok(
+                                false,
+                                `Input control does not support fireValueHelpRequest for ${label}`,
+                            );
+                        }
+                    }
+                },
+                errorMessage: `Could not check ${label} edit mode.`,
+            });
+        },
 
-                    // open value help when editable
-                    if (oInput && bEditable) {
-                        if (typeof oInput.fireValueHelpRequest === 'function') {
-                            oInput.fireValueHelpRequest();
-                            Opa5.assert.ok(true, 'Open value help for Default Target Feature');
-                        } else {
-                            Opa5.assert.ok(
-                                false,
-                                'Input control does not support fireValueHelpRequest for Default Target Feature',
-                            );
-                        }
-                    }
-                },
-                errorMessage: 'Could not check Default Target Feature edit mode.',
-            });
-        },
-        iCheckDefaultRetrofitWorkbenchTransportInEditMode: function (bEditable: boolean) {
-            return this.waitFor({
-                controlType: 'sap.m.Input',
-                visible: false,
-                matchers: function (oControl) {
-                    return oControl.getId().includes('defaultWorkbenchTransport');
-                },
-                success: function (aInputs) {
-                    const oInput = aInputs[0];
-                    Opa5.assert.equal(
-                        oInput.getEditable(),
-                        bEditable,
-                        "Default Workbench Transport editable is '" + bEditable + "'.",
-                    );
-                    // open value help when editable
-                    if (oInput && bEditable) {
-                        if (typeof oInput.fireValueHelpRequest === 'function') {
-                            oInput.fireValueHelpRequest();
-                            Opa5.assert.ok(true, 'Open value help for Default Workbench Transport');
-                        } else {
-                            Opa5.assert.ok(
-                                false,
-                                'Input control does not support fireValueHelpRequest for Default Workbench Transport',
-                            );
-                        }
-                    }
-                },
-                errorMessage: 'Could not check Default Workbench Transport edit mode.',
-            });
-        },
-        iCheckDefaultRetrofitCustomizingTransportInEditMode: function (bEditable: boolean) {
-            return this.waitFor({
-                controlType: 'sap.m.Input',
-                visible: false,
-                matchers: function (oControl) {
-                    return oControl.getId().includes('defaultCustomizingTransport');
-                },
-                success: function (aInputs) {
-                    const oInput = aInputs[0];
-                    Opa5.assert.equal(
-                        oInput.getEditable(),
-                        bEditable,
-                        "Default Customizing Transport editable is '" + bEditable + "'.",
-                    );
-                    // open value help when editable
-                    if (oInput && bEditable) {
-                        oInput.fireValueHelpRequest();
-                        Opa5.assert.ok(true, 'Open value help for Default Customizing Transport');
-                    } else {
-                        Opa5.assert.ok(
-                            false,
-                            'Input control not found for Default Customizing Transport value help',
-                        );
-                    }
-                },
-                errorMessage: 'Could not check Default Customizing Transport edit mode.',
-            });
-        },
         iCancelOpenValueHelp: function () {
             return this.waitFor({
                 controlType: 'sap.m.Button',

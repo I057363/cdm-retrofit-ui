@@ -13,7 +13,8 @@
         "defaultWorkbenchTransportStatus": "Modifiable",
         "defaultCustomizingTransportId": "TEST00000A",
         "defaultCustomizingTransportStatus": "Modifiable",
-        "isEditAllowed": true
+        "isEditAllowed": true,
+        "hasOpenRetrofit": "yes"
     },
     {
         "projectId": "81d586ca-10da-58f1-8155-ba3f087f2314",
@@ -29,7 +30,8 @@
         "defaultWorkbenchTransportStatus": "Released",
         "defaultCustomizingTransportId": "TEST000004",
         "defaultCustomizingTransportStatus": "Modifiable",
-        "isEditAllowed": true
+        "isEditAllowed": true,
+        "hasOpenRetrofit": "yes"
     },
     {
         "projectId": "34039b10-c97d-5c5e-b0c3-3a811a2dc3e7",
@@ -45,7 +47,8 @@
         "defaultWorkbenchTransportStatus": "Modifiable",
         "defaultCustomizingTransportId": "TEST000006",
         "defaultCustomizingTransportStatus": "Modifiable",
-        "isEditAllowed": true
+        "isEditAllowed": true,
+        "hasOpenRetrofit": "no"
     },
     {
         "projectId": "34039b10-c97d-5c5e-b0c3-3a811a2dc3e7",
@@ -64,7 +67,8 @@
         "defaultCustomizingTransportId": "",
         "defaultCustomizingTempTransportId": "550e8400-e29b-41d4-a716-446655440000",
         "defaultCustomizingTransportStatus": "CreationPending",
-        "isEditAllowed": true
+        "isEditAllowed": true,
+        "hasOpenRetrofit": "yes"
     },
     {
         "projectId": "34039b10-c97d-5c5e-b0c3-3a811a2dc3e8",
@@ -75,7 +79,8 @@
         "targetProjectName": "Start Retrofit Test Target Project",
         "defaultTargetFeatureId": "34039b10-c97d-5c5e-b0c3-333333333335",
         "defaultTargetFeatureTitle": "Start Retrofit Test Default Target Feature",
-        "isEditAllowed": true
+        "isEditAllowed": true,
+        "hasOpenRetrofit": "yes"
     },
     {
         "projectId": "34039b10-c97d-5c5e-b0c3-3a811a2dc3e9",
@@ -86,7 +91,8 @@
         "targetProjectName": "Regenerate Retrofit Test Target Project",
         "defaultTargetFeatureId": "34039b10-c97d-5c5e-b0c3-333333333336",
         "defaultTargetFeatureTitle": "Regenerate Retrofit Test Default Target Feature",
-        "isEditAllowed": true
+        "isEditAllowed": true,
+        "hasOpenRetrofit": "yes"
     },
     {
         "projectId": "34039b10-c97d-5c5e-b0c3-3a811a2dc399",
@@ -102,6 +108,7 @@
         "defaultWorkbenchTransportStatus": "Modifiable",
         "defaultCustomizingTransportId": "TEST0000067",
         "defaultCustomizingTransportStatus": "Modifiable",
-        "isEditAllowed": false
+        "isEditAllowed": false,
+        "hasOpenRetrofit": "yes"
     }
 ]

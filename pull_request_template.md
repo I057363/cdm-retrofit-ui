@@ -3,6 +3,7 @@
 ### Checklist for the requester
 
 -   [ ] Make sure SonarQube Quality Gate passes.
+-   [ ] Make sure your new or changed code has good testing coverage.
 -   [ ] Make sure you added User Story ID, JIRA link or issue link in PR in case it is relevant.
 -   [ ] Is your change properly protected by Feature Toggle?
     -   [ ] Yes.

@@ -71,42 +71,7 @@ Feature: Retrofit Project Detail feature
         When I search 'TAR000004' in the Items table
         Then I should see the Items table with '0' lines
 
-
-
-
-    @CALMBUILDPRODUCTBACKLOG-87724
-    @CALMBUILDPRODUCTBACKLOG-83122
-    Scenario: Check the error message when default target feature is deployed or transport is released
-        Given I open the application
-        Then I should see the project list page with the table contents
-            | projectName                             | targetTenant | openRetrofitCount |
-            | CN Test project 1                       | O13.100      | 10                |
-            | CN Test project 1                       | I19.100      | 5                 |
-            | CN Test project 2                       | I19.200      | 100               |
-            | Start Retrofit Test Source Project      | II20.300     | 9                 |
-            | Regenerate Retrofit Test Source Project | O11.300      | 8                 |
-            | Test Edit not allowed Project           | I18.101      | 6                 |
-        When I click the line with title 'CN Test project 1' and target system 'I19.100' from list table in the project list page
-        Then I should see the project detail page
-        Then I should see the Default Retrofit Targets Section with data
-            | targetFeatureTitle               | workbenchTransport | customizingTransport | targetFeatureStatusText | targetFeatureStatusState | workbenchTransportStatusText | workbenchTransportStatusState | customizingTransportStatusText | customizingTransportStatusState |
-            | CN Test Default Target Feature 1 | TEST000003         | TEST000004           | In Implementation       | Information              | Released                     | Error                         | Modifiable                     | Information                     |
-        Then I should see the message strip with error message 'You cannot use released transports or deployed features for retrofits.'
-
-    # @CALMBUILDPRODUCTBACKLOG-89411
-    # @CALMBUILDPRODUCTBACKLOG-87034
-    # Scenario: Check the information message when default target feature/transport is not maintained
-    #     Given I open the application
-    #     Then I should see the project list page with the table contents
-    #         | projectName                             | targetTenant | openRetrofitCount |
-    #         | CN Test project 1                       | O13.100      | 10                |
-    #         | CN Test project 1                       | I19.100      | 5                 |
-    #         | CN Test project 2                       | I19.200      | 100               |
-    #         | Start Retrofit Test Source Project      | II20.300     | 9                 |
-    #         | Regenerate Retrofit Test Source Project | O11.300      | 8                 |
-    #         | Test Edit not allowed Project           | I18.101      | 6                 |
-    #     When I click the line with title 'Start Retrofit Test Source Project' and target system 'II20.300' from list table in the project list page
-    #     Then I should see the message strip with error message 'Select a default feature and transports to fill out the retrofit targets automatically.'
+ 
 
     @CALMBUILDPRODUCTBACKLOG-89411
     @CALMBUILDPRODUCTBACKLOG-87034
@@ -331,6 +296,8 @@ Feature: Retrofit Project Detail feature
         Then I close the history popup
 
     @CALMBUILDPRODUCTBACKLOG-83661
+    @CALMBUILDPRODUCTBACKLOG-87724
+    @CALMBUILDPRODUCTBACKLOG-83122
     Scenario: Check content switch and filter of retrofit head data
         Given I open the application
         Then I should see the project list page with the table contents
@@ -343,6 +310,10 @@ Feature: Retrofit Project Detail feature
             | Test Edit not allowed Project           | I18.101      | 6                 |
         When I click the line with title 'CN Test project 1' and target system 'I19.100' from list table in the project list page
         Then I should see the project detail page
+        Then I should see the Default Retrofit Targets Section with data
+            | targetFeatureTitle               | workbenchTransport | customizingTransport | targetFeatureStatusText | targetFeatureStatusState | workbenchTransportStatusText | workbenchTransportStatusState | customizingTransportStatusText | customizingTransportStatusState |
+            | CN Test Default Target Feature 1 | TEST000003         | TEST000004           | In Implementation       | Information              | Released                     | Error                         | Modifiable                     | Information                     |
+        Then I should see the message strip with error message 'You cannot use released transports or deployed features for retrofits.'
         Then I should see three Segmented Buttons with counts in the retrofit head data section
             | All (3)             |
             | To Be Processed (3) |

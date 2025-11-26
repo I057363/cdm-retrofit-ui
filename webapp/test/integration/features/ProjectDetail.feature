@@ -118,29 +118,12 @@ Feature: Retrofit Project Detail feature
         Then I check Default customizing transport value ''
    
 
+    @CALMBUILDPRODUCTBACKLOG-83415
+    @CALMBUILDPRODUCTBACKLOG-83425
     @CALMBUILDPRODUCTBACKLOG-87724
     @CALMBUILDPRODUCTBACKLOG-83122
     @CALMBUILDPRODUCTBACKLOG-88987
-    Scenario: Check Items count in headData and create transport when createPending status exists
-        Given I open the application
-        Then I should see the project list page with the table contents
-            | projectName                             | targetTenant | openRetrofitCount |
-            | CN Test project 1                       | O13.100      | 10                |
-            | CN Test project 1                       | I19.100      | 5                 |
-            | CN Test project 2                       | I19.200      | 100               |
-            | Start Retrofit Test Source Project      | II20.300     | 9                 |
-            | Regenerate Retrofit Test Source Project | O11.300      | 8                 |
-            | Test Edit not allowed Project           | I18.101      | 6                 |
-        When I click the line '3' from list table in the project list page
-        Then I should see the project detail page
-        Then I should see the Items table with '20' lines
-        When I click create button
-        And Select 'Transport' to do creation
-        Then I should see the popup with title 'Information'
-
-    @CALMBUILDPRODUCTBACKLOG-83415
-    @CALMBUILDPRODUCTBACKLOG-83425
-    Scenario: Create feature and create transport
+    Scenario: Check Items count in headData, create feature and create transport
         Given I open the application
         Then I should see the project list page with the table contents
             | projectName                             | targetTenant | openRetrofitCount |
@@ -152,6 +135,7 @@ Feature: Retrofit Project Detail feature
             | Test Edit not allowed Project           | I18.101      | 6                 |
         When I click the line with title 'CN Test project 1' and target system 'O13.100' from list table in the project list page
         Then I should see the project detail page
+        Then I should see the Items table with '3' lines
         When I click create button
         And Select 'Feature' to do creation
         Then I should see the popup with title 'Feature'
@@ -159,8 +143,16 @@ Feature: Retrofit Project Detail feature
        
         When I click create button
         And Select 'Transport' to do creation
-        Then I should see the popup with title 'Transport'
+        Then I should see the popup with title 'Transport'        
         Then I click 'Cancel' button and close the transport popup
+
+        Given I press Edit button in project detail page
+        And I set valid value '' for the Default customizing transport
+        And I press Save button in project detail page
+        When I click create button
+        And Select 'Transport' to do creation
+        Then I should see the popup with title 'Information'
+        
        
    
     

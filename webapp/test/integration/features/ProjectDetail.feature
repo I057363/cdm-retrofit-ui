@@ -223,7 +223,7 @@ Feature: Retrofit Project Detail feature
 
 
     @CALMBUILDPRODUCTBACKLOG-87109
-    Scenario: History : check table columns, table content, and filter
+    Scenario: History: check table columns, table content, and filter
         Given I open the application        
         When I click the line with title 'CN Test project 1' and target system 'I19.100' from list table in the project list page
         Then I should see the project detail page

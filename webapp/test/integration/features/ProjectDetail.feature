@@ -139,13 +139,11 @@ Feature: Retrofit Project Detail feature
         When I click create button
         And Select 'Feature' to do creation
         Then I should see the popup with title 'Feature'
-        Then I click 'Cancel' button and close the feature popup
-       
+        Then I click 'Cancel' button and close the feature popup       
         When I click create button
         And Select 'Transport' to do creation
         Then I should see the popup with title 'Transport'        
         Then I click 'Cancel' button and close the transport popup
-
         Given I press Edit button in project detail page
         And I set valid value '' for the Default customizing transport
         And I press Save button in project detail page

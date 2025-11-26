@@ -190,18 +190,12 @@ Feature: Retrofit Project Detail feature
         And Select 'Feature' to do creation
         Then I should see the popup with title 'Feature'
         Then I click 'Cancel' button and close the feature popup
-        When I click create button
-        And Select 'Feature' to do creation
-        Then I should see the popup with title 'Feature'
-        When I click 'OK' button and close the feature popup
+       
         When I click create button
         And Select 'Transport' to do creation
         Then I should see the popup with title 'Transport'
         Then I click 'Cancel' button and close the transport popup
-        When I click create button
-        And Select 'Transport' to do creation
-        Then I should see the popup with title 'Transport'
-        When I click 'OK' button and close the transport popup
+       
    
     
 

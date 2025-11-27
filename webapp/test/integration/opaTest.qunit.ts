@@ -22,6 +22,7 @@ sap.ui.define(
         Opa5.extendConfig({
             timeout: 60,
             arrangements: new Common(),
+            autoWait: true,
         });
 
         Opa5.createPageObjects({

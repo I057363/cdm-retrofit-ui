@@ -680,9 +680,6 @@ const customPageDefinitions = {
             return this.waitFor({
                 id: new RegExp(sId),
                 controlType: 'sap.m.Input',
-                matchers: function (oControl) {
-                    return oControl.getId().includes(sId);
-                },
                 actions: function (oInput) {
                     // Need to focus first, otherwise, it opens a strange value help with multiple selection which cannot be closed
                     oInput.focus();

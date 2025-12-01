@@ -1,4 +1,5 @@
 Feature: Retrofit Project History (change tracking) feature
+
 @CALMBUILDPRODUCTBACKLOG-87109
     Scenario: History: check table columns, table content, and filter
         Given I open the application        

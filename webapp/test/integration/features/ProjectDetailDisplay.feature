@@ -68,13 +68,7 @@ Feature: Retrofit Project Detail Display feature
             | sourceTransportId | sourceTransportFeatureTitle    | targetTransportId | targetTransportFeatureTitle    | category | sequenceDependency | status                     |
             | SRC0000002        | source tr feature test title 2 | TAR000002         | target tr feature test title 2 | Manual   |                    | Waiting for Categorization |
         When I search 'TAR000004' in the Items table
-        Then I should see the Items table with '0' lines
-  
-
-
-   
-
-    
+        Then I should see the Items table with '0' lines    
    
 
     @CALMBUILDPRODUCTBACKLOG-83415

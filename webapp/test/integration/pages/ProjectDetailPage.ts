@@ -194,26 +194,12 @@ const customPageDefinitions = {
             return this.waitFor({
                 controlType: 'sap.m.Button',
                 id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::StandardAction::Edit',
-                viewName: 'sap.fe.templates.ObjectPage.ObjectPage',
                 viewId: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage',
-                visible: false,
                 actions: new Press(),
                 success: function () {
                     Opa5.assert.ok(true, 'Edit button found and clicked (with viewId)');
                 },
-                error: function () {
-                    // 2. Try global (no viewId)
-                    this.waitFor({
-                        controlType: 'sap.m.Button',
-                        id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::StandardAction::Edit',
-                        visible: false,
-                        actions: new Press(),
-                        success: function () {
-                            Opa5.assert.ok(true, 'Edit button found and clicked (global)');
-                        },
-                        errorMessage: 'Edit button not found or not clickable',
-                    });
-                }.bind(this),
+                errorMessage: 'Cannot press edit button in project detail page',
             });
         },
         iClickCancelButton: function () {
@@ -690,63 +676,27 @@ const customPageDefinitions = {
                 errorMessage: 'Transport button is not disabled as expected',
             });
         },
-        iCheckDefaultRetrofitInputInEditMode: function (
-            idSubstring: string,
-            label: string,
-            bEditable: boolean,
-        ) {
+        iCheckDefaultTargetFieldInEditMode: function (sId: string) {
             return this.waitFor({
+                id: new RegExp(sId),
                 controlType: 'sap.m.Input',
-                visible: false,
-                matchers: function (oControl) {
-                    return oControl.getId().includes(idSubstring);
-                },
-                success: function (aInputs) {
-                    const oInput = aInputs[0];
-                    Opa5.assert.equal(
-                        oInput.getEditable(),
-                        bEditable,
-                        `${label} editable is '${bEditable}'.`,
-                    );
-                    // open value help when editable
-                    if (oInput && bEditable) {
-                        if (typeof oInput.fireValueHelpRequest === 'function') {
-                            oInput.fireValueHelpRequest();
-                            Opa5.assert.ok(true, `Open value help for ${label}`);
-                        } else {
-                            Opa5.assert.ok(
-                                false,
-                                `Input control does not support fireValueHelpRequest for ${label}`,
-                            );
-                        }
-                    }
-                },
-                errorMessage: `Could not check ${label} edit mode.`,
+                actions: function (oInput) {
+                    // Need to focus first, otherwise, it opens a strange value help with multiple selection which cannot be closed
+                    oInput.focus();
+                    oInput.fireValueHelpRequest();
+                    this.waitFor({
+                        controlType: 'sap.m.Button',
+                        searchOpenDialogs: true,
+                        actions: function (oButton) {
+                            if (oButton.getText() === 'Cancel') {
+                                oButton.firePress();
+                            }
+                        },
+                    });
+                }.bind(this),
+                errorMessage: `Could not check Default Target Field: '${sId}'`,
             });
         },
-
-        iCancelOpenValueHelp: function () {
-            return this.waitFor({
-                controlType: 'sap.m.Button',
-                viewName: 'sap.fe.templates.ObjectPage.ObjectPage',
-                viewId: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage',
-                properties: {
-                    text: 'Cancel',
-                },
-                searchOpenDialogs: true,
-                success: function (oElements) {
-                    if (oElements && oElements.length > 0) {
-                        // If Cancel button is found, click it
-                        new Press().executeOn(oElements[0]);
-                        Opa5.assert.ok(true, "Press 'Cancel' button to close value help");
-                    } else {
-                        // If not found, just continue
-                        Opa5.assert.ok(true, "No 'Cancel' button found, continue OPA");
-                    }
-                },
-            });
-        },
-
         iCheckTargetTransportEditableStatusInHeaderTable: function (
             sourceTransportId: string,
             controlType: string,

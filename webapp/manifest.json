@@ -435,7 +435,7 @@
                         "settings": {
                             "entitySet": "RetrofitHeadData",
                             "enhanceI18n": "i18n/i18n.properties",
-                            "sectionLayout": "Tabs",
+                            "sectionLayout": "Page",
                             "editableHeaderContent": false,
                             "controlConfiguration": {
                                 "@com.sap.vocabularies.UI.v1.FieldGroup#ObjectHeaderInformation": {

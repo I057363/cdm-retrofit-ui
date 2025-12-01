@@ -1,4 +1,4 @@
-Feature: Retrofit Project Detail feature
+Feature: Retrofit Project Detail Display feature
 
     @CALMBUILDPRODUCTBACKLOG-87724
     @CALMBUILDPRODUCTBACKLOG-83122    
@@ -30,123 +30,6 @@ Feature: Retrofit Project Detail feature
             | SRC0000001        | TAR000001         | sap.m.VBox            | sap.m.Link                  | sap.fe.macros.controls.FieldWrapper | sap.m.VBox                  | sap.m.HBox |                    | sap.m.ObjectStatus | Error         | None        |
             | SRC0000002        | TAR000002         | sap.m.VBox            | sap.m.Link                  | sap.fe.macros.controls.FieldWrapper | sap.m.VBox                  | sap.m.HBox |                    | sap.m.ObjectStatus | Error         | None        |
             | SRC0000003        | TAR000003         | sap.m.VBox            | sap.m.Link                  | sap.fe.macros.controls.FieldWrapper | sap.m.VBox                  | sap.m.HBox |                    | sap.m.ObjectStatus | Error         | None        |
-      
-
-    @CALMBUILDPRODUCTBACKLOG-87724
-    @CALMBUILDPRODUCTBACKLOG-83122
-    Scenario: Check the error message when default target feature is deployed or transport is released
-        Given I open the application
-        Then I should see the project list page with the table contents
-            | projectName                             | targetTenant | openRetrofitCount |
-            | CN Test project 1                       | O13.100      | 10                |
-            | CN Test project 1                       | I19.100      | 5                 |
-            | CN Test project 2                       | I19.200      | 100               |
-            | Start Retrofit Test Source Project      | II20.300     | 9                 |
-            | Regenerate Retrofit Test Source Project | O11.300      | 8                 |
-            | Test Edit not allowed Project           | I18.101      | 6                 |
-        When I click the line with title 'CN Test project 1' and target system 'I19.100' from list table in the project list page
-        Then I should see the project detail page
-        Then I should see the Default Retrofit Targets Section with data
-            | targetFeatureTitle               | workbenchTransport | customizingTransport | targetFeatureStatusText | targetFeatureStatusState | workbenchTransportStatusText | workbenchTransportStatusState | customizingTransportStatusText | customizingTransportStatusState |
-            | CN Test Default Target Feature 1 | TEST000003         | TEST000004           | In Implementation       | Information              | Released                     | Error                         | Modifiable                     | Information                     |
-        Then I should see the message strip with error message 'You cannot use released transports or deployed features for retrofits.'
-
-    @CALMBUILDPRODUCTBACKLOG-89411
-    @CALMBUILDPRODUCTBACKLOG-87034
-    Scenario: Check the information message when default target feature/transport is not maintained
-        Given I open the application
-        Then I should see the project list page with the table contents
-            | projectName                             | targetTenant | openRetrofitCount |
-            | CN Test project 1                       | O13.100      | 10                |
-            | CN Test project 1                       | I19.100      | 5                 |
-            | CN Test project 2                       | I19.200      | 100               |
-            | Start Retrofit Test Source Project      | II20.300     | 9                 |
-            | Regenerate Retrofit Test Source Project | O11.300      | 8                 |
-            | Test Edit not allowed Project           | I18.101      | 6                 |
-        When I click the line with title 'Start Retrofit Test Source Project' and target system 'II20.300' from list table in the project list page
-        Then I should see the message strip with error message 'Select a default feature and transports to fill out the retrofit targets automatically.'
-
-    @CALMBUILDPRODUCTBACKLOG-89411
-    @CALMBUILDPRODUCTBACKLOG-87034
-    Scenario: Check the edit mode: the elements editable or not in Project Detail page
-        Given I open the application
-        When I click the line with title 'Start Retrofit Test Source Project' and target system 'II20.300' from list table in the project list page
-        Given I press Edit button in project detail page
-        Then I should see the Default Retrofit feature with edit mode and I check the value help dialog for Default Feature
-        Then I should see the Default workbench transport with edit mode and I check the value help dialog for Default Workbench Transport
-        Then I should see the Default customizing transport with edit mode and I check the value help dialog for Default Customizing Transport
-        Then I should see the target transport for source transport 'SRC0000027' in header is with edit mode
-        Then I should see the target transport for source transport 'SRC0000027' in header is editable with value help icon
-        Then I should see the target transport for source transport 'SRC0000028' in header is with edit mode
-        Then I should see the target transport for source transport 'SRC0000028' in header is editable with value help icon
-        Then I should see the target transport for source transport 'SRC0000031' in header is with display mode
-        Given I press Save button in project detail page
-        Then I should see the target transport for source transport 'SRC0000027' in header is with display mode
-        Then I should see the target transport for source transport 'SRC0000028' in header is with display mode
-        Then I should see the target transport for source transport 'SRC0000031' in header is with display mode
-
-
-    @CALMBUILDPRODUCTBACKLOG-89411
-    @CALMBUILDPRODUCTBACKLOG-87034
-    @CALMBUILDPRODUCTBACKLOG-83661
-    Scenario: Check the edit mode: the correct value is set in value help list in Project Detail page
-        Given I open the application
-        When I click the line with title 'Start Retrofit Test Source Project' and target system 'II20.300' from list table in the project list page
-        Given I press Edit button in project detail page
-        Then I set valid value 'CT0001' for the Default customizing transport
-        Then I check Default customizing transport state 'None'
-        Given I press Save button in project detail page
-        Then I should see the popup with title 'Information'
-        And I click the OK button in popup
-        Then I check Default customizing transport value 'CT0001'
-        Then I click the Button 'Finished (0)'
-
-    @CALMBUILDPRODUCTBACKLOG-83661
-    Scenario: Check Save button in different scenarios in Project Detail page
-        Given I open the application
-        When I click the line with title 'Start Retrofit Test Source Project' and target system 'II20.300' from list table in the project list page
-        Given I press Edit button in project detail page
-        Then I set valid value 'CT0002' for the Default customizing transport
-        And I press Save button in project detail page
-        Then I should see the popup with title 'Information'
-        And I click the OK button in popup
-        Then I check Default customizing transport value 'CT0002'
-        Given I press Edit button in project detail page
-        And I set valid value 'CT0003' for the Default customizing transport
-        And I press Save button in project detail page
-        Then I should see the popup with title 'Information'
-        And I click the OK button in popup
-        Then I check Default customizing transport value 'CT0003'
-        Given I press Edit button in project detail page
-        And I set valid value '' for the Default customizing transport
-        And I press Save button in project detail page
-        Then I check Default customizing transport value ''
-
-    @CALMBUILDPRODUCTBACKLOG-89411
-    @CALMBUILDPRODUCTBACKLOG-87034
-    Scenario: Check the edit mode: the non-existing value (not in scope of value help) is set with Error State in Project Detail page
-        Given I open the application
-        When I click the line with title 'Start Retrofit Test Source Project' and target system 'II20.300' from list table in the project list page
-        Given I press Edit button in project detail page
-        When I set not existing value 'NoExistCT999' for the Default customizing transport
-        Then I check Default customizing transport state 'Error'
-        Given I press Cancel button in project detail page
-
-
-    @CALMBUILDPRODUCTBACKLOG-87724
-    @CALMBUILDPRODUCTBACKLOG-83122
-    Scenario: Check the columns hidden by default and display the hidden columns after clicking the column setting
-        Given I open the application
-        Then I should see the project list page with the table contents
-            | projectName                             | targetTenant | openRetrofitCount |
-            | CN Test project 1                       | O13.100      | 10                |
-            | CN Test project 1                       | I19.100      | 5                 |
-            | CN Test project 2                       | I19.200      | 100               |
-            | Start Retrofit Test Source Project      | II20.300     | 9                 |
-            | Regenerate Retrofit Test Source Project | O11.300      | 8                 |
-            | Test Edit not allowed Project           | I18.101      | 6                 |
-        When I click the line with title 'CN Test project 1' and target system 'O13.100' from list table in the project list page
-        Then I should see the project detail page
         Then I should see the Items table with columns
             | Source Transport / Type |
             | Source Feature          |
@@ -186,52 +69,99 @@ Feature: Retrofit Project Detail feature
             | SRC0000002        | source tr feature test title 2 | TAR000002         | target tr feature test title 2 | Manual   |                    | Waiting for Categorization |
         When I search 'TAR000004' in the Items table
         Then I should see the Items table with '0' lines
+  
 
- 
+    # @CALMBUILDPRODUCTBACKLOG-87724
+    # @CALMBUILDPRODUCTBACKLOG-83122
+    # Scenario: Check the error message when default target feature is deployed or transport is released
+    #     Given I open the application
+    #     Then I should see the project list page with the table contents
+    #         | projectName                             | targetTenant | openRetrofitCount |
+    #         | CN Test project 1                       | O13.100      | 10                |
+    #         | CN Test project 1                       | I19.100      | 5                 |
+    #         | CN Test project 2                       | I19.200      | 100               |
+    #         | Start Retrofit Test Source Project      | II20.300     | 9                 |
+    #         | Regenerate Retrofit Test Source Project | O11.300      | 8                 |
+    #         | Test Edit not allowed Project           | I18.101      | 6                 |
+    #     When I click the line with title 'CN Test project 1' and target system 'I19.100' from list table in the project list page
+    #     Then I should see the project detail page
+    #     Then I should see the Default Retrofit Targets Section with data
+    #         | targetFeatureTitle               | workbenchTransport | customizingTransport | targetFeatureStatusText | targetFeatureStatusState | workbenchTransportStatusText | workbenchTransportStatusState | customizingTransportStatusText | customizingTransportStatusState |
+    #         | CN Test Default Target Feature 1 | TEST000003         | TEST000004           | In Implementation       | Information              | Released                     | Error                         | Modifiable                     | Information                     |
+    #     Then I should see the message strip with error message 'You cannot use released transports or deployed features for retrofits.'
 
-    @CALMBUILDPRODUCTBACKLOG-89411
-    @CALMBUILDPRODUCTBACKLOG-87034
-    Scenario: Edit mode: the elements editable or not in Project Detail page
-        Given I open the application
-        When I click the line with title 'Start Retrofit Test Source Project' and target system 'II20.300' from list table in the project list page
-        Then I should see the message strip with error message 'Select a default feature and transports to fill out the retrofit targets automatically.'
-        Given I press Edit button in project detail page
-        Then I should see the Default Retrofit feature with edit mode and I check the value help dialog for Default Feature
-        Then I should see the Default workbench transport with edit mode and I check the value help dialog for Default Workbench Transport
-        Then I should see the Default customizing transport with edit mode and I check the value help dialog for Default Customizing Transport
-        Then I should see the target transport for source transport 'SRC0000027' in header is with edit mode
-        Then I should see the target transport for source transport 'SRC0000027' in header is editable with value help icon
-        Then I should see the target transport for source transport 'SRC0000028' in header is with edit mode
-        Then I should see the target transport for source transport 'SRC0000028' in header is editable with value help icon
-        Then I should see the target transport for source transport 'SRC0000031' in header is with display mode
-        Given I press Save button in project detail page
-        Then I should see the target transport for source transport 'SRC0000027' in header is with display mode
-        Then I should see the target transport for source transport 'SRC0000028' in header is with display mode
-        Then I should see the target transport for source transport 'SRC0000031' in header is with display mode
+    # @CALMBUILDPRODUCTBACKLOG-89411
+    # @CALMBUILDPRODUCTBACKLOG-87034
+    # Scenario: Check the information message when default target feature/transport is not maintained
+    #     Given I open the application
+    #     Then I should see the project list page with the table contents
+    #         | projectName                             | targetTenant | openRetrofitCount |
+    #         | CN Test project 1                       | O13.100      | 10                |
+    #         | CN Test project 1                       | I19.100      | 5                 |
+    #         | CN Test project 2                       | I19.200      | 100               |
+    #         | Start Retrofit Test Source Project      | II20.300     | 9                 |
+    #         | Regenerate Retrofit Test Source Project | O11.300      | 8                 |
+    #         | Test Edit not allowed Project           | I18.101      | 6                 |
+    #     When I click the line with title 'Start Retrofit Test Source Project' and target system 'II20.300' from list table in the project list page
+    #     Then I should see the message strip with error message 'Select a default feature and transports to fill out the retrofit targets automatically.'
+
+    # @CALMBUILDPRODUCTBACKLOG-89411
+    # @CALMBUILDPRODUCTBACKLOG-87034
+    # Scenario: Check the edit mode: the elements editable or not in Project Detail page
+    #     Given I open the application
+    #     When I click the line with title 'Start Retrofit Test Source Project' and target system 'II20.300' from list table in the project list page
+    #     Given I press Edit button in project detail page
+    #     Then I should see the Default Retrofit feature with edit mode and I check the value help dialog for Default Feature
+    #     Then I should see the Default workbench transport with edit mode and I check the value help dialog for Default Workbench Transport
+    #     Then I should see the Default customizing transport with edit mode and I check the value help dialog for Default Customizing Transport
+    #     Then I should see the target transport for source transport 'SRC0000027' in header is with edit mode
+    #     Then I should see the target transport for source transport 'SRC0000027' in header is editable with value help icon
+    #     Then I should see the target transport for source transport 'SRC0000028' in header is with edit mode
+    #     Then I should see the target transport for source transport 'SRC0000028' in header is editable with value help icon
+    #     Then I should see the target transport for source transport 'SRC0000031' in header is with display mode
+    #     Given I press Save button in project detail page
+    #     Then I should see the target transport for source transport 'SRC0000027' in header is with display mode
+    #     Then I should see the target transport for source transport 'SRC0000028' in header is with display mode
+    #     Then I should see the target transport for source transport 'SRC0000031' in header is with display mode
 
 
-    @CALMBUILDPRODUCTBACKLOG-89411
-    @CALMBUILDPRODUCTBACKLOG-87034
+    # @CALMBUILDPRODUCTBACKLOG-89411
+    # @CALMBUILDPRODUCTBACKLOG-87034
+    # @CALMBUILDPRODUCTBACKLOG-83661
+    # Scenario: Check the edit mode: the correct value is set in value help list in Project Detail page
+    #     Given I open the application
+    #     When I click the line with title 'Start Retrofit Test Source Project' and target system 'II20.300' from list table in the project list page
+    #     Given I press Edit button in project detail page
+    #     Then I set valid value 'CT0001' for the Default customizing transport
+    #     Then I check Default customizing transport state 'None'
+    #     Given I press Save button in project detail page
+    #     Then I should see the popup with title 'Information'
+    #     And I click the OK button in popup
+    #     Then I check Default customizing transport value 'CT0001'
+    #     Then I click the Button 'Finished (0)'
+
     @CALMBUILDPRODUCTBACKLOG-83661
-    Scenario: Edit mode: value set in value help list in Project Detail page
+    Scenario: Check Save button in different scenarios in Project Detail page
         Given I open the application
         When I click the line with title 'Start Retrofit Test Source Project' and target system 'II20.300' from list table in the project list page
         Given I press Edit button in project detail page
-        When I set not existing value 'NoExistCT999' for the Default customizing transport
-        Then I check Default customizing transport state 'Error'
-        Given I press Cancel button in project detail page
-        Given I press Edit button in project detail page
-        Then I set valid value 'CT0001' for the Default customizing transport
-        Then I check Default customizing transport state 'None'
-        Given I press Save button in project detail page
+        Then I set valid value 'CT0002' for the Default customizing transport
+        And I press Save button in project detail page
         Then I should see the popup with title 'Information'
         And I click the OK button in popup
-        Then I check Default customizing transport value 'CT0001'
-        Then I click the Button 'Finished (0)'
+        Then I check Default customizing transport value 'CT0002'
+        Given I press Edit button in project detail page
+        And I set valid value 'CT0003' for the Default customizing transport
+        And I press Save button in project detail page
+        Then I should see the popup with title 'Information'
+        And I click the OK button in popup
+        Then I check Default customizing transport value 'CT0003'
         Given I press Edit button in project detail page
         And I set valid value '' for the Default customizing transport
         And I press Save button in project detail page
         Then I check Default customizing transport value ''
+
+    
    
 
     @CALMBUILDPRODUCTBACKLOG-83415

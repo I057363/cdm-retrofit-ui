@@ -73,7 +73,7 @@ Feature: Retrofit Project Detail feature
         Given I press Edit button in project detail page
         Then I should see the Default Retrofit feature with edit mode and I check the value help dialog for Default Feature
         Then I should see the Default workbench transport with edit mode and I check the value help dialog for Default Workbench Transport
-        # Then I should see the Default customizing transport with edit mode and I check the value help dialog for Default Customizing Transport
+        Then I should see the Default customizing transport with edit mode and I check the value help dialog for Default Customizing Transport
         Then I should see the target transport for source transport 'SRC0000027' in header is with edit mode
         Then I should see the target transport for source transport 'SRC0000027' in header is editable with value help icon
         Then I should see the target transport for source transport 'SRC0000028' in header is with edit mode
@@ -146,7 +146,6 @@ Feature: Retrofit Project Detail feature
             | Test Edit not allowed Project           | I18.101      | 6                 |
         When I click the line with title 'CN Test project 1' and target system 'O13.100' from list table in the project list page
         Then I should see the project detail page
-        When I reset columns settings
         Then I should see the Items table with columns
             | Source Transport / Type |
             | Source Feature          |

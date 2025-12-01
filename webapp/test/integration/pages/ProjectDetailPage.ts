@@ -194,26 +194,12 @@ const customPageDefinitions = {
             return this.waitFor({
                 controlType: 'sap.m.Button',
                 id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::StandardAction::Edit',
-                viewName: 'sap.fe.templates.ObjectPage.ObjectPage',
                 viewId: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage',
-                visible: false,
                 actions: new Press(),
                 success: function () {
                     Opa5.assert.ok(true, 'Edit button found and clicked (with viewId)');
                 },
-                error: function () {
-                    // 2. Try global (no viewId)
-                    this.waitFor({
-                        controlType: 'sap.m.Button',
-                        id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::StandardAction::Edit',
-                        visible: false,
-                        actions: new Press(),
-                        success: function () {
-                            Opa5.assert.ok(true, 'Edit button found and clicked (global)');
-                        },
-                        errorMessage: 'Edit button not found or not clickable',
-                    });
-                }.bind(this),
+                errorMessage: 'Cannot press edit button in project detail page',
             });
         },
         iClickCancelButton: function () {
@@ -690,117 +676,27 @@ const customPageDefinitions = {
                 errorMessage: 'Transport button is not disabled as expected',
             });
         },
-        iCheckDefaultRetrofitTargetFeatureInEditMode: function (bEditable: boolean) {
+        iCheckDefaultTargetFieldInEditMode: function (sId: string) {
             return this.waitFor({
+                id: new RegExp(sId),
                 controlType: 'sap.m.Input',
-                visible: false,
-                matchers: function (oControl) {
-                    return oControl.getId().includes('defaultTargetFeatureTitle');
-                },
-                success: function (aInputs) {
-                    const oInput = aInputs[0];
-                    Opa5.assert.equal(
-                        oInput.getEditable(),
-                        bEditable,
-                        "Default Target Feature editable is '" + bEditable + "'.",
-                    );
-
-                    // open value help when editable
-                    if (oInput && bEditable) {
-                        if (typeof oInput.fireValueHelpRequest === 'function') {
-                            oInput.fireValueHelpRequest();
-                            Opa5.assert.ok(true, 'Open value help for Default Target Feature');
-                        } else {
-                            Opa5.assert.ok(
-                                false,
-                                'Input control does not support fireValueHelpRequest for Default Target Feature',
-                            );
-                        }
-                    }
-                },
-                errorMessage: 'Could not check Default Target Feature edit mode.',
+                actions: function (oInput) {
+                    // Need to focus first, otherwise, it opens a strange value help with multiple selection which cannot be closed
+                    oInput.focus();
+                    oInput.fireValueHelpRequest();
+                    this.waitFor({
+                        controlType: 'sap.m.Button',
+                        searchOpenDialogs: true,
+                        actions: function (oButton) {
+                            if (oButton.getText() === 'Cancel') {
+                                oButton.firePress();
+                            }
+                        },
+                    });
+                }.bind(this),
+                errorMessage: `Could not check Default Target Field: '${sId}'`,
             });
         },
-        iCheckDefaultRetrofitWorkbenchTransportInEditMode: function (bEditable: boolean) {
-            return this.waitFor({
-                controlType: 'sap.m.Input',
-                visible: false,
-                matchers: function (oControl) {
-                    return oControl.getId().includes('defaultWorkbenchTransport');
-                },
-                success: function (aInputs) {
-                    const oInput = aInputs[0];
-                    Opa5.assert.equal(
-                        oInput.getEditable(),
-                        bEditable,
-                        "Default Workbench Transport editable is '" + bEditable + "'.",
-                    );
-                    // open value help when editable
-                    if (oInput && bEditable) {
-                        if (typeof oInput.fireValueHelpRequest === 'function') {
-                            oInput.fireValueHelpRequest();
-                            Opa5.assert.ok(true, 'Open value help for Default Workbench Transport');
-                        } else {
-                            Opa5.assert.ok(
-                                false,
-                                'Input control does not support fireValueHelpRequest for Default Workbench Transport',
-                            );
-                        }
-                    }
-                },
-                errorMessage: 'Could not check Default Workbench Transport edit mode.',
-            });
-        },
-        iCheckDefaultRetrofitCustomizingTransportInEditMode: function (bEditable: boolean) {
-            return this.waitFor({
-                controlType: 'sap.m.Input',
-                visible: false,
-                matchers: function (oControl) {
-                    return oControl.getId().includes('defaultCustomizingTransport');
-                },
-                success: function (aInputs) {
-                    const oInput = aInputs[0];
-                    Opa5.assert.equal(
-                        oInput.getEditable(),
-                        bEditable,
-                        "Default Customizing Transport editable is '" + bEditable + "'.",
-                    );
-                    // open value help when editable
-                    if (oInput && bEditable) {
-                        oInput.fireValueHelpRequest();
-                        Opa5.assert.ok(true, 'Open value help for Default Customizing Transport');
-                    } else {
-                        Opa5.assert.ok(
-                            false,
-                            'Input control not found for Default Customizing Transport value help',
-                        );
-                    }
-                },
-                errorMessage: 'Could not check Default Customizing Transport edit mode.',
-            });
-        },
-        iCancelOpenValueHelp: function () {
-            return this.waitFor({
-                controlType: 'sap.m.Button',
-                viewName: 'sap.fe.templates.ObjectPage.ObjectPage',
-                viewId: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage',
-                properties: {
-                    text: 'Cancel',
-                },
-                searchOpenDialogs: true,
-                success: function (oElements) {
-                    if (oElements && oElements.length > 0) {
-                        // If Cancel button is found, click it
-                        new Press().executeOn(oElements[0]);
-                        Opa5.assert.ok(true, "Press 'Cancel' button to close value help");
-                    } else {
-                        // If not found, just continue
-                        Opa5.assert.ok(true, "No 'Cancel' button found, continue OPA");
-                    }
-                },
-            });
-        },
-
         iCheckTargetTransportEditableStatusInHeaderTable: function (
             sourceTransportId: string,
             controlType: string,

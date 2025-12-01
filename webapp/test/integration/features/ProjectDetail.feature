@@ -30,7 +30,7 @@ Feature: Retrofit Project Detail feature
             | SRC0000001        | TAR000001         | sap.m.VBox            | sap.m.Link                  | sap.fe.macros.controls.FieldWrapper | sap.m.VBox                  | sap.m.HBox |                    | sap.m.ObjectStatus | Error         | None        |
             | SRC0000002        | TAR000002         | sap.m.VBox            | sap.m.Link                  | sap.fe.macros.controls.FieldWrapper | sap.m.VBox                  | sap.m.HBox |                    | sap.m.ObjectStatus | Error         | None        |
             | SRC0000003        | TAR000003         | sap.m.VBox            | sap.m.Link                  | sap.fe.macros.controls.FieldWrapper | sap.m.VBox                  | sap.m.HBox |                    | sap.m.ObjectStatus | Error         | None        |
-        When I reset columns settings
+      
 
     @CALMBUILDPRODUCTBACKLOG-87724
     @CALMBUILDPRODUCTBACKLOG-83122

@@ -36,6 +36,7 @@ sap.ui.define(
             'integration.features.ProjectDetailDisplay',
             'integration.features.ProjectDetailEdit',
             'integration.features.ProjectRetrofitObject',
+            'integration.features.ProjectHistory',
         ];
         aFeatures.forEach(f => {
             opa5TestHarness.test({

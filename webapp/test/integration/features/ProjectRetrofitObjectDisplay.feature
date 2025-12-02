@@ -1,6 +1,7 @@
 Feature: Retrofit Object Page Display
 
     @CALMBUILDPRODUCTBACKLOG-88192
+    @CALMBUILDPRODUCTBACKLOG-83651
     Scenario: Navigate from Project Detail for general display check
         Given I open the application
         Then I should see the project list page with the table contents

@@ -107,7 +107,7 @@ Feature: Retrofit Project Detail Display
 
 
     @CALMBUILDPRODUCTBACKLOG-83641
-        Scenario: Check start retrofit action
+    Scenario: Check start retrofit action
         Given I open the application
         Then I should see the project list page with the table contents
             | projectName                             | targetTenant | openRetrofitCount |

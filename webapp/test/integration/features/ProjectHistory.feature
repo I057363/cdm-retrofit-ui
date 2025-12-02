@@ -1,6 +1,6 @@
 Feature: Retrofit Project History (change tracking) feature
 
-@CALMBUILDPRODUCTBACKLOG-87109
+    @CALMBUILDPRODUCTBACKLOG-87109
     Scenario: History: check table columns, table content, and filter
         Given I open the application        
         When I click the line with title 'CN Test project 1' and target system 'I19.100' from list table in the project list page
@@ -23,4 +23,5 @@ Feature: Retrofit Project History (change tracking) feature
             | Edit             | test@sap.com | Retrofit Item     | SRC0000024       | Target Transport                     | MW5K925512           | MW5K925511       |
             | Edit             | test@sap.com | Retrofit Item     | SRC0000024       | Status                               | Manually Retrofitted | Open             |
         And I click adapt filters button
-        Then I could see '2' columns from button adapt filters         
+        Then I could see '2' columns from button adapt filters
+                 

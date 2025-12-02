@@ -1,7 +1,7 @@
 Feature: Retrofit Project List
 
     @CALMBUILDPRODUCTBACKLOG-83094
-    Scenario: Check filter in project list page
+    Scenario: Check the filter in project list page
         Given I open the application
          Then I could check below columns from button adapt filter
             | Open Retrofits |
@@ -55,7 +55,7 @@ Feature: Retrofit Project List
             
         Then I search '100' in the project list page
         Then I should see the project list page with the table contents
-            | projectName       | targetTenant | openRetrofitCount |           
+            | projectName       | targetTenant | openRetrofitCount |
             | CN Test project 1 | I19.100      | 5                 |
         Then I search 'project 2' in the project list page
         Then I should see the project list page with the table contents

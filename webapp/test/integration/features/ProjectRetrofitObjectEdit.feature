@@ -79,3 +79,4 @@ Feature: Retrofit Object Page Edit
             | R3TR      | TEST2\nCLASS   | T009A\nTABU    | T009AView | 100901   | Implemented          | None                      | TAR000999       |                    | Pfcg Role Objects    | mockUser111 |
             | R3TR      | TEST2\nCLASS   | T009A\nTABU    | T009AView | 100901   | Implemented          | None                      | TAR000999       |                    | BW Objects           | mockUser111 |
         And I cancel without saving
+        

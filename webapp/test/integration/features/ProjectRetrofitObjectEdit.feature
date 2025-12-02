@@ -49,6 +49,7 @@ Feature: Retrofit Object Page Edit
         When I go to section 'Automatic'
         Then I should not see the 'Edit' button in object page
         And I should not see the 'Reject' button in object page
+        
 
     @CALMBUILDPRODUCTBACKLOG-87405
     Scenario: Mass Edit is enabled and editable fields are correct

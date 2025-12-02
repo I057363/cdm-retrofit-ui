@@ -61,8 +61,7 @@ Feature: Retrofit Object Page Display
             | Open                 | None                      |
             | Implemented          | Success                   |
             | Not Implemented      | Success                   |
-        When I reset columns settings of table 'Manual'     
-       
+        When I reset columns settings of table 'Manual'
         When I add the columns of table 'Manual'
             | Changed On |
         Then I should see the 'Manual' table with columns
@@ -79,12 +78,10 @@ Feature: Retrofit Object Page Display
             | Changed On            |
         Then I remove the columns of table 'Manual'
             | Changed On |
-
         When I go to section 'Automatic'
         Then I should see the 'Auto' table with data
             | programId | objectNameType | masterNameType | view      | tableKey | implementationStatus | implementationStatusState | targetTransport | sequenceDependency | categorizationReason | changedBy   |
-            | R3TR      | TEST2\nCLASS   | T009A\nTABU    | T009AView | 100901   | Open                 | None                      | TAR000001       |                    | No Lock Entries      | mockUser111 |
-        
+            | R3TR      | TEST2\nCLASS   | T009A\nTABU    | T009AView | 100901   | Open                 | None                      | TAR000001       |                    | No Lock Entries      | mockUser111 |        
         Then I should see the 'Auto' table with columns
             | Program ID            |
             | Object Name / Type    |
@@ -126,10 +123,7 @@ Feature: Retrofit Object Page Display
         Then I check implementationStatus
             | implementationStatus | implementationStatusState |
             | Open                 | None                      |
-        When I reset columns settings of table 'Auto'
-    
-    
-
+        When I reset columns settings of table 'Auto'  
    
 
     @CALMBUILDPRODUCTBACKLOG-88192
@@ -186,6 +180,7 @@ Feature: Retrofit Object Page Display
         When I go to section 'Automatic'
         Then I could see reject button is 'Available'
         And I click 'Cancel' on reject popup
+        
 
     @CALMBUILDPRODUCTBACKLOG-89047
     Scenario: Check Reject button is not available in Automatic table

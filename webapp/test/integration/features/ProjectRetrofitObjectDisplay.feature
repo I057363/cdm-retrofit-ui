@@ -1,4 +1,4 @@
-Feature: Retrofit Project objects
+Feature: Retrofit Object Page Display
 
     @CALMBUILDPRODUCTBACKLOG-88192
     Scenario: Navigate from Project Detail then normal check

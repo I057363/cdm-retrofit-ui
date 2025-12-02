@@ -35,7 +35,8 @@ sap.ui.define(
             'integration.features.ProjectList',
             'integration.features.ProjectDetailDisplay',
             'integration.features.ProjectDetailEdit',
-            'integration.features.ProjectRetrofitObject',
+            'integration.features.ProjectRetrofitObjectDisplay',
+            'integration.features.ProjectRetrofitObjectEdit',
             'integration.features.ProjectHistory',
         ];
         aFeatures.forEach(f => {

@@ -1,4 +1,4 @@
-Feature: Retrofit Project Detail Display feature
+Feature: Retrofit Project Detail Display
 
     @CALMBUILDPRODUCTBACKLOG-87724
     @CALMBUILDPRODUCTBACKLOG-83122    
@@ -104,12 +104,10 @@ Feature: Retrofit Project Detail Display feature
         And Select 'Transport' to do creation
         Then I should see the popup with title 'Information'
         
-       
-   
-    
+
 
     @CALMBUILDPRODUCTBACKLOG-83641
-    Scenario: Check start retrofit action
+        Scenario: Check start retrofit action
         Given I open the application
         Then I should see the project list page with the table contents
             | projectName                             | targetTenant | openRetrofitCount |
@@ -123,19 +121,16 @@ Feature: Retrofit Project Detail Display feature
         Then I should see the project detail page
         When I select the line '1' from Items table in the project detail page
         Then I see the action 'Start Retrofit' is enabled
-        When I unselect the line '1' from Items table in the project detail page
         And I select the line '2' from Items table in the project detail page
         Then I see the action 'Start Retrofit' is enabled
-        When I unselect the line '2' from Items table in the project detail page
         And I select the line '3' from Items table in the project detail page
-        Then I see the action 'Start Retrofit' is disabled
-        When I unselect the line '3' from Items table in the project detail page
         And I select the line '5' from Items table in the project detail page
-        Then I see the action 'Start Retrofit' is disabled
-        When I unselect the line '5' from Items table in the project detail page
         And I select the line '6' from Items table in the project detail page
-        Then I see the action 'Start Retrofit' is disabled
-        When I unselect the line '6' from Items table in the project detail page
+        Then I see the action 'Start Retrofit' is enabled
+        When I unselect the line '1' from Items table in the project detail page
+        When I unselect the line '2' from Items table in the project detail page
+        Then I see the action 'Start Retrofit' is disabled      
+
        
     @CALMBUILDPRODUCTBACKLOG-88997
     Scenario: Regenerate Retrofit Data

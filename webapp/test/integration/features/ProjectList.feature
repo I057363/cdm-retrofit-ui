@@ -1,4 +1,4 @@
-Feature: Retrofit Project List feature
+Feature: Retrofit Project List
 
     @CALMBUILDPRODUCTBACKLOG-83094
     Scenario: Check filter in project list page

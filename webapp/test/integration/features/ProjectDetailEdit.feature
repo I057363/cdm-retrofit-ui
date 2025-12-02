@@ -1,4 +1,4 @@
-Feature: Retrofit Project Detail Edit feature    
+Feature: Retrofit Project Detail Edit    
     
     @CALMBUILDPRODUCTBACKLOG-89411
     @CALMBUILDPRODUCTBACKLOG-87034

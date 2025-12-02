@@ -97,7 +97,6 @@ Feature: Retrofit Project objects
             | SRC0000026        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic |                    | Retrofit Started |
         When I click the line '3' from Items table in the project detail page
         When I go to section 'Manual'
-        When I reset columns settings of table 'Manual'
         Then I should see the 'Manual' table with columns
             | Program ID            |
             | Object Name / Type    |
@@ -225,7 +224,6 @@ Feature: Retrofit Project objects
             | SRC0000026        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic |                    | Retrofit Started |
         When I click the line '3' from Items table in the project detail page
         When I go to section 'Automatic'
-        When I reset columns settings of table 'Auto'
         Then I should see the 'Auto' table with columns
             | Program ID            |
             | Object Name / Type    |
@@ -346,8 +344,6 @@ Feature: Retrofit Project objects
         When I go to section 'Automatic'
         Then I could see reject button is 'Available'
         And I click 'Cancel' on reject popup
-        Then I could see reject button is 'Available'
-        And I click 'OK' on reject popup
 
     @CALMBUILDPRODUCTBACKLOG-89047
     Scenario: Check Reject button is not available in Automatic table

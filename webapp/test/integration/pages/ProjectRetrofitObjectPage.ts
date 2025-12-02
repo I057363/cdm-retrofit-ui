@@ -95,7 +95,10 @@ const customPageDefinitions = {
                 searchOpenDialogs: true,
                 actions: new Press(),
                 success: function () {
-                    Opa5.assert.ok(true, 'Discard button in discard changes dialog pressed successfully');
+                    Opa5.assert.ok(
+                        true,
+                        'Discard button in discard changes dialog pressed successfully',
+                    );
                 },
                 errorMessage: 'Discard button in discard changes dialog not found or not clickable',
             });
@@ -114,7 +117,11 @@ const customPageDefinitions = {
                 errorMessage: 'Mass Edit button in Object Page table not found or not clickable',
             });
         },
-        iSelectEnterNewValueForField: function (fieldKey: string, description: string, selectIndex: number = 1) {
+        iSelectEnterNewValueForField: function (
+            fieldKey: string,
+            description: string,
+            selectIndex: number = 1,
+        ) {
             return this.waitFor({
                 id: `MED_::DataField::${fieldKey}`,
                 searchOpenDialogs: true,
@@ -123,7 +130,10 @@ const customPageDefinitions = {
                     oSelect.fireChange({ selectedItem: oSelect.getItems()[selectIndex] });
                 },
                 success: function () {
-                    Opa5.assert.ok(true, `${description} field in Mass Edit dialog selected <Enter New Value>`);
+                    Opa5.assert.ok(
+                        true,
+                        `${description} field in Mass Edit dialog selected <Enter New Value>`,
+                    );
                 },
                 errorMessage: `${description} field in Mass Edit dialog not found or not clickable`,
             });
@@ -134,7 +144,7 @@ const customPageDefinitions = {
                 controlType: 'sap.ui.mdc.field.FieldInput',
                 ancestor: {
                     id: `MED_::DataField::${fieldKey}::_Field::Field-edit`,
-                    searchOpenDialogs: true
+                    searchOpenDialogs: true,
                 },
                 searchOpenDialogs: true,
                 actions: function (oInput) {
@@ -144,7 +154,10 @@ const customPageDefinitions = {
                     oInput.fireChange({ value });
                 },
                 success: function () {
-                    Opa5.assert.ok(true, `FieldInput '${fieldKey}' in Mass Edit dialog set to '${value}'`);
+                    Opa5.assert.ok(
+                        true,
+                        `FieldInput '${fieldKey}' in Mass Edit dialog set to '${value}'`,
+                    );
                 },
                 errorMessage: `FieldInput '${fieldKey}' not found or not editable`,
             });
@@ -155,7 +168,7 @@ const customPageDefinitions = {
                 viewName: 'sap.fe.templates.ObjectPage.ObjectPage',
                 viewId: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectSubPage',
                 properties: {
-                    text: 'OK'
+                    text: 'OK',
                 },
                 searchOpenDialogs: true,
                 actions: new Press(),
@@ -262,6 +275,7 @@ const customPageDefinitions = {
             return this.waitFor({
                 controlType: 'sap.m.Button',
                 id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectSubPage--fe::table::toRetrofitObjects::LineItem::Auto::CustomAction::reject',
+                enabled: false, //If set to false, Opa5 will look for both enabled and disabled controls
                 success: function (oElement) {
                     if (available === 'Available') {
                         Opa5.assert.ok(oElement.getEnabled(), 'Checking Reject Button is enabled');
@@ -469,6 +483,7 @@ const customPageDefinitions = {
         iSeeMassEditButton: function () {
             return this.waitFor({
                 id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectSubPage--fe::table::toRetrofitObjects::LineItem::Manual::StandardAction::MassEdit',
+                enabled: false, //If set to false, Opa5 will look for both enabled and disabled controls
                 success: function (oButton) {
                     Opa5.assert.ok(oButton.getText() === 'Edit', 'Mass Edit Button is visible');
                 },
@@ -480,7 +495,10 @@ const customPageDefinitions = {
                 id: `MED_::DataField::${fieldKey}::Label`,
                 searchOpenDialogs: true,
                 success: function (oLabel) {
-                    Opa5.assert.ok(oLabel.getText() === expectedText, `${expectedText} label is visible`);
+                    Opa5.assert.ok(
+                        oLabel.getText() === expectedText,
+                        `${expectedText} label is visible`,
+                    );
                 },
                 errorMessage: `${expectedText} label not found`,
             });

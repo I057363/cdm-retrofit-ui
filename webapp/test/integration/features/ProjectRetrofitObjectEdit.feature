@@ -28,7 +28,7 @@ Feature: Retrofit Object Page Edit
 
 
     @CALMBUILDPRODUCTBACKLOG-87130
-    Scenario: Edit Mode: buttons are not available with limited Authorizations
+    Scenario: Edit Mode: action buttons are not visible with limited Authorizations
         Given I open the application
         Then I should see the project list page with the table contents
             | projectName                             | targetTenant | openRetrofitCount |

@@ -2,7 +2,7 @@ Feature: Retrofit Project Detail Display
 
     @CALMBUILDPRODUCTBACKLOG-87724
     @CALMBUILDPRODUCTBACKLOG-83122    
-    Scenario: Display mode: check the whole page display, and check the columns in Retrofit Items table hidden by default and display the hidden columns, then search in items table
+    Scenario: Display mode: check the whole page display, content, columns, and search
         Given I open the application
         Then I should see the project list page with the table contents
             | projectName                             | targetTenant | openRetrofitCount |

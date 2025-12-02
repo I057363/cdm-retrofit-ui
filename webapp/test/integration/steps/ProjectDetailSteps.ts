@@ -517,7 +517,7 @@ export default class ProjectDetailSteps {
             Given.onProjectDetailPage
                 .onTable({ property: 'toRetrofitHeadData', qualifier: 'RetrofitHeadData' })
                 .iOpenFilterDialog();
-            Given.onProjectDetailPage.iResetColumns();
+            Given.onProjectDetailPage.iClickResetButtonInSettingFilter();
             Given.onProjectDetailPage
                 .onTable({ property: 'toRetrofitHeadData', qualifier: 'RetrofitHeadData' })
                 .iConfirmFilterDialog();

@@ -121,7 +121,7 @@ export function navigateToRetrofitAppFromOtherApp(projectId: string): void {
 
 const customPageDefinitions = {
     actions: {
-        iResetColumns: function () {
+        iClickResetButtonInSettingFilter: function () {
             return this.waitFor({
                 controlType: 'sap.m.Button',
                 bindingPath: {

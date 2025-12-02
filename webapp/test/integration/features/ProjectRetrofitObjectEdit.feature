@@ -51,7 +51,7 @@ Feature: Retrofit Object Page Edit
         And I should not see the 'Reject' button in object page
 
     @CALMBUILDPRODUCTBACKLOG-87405
-    Scenario: Mass Edit is enabled and editable fields is correct
+    Scenario: Mass Edit is enabled and editable fields are correct
         Given I open the application
         When I click the line with title 'CN Test project 1' and target system 'I19.100' from list table in the project list page
         Then I should see the project detail page

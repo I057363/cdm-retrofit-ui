@@ -1,10 +1,10 @@
 import ControllerExtension from 'sap/ui/core/mvc/ControllerExtension';
-import MultiComboBox from 'sap/m/MultiComboBox';
 import Constants from '../../constant/Constants';
 import ControlIds from '../../constant/ControlIds';
 import Filter from 'sap/ui/model/Filter';
 import FilterOperator from 'sap/ui/model/FilterOperator';
 import CollectionBindingInfo from 'sap/fe/macros/CollectionBindingInfo';
+import VariantManagement from 'sap/ui/fl/variants/VariantManagement';
 
 // Add a typed event interface for the table refresh
 interface TableRefreshEvent extends Event {
@@ -65,15 +65,15 @@ export default class RetrofitProjectsList extends ControllerExtension {
     // @ts-expect-error: The error TS6133 ("'setDefaultFilterValues' is declared but its value is never read") occurs
     // because TypeScript does not recognize that the method is being used via the static overrides object, which is a UI5 pattern and not standard TypeScript usage.
     private setDefaultFilterValues(): void {
-        const oFilterControl = this.getView().byId(ControlIds.OPEN_RETROFIT_COUNT_FILTER_ID);
-
-        if (!(oFilterControl instanceof MultiComboBox)) {
-            return;
-        }
-
-        const selected = oFilterControl.getSelectedKeys();
-        if (selected.length === 0) {
-            // No selected values stored in app state, give default value
+        const oPageVariantManagement = this.getView().byId(
+            ControlIds.LIST_REPORT_VARIANT_MANAGEMENT_ID,
+        ) as VariantManagement & { getStandardVariantKey(): string };
+        // via debugging, so far the standard variant key is same as control id, so use it as fallback
+        const standardOrFallbackKey =
+            oPageVariantManagement?.getStandardVariantKey() ||
+            ControlIds.LIST_REPORT_VARIANT_MANAGEMENT_ID;
+        if (oPageVariantManagement.getCurrentVariantKey() === standardOrFallbackKey) {
+            // This is standard variant, give default value
             // @ts-expect-error Fiori Elements runtime injects base
             this.base
                 .getExtensionAPI()

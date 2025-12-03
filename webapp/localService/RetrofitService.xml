@@ -2970,7 +2970,7 @@
       </Annotations>
       <Annotations Target="RetrofitService.RetrofitObjects/implementationStatus">
         <Annotation Term="Common.Label" String="Implementation Status"/>
-        <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Editable"/>
+        <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Mandatory"/>
         <Annotation Term="Common.Text" Path="toStatus/statusText">
           <Annotation Term="UI.TextArrangement" EnumMember="UI.TextArrangementType/TextOnly"/>
         </Annotation>

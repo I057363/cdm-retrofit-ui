@@ -121,7 +121,7 @@ export function navigateToRetrofitAppFromOtherApp(projectId: string): void {
 
 const customPageDefinitions = {
     actions: {
-        iResetColumns: function () {
+        iClickResetButtonInSettingFilter: function () {
             return this.waitFor({
                 controlType: 'sap.m.Button',
                 bindingPath: {
@@ -248,85 +248,19 @@ const customPageDefinitions = {
             });
         },
         iClickSaveButton: function () {
-            // First try to find and press the Save button directly
+            // Try with id+viewId
             return this.waitFor({
                 controlType: 'sap.m.Button',
                 id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::FooterBar::StandardAction::Save',
-                viewName: 'sap.fe.templates.ObjectPage.ObjectPage',
                 viewId: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage',
-                visible: false,
                 actions: new Press(),
                 success: function () {
                     Opa5.assert.ok(true, 'Save button found and clicked');
                 },
-                error: function () {
-                    // If Save button not found, try to close blocking dialogs, then try Save again
-                    this.waitFor({
-                        controlType: 'sap.m.Dialog',
-                        searchOpenDialogs: true,
-                        visible: false,
-                        success: function (dialogs) {
-                            if (dialogs && dialogs.length > 0) {
-                                for (const dialog of dialogs) {
-                                    // Prefer to click Cancel or OK button first
-                                    const cancelBtn = dialog
-                                        .getButtons()
-                                        .find(btn => btn.getText && btn.getText() === 'Cancel');
-                                    const okBtn = dialog
-                                        .getButtons()
-                                        .find(btn => btn.getText && btn.getText() === 'OK');
-                                    if (cancelBtn) {
-                                        new Press().executeOn(cancelBtn);
-                                    } else if (okBtn) {
-                                        new Press().executeOn(okBtn);
-                                    }
-                                }
-                            }
-                            // After closing dialogs (or if none), try Save again
-                            this.waitFor({
-                                controlType: 'sap.m.Button',
-                                id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::FooterBar::StandardAction::Save',
-                                visible: false,
-                                actions: new Press(),
-                                success: function () {
-                                    Opa5.assert.ok(
-                                        true,
-                                        'Save button found and clicked after closing dialogs',
-                                    );
-                                },
-                                error: function () {
-                                    Opa5.assert.ok(
-                                        false,
-                                        'Save button not found or not clickable after closing dialogs',
-                                    );
-                                },
-                            });
-                        }.bind(this),
-                        error: function () {
-                            // If no dialog found, try Save again
-                            this.waitFor({
-                                controlType: 'sap.m.Button',
-                                id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::FooterBar::StandardAction::Save',
-                                visible: false,
-                                actions: new Press(),
-                                success: function () {
-                                    Opa5.assert.ok(
-                                        true,
-                                        'Save button found and clicked after dialog search',
-                                    );
-                                },
-                                error: function () {
-                                    Opa5.assert.ok(
-                                        false,
-                                        'Save button not found or not clickable after dialog search',
-                                    );
-                                },
-                            });
-                        }.bind(this),
-                    });
-                }.bind(this),
+                errorMessage: 'Cannot press save button in project detail page',
             });
         },
+
         iClickFeatureOrTransportButton: function (sTitle: string) {
             let idPattern: RegExp;
             if (sTitle === 'Feature') {
@@ -351,7 +285,6 @@ const customPageDefinitions = {
                 controlType: 'sap.ui.mdc.field.FieldInput',
                 viewName: 'sap.fe.templates.ObjectPage.ObjectPage',
                 viewId: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage',
-                visible: false,
                 actions: function (oInput) {
                     oInput.setValue(value);
                     oInput.fireChange({ value: value });
@@ -373,8 +306,10 @@ const customPageDefinitions = {
                 id: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage--fe::CustomAction::showChangeTracking',
                 viewName: 'sap.fe.templates.ObjectPage.ObjectPage',
                 viewId: 'com.sap.calm.imp.cdm.retrofit.ui::RetrofitProjectsObjectPage',
-                visible: false,
                 actions: new Press(),
+                success: function () {
+                    Opa5.assert.ok(true, 'History button found and clicked');
+                },
                 errorMessage: 'History button not found or not clickable',
             });
         },
@@ -383,7 +318,6 @@ const customPageDefinitions = {
                 controlType: 'sap.m.Button',
                 id: 'changeTrackingDialogFragment--changeTrackingFilterBar-content-btnAdapt',
                 searchOpenDialogs: true,
-                visible: false,
                 actions: new Press(),
                 success: function () {
                     console.log('Adapt Filters button clicked');

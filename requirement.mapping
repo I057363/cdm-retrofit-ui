@@ -1,32 +1,52 @@
 [
     {
-        "source_reference": "Feature: Retrofit Project List feature",
-        "jira_keys": ["CALMBUILDPRODUCTBACKLOG-83094"]
+        "source_reference": "Feature: Retrofit Project List",
+        "jira_keys": [
+            "CALMBUILDPRODUCTBACKLOG-83094",
+            "CALMBUILDPRODUCTBACKLOG-90622"
+            ]
     },
     {
-        "source_reference": "Feature: Retrofit Project Detail feature",
+        "source_reference": "Feature: Retrofit Project Detail Display",
         "jira_keys": [
-            "CALMBUILDPRODUCTBACKLOG-87724",
             "CALMBUILDPRODUCTBACKLOG-83122",
             "CALMBUILDPRODUCTBACKLOG-83415",
             "CALMBUILDPRODUCTBACKLOG-83425",
             "CALMBUILDPRODUCTBACKLOG-83641",
-            "CALMBUILDPRODUCTBACKLOG-90622",
+            "CALMBUILDPRODUCTBACKLOG-83661",
+            "CALMBUILDPRODUCTBACKLOG-87724",
             "CALMBUILDPRODUCTBACKLOG-88987",
             "CALMBUILDPRODUCTBACKLOG-88997",
-            "CALMBUILDPRODUCTBACKLOG-87034",
-            "CALMBUILDPRODUCTBACKLOG-89411",
-            "CALMBUILDPRODUCTBACKLOG-87109",
-            "CALMBUILDPRODUCTBACKLOG-83661"
+            "CALMBUILDPRODUCTBACKLOG-90622" 
         ]
     },
     {
-        "source_reference": "Feature: Retrofit Project objects",
+        "source_reference": "Feature: Retrofit Project Detail Edit",
         "jira_keys": [
+            "CALMBUILDPRODUCTBACKLOG-83661",
+            "CALMBUILDPRODUCTBACKLOG-87034",
+            "CALMBUILDPRODUCTBACKLOG-89411"
+        ]
+    },
+    {
+        "source_reference": "Feature: Retrofit Project History (change tracking) feature",
+        "jira_keys": ["CALMBUILDPRODUCTBACKLOG-87109"]
+    },
+    {
+        "source_reference": "Feature: Retrofit Object Page Display",
+        "jira_keys": [
+            "CALMBUILDPRODUCTBACKLOG-83651",
             "CALMBUILDPRODUCTBACKLOG-88192",
-            "CALMBUILDPRODUCTBACKLOG-89047",
+            "CALMBUILDPRODUCTBACKLOG-89047"
+        ]
+    },
+    {
+        "source_reference": "Feature: Retrofit Object Page Edit",
+        "jira_keys": [
+            "CALMBUILDPRODUCTBACKLOG-87120",
+            "CALMBUILDPRODUCTBACKLOG-87130",
             "CALMBUILDPRODUCTBACKLOG-87405",
-            "CALMBUILDPRODUCTBACKLOG-87120"
+            "CALMBUILDPRODUCTBACKLOG-89411"
         ]
     },
     {

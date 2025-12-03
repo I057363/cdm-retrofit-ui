@@ -1,0 +1,206 @@
+Feature: Retrofit Object Page Display
+
+    @CALMBUILDPRODUCTBACKLOG-88192
+    @CALMBUILDPRODUCTBACKLOG-83651
+    Scenario: Navigate from Project Detail for general display check
+        Given I open the application
+        Then I should see the project list page with the table contents
+            | projectName                             | targetTenant | openRetrofitCount |
+            | CN Test project 1                       | O13.100      | 10                |
+            | CN Test project 1                       | I19.100      | 5                 |
+            | CN Test project 2                       | I19.200      | 100               |
+            | Start Retrofit Test Source Project      | II20.300     | 9                 |
+            | Regenerate Retrofit Test Source Project | O11.300      | 8                 |
+            | Test Edit not allowed Project           | I18.101      | 6                 |
+        When I click the line with title 'CN Test project 1' and target system 'I19.100' from list table in the project list page
+        Then I should see the project detail page
+        Then I should see the Items table with data
+            | sourceTransportId | sourceTransportFeatureTitle    | targetTransportId | targetTransportFeatureTitle    | category  | sequenceDependency | status           |
+            | SRC0000024        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Manual    |                    | Open             |
+            | SRC0000025        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic | SRC0000024         | Open             |
+            | SRC0000026        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Manual    |                    | Retrofit Started |
+            | SRC0000026        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic |                    | Retrofit Started |       
+        When I click the line '3' from Items table in the project detail page
+        Then I should see the Retrofit Object page with tabs
+            | Manual    |
+            | Automatic |
+        Then I should see the Retrofit Object page with header data
+            | title      | titleDescription | statusText       | statusState | category | categoryManualText | categoryManualState | categoryAutoText | categoryAutoState | description                  |
+            | SRC0000026 | Workbench        | Retrofit Started | Information | Mixed    | Manual             | Error               | Automatic        | Success           | source tr test description 3 |
+        When I go to section 'Manual'
+        Then I should see the 'Manual' table with columns
+            | Program ID            |
+            | Object Name / Type    |
+            | Master Name / Type    |
+            | View                  |
+            | Table Key             |
+            | Implementation Status |
+            | Target Transport      |
+            | Sequence Dependency   |
+            | Categorization Reason |
+            | Changed By            |
+        Then I should see the 'Manual' table with data
+            | programId | objectNameType | masterNameType | view      | tableKey | implementationStatus | implementationStatusState | targetTransport | sequenceDependency | categorizationReason | changedBy   |
+            | R3TR      | TEST2\nCLASS   | T009A\nTABU    | T009AView | 100901   | Open                 | None                      | TAR000001       |                    | Has Csol Conflicts   | mockUser111 |
+            | R3TR      | TEST2\nCLASS   | T009A\nTABU    | T009AView | 100901   | Implemented          | Success                   | TAR000001       |                    | Pfcg Role Objects    | mockUser111 |
+            | R3TR      | TEST2\nCLASS   | T009A\nTABU    | T009AView | 100901   | Not Implemented      | Success                   | TAR000001       |                    | BW Objects           | mockUser111 |    
+        Then I remove the columns of table 'Manual'
+            | Program ID            |
+            | Object Name / Type    |
+            | Master Name / Type    |
+            | View                  |
+            | Table Key             |
+            | Target Transport      |
+            | Categorization Reason |
+            | Changed By            |
+        Then I check sequenceDependency of table 'Manual'
+            | SRC0000024 |
+            | SRC0000025 |
+            |            |
+        Then I check implementationStatus
+            | implementationStatus | implementationStatusState |
+            | Open                 | None                      |
+            | Implemented          | Success                   |
+            | Not Implemented      | Success                   |
+        When I reset columns settings of table 'Manual'
+        When I add the columns of table 'Manual'
+            | Changed On |
+        Then I should see the 'Manual' table with columns
+            | Program ID            |
+            | Object Name / Type    |
+            | Master Name / Type    |
+            | View                  |
+            | Table Key             |
+            | Implementation Status |
+            | Target Transport      |
+            | Sequence Dependency   |
+            | Categorization Reason |
+            | Changed By            |
+            | Changed On            |
+        Then I remove the columns of table 'Manual'
+            | Changed On |
+        When I go to section 'Automatic'
+        Then I should see the 'Auto' table with data
+            | programId | objectNameType | masterNameType | view      | tableKey | implementationStatus | implementationStatusState | targetTransport | sequenceDependency | categorizationReason | changedBy   |
+            | R3TR      | TEST2\nCLASS   | T009A\nTABU    | T009AView | 100901   | Open                 | None                      | TAR000001       |                    | No Lock Entries      | mockUser111 |        
+        Then I should see the 'Auto' table with columns
+            | Program ID            |
+            | Object Name / Type    |
+            | Master Name / Type    |
+            | View                  |
+            | Table Key             |
+            | Implementation Status |
+            | Target Transport      |
+            | Sequence Dependency   |
+            | Categorization Reason |
+            | Changed By            |
+        When I add the columns of table 'Auto'
+            | Changed On |
+        Then I should see the 'Auto' table with columns
+            | Program ID            |
+            | Object Name / Type    |
+            | Master Name / Type    |
+            | View                  |
+            | Table Key             |
+            | Implementation Status |
+            | Target Transport      |
+            | Sequence Dependency   |
+            | Categorization Reason |
+            | Changed By            |
+            | Changed On            |
+        Then I remove the columns of table 'Auto'
+            | Changed On |
+        Then I remove the columns of table 'Auto'
+            | Program ID            |
+            | Object Name / Type    |
+            | Master Name / Type    |
+            | View                  |
+            | Table Key             |
+            | Target Transport      |
+            | Categorization Reason |
+            | Changed By            |
+        Then I check sequenceDependency of table 'Auto'
+            |  |
+        Then I check implementationStatus
+            | implementationStatus | implementationStatusState |
+            | Open                 | None                      |
+        When I reset columns settings of table 'Auto'  
+   
+
+    @CALMBUILDPRODUCTBACKLOG-88192
+    Scenario: Search in Manual table and Automatic table
+        Given I open the application
+        Then I should see the project list page with the table contents
+            | projectName                             | targetTenant | openRetrofitCount |
+            | CN Test project 1                       | O13.100      | 10                |
+            | CN Test project 1                       | I19.100      | 5                 |
+            | CN Test project 2                       | I19.200      | 100               |
+            | Start Retrofit Test Source Project      | II20.300     | 9                 |
+            | Regenerate Retrofit Test Source Project | O11.300      | 8                 |
+            | Test Edit not allowed Project           | I18.101      | 6                 |
+        When I click the line with title 'CN Test project 1' and target system 'I19.100' from list table in the project list page
+        Then I should see the project detail page
+        Then I should see the Items table with data
+            | sourceTransportId | sourceTransportFeatureTitle    | targetTransportId | targetTransportFeatureTitle    | category  | sequenceDependency | status           |
+            | SRC0000024        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Manual    |                    | Open             |
+            | SRC0000025        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic | SRC0000024         | Open             |
+            | SRC0000026        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Manual    |                    | Retrofit Started |
+            | SRC0000026        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic |                    | Retrofit Started |
+        When I click the line '3' from Items table in the project detail page
+        When I go to section 'Manual'
+        When I search 'R3TR' in the 'Manual' table
+        Then I should see the 'Manual' table with data
+            | programId | objectNameType | masterNameType | view      | tableKey | implementationStatus | implementationStatusState | targetTransport | sequenceDependency | categorizationReason | changedBy   |
+            | R3TR      | TEST2\nCLASS   | T009A\nTABU    | T009AView | 100901   | Open                 | None                      | TAR000001       |                    | Has Csol Conflicts   | mockUser111 |
+            | R3TR      | TEST2\nCLASS   | T009A\nTABU    | T009AView | 100901   | Implemented          | None                      | TAR000001       |                    | Pfcg Role Objects    | mockUser111 |
+            | R3TR      | TEST2\nCLASS   | T009A\nTABU    | T009AView | 100901   | Not Implemented      | None                      | TAR000001       |                    | BW Objects           | mockUser111 |
+        When I search 'TEST3' in the 'Manual' table
+        Then I should see the 'Manual' table with '0' lines
+        When I go to section 'Automatic'
+        When I search 'R3TR' in the 'Auto' table
+        Then I should see the 'Auto' table with data
+            | programId | objectNameType | masterNameType | view      | tableKey | implementationStatus | implementationStatusState | targetTransport | sequenceDependency | categorizationReason | changedBy   |
+            | R3TR      | TEST2\nCLASS   | T009A\nTABU    | T009AView | 100901   | Open                 | None                      | TAR000001       |                    | No Lock Entries      | mockUser111 |
+        When I search 'Te' in the 'Auto' table
+        Then I should see the 'Auto' table with '0' lines
+
+   
+
+    @CALMBUILDPRODUCTBACKLOG-89047
+    Scenario: Check Reject button is available in Automatic table
+        Given I open the application       
+        When I click the line with title 'CN Test project 1' and target system 'I19.100' from list table in the project list page
+        Then I should see the project detail page
+        Then I should see the Items table with data
+            | sourceTransportId | sourceTransportFeatureTitle    | targetTransportId | targetTransportFeatureTitle    | category  | sequenceDependency | status           |
+            | SRC0000024        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Manual    |                    | Open             |
+            | SRC0000025        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic | SRC0000024         | Open             |
+            | SRC0000026        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Manual    |                    | Retrofit Started |
+            | SRC0000026        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic |                    | Retrofit Started |
+        When I click the line '2' from Items table in the project detail page
+        When I go to section 'Automatic'
+        Then I could see reject button is 'Available'
+        And I click 'Cancel' on reject popup
+        
+
+    @CALMBUILDPRODUCTBACKLOG-89047
+    Scenario: Check Reject button is not available in Automatic table
+        Given I open the application        
+        When I click the line with title 'CN Test project 1' and target system 'I19.100' from list table in the project list page
+        Then I should see the project detail page
+        Then I should see the Items table with data
+            | sourceTransportId | sourceTransportFeatureTitle    | targetTransportId | targetTransportFeatureTitle    | category  | sequenceDependency | status           |
+            | SRC0000024        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Manual    |                    | Open             |
+            | SRC0000025        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic | SRC0000024         | Open             |
+            | SRC0000026        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Manual    |                    | Retrofit Started |
+            | SRC0000026        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic |                    | Retrofit Started |
+        When I click the line '3' from Items table in the project detail page
+        When I go to section 'Automatic'
+        Then I could see reject button is 'Unavailable'
+
+   
+
+   
+
+
+    

@@ -1,0 +1,14 @@
+[
+    {
+        "categoryId": "Auto",
+        "categoryText": "Automatic"
+    },
+    {
+        "categoryId": "Manual",
+        "categoryText": "Manual"
+    },
+    {
+        "categoryId": "Mixed",
+        "categoryText": "Mixed"
+    }
+]

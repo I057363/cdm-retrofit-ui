@@ -503,16 +503,13 @@ export default class ProjectDetailSteps {
             Given.onProjectDetailPage.iClickSegmentedButtonInRetrofitHeadDataSection(buttonName);
         });
         steps.register(
-            /^I filter retrofit status '(.*)'$/,
-            function (status: string, _Given, When) {
+            /^I filter retrofit '(.*)' '(.*)'$/,
+            function (label: string, key: string, _Given, When) {
                 When.onProjectDetailPage
                     .onTable({ property: 'toRetrofitHeadData', qualifier: 'RetrofitHeadData' })
-                    .iChangeFilterField('Status', status);
+                    .iChangeFilterField(label, key);
             },
         );
-        steps.register(/^I confirm filter retrofit status$/, function (_Given, When) {
-            When.onProjectDetailPage.iConfirmFilterDialog();
-        });
         steps.register(/^I clear filter retrofit status$/, function (Given) {
             Given.onProjectDetailPage
                 .onTable({ property: 'toRetrofitHeadData', qualifier: 'RetrofitHeadData' })

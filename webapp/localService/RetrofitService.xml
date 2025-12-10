@@ -41,6 +41,7 @@
           <NavigationPropertyBinding Path="toRetrofitObjects" Target="RetrofitObjects"/>
           <NavigationPropertyBinding Path="toSequenceDependencies" Target="VRetrofitHeadDataWithSequenceDependencies"/>
           <NavigationPropertyBinding Path="toStatus" Target="RetrofitStatusValueHelp"/>
+          <NavigationPropertyBinding Path="toCategory" Target="RetrofitHeadCategoryValueHelp"/>
           <NavigationPropertyBinding Path="changes" Target="RetrofitHeadData_changes"/>
           <NavigationPropertyBinding Path="toTransportType" Target="RetrofitTransportType"/>
           <NavigationPropertyBinding Path="SiblingEntity" Target="RetrofitHeadData"/>
@@ -82,6 +83,10 @@
         <EntitySet Name="RetrofitStatusValueHelp" EntityType="RetrofitService.RetrofitStatusValueHelp">
           <NavigationPropertyBinding Path="texts" Target="RetrofitStatusValueHelp_texts"/>
           <NavigationPropertyBinding Path="localized" Target="RetrofitStatusValueHelp_texts"/>
+        </EntitySet>
+        <EntitySet Name="RetrofitHeadCategoryValueHelp" EntityType="RetrofitService.RetrofitHeadCategoryValueHelp">
+          <NavigationPropertyBinding Path="texts" Target="RetrofitHeadCategoryValueHelp_texts"/>
+          <NavigationPropertyBinding Path="localized" Target="RetrofitHeadCategoryValueHelp_texts"/>
         </EntitySet>
         <EntitySet Name="DefaultFeatureChanges" EntityType="RetrofitService.DefaultFeatureChanges">
           <NavigationPropertyBinding Path="change" Target="Changes"/>
@@ -126,6 +131,7 @@
         <EntitySet Name="FeatureStatusValueHelp_texts" EntityType="RetrofitService.FeatureStatusValueHelp_texts"/>
         <EntitySet Name="ObjectImplementationStatusValueHelp_texts" EntityType="RetrofitService.ObjectImplementationStatusValueHelp_texts"/>
         <EntitySet Name="RetrofitStatusValueHelp_texts" EntityType="RetrofitService.RetrofitStatusValueHelp_texts"/>
+        <EntitySet Name="RetrofitHeadCategoryValueHelp_texts" EntityType="RetrofitService.RetrofitHeadCategoryValueHelp_texts"/>
         <EntitySet Name="RetrofitTransportType_texts" EntityType="RetrofitService.RetrofitTransportType_texts"/>
         <EntitySet Name="RetrofitCategorizationReason_texts" EntityType="RetrofitService.RetrofitCategorizationReason_texts"/>
         <EntitySet Name="ChangeTrackingEntities_texts" EntityType="RetrofitService.ChangeTrackingEntities_texts"/>
@@ -203,6 +209,9 @@
         <NavigationProperty Name="toSequenceDependencies" Type="Collection(RetrofitService.VRetrofitHeadDataWithSequenceDependencies)"/>
         <NavigationProperty Name="toStatus" Type="RetrofitService.RetrofitStatusValueHelp">
           <ReferentialConstraint Property="status" ReferencedProperty="statusId"/>
+        </NavigationProperty>
+        <NavigationProperty Name="toCategory" Type="RetrofitService.RetrofitHeadCategoryValueHelp">
+          <ReferentialConstraint Property="category" ReferencedProperty="categoryId"/>
         </NavigationProperty>
         <NavigationProperty Name="changes" Type="Collection(RetrofitService.RetrofitHeadData_changes)" Partner="up_">
           <OnDelete Action="Cascade"/>
@@ -441,6 +450,19 @@
           <ReferentialConstraint Property="statusId" ReferencedProperty="statusId"/>
         </NavigationProperty>
       </EntityType>
+      <EntityType Name="RetrofitHeadCategoryValueHelp">
+        <Key>
+          <PropertyRef Name="categoryId"/>
+        </Key>
+        <Property Name="categoryId" Type="Edm.String" Nullable="false"/>
+        <Property Name="categoryText" Type="Edm.String"/>
+        <NavigationProperty Name="texts" Type="Collection(RetrofitService.RetrofitHeadCategoryValueHelp_texts)">
+          <OnDelete Action="Cascade"/>
+        </NavigationProperty>
+        <NavigationProperty Name="localized" Type="RetrofitService.RetrofitHeadCategoryValueHelp_texts">
+          <ReferentialConstraint Property="categoryId" ReferencedProperty="categoryId"/>
+        </NavigationProperty>
+      </EntityType>
       <EntityType Name="DefaultFeatureChanges">
         <Key>
           <PropertyRef Name="projectId"/>
@@ -662,6 +684,15 @@
         <Property Name="locale" Type="Edm.String" MaxLength="14" Nullable="false"/>
         <Property Name="statusId" Type="Edm.String" Nullable="false"/>
         <Property Name="statusText" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="RetrofitHeadCategoryValueHelp_texts">
+        <Key>
+          <PropertyRef Name="locale"/>
+          <PropertyRef Name="categoryId"/>
+        </Key>
+        <Property Name="locale" Type="Edm.String" MaxLength="14" Nullable="false"/>
+        <Property Name="categoryId" Type="Edm.String" Nullable="false"/>
+        <Property Name="categoryText" Type="Edm.String"/>
       </EntityType>
       <EntityType Name="RetrofitTransportType_texts">
         <Key>
@@ -1615,6 +1646,10 @@
               <PropertyValue Property="Value" Path="sourceProjectId"/>
               <Annotation Term="UI.Hidden" Bool="true"/>
             </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="category"/>
+              <Annotation Term="UI.Hidden" Bool="true"/>
+            </Record>
           </Collection>
         </Annotation>
         <Annotation Term="UI.HeaderInfo">
@@ -1712,6 +1747,7 @@
             <PropertyValue Property="RequiredProperties">
               <Collection>
                 <PropertyPath>status</PropertyPath>
+                <PropertyPath>category</PropertyPath>
               </Collection>
             </PropertyValue>
           </Record>
@@ -1950,7 +1986,25 @@
         <Annotation Term="UI.Hidden" Bool="true"/>
       </Annotations>
       <Annotations Target="RetrofitService.RetrofitHeadData/category">
-        <Annotation Term="UI.Hidden" Bool="true"/>
+        <Annotation Term="Common.Text" Path="toCategory/categoryText">
+          <Annotation Term="UI.TextArrangement" EnumMember="UI.TextArrangementType/TextOnly"/>
+        </Annotation>
+        <Annotation Term="Common.Label" String="Category"/>
+        <Annotation Term="Common.ValueListWithFixedValues" Bool="true"/>
+        <Annotation Term="Common.ValueList">
+          <Record Type="Common.ValueListType">
+            <PropertyValue Property="CollectionPath" String="RetrofitHeadCategoryValueHelp"/>
+            <PropertyValue Property="Parameters">
+              <Collection>
+                <Record Type="Common.ValueListParameterOut">
+                  <PropertyValue Property="LocalDataProperty" PropertyPath="category"/>
+                  <PropertyValue Property="ValueListProperty" String="categoryId"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="PresentationVariantQualifier" String="SortOrderCategory"/>
+          </Record>
+        </Annotation>
         <Annotation Term="Validation.AllowedValues">
           <Collection>
             <Record Type="Validation.AllowedValue">
@@ -3408,6 +3462,55 @@
         </Annotation>
         <Annotation Term="Common.Label" String="Status"/>
       </Annotations>
+      <Annotations Target="RetrofitService.RetrofitHeadCategoryValueHelp">
+        <Annotation Term="UI.PresentationVariant" Qualifier="SortOrderCategory">
+          <Record Type="UI.PresentationVariantType">
+            <PropertyValue Property="SortOrder">
+              <Collection>
+                <Record Type="Common.SortOrderType">
+                  <PropertyValue Property="Property" PropertyPath="categoryId"/>
+                  <PropertyValue Property="Descending" Bool="false"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="RetrofitService.EntityContainer/RetrofitHeadCategoryValueHelp">
+        <Annotation Term="UI.PresentationVariant" Qualifier="SortOrderCategory">
+          <Record Type="UI.PresentationVariantType">
+            <PropertyValue Property="SortOrder">
+              <Collection>
+                <Record Type="Common.SortOrderType">
+                  <PropertyValue Property="Property" PropertyPath="categoryId"/>
+                  <PropertyValue Property="Descending" Bool="false"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="Capabilities.DeleteRestrictions">
+          <Record Type="Capabilities.DeleteRestrictionsType">
+            <PropertyValue Property="Deletable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Capabilities.InsertRestrictions">
+          <Record Type="Capabilities.InsertRestrictionsType">
+            <PropertyValue Property="Insertable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Capabilities.UpdateRestrictions">
+          <Record Type="Capabilities.UpdateRestrictionsType">
+            <PropertyValue Property="Updatable" Bool="false"/>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="RetrofitService.RetrofitHeadCategoryValueHelp/categoryId">
+        <Annotation Term="Common.Text" Path="categoryText">
+          <Annotation Term="UI.TextArrangement" EnumMember="UI.TextArrangementType/TextOnly"/>
+        </Annotation>
+        <Annotation Term="Common.Label" String="Category"/>
+      </Annotations>
       <Annotations Target="RetrofitService.DefaultFeatureChanges">
         <Annotation Term="UI.PresentationVariant">
           <Record Type="UI.PresentationVariantType">
@@ -4518,6 +4621,9 @@
         <Annotation Term="Common.Label" String="Language Code"/>
       </Annotations>
       <Annotations Target="RetrofitService.RetrofitStatusValueHelp_texts/locale">
+        <Annotation Term="Common.Label" String="Language Code"/>
+      </Annotations>
+      <Annotations Target="RetrofitService.RetrofitHeadCategoryValueHelp_texts/locale">
         <Annotation Term="Common.Label" String="Language Code"/>
       </Annotations>
       <Annotations Target="RetrofitService.RetrofitTransportType_texts/locale">

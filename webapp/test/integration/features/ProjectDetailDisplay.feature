@@ -1,7 +1,7 @@
 Feature: Retrofit Project Detail Display
 
     @CALMBUILDPRODUCTBACKLOG-87724
-    @CALMBUILDPRODUCTBACKLOG-83122    
+    @CALMBUILDPRODUCTBACKLOG-83122
     Scenario: Display mode: check the whole page display, content, columns, and search
         Given I open the application
         Then I should see the project list page with the table contents
@@ -67,8 +67,8 @@ Feature: Retrofit Project Detail Display
             | sourceTransportId | sourceTransportFeatureTitle    | targetTransportId | targetTransportFeatureTitle    | category | sequenceDependency | status                     |
             | SRC0000002        | source tr feature test title 2 | TAR000002         | target tr feature test title 2 | Manual   |                    | Waiting for Categorization |
         When I search 'TAR000004' in the Items table
-        Then I should see the Items table with '0' lines    
-   
+        Then I should see the Items table with '0' lines
+
 
     @CALMBUILDPRODUCTBACKLOG-83415
     @CALMBUILDPRODUCTBACKLOG-83425
@@ -91,10 +91,10 @@ Feature: Retrofit Project Detail Display
         When I click create button
         And Select 'Feature' to do creation
         Then I should see the popup with title 'Feature'
-        Then I click 'Cancel' button and close the feature popup       
+        Then I click 'Cancel' button and close the feature popup
         When I click create button
         And Select 'Transport' to do creation
-        Then I should see the popup with title 'Transport'        
+        Then I should see the popup with title 'Transport'
         Then I click 'Cancel' button and close the transport popup
         Given I press Edit button in project detail page
         And I set valid value '' for the Default customizing transport
@@ -102,7 +102,7 @@ Feature: Retrofit Project Detail Display
         When I click create button
         And Select 'Transport' to do creation
         Then I should see the popup with title 'Information'
-        
+
 
 
     @CALMBUILDPRODUCTBACKLOG-83641
@@ -128,9 +128,9 @@ Feature: Retrofit Project Detail Display
         Then I see the action 'Start Retrofit' is enabled
         When I unselect the line '1' from Items table in the project detail page
         When I unselect the line '2' from Items table in the project detail page
-        Then I see the action 'Start Retrofit' is disabled      
+        Then I see the action 'Start Retrofit' is disabled
 
-       
+
     @CALMBUILDPRODUCTBACKLOG-88997
     Scenario: Regenerate Retrofit Data
         Given I open the application
@@ -142,7 +142,7 @@ Feature: Retrofit Project Detail Display
             | Start Retrofit Test Source Project      | II20.300     | 9                 |
             | Regenerate Retrofit Test Source Project | O11.300      | 8                 |
             | Test Edit not allowed Project           | I18.101      | 6                 |
-        When I click the line with title 'Regenerate Retrofit Test Source Project' and target system 'O11.300' from list table in the project list page        
+        When I click the line with title 'Regenerate Retrofit Test Source Project' and target system 'O11.300' from list table in the project list page
         And I select the line '3' from Items table in the project detail page
         And I select the line '5' from Items table in the project detail page
         Then I see the action 'Regenerate Retrofit' is enabled
@@ -161,19 +161,19 @@ Feature: Retrofit Project Detail Display
         When I unselect the line '6' from Items table in the project detail page
         When I unselect the line '7' from Items table in the project detail page
         When I unselect the line '8' from Items table in the project detail page
-       
+
 
     @CALMBUILDPRODUCTBACKLOG-90622
     Scenario: Navigate to Retrofit with Project with single Tenant
         Given I navigate to retrofit with project with single tenant
         Then I should see the project detail page
 
-   
+
     @CALMBUILDPRODUCTBACKLOG-83661
     @CALMBUILDPRODUCTBACKLOG-87724
     @CALMBUILDPRODUCTBACKLOG-83122
     Scenario: Check content switch and filter of retrofit head data
-        Given I open the application        
+        Given I open the application
         When I click the line with title 'CN Test project 1' and target system 'I19.100' from list table in the project list page
         Then I should see the project detail page
         Then I should see the Default Retrofit Targets Section with data
@@ -194,13 +194,18 @@ Feature: Retrofit Project Detail Display
         When I click the Button 'Finished (0)'
         Then I should see the Items table with '0' lines
         When I click the Button 'All (3)'
-        And I filter retrofit status 'Open'
-        And I confirm filter retrofit status
+        And I filter retrofit 'Status' 'Open'
         Then I should see the Items table with '2' lines
         Then I should see the Items table with data
             | sourceTransportId | sourceTransportFeatureTitle    | targetTransportId | targetTransportFeatureTitle    | category  | sequenceDependency | status |
             | SRC0000024        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Manual    |                    | Open   |
             | SRC0000025        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Automatic | SRC0000024         | Open   |
+        When I clear filter retrofit status
+        And I filter retrofit 'Category' 'Manual'
+        Then I should see the Items table with '1' lines
+        Then I should see the Items table with data
+            | sourceTransportId | sourceTransportFeatureTitle    | targetTransportId | targetTransportFeatureTitle    | category | sequenceDependency | status |
+            | SRC0000024        | source tr feature test title 1 | TAR000001         | target tr feature test title 1 | Manual   |                    | Open   |
         When I clear filter retrofit status
         Then I should see the Items table with data
             | sourceTransportId | sourceTransportFeatureTitle    | targetTransportId | targetTransportFeatureTitle    | category  | sequenceDependency | status           |
